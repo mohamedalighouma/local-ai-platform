@@ -1,5 +1,7 @@
 # Motion Studio V6.0  /  The Kubernetes Adventures
 
+> This guide describes the original installation. Media, private state and host dependencies are excluded from this source export. Start with the [offline sandbox](../README.md) before using any launcher.
+
 **Journey into the AI Cluster**  
 Created by Mohamed Ali Ghouma · English · Episode 01 · The CrashLoopBackOff Mystery
 

@@ -1,5 +1,7 @@
 # Kubernetes Motion 2027
 
+> This guide describes the original installation. Media, private state and host dependencies are excluded from this source export. Start with the [offline sandbox](../README.md) before using any launcher.
+
 Extract the complete folder first. Open **START-HERE.html** in a browser, or double-click **Start-Windows.cmd**. No installation or account is needed to watch the videos, copy a caption or search the 52 weeks. Press the arrow keys to navigate, or choose a week from the menu. The videos play silently and loop unless the browser prefers reduced motion.
 
 **GROWTH.html** tracks progress toward 50,000 using the 6,803 followers recorded on December 26, 2026. The required pace is arithmetic, never a promise. The schedule replaces the earlier bilingual plan. The four opening examples run for 12 seconds. The remaining 256 videos run for nine seconds with a mix of illustrated comparisons, route diagrams, timelines, checklists and stacks.
