@@ -1,0 +1,11 @@
+--- kit/stage46.py
++++ sealed/stage46.py
+@@ -18,7 +18,7 @@
+         if i==c:disc(im,x+round(f*97),1030,9,co)
+     write(im,1824,1029,'%02d:%02d'%divmod(int(now),60),31,WHITE,'m',170,'rm')
+ def beat(z,i,fallback):
+-    return sum(z.tm[l][i][0] for l in ['en','fr'])/2 if all(len(z.tm[l])>i for l in ('en','fr')) else z.d*fallback
++    return sum(z.tm[l][i][0] for l in ['en','fr'])/2 if all(len(z.tm.get(l,()))>i for l in ('en','fr')) else z.d*fallback
+ def pointer(im,x,y,col):
+     d=ImageDraw.Draw(im);d.polygon([(x,y),(x+18,y+47),(x+25,y+28),(x+45,y+22)],fill=col,outline=BG,width=3)
+ def footer(im,text,col=MINT):

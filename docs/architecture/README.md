@@ -38,6 +38,6 @@ flowchart TD
   E --> D[Receipt reconciliation]
 ~~~
 
-No Kubernetes control plane is needed. The V4 exercise can emit example manifests. CI tests them locally without applying them. The original host supplies additional private mounts, voices and pinned image IDs. Studio reporting also uses ReportLab and PyMuPDF. The Signal Flight production notes identify Flite, WORLD and Skia. The recovery includes verification and build tooling only, with no soundtrack, model pack or commercial clearance.
+No Kubernetes control plane is needed. The V4 exercise can emit example manifests. CI tests them locally without applying them. The original host supplies additional private mounts, voices and pinned image IDs. Studio reporting also uses ReportLab and PyMuPDF. The Signal Flight production notes identify Flite, WORLD and Skia. The recovery includes the original opening scripts, verification and build tooling, with no soundtrack, model pack or commercial clearance.
 
 [Delivery architecture](../../publishing/README.md) · [Multilingual pipeline](../multilingual-production/README.md) · [Runbooks](../runbooks/README.md)

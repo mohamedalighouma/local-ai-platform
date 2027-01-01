@@ -27,3 +27,9 @@ All versions use local media processing. V3–V5 use authored text. References t
 [v4.7](../infographics/v4.7.svg)
 [v5.0](../infographics/v5.0.svg)
 [v6.0](../infographics/v6.0.svg)
+
+## Additional recovery evidence
+
+The V4.5.1 and V4.7 ZIP sources matched the recovered trees after line-ending normalization. The visual kit contains a [one-line V4.6 difference](stage46.patch). The sealed version safely handles missing language timing. The Studio 2027 programme matches both Script Desk source JSON files byte for byte. The original directories take precedence over installer bundles and temporary encodings.
+
+V5 [comparison tools](../../versions/v5.0/review) and the [Windows premiere launcher](../../versions/v5.0/Premiere/windows.cjs) accompany the French edition. The [opening source](../../motion-studio-v6/audio/SignalFlight) preserves the supplied local production scripts and visual renderer. No audio or voice library is bundled.

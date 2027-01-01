@@ -44,3 +44,13 @@ Gitleaks scans Git history and the working export. The recovery also reviewed ha
 The n8n exports are inactive. Preview overrides and read-only state reduce accidental writes. Legacy production utilities can publish if configured, including on import. Do not run these against live accounts from a checkout. Keep GitHub Actions secrets empty. Treat a scanner pass as bounded evidence. The release manifest tests validate metadata and original source hashes. Original videos remain outside Git.
 
 Future work includes locked renderer images, complete licensed fixtures and end-to-end testing against disposable accounts. Public visibility requires a separate owner decision.
+
+## Verify private masters locally
+
+The [optional verifier](../../tests/verify_media.py) reads a single project from the CSV and compares file sizes and SHA-256 sequentially. Run it outside peak rendering windows. CI never needs these files.
+
+~~~powershell
+python tests/verify_media.py Motion-Studio-v4 "$env:LOCALAPPDATA\AI-Agents-365\Motion-Studio-v4"
+~~~
+
+The first recovery scan rejected Pillow 12.2.0 in the new test image. The test dependency was updated to 13.0.0. No production runtime was changed.
