@@ -2,7 +2,7 @@
 
 [Platform overview](../README.md) · [Production diagram](architecture.svg)
 
-The Windows production tree contains eight named builds. This repository includes the V6 source snapshot. Earlier filenames below identify modules inspected on the workstation. The diagrams explain responsibilities and artifact flow. They do not imply that every module is a running service.
+The Windows production tree contains eight named builds. The [recovery index](version-history/README.md) links the earlier source snapshots and the existing V6 tree. The diagrams explain responsibilities and artifact flow. They do not imply that every module is a running service.
 
 ## V3 · The Blue Checkout / Le bouton bleu
 
