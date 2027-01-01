@@ -1,0 +1,19 @@
+name: lap-sandbox
+services:
+  planner:
+    build: ./kubernetes-motion-2027
+    command: ["plan"]
+    network_mode: none
+    environment:
+      MODE: preview
+      AI_REVIEW_REQUIRED: "true"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 256m
+    tmpfs:
+      - /state:size=32m
+      - /tmp:size=64m
+    volumes:
+      - ./kubernetes-motion-2027/motion/copy.json:/app/motion/copy.json:ro

@@ -1,0 +1,58 @@
+name: Platform checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan full Git history
+        run: |
+          docker run --rm -v "$PWD:/src:ro" -w /src \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 git --redact --log-opts=--all .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Lint Python and parse JavaScript
+        run: |
+          python -m pip install ruff==0.14.10
+          ruff check --select E9,F63,F7,F82
+          git ls-files -z '*.js' '*.cjs' | xargs -0 -n1 node --check
+      - name: Simulate season and blocked paths
+        working-directory: motion-studio-v6/Season-01-AR
+        run: node test-queue.cjs
+      - name: Validate Compose and test writer image
+        run: |
+          docker compose config -q
+          docker compose -f kubernetes-motion-2027/compose.yaml config --no-env-resolution -q
+          docker compose build planner
+          docker compose run --rm planner
+          docker compose run --rm --entrypoint python planner -m unittest -v test_motion
+      - name: Audit npm lockfiles
+        run: |
+          npm --prefix motion-studio-v6 audit --audit-level=high
+          npm --prefix motion-studio-v6/Learning-Specials audit --audit-level=high
+      - name: Scan dependencies and writer image
+        if: always() && !cancelled()
+        run: |
+          docker save lap-sandbox-planner:latest -o "$RUNNER_TEMP/writer.tar"
+          scan() {
+            docker run --rm -v "$PWD:/project:ro" -v "$RUNNER_TEMP/writer.tar:/writer.tar:ro" \
+              -v trivy-cache:/root/.cache aquasec/trivy:0.77.0 "$@"
+          }
+          result=0
+          scan fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /project || result=1
+          scan image --input /writer.tar --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 || result=1
+          exit "$result"
