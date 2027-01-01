@@ -8,6 +8,8 @@ A Windows workstation produces two kinds of educational media. Kubernetes Motion
 
 **Start here** — The root Compose project runs the real calendar planner offline. Production media, account configuration, trained weights and live state stay on the original host. Kubernetes is the subject of the content. This project has no tested Kubernetes deployment.
 
+[Motion Studio architecture by version](docs/motion-studio-versions.md) covers eight Windows builds from V3 through V6.0, including French editions and episode-level validation.
+
 ## Verified workload
 
 Evidence inspected on 1 January 2027. These are production records, independent of CI simulations.
