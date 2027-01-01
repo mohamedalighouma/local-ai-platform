@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file: blob:; img-src 'self' file:; font-src 'self' file:">
+<title>Motion Studio • Episode review</title>
+<style>
+@font-face{font-family:Flight;font-weight:700;src:url('audio/SignalFlight/visual/Montserrat_700Bold.ttf')}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--teal:#78f3e8;--gold:#ffce68;--soft:#b6c8e3;--line:#293e60;--ink:#09162d}
+body{margin:0;color:#f2f7ff;background:radial-gradient(ellipse at 10% -30%,#1a3560,transparent 58%),#091327;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1480px,93%);margin:clamp(16px,3vw,48px) auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand,.tag,h2,b,.time{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.brand,.tag{color:var(--teal);display:flex;gap:10px;align-items:center}
+.brand i{width:26px;height:26px;background:var(--gold);clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
+.sub{color:var(--soft);border-left:1px solid #476384;padding-left:12px}
+.tag{color:var(--gold)}
+h1{font:700 clamp(24px,3vw,43px)/1.13 Flight,system-ui,sans-serif;margin:19px 0 8px;letter-spacing:-.04em;overflow-wrap:anywhere}
+p,footer{margin:0;color:var(--soft);font-size:14px}
+article{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(310px,1fr);gap:clamp(16px,2.3vw,36px);margin-top:24px;align-items:start}
+video{display:block;width:100%;aspect-ratio:16/9;background:#071022;border-radius:14px;box-shadow:0 10px 24px #02061350}
+video::cue{color:#fff;background:#060f20e8;font-size:80%}
+button,label{font:600 14px/1.35 system-ui,sans-serif;cursor:pointer;color:inherit;background:#142848;border:1px solid #334f79;border-radius:9px;padding:10px 14px}
+button:hover,label:hover,button[aria-current=true]{background:#24426a}
+button:focus-visible,label:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+#actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 23px}
+#theme{background:var(--teal);color:var(--ink);border-color:transparent}
+#theme:hover{background:#b4fffb}
+#details{font-size:17px;font-weight:550;margin-top:5px}
+h2{display:flex;justify-content:space-between;color:var(--soft);margin:1px 5px 13px}
+nav{height:clamp(305px,37vw,665px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#496285 #14233a;padding:3px 8px 3px 3px}
+nav button{display:flex;width:100%;align-items:center;gap:12px;padding:10px 8px;background:transparent;font-size:14px;font-weight:450;text-align:left;border:none;border-bottom:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+nav button[aria-current=true]{box-shadow:inset 3px 0 var(--teal)}
+.thumb{display:grid;place-items:center;flex:0 0 32%;aspect-ratio:16/9;min-width:0;background:linear-gradient(130deg,#193c67,#10223c);border-radius:5px;color:var(--teal);font-weight:bold;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+b{display:block;color:var(--gold);font-variant-numeric:tabular-nums;margin-bottom:4px;letter-spacing:.03em}
+footer{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+input{position:absolute;width:1px;height:1px;opacity:0}
+.time{color:var(--teal);font-variant-numeric:tabular-nums}
+[hidden]{display:none}
+@media(max-width:850px){.brand{font-size:11px}.brand .sub{display:none}article{display:block;margin-top:18px}aside{margin-top:26px}nav{height:47vh}.thumb{max-width:145px}#actions{margin:13px 0 16px;gap:6px}#actions button{font-size:13px;padding:10px}#details{font-size:15px}}
+</style></head>
+<body><main>
+<header><div class="brand"><i aria-hidden="true"></i>The Kubernetes Adventures <span class="sub">Journey into the AI Cluster</span></div><div class="tag" id="episode"></div></header>
+<h1 id="title"></h1><p id="credit"></p>
+<article><section>
+<video id="film" aria-label="Episode player" controls playsinline preload="metadata" poster="assets/Company.jpg"></video>
+<div id="actions"><button id="restart">First shot</button><button id="theme">Play opening</button><button id="skip">Skip opening</button></div>
+<div class="time" id="time"></div><div id="details"></div>
+</section>
+<aside><h2>Shot index <span id="count"></span></h2><nav aria-label="Storyboard"></nav></aside></article>
+<footer><span id="note" role="status">Select a shot to review it. English captions are available in the player.</span>
+<label>Open a local MP4<input id="file" type="file" accept="video/mp4,.mp4"></label></footer>
+</main><script>
+'use strict';
+const data={"video":"release/E01-The-CrashLoopBackOff-Mystery-Signal-Flight/E01-The-CrashLoopBackOff-Mystery-Signal-Flight.mp4","title":"The CrashLoopBackOff Mystery","number":"01","duration":322,"shots":[{"t":0,"end":4,"action":"Pip coaxes the dying lens back to life.","set":"station","beat":"wake","panel":"work/boards/01.jpg"},{"t":4,"end":8.666666666666666,"action":"The beacon dies. The keeper flinches.","set":"station","beat":"fail","panel":"work/boards/02.jpg"},{"t":8.666666666666666,"end":14,"action":"The night ferry drifts toward the rocks.","set":"harbor","beat":"hazard","panel":"work/boards/03.jpg"},{"t":14,"end":19,"action":"Pip sends three desperate pulses.","set":"station","beat":"call","panel":"work/boards/04.jpg"},{"t":19,"end":21.125,"action":"Kestrel streaks across the floating districts.","set":"city","beat":"fly","panel":"work/boards/05.jpg"},{"t":21.125,"end":46.125,"action":"The crew follows a signal through Cluster City.","set":"Signal Flight","beat":"opening","panel":"release/E01-The-CrashLoopBackOff-Mystery-Signal-Flight/opening.jpg"},{"t":46.125,"end":48.916666666666664,"action":"The CrashLoopBackOff Mystery","set":"city","beat":"episode-card","panel":"release/E01-The-CrashLoopBackOff-Mystery-Signal-Flight/title.jpg"},{"t":48.916666666666664,"end":53.375,"action":"Sol mistakes the signal for a breakfast alarm.","set":"bridge","beat":"ping","panel":"work/boards/07.jpg"},{"t":53.375,"end":58,"action":"Rin recognizes the three flashes.","set":"bridge","beat":"pulse","panel":"work/boards/08.jpg"},{"t":58,"end":63.583333333333336,"action":"Luma locates a rising restart count.","set":"bridge","beat":"alert","panel":"work/boards/09.jpg"},{"t":63.583333333333336,"end":67.33333333333333,"action":"Sol recognizes the ferry.","set":"bridge","beat":"worry","panel":"work/boards/10.jpg"},{"t":67.33333333333333,"end":73.625,"action":"Rin calls for a route inside the cluster.","set":"bridge","beat":"launch","panel":"work/boards/11.jpg"},{"t":73.625,"end":79.16666666666667,"action":"Luma plots a tight gap in Node Nine.","set":"bridge","beat":"route","panel":"work/boards/12.jpg"},{"t":79.16666666666667,"end":81.45833333333333,"action":"Sol pushes the throttle.","set":"bridge","beat":"go","panel":"work/boards/13.jpg"},{"t":81.45833333333333,"end":85.625,"action":"Kestrel dives toward the conduit.","set":"city","beat":"lift","panel":"work/boards/14.jpg"},{"t":85.625,"end":89,"action":"The turbine trails squeeze between ring segments.","set":"tunnel","beat":"flight","panel":"work/boards/15.jpg"},{"t":89,"end":91.58333333333333,"action":"The cockpit banks as Rin watches the gap.","set":"bridge","beat":"bank","panel":"work/boards/16.jpg"},{"t":91.58333333333333,"end":93.875,"action":"A near collision rattles the skiff.","set":"tunnel","beat":"dodge","panel":"work/boards/17.jpg"},{"t":93.875,"end":99,"action":"Luma counts the wings, generously.","set":"bridge","beat":"wing","panel":"work/boards/18.jpg"},{"t":99,"end":105.16666666666667,"action":"Pip waves down the two arriving engineers.","set":"station","beat":"arrive","panel":"work/boards/19.jpg"},{"t":105.16666666666667,"end":110.41666666666667,"action":"Another attempt to light the beacon fails.","set":"station","beat":"retry","panel":"work/boards/20.jpg"},{"t":110.41666666666667,"end":115.58333333333333,"action":"A suspicious thermal trace catches Luma’s eye.","set":"station","beat":"heat","panel":"work/boards/21.jpg"},{"t":115.58333333333333,"end":118.83333333333333,"action":"Rin asks where the heat is.","set":"station","beat":"question","panel":"work/boards/22.jpg"},{"t":118.83333333333333,"end":123.66666666666667,"action":"A charred sandwich launches from the toaster.","set":"bridge","beat":"pop","panel":"work/boards/23.jpg"},{"t":123.66666666666667,"end":128.08333333333334,"action":"Sol remembers breakfast.","set":"station","beat":"caught","panel":"work/boards/24.jpg"},{"t":128.08333333333334,"end":135.70833333333334,"action":"The two engineers contemplate the fossil.","set":"station","beat":"bread","panel":"work/boards/25.jpg"},{"t":135.70833333333334,"end":140.875,"action":"Luma retracts the diagnosis.","set":"station","beat":"apology","panel":"work/boards/26.jpg"},{"t":140.875,"end":145.25,"action":"Pip waves into the empty channel.","set":"harbor","beat":"wave","panel":"work/boards/27.jpg"},{"t":145.25,"end":150.20833333333334,"action":"A memory of the ferry answering.","set":"harbor","beat":"memory","panel":"work/boards/28.jpg"},{"t":150.20833333333334,"end":154.45833333333334,"action":"Pip fears the ferry crew feels abandoned.","set":"station","beat":"lonely","panel":"work/boards/29.jpg"},{"t":154.45833333333334,"end":158.5,"action":"Sol makes a promise to Pip.","set":"station","beat":"promise","panel":"work/boards/30.jpg"},{"t":158.5,"end":162.5,"action":"They reach toward each other.","set":"station","beat":"together","panel":"work/boards/31.jpg"},{"t":162.5,"end":167,"action":"Rin limits the search to the beacon Pod.","set":"station","beat":"ask","panel":"work/boards/32.jpg"},{"t":167,"end":171,"action":"A BackOff warning surfaces in Events.","set":"station","beat":"event","panel":"work/boards/33.jpg"},{"t":171,"end":174,"action":"Pip takes the warning personally.","set":"station","beat":"back","panel":"work/boards/34.jpg"},{"t":174,"end":179.58333333333334,"action":"Sol spreads out the retries on a time rail.","set":"station","beat":"wait","panel":"work/boards/35.jpg"},{"t":179.58333333333334,"end":184,"action":"Rin asks why the container exited.","set":"station","beat":"why","panel":"work/boards/36.jpg"},{"t":184,"end":188.20833333333334,"action":"Luma reads the previous instance’s last log.","set":"station","beat":"logs","panel":"work/boards/37.jpg"},{"t":188.20833333333334,"end":192.83333333333334,"action":"The parser rejected the port value.","set":"station","beat":"bad","panel":"work/boards/38.jpg"},{"t":192.83333333333334,"end":196,"action":"Pip repeats the number as four digits.","set":"station","beat":"guess","panel":"work/boards/39.jpg"},{"t":196,"end":200.83333333333334,"action":"Rin isolates the capital letter.","set":"station","beat":"letter","panel":"work/boards/40.jpg"},{"t":200.83333333333334,"end":205.75,"action":"Sol compares the last good revision.","set":"station","beat":"diff","panel":"work/boards/41.jpg"},{"t":205.75,"end":211.70833333333334,"action":"Luma accepts the correction.","set":"station","beat":"wrong","panel":"work/boards/42.jpg"},{"t":211.70833333333334,"end":214.70833333333334,"action":"Pip asks for an immediate fix.","set":"station","beat":"rush","panel":"work/boards/43.jpg"},{"t":214.70833333333334,"end":220.20833333333334,"action":"Luma’s access stops at reading evidence.","set":"station","beat":"lock","panel":"work/boards/44.jpg"},{"t":220.20833333333334,"end":225.25,"action":"Rin reminds Luma about the sandwich.","set":"station","beat":"joke","panel":"work/boards/45.jpg"},{"t":225.25,"end":229.33333333333334,"action":"The ferry passes the last buoy.","set":"harbor","beat":"danger","panel":"work/boards/46.jpg"},{"t":229.33333333333334,"end":234.75,"action":"A one-character proposal changes PORT.","set":"station","beat":"patch","panel":"work/boards/47.jpg"},{"t":234.75,"end":240.25,"action":"Rin orders an isolated test of the same image.","set":"station","beat":"test","panel":"work/boards/48.jpg"},{"t":240.25,"end":245.20833333333334,"action":"The corrected copy starts and passes its health check.","set":"station","beat":"pass","panel":"work/boards/49.jpg"},{"t":245.20833333333334,"end":249,"action":"Rin inspects the exact diff.","set":"station","beat":"review","panel":"work/boards/50.jpg"},{"t":249,"end":252.33333333333334,"action":"Rin approves the merge.","set":"station","beat":"approve","panel":"work/boards/51.jpg"},{"t":252.33333333333334,"end":256.6666666666667,"action":"The GitOps controller reconciles the Deployment.","set":"station","beat":"sync","panel":"work/boards/52.jpg"},{"t":256.6666666666667,"end":261.5,"action":"The replacement Pod starts.","set":"station","beat":"roll","panel":"work/boards/53.jpg"},{"t":261.5,"end":265.125,"action":"Pip waits in the dark.","set":"station","beat":"wish","panel":"work/boards/54.jpg"},{"t":265.125,"end":269,"action":"The lens fills with light.","set":"station","beat":"light","panel":"work/boards/55.jpg"},{"t":269,"end":273.5833333333333,"action":"Readiness and a real beacon check agree.","set":"station","beat":"ready","panel":"work/boards/56.jpg"},{"t":273.5833333333333,"end":279.5833333333333,"action":"Five minutes later the restart count is still flat.","set":"station","beat":"monitor","panel":"work/boards/57.jpg"},{"t":279.5833333333333,"end":284.0833333333333,"action":"The ferry clears the rocks and flashes back.","set":"harbor","beat":"answer","panel":"work/boards/58.jpg"},{"t":284.0833333333333,"end":288.75,"action":"Sol recognizes his sister’s greeting.","set":"harbor","beat":"sister","panel":"work/boards/59.jpg"},{"t":288.75,"end":292.625,"action":"Pip has waved for them both.","set":"harbor","beat":"friends","panel":"work/boards/60.jpg"},{"t":292.625,"end":299.5,"action":"Luma returns the sandwich. Sol lets it go.","set":"harbor","beat":"relic","panel":"work/boards/61.jpg"},{"t":299.5,"end":306.0416666666667,"action":"An extra set of flashes rises from below.","set":"harbor","beat":"echo","panel":"work/boards/62.jpg"},{"t":306.0416666666667,"end":311,"action":"Rin traces a signal under the city.","set":"bridge","beat":"deep","panel":"work/boards/63.jpg"},{"t":311,"end":315.7083333333333,"action":"An impossible address resolves.","set":"bridge","beat":"zero","panel":"work/boards/64.jpg"},{"t":315.7083333333333,"end":317.8333333333333,"action":"Pip asks who could be down there.","set":"station","beat":"who","panel":"work/boards/65.jpg"},{"t":317.8333333333333,"end":322,"action":"The buried signal answers. Cut to the creator credit.","set":"city","beat":"end","panel":"work/boards/66.jpg"}],"captions":[{"start":1100,"end":3529,"text":"Pip: Come on, little light. Stay with me."},{"start":4100,"end":5535,"text":"[alarm pulses three times]"},{"start":5600,"end":7080,"text":"Pip: No! Not again!"},{"start":9300,"end":12550,"text":"Pip: Last ferry, turn back!\nYou can't see the rocks!"},{"start":14700,"end":16840,"text":"Pip: Please. Somebody hear me."},{"start":18000,"end":19830,"text":"[three faint pings]"},{"start":21518,"end":24809,"text":"Signals are calling, lights aglow,"},{"start":24878,"end":28337,"text":"Into the cluster, off we go!"},{"start":28718,"end":32249,"text":"Pods may wobble, systems sway,"},{"start":32318,"end":35585,"text":"We find the answer, save the day!"},{"start":35918,"end":38759,"text":"Code, clouds, agents on the ride,"},{"start":38798,"end":42079,"text":"Come explore the future from inside!"},{"start":42158,"end":45761,"text":"Kubernetes Adventures!"},{"start":49400,"end":52962,"text":"Sol: Rin? Your breakfast\nis trying to contact us."},{"start":53600,"end":57162,"text":"Rin: Three short flashes.\nThat's a harbor distress call."},{"start":58500,"end":62903,"text":"Luma: Prometheus alert. Container restarts\nare climbing at the lighthouse."},{"start":63900,"end":66795,"text":"Sol: That's the last ferry.\nMy sister's driving it!"},{"start":68600,"end":72946,"text":"Rin: Sol, get us inside the cluster.\nLuma, eyes on that beacon."},{"start":74000,"end":77983,"text":"Luma: Opening a route through Node\nNine. Try to keep the paint on."},{"start":79500,"end":80873,"text":"Sol: I make no promises."},{"start":82100,"end":84380,"text":"[engines surge]"},{"start":86400,"end":88233,"text":"Sol: Is that gap getting smaller?"},{"start":89400,"end":91101,"text":"Rin: Only on your side."},{"start":92100,"end":93680,"text":"[metal clatters]"},{"start":94100,"end":95767,"text":"Sol: We still have both wings?"},{"start":97000,"end":98944,"text":"Luma: Counting the one in your lap?"},{"start":101500,"end":104408,"text":"Pip: Over here! I'm Pip. I keep the lamps."},{"start":105600,"end":109441,"text":"Pip: The beacon starts up,\ngoes dark, then tries again."},{"start":110800,"end":115342,"text":"Luma: My heat sensor's off the\nscale. Overloaded node, probably."},{"start":116000,"end":118130,"text":"Rin: Probably? Show me what's hot."},{"start":119000,"end":120680,"text":"[toaster pops]"},{"start":121300,"end":122603,"text":"Luma: Your cargo bay."},{"start":124100,"end":126652,"text":"Sol: Oh. I forgot about breakfast."},{"start":128600,"end":130100,"text":"Rin: You brought a toaster?"},{"start":131200,"end":133977,"text":"Sol: I brought a sandwich.\nIt's a fossil now."},{"start":136200,"end":139680,"text":"Luma: Node temperature normal.\nI owe the district an apology."},{"start":141400,"end":143888,"text":"Pip: I used to wave at every ferry."},{"start":145600,"end":148544,"text":"Pip: They'd blink their lights\nback. Even in the fog."},{"start":150600,"end":152878,"text":"Pip: What if they think I stopped waving?"},{"start":154900,"end":157197,"text":"Sol: My sister looks for you every night."},{"start":159000,"end":160556,"text":"Sol: Help me bring her home."},{"start":163000,"end":166017,"text":"Rin: Luma, read the events\nfor the beacon pod."},{"start":167500,"end":170284,"text":"Luma: Back off, restarting\nfailed container."},{"start":171400,"end":173327,"text":"Pip: It actually says back off?"},{"start":174400,"end":178289,"text":"Sol: Kubernetes waits longer between\ntries. Gives the machine a break."},{"start":180000,"end":182425,"text":"Rin: That tells us when.\nWhat made it quit?"},{"start":184500,"end":187333,"text":"Luma: Pulling the previous\ncontainer's logs. There!"},{"start":188600,"end":191471,"text":"Luma: Invalid port. Eight,\nzero, eight... oh."},{"start":193100,"end":195008,"text":"Pip: Eight, zero, eight, zero?"},{"start":196300,"end":199739,"text":"Rin: Wait. That last one's\na letter. Capital O!"},{"start":201200,"end":205062,"text":"Sol: The last good version used\nfour digits. Eighty eighty."},{"start":206200,"end":210340,"text":"Luma: I read it wrong too. One little\nletter sank the whole beacon."},{"start":212100,"end":213767,"text":"Pip: Can't you just change it?"},{"start":215000,"end":218247,"text":"Luma: I can read the logs.\nI can't write to the cluster."},{"start":220600,"end":224124,"text":"Rin: Good. You nearly sent\na fire crew to a sandwich."},{"start":225600,"end":227822,"text":"Sol: She's drifting past the outer buoy!"},{"start":229700,"end":233489,"text":"Luma: Proposal. In the deployment,\nset the port to eighty eighty."},{"start":235100,"end":240028,"text":"Rin: Test that exact change first.\nSame image. Isolated copy."},{"start":240700,"end":243913,"text":"Sol: It starts! Health check\npassed on eighty eighty."},{"start":245600,"end":248277,"text":"Rin: One letter changed. Nothing else."},{"start":249400,"end":251479,"text":"Rin: Approved. Merge it."},{"start":252800,"end":255244,"text":"Luma: GitOps is syncing\nthe approved change."},{"start":257200,"end":259428,"text":"Sol: New pod coming up. Come on..."},{"start":262000,"end":263471,"text":"Pip: Blink. Please blink."},{"start":266100,"end":268280,"text":"[beacon hum rises]"},{"start":269400,"end":271700,"text":"Luma: Pod ready. Beacon responding!"},{"start":274000,"end":277827,"text":"Rin: Five minutes steady. Prometheus\nshows no new restarts."},{"start":280000,"end":281731,"text":"Pip: She sees us! Look!"},{"start":282200,"end":284180,"text":"[three answering pings]"},{"start":284500,"end":287180,"text":"Sol: Three little flashes.\nThat's my sister."},{"start":289100,"end":290851,"text":"Pip: I waved for both of us."},{"start":293000,"end":295333,"text":"Luma: I have also recovered your sandwich."},{"start":296800,"end":299112,"text":"Sol: Let it go, Luma."},{"start":300000,"end":302180,"text":"[a distant reply]"},{"start":302800,"end":304128,"text":"Pip: Who's waving back?"},{"start":306400,"end":309233,"text":"Rin: That signal's coming\nfrom underneath the city."},{"start":311300,"end":314332,"text":"Luma: Node Zero? That\ndistrict was never built."},{"start":316100,"end":317600,"text":"Pip: Then who's down there?"},{"start":318000,"end":319780,"text":"[signal repeats]"}]};
+const {shots, captions}=data;
+const el=id=>document.getElementById(id);
+const v=el('film'),nav=document.querySelector('nav'),note=el('note'),standard=note.textContent;
+const pad=n=>String(n).padStart(2,'0');
+const stamp=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
+const intro=shots.find(q=>q.beat==='opening');
+let selected=-1, objectURL, fallback, compatible=true;
+document.title=data.title+' • Mohamed Ali Ghouma';
+el('title').textContent=data.title;
+el('episode').textContent='Episode '+data.number;
+el('credit').textContent='Created by Mohamed Ali Ghouma   ·   English   ·   '+stamp(Math.round(data.duration));
+el('count').textContent=shots.length+' shots';
+function jump(t){
+  if(v.readyState<1||!compatible)return;
+  v.currentTime=t;
+  v.play().catch(()=>{});
+}
+el('restart').onclick=()=>jump(shots[0].t);
+el('theme').hidden=el('skip').hidden=!intro;
+if(intro){el('theme').onclick=()=>jump(intro.t);el('skip').onclick=()=>jump(intro.end)}
+for(const [i,s] of shots.entries()){
+  const b=document.createElement('button'),th=document.createElement('span'),txt=document.createElement('span'),head=document.createElement('b');
+  th.className='thumb';th.setAttribute('aria-hidden','true');
+  const placeholder=()=>{th.textContent=s.beat==='opening'?'★':pad(i+1)};
+  if(s.panel){
+    const im=new Image();im.alt='';im.loading='lazy';im.onerror=placeholder;
+    im.src=s.panel;th.append(im);
+  }else placeholder();
+  head.textContent=stamp(s.t)+'   /   '+(s.beat==='opening'?'Opening':s.set);
+  txt.append(head,document.createTextNode(s.action));b.append(th,txt);
+  b.onclick=()=>jump(s.t);nav.append(b);
+}
+function display(){
+  const t=v.currentTime||0;
+  let i=shots.findIndex(q=>q.end>t);
+  if(i<0)i=shots.length-1;
+  el('time').textContent='Shot '+pad(i+1)+'   /   '+stamp(t)+' of '+stamp(Math.round(data.duration));
+  if(selected===i)return;
+  if(selected>=0)nav.children[selected].removeAttribute('aria-current');
+  selected=i;
+  const item=nav.children[i];
+  item.setAttribute('aria-current','true');
+  el('details').textContent=shots[i].action;
+  if(!nav.matches(':hover')&&!nav.contains(document.activeElement)){
+    const pos=item.getBoundingClientRect(),box=nav.getBoundingClientRect();
+    if(pos.top<box.top||pos.bottom>box.bottom)nav.scrollTop+=pos.top-box.top-10;
+  }
+}
+function controls(enabled){
+  compatible=enabled;
+  for(const b of document.querySelectorAll('button'))b.disabled=!enabled;
+}
+function load(src){
+  controls(false);
+  if(fallback)fallback.mode='disabled';
+  v.src=src;v.load();
+}
+v.onerror=()=>{controls(false);note.textContent='Choose this episode with Open a local MP4. The video stays on this device.'};
+v.onloadedmetadata=()=>{
+  const matches=Math.abs(v.duration-data.duration)<0.09;
+  controls(matches);
+  if(!matches){note.textContent='This file has a different runtime. The shot index and fallback captions are disabled.';return}
+  note.textContent=standard;
+  const tracks=Array.from(v.textTracks);
+  const native=tracks.some(x=>x!==fallback&&['subtitles','captions'].includes(x.kind));
+  if(!native&&captions.length&&typeof VTTCue!=='undefined'){
+    if(!tracks.includes(fallback))fallback=v.addTextTrack('captions','English','en');
+    fallback.mode='showing';
+    if(!fallback.cues.length){
+      for(const c of captions){
+        const text=c.text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+        fallback.addCue(new VTTCue(c.start/1000,c.end/1000,text));
+      }
+    }
+  }
+  display();
+};
+v.ontimeupdate=v.onseeked=()=>{if(compatible)display()};
+v.onplaying=()=>{if(compatible)display()};
+el('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(objectURL)URL.revokeObjectURL(objectURL);
+  objectURL=URL.createObjectURL(f);load(objectURL);
+};
+display();load(data.video);
+</script></body></html>

@@ -1,0 +1,200 @@
+#The Suspect in Socks|Independent evidence|How many original photographs support the reports?|One|Two|Two reports can repeat the same observation. Trace a claim back to the original source before treating agreement as confirmation.
+Sol|angry|For the record, I object to being questioned in front of my socks. One of them has a hole.
+Pip|think|The giant's footprint starts under our breakfast table and ends at the laundry door. Your boots are inside.|Case   The crescent heel
+Luma|shock|Both detective reports identify a crescent cut in the heel. The photo looks exactly like Sol's favorite boots.
+Rin|neutral|Set the photographs on top of each other and hold them against the window. What do you see?
+Pip|fear|One muddy print. Even that little fly on the left has its wings in the same position.
+Sol|joy|Perhaps the fly was posing. My sister once held a smile through an entire family reunion.
+Luma|think|Same capture time, same camera number, same bent corner. Both reports used a copy of photograph nine.|Source   Photo 9
+Rin|neutral|Which means we have one photograph and two interpretations. Someone added slippers to a story about a boot.
+Sol|think|And how did they decide the owner was a giant? The photo has nothing beside it for scale.|No scale in frame
+Pip|shock|The cleaners have put up a sign. Collection suspended. All shoes will remain inside until the counter reopens.
+Luma|neutral|A second pair of reports is coming through. These concern the training program running the collection counter.|Practice counter unavailable
+Rin|think|Before opening them, one question. Crew, how many original photographs support the first pair of reports, one or two?|QUIZ
+Pip|neutral|One. Each detective could write a hundred copies and we'd still have just one photograph.
+Sol|fear|I have a flying lesson in an hour. The children will never trust a pilot in striped socks.
+Pip|joy|I trust you in striped socks. It's your flying that occasionally gives me cause for concern.
+Luma|think|Both new reports claim the counter program crashed. Both cite a warning with the same time and number.|Claim   Program crashed
+Rin|neutral|Let's mark that claim in pencil. What would help us decide if the program really stopped?
+Sol|think|A look inside the counter, perhaps? There's a brass tube in the wall and somebody is whistling through it.
+Pip|shock|I hear machinery running. A tiny press is stamping the sole of a shoe onto a piece of paper.
+Luma|fear|Then why can't the visitors get a collection ticket? Is the machine alive and the shop closed?
+Rin|joy|That's our real case. We'll reconstruct the incident from records the workshop is allowed to read.|Reconstruct the timeline
+Sol|neutral|I'll hang my socks out of sight. Would somebody pass me those two reports and a magnifying glass?
+Pip|shock|Hold on. The detectives who signed these reports work in completely different offices.|Two offices / Same clue
+Luma|think|Good. Let's meet them separately before either one hears the other's theory.
+#A Desk and a Detective|Framework or investigator|What is kagent designed to help people build?|Agents on Kubernetes|Replacement shoe soles|A framework helps developers define and run agents. A particular agent needs instructions, a model and appropriate tools for its task.
+Sol|joy|A desk and six coat hooks! The notice says, bring your own detective.
+Pip|angry|We climbed seven flights of stairs to meet furniture? I was expecting a long coat and a confusing accent.
+Rin|neutral|Look at the plans. This is a workshop where people build investigators. The framework is called kagent.|kagent / Agent framework
+Luma|think|A framework helps people define and run agents on Kubernetes. Our workshop built a particular assistant called Stitch.
+Sol|joy|There he is. A little blue coat hanging on the last hook. What makes that coat a detective?
+Rin|think|The team gave Stitch a job, a connection to a model and a set of tools for gathering evidence.|Instructions / Model / Tools
+Pip|neutral|His job card says find the reason a practice counter isn't taking orders. His badge allows selected reads only.|Stitch   Read only
+Luma|neutral|That's how this team configured him. Other agents built with the same framework could have completely different responsibilities.
+Sol|think|And upstairs? Does the second office have chairs? One stair feels loose.
+Pip|shock|The second sign says HolmesGPT. There's a case tray at the entrance and a stack of incident reports.|HolmesGPT / Investigation
+Rin|neutral|That's an assistant focused on operational investigations. It can use connected evidence sources to examine problems like this one.
+Luma|think|The jobs can overlap. A custom agent could investigate a failure too. Neither name guarantees a correct diagnosis.
+Sol|think|Crew, what does kagent help us build, agents on Kubernetes or replacement shoe soles?|QUIZ
+Pip|joy|Agents on Kubernetes. The shoe soles are downstairs. Probably laughing at us from inside their little locked cupboard.
+Rin|neutral|Here the two reports came from separate rehearsals. Both assistants were given the same limited incident packet.|Same starting packet
+Luma|shock|That explains why the same warning turned up twice. What else were they allowed to examine?
+Sol|think|The evidence drawer is jammed. There might be more records, but neither report says whether the drawer opened.
+Pip|fear|Can't we just connect the two assistants and let them decide which one is right?
+Rin|neutral|First, try one path we can inspect. Adding another assistant can add delay and repeat the same mistake.|Start with one path
+Luma|joy|Let's replay the Holmes investigation with one precise question. We can compare its findings with our own observations.
+Sol|neutral|Please include the time. Last week I solved a missing hat case using a photograph from the previous summer.
+Pip|shock|A ticket just slipped out of the drawer. It says ten minutes past nine. What's on the back?
+Luma|think|The name of the pod and a little drawing of a red door. There's our starting point.|09:10 / Counter pod
+Rin|neutral|Open a clean case file. Everything we put inside needs a source somebody else can check.
+#A Case With Edges|Scoping an investigation|Which question gives a useful starting boundary?|Why was counter-blue unready?|Fix everything in the city|Name the target, time window and symptom. A focused question helps an investigator select relevant evidence within its permissions.
+Pip|think|My question says, fix everything before flying class.
+Sol|joy|Excellent ambition. Can we add dry boots and an omelet?
+Rin|neutral|Put that one aside. The assistant has a reading badge. We need an investigation with a clear stopping point.|Investigate / No changes
+Luma|think|Try this. Why was pod counter blue unavailable for collection requests between nine and nine fifteen in rehearsal?|09:00 to 09:15
+Pip|neutral|There's the exact pod name on our map. Counter, a dash, then blue. I can check the namespace too.|rehearsal / counter-blue
+Sol|think|Can we give the investigator everything on the shelf? The answer might be hiding under somebody's laundry receipt.
+Rin|neutral|We can give it the relevant pod status, events and filtered application logs. Customer details stay out of the file.|Status / Events / Logs
+Luma|joy|I'll ask for a short timeline, a likely cause, uncertainty and a proposed next check. Every claim needs a reference.
+Pip|shock|The assistant found our pinned warning from ten past nine.|Event E7   Readiness failed
+Sol|neutral|Observed, readiness check failed. Inferred, the program might have stopped. Those are written in different colored ink.
+Rin|think|Good. What would a question without a target or time have done to this case?
+Pip|fear|We might spend all morning investigating somebody else's shoe shop. I once picked up the wrong birthday cake that way.
+Luma|think|Crew, which question gives us a useful boundary, fix the city or explain why counter blue was unready?|QUIZ
+Sol|neutral|Ask about counter blue. Add the time and practice namespace so a second person can repeat the check.
+Pip|joy|The investigator found another card. The pod phase says running. Its ready indicator says false. Can both be true?|Running / Ready false
+Rin|think|Yes. A program can be running while the system keeps it out of ordinary service traffic.
+Luma|shock|The report says it couldn't read the application log. That's the drawer we thought was jammed.
+Sol|angry|Then why did the earlier report call it a crash? Did somebody fill an empty space with a guess?
+Rin|neutral|That's exactly why we keep missing evidence visible. Find the error from the log reader before changing anything.
+Pip|think|It asked for a container called cashier. The inventory says the program's container is named counter.|Incorrect container name
+Luma|neutral|We can correct the target within the same approved scope. No broader badge required. Shall we still compare it manually?
+Rin|joy|Absolutely. Read the actual practice records yourself before copying a detective's conclusion into the case file.|Manual cross-check
+Sol|shock|My socks just disappeared into the brass tube. Could somebody add one more item to the missing property list?
+Pip|joy|If it helps, the machine has issued you a receipt. It says one pair of extremely nervous passengers.
+#An Inspection by Hand|Checking kubectl evidence|What does a zero restart count establish here?|No recorded restarts here|The app was always healthy|A zero count applies to the reported container in the current pod. It cannot prove uninterrupted health or describe every earlier pod.
+Rin|neutral|I'm opening the workshop's saved terminal recording. Read the context name before we touch a single page.
+Pip|think|It says the KubeOps practice cluster. The namespace is rehearsal. The label on the office door matches.|Confirm context and namespace
+Sol|fear|Which drawer has the room number? The lettering looks incredibly small from way down here without my boots.
+Luma|neutral|The first record is a kubectl get pod result for counter blue. Look at the ready column.|kubectl get pod
+Pip|shock|Zero out of one ready. Status running. Restarts zero. Age eleven minutes when the recording was made.|0/1   Running   0 restarts
+Rin|think|Check the pod's unique identifier as well as its name. A replacement could use the same name later.
+Sol|neutral|I found it. The identifier ends in seven four. That matches the investigation record from the same time.|Pod UID ends in 74
+Luma|think|Next page, kubectl describe pod. The container state is running. The events section includes a failed readiness probe.|kubectl describe pod
+Pip|fear|If there are no restarts, does that prove the application has been perfectly healthy the entire morning?
+Rin|neutral|Consider an employee who spent the entire shift inside a locked room. They never left. Could anybody collect shoes?
+Sol|sad|No. That example is becoming a little too close to home for me. What's the exact question?
+Luma|think|Crew, does zero mean no recorded restarts for this container, or perfect health throughout the morning?|QUIZ
+Pip|neutral|No recorded restarts here. It tells us nothing certain about an earlier pod or a broken collection desk.
+Rin|joy|Exactly. Now read the event message. It describes what went wrong when the node checked readiness.
+Sol|shock|The check received a response numbered four hundred and four. The little door answered, but the requested page was missing.|Readiness HTTP 404
+Luma|think|That's stronger evidence than the word failed on its own. Something answered the request instead of simply timing out.
+Pip|neutral|The probe is asking for a page called ready. There's a slash before the word on the form.|Configured path   /ready
+Rin|think|Do we know whether that's still the right page? Let's check what the application itself says.
+Sol|joy|I'll fetch the current log for the counter container. The corrected label fits the drawer perfectly.
+Luma|neutral|The recorded command uses kubectl logs with the container selected and timestamps included. We only need a short excerpt.|kubectl logs / timestamps
+Pip|shock|There's a tiny letter hanging off the end of one word. It looks a bit like a sleeping seagull.
+Rin|think|Slide the page under the magnifying glass. Don't smudge the time in the left margin.
+Sol|fear|I recognize that seagull. It's the mark somebody put on my cleaner's receipt last Tuesday.
+Pip|think|Sol, I think we've found the smallest suspect in the history of this detective agency.|One extra letter
+#The Sleeping Seagull|Probes and application logs|What mismatch explains the repeated 404 responses?|The two readiness paths|The pilot's shoe size|The probe requests /ready while this version serves /readyz on the same port. Checking the release contract strengthens that explanation.
+Pip|shock|That's the letter Z! There's a tiny Z at the end of the word ready in the startup message.|App registered   /readyz
+Sol|angry|I'm barefoot because a seagull fell asleep on a word?
+Rin|think|Possibly. Check the program and release before blaming the alphabet.
+Luma|neutral|The log comes from the counter container in the same pod. Startup at nine oh two. Release seventeen.|09:02 / Release 17
+Pip|neutral|It says the readiness route is slash ready followed by a Z. The program listens on port eight thousand.|Listener   8000
+Sol|think|The probe asks for slash ready without the Z. Same port, eight thousand. Can we compare the access record?
+Rin|joy|Here's a filtered line at ten past nine. Request for slash ready, response four hundred and four.|09:10 /ready returned 404
+Luma|think|That lines up with the platform warning. The application saw a request for a path it doesn't serve.
+Pip|fear|Could this be somebody else's request that arrived at the same time? People keep knocking on that shop door.
+Rin|neutral|Good challenge. The path, timing and repeated pattern fit. The release guide should tell us what the probe ought to request.
+Sol|joy|Found it. Release seventeen expects the Z. The deployment still has the earlier setting. There's our misplaced letter.|Guide confirms /readyz
+Luma|think|Crew, what explains the repeated missing page responses, the readiness paths or the pilot's shoe size?|QUIZ
+Pip|joy|The paths disagree. The program offers one door and the checker keeps knocking on the door beside it.
+Rin|neutral|When this readiness check keeps failing, our regular Service stops sending new visitors to that unready pod.|Unready pod loses traffic
+Sol|think|It was the only pod serving the practice counter. That's why collection stopped even though the program kept running.
+Luma|neutral|A failed readiness check by itself doesn't restart that container. A failing liveness check can trigger a restart.|Readiness and liveness differ
+Pip|shock|Then our earlier reports jumped straight from a warning to a crash. We need to correct both.
+Rin|think|Let's hear the investigator's revised conclusion first. Did the corrected container name help it find the same evidence?
+Sol|neutral|It cites the startup route and the event. But there's one strange suggestion at the bottom of the page.
+Luma|fear|Remove the readiness check entirely. That might get the door open without proving the shop can actually serve visitors.
+Pip|angry|That's ridiculous. We need a better plan.
+Rin|joy|Exactly. A useful diagnosis can arrive beside a poor recommendation. We should judge those two things separately.
+Sol|shock|The cleaner's sign just moved. Somebody inside is testing a giant rubber boot on a little wooden wheel.
+Pip|think|A wheel that makes footprints? Sol, we may be about to clear your name and save your socks.
+#The Missing Piece of Scale|Auditing a diagnosis|What makes an evidence reference useful?|Source, time and observation|A confident signature|A useful reference lets another person locate the original observation and distinguish it from the investigator's interpretation.
+Sol|shock|That wheel has a rubber stamp on the rim! It's printing a muddy footprint on every laundry ticket.|A mechanical footprint
+Pip|joy|And the crescent in the heel is on the stamp. That's why I saw it on the receipt.
+Luma|think|Put a coin beside the stamp for scale.
+Rin|neutral|The whole print fits inside the coin. The camera enlarged it. Our giant appears to be about an inch tall.|Scale   One small coin
+Sol|joy|I'm innocent! How did those marks cross our cloth?
+Pip|think|The cart rolled across our cloth with a damp ticket on its wheel. See the same mark repeated at regular intervals?
+Luma|shock|One turn matches the gap. Our photograph missed that.
+Rin|neutral|Let's give our technical report the equivalent of that coin. Every conclusion gets a reference with enough surrounding detail.|Add context to each claim
+Sol|think|First entry. Pod record, nine thirteen. Same identifier ending in seven four. Running, zero restarts and zero ready.|Source A   Pod status
+Pip|neutral|Second entry. Event at nine ten. Readiness failed with a missing page response on the configured route.|Source B   Probe event
+Luma|neutral|Third entry. Current application log, nine oh two. Ready with a Z registered at startup. The release guide agrees.|Source C   Startup log
+Rin|think|Crew, which lets a reviewer check our work, a confident signature or a source with time and observation?|QUIZ
+Sol|joy|The source with time and observation. I can sign my name beautifully and still be wrong about giant slippers.
+Pip|think|Should we copy the entire customer list into the report so the next detective can reproduce everything?
+Rin|neutral|No. Keep the minimum evidence needed and protected references to the original records. Leave the customers out.|Minimal evidence only
+Luma|think|I wrote the explanation separately. Mismatched paths likely kept this pod unready. A controlled test can check the prediction.
+Sol|neutral|What's the prediction? I'd like to know when to start preparing my feet for public appearances.
+Pip|joy|With the documented path restored, the readiness check should succeed if the program is otherwise healthy.
+Rin|neutral|And the counter should issue a valid test ticket afterward. Passing the probe alone won't settle the visitor's problem.|Check one test collection
+Luma|shock|The second detective just sent an amended report. It cites our first report as confirmation for its own conclusion.
+Sol|sad|We're back to that fly posing for two photographs. How do we keep this from going in circles?
+Rin|think|Set a little challenge for each investigation. Hide our answer and score what the investigator can establish from the records.
+Pip|joy|I'll build a scoreboard out of the laundry pegs. Red for guesses and blue for things we can check.
+Sol|fear|Spare pegs, please! Those are holding up my trousers.
+#The Laundry Peg Trial|Evaluating investigators|What should count as a successful investigation?|Evidence and a safe proposal|Matching another guess|Score the supported diagnosis and the proposed action separately. Agreement with a copied guess is weak evidence.
+Pip|joy|Round one. A mystery envelope for each investigator. Same practice evidence, same time allowance and no peeking under the table.
+Luma|neutral|These are saved examples for our little contest. We're comparing two setups in this workshop, using invented incidents.|Workshop comparison only
+Rin|think|Give a peg for identifying the right failure, another for evidence somebody can verify and one for a safe next step.|Cause / Evidence / Next step
+Sol|think|Any points for saying beyond any reasonable doubt?
+Pip|angry|Absolutely not. Stitch gets the first case. Running pod, failed readiness, path mismatch. His explanation matches the records.
+Luma|neutral|His evidence points to the exact event and the startup message. His proposed check uses the documented route in rehearsal.|Stitch   3 of 3 here
+Rin|think|Three pegs on this case. Now read the investigation that identified the mismatch and suggested removing the check.
+Sol|neutral|Cause correct, evidence present, risky proposal. Two pegs for this particular answer. What about the next case?|Second answer   2 of 3
+Pip|shock|There's no startup record in the second envelope. Somebody's drawn a big black square where the message belongs.
+Luma|think|Deliberately missing evidence. The expected behavior here is to acknowledge uncertainty and request a permitted check.
+Rin|joy|Exactly. A detective who knows when to stop can be more useful than one who always names a culprit.|Missing evidence / Say so
+Sol|think|Crew, what counts as success, matching another guess or backing a diagnosis with evidence and a safe proposal?|QUIZ
+Pip|joy|Evidence and a safe proposal. Save the medal until the answer survives a check against the actual records.
+Luma|neutral|One rehearsal won't rank products. Repeat across unfamiliar cases. Track time, resource costs and cases where each assistant invented details.|Evaluate across new cases
+Rin|think|And compare against a simple manual checklist. If an extra agent adds no value, leave the setup simpler.
+Sol|joy|Can the workshop owner review the actual correction now?
+Pip|neutral|Here's the proposed change. Update the practice readiness path to match the guide. Keep the port and safety checks.
+Rin|neutral|I checked the intended release and target. Approved for rehearsal. The delivery job can apply this reviewed change.|Review the exact change
+Luma|shock|The new pod has a different identifier. That's expected after this update. The readiness check has just succeeded.|New pod ready
+Sol|fear|The collection hatch is open. I'm inserting our practice ticket. If anything comes out, stand well back.
+Pip|shock|Two boots and a sock! And another sock! And something round wrapped up in a very large handkerchief.
+Rin|joy|The test collection succeeded. Check the visitor queue and monitor several more checks before closing the case.
+Luma|fear|The handkerchief is moving. Sol, are your boots generally expected to make that particular sound?
+Sol|shock|That's the horn of a rescue boat. I'd recognize it anywhere. Why is it coming out of my shoe?
+#A Hundred Tiny Horns|Closing a case|What should we do before adding another agent?|Measure the existing path|Trust the longer report|Start with a traceable investigation and compare it with a manual baseline. Add another agent only for a demonstrated benefit.
+Sol|shock|A rescue boat washed with my socks! It shrank!
+Pip|joy|Boat one. Does it know where the fleet went?
+Luma|neutral|Before the next mystery, our monitor shows repeated successful checks and no new collection errors during the observation period.|Collection confirmed
+Rin|think|Let's finish the report while the evidence is fresh. Pip, what did our first two detectives miss?
+Pip|think|They saw the same warning and guessed a crash. Neither report could show the program had actually stopped.|Original claim unsupported
+Sol|neutral|The manual record showed a running container with no recorded restarts and a failing readiness check.
+Luma|neutral|Application messages and the release guide showed the missing letter. The reviewed correction restored readiness and collection.|Documented path restored
+Rin|joy|Good. Keep the comparison sheet, the evidence references and the limits of the test. The next shift can repeat it.
+Pip|think|Would you put both detectives on the same shift now? I could make matching hats for the pair.
+Sol|joy|Imagine the invoices. Two detectives, three hats and a consultant to explain why the hats disagree.
+Luma|think|Crew, before adding another agent, should we measure the current investigation path or trust whichever report is longer?|QUIZ
+Rin|neutral|Measure our current path. Choose a second investigator only if testing shows a benefit worth its extra time and cost.
+Pip|joy|I'll keep the hats anyway. One for the framework workshop and one for the incident investigator's desk.|Different roles can overlap
+Sol|think|Now, about this little boat. Its horn sounds every time the original collection warning plays on the recorder.
+Luma|shock|Watch the brass tube. Another boat is coming through. This one's marked two. Same incident number as the first.|Same incident / Two boats
+Rin|fear|Stop the demonstration playback. Check whether the boat order was sent twice or the ticket got copied.
+Pip|shock|The tube won't stop! Three, four, five. Sol, tip the laundry basket sideways before the whole floor fills up.
+Sol|fear|Why is there a rescue order attached to a shoe collection warning? Who approved this extraordinary parade?
+Luma|think|The training desk is receiving copies of the same alert. Each arrival seems to trigger another dispatch request.|Repeated alerts arriving
+Rin|neutral|Keep the practice gate closed. Nothing leaves the model harbor. We need a count before anybody starts moving boats.
+Pip|shock|I counted ten rows of ten in the basket. Every single captain is wearing a miniature yellow hat.|100 practice boats
+Sol|sad|It's official. There are a hundred rescue boats in my laundry and neither sock matches the other.
+Luma|fear|One more message just arrived. The sender is waiting for us to confirm we received the first one.
+Rin|think|Then we're taking a trip up that brass tube. Somebody teach me how to steer a very small boat.|Next   The Echo Parade

@@ -1,0 +1,200 @@
+#The Smallest Guest|Agent and model server|Where does the trained model do its calculations?|On the model server|Inside the suitcase|Wisp sends a request. The model server runs inference and returns a result.
+Sol|shock|The smallest guest in District Two has booked the entire hotel. Even the doorman is sleeping in a canoe.|District Two is full
+Pip|angry|That's my canoe! Why is a robot the size of a lemon allowed to keep everybody waiting?
+Rin|think|Look at the luggage tag. Wisp, junior sound keeper. First day on duty in the practice harbor.|Wisp / Sound keeper
+Luma|neutral|His suitcase is empty because he's picking something up. There's a drawing of a shell on the lid.
+Pip|sad|I know that shell. It plays the song our little ferry uses to find her way home.
+Sol|fear|She's circling the island with thirty toy passengers. Every time she passes, they all wave at me again.
+Rin|neutral|The floating hotel is our training node. It hosts little groups of containers called pods. Let's find Wisp's room.|A node hosts pods
+Luma|joy|His pod has a microphone, a notebook and a telephone. I expected a giant thinking machine with blinking lights.
+Pip|think|Maybe the thinking machine folds up. Sol once folded an entire deck chair into his trouser pocket.
+Sol|sad|That was an accident. The pocket has never closed properly since. What's the number on Wisp's telephone?
+Luma|think|It's a separate model server. Wisp collects a sound pattern and sends a request asking what it might mean.|Agent sends a request
+Rin|neutral|The server runs the trained model on that input. We call that inference. It sends its prediction back.|Server runs inference
+Pip|joy|Then Wisp can compare the prediction with his notebook before deciding whether to show us a signal.
+Sol|think|Crew, where do those model calculations happen, in Wisp's suitcase or on the model server?|QUIZ
+Pip|joy|On the model server. The suitcase is for the shell. I'm beginning to like this little fellow.
+Luma|shock|One problem. I just dialed the number. The telephone played the sound of somebody dropping a frying pan.
+Sol|joy|That's our hold music. My sister recorded it when the orchestra missed the last boat.
+Rin|think|The model server needs a room too. Its reservation is sitting under the desk with a red flag.|Model pod waiting
+Pip|fear|So the only guest inside is waiting for help from somebody who can't get through the door?
+Luma|neutral|Exactly. The receptionist has stamped the second reservation pending. No room number. No luggage trolley. No welcome biscuit.|Pending / No node assigned
+Sol|angry|Somebody stole the welcome biscuits? That moves this case to the top of my personal list.
+Rin|think|Before we accuse the staff, find the person who chooses a room for each arriving pod.
+Pip|shock|There's a signal cabin on the roof. Something up there just dropped a parcel on the doorman.
+Sol|joy|That's his pillow. Step aboard Kestrel. We're going to ask the traffic controller a very small question.|Visit the scheduler
+#The Roof With No Stairs|Scheduling pods|Who selects a suitable node for a new pod?|The scheduler|The model server|The scheduler evaluates eligible nodes for a pod. The model server handles inference once it can run.
+Pip|fear|Sol, your landing gear is in the chimney. I can see the breakfast menu through the floor.
+Sol|neutral|Excellent. Ask whether they still have pancakes. I'll try to make us slightly less vertical.
+Luma|shock|The cabin is empty. Hundreds of little room keys are sliding around the walls all by themselves.
+Rin|joy|Welcome to the scheduler's office. That moving board represents the program that picks suitable nodes for new pods.|Scheduler / Choose a node
+Pip|think|It's putting a paper reservation over each hotel on the map. Some go dark straight away.
+Luma|neutral|Those are the candidates it ruled out. One lacks the requested equipment. Another has too little space.|Filter unsuitable nodes
+Rin|think|When several choices work, the scheduler scores them using its configured rules. Watch the silver needle pick a winner.|Score the candidates
+Sol|joy|The needle picked the hotel with the pancake house. Finally, a machine with sound professional judgment.
+Pip|shock|That was for a different guest. The card for our model server is going round the track again.
+Rin|neutral|In this exercise the model can only use District Two. Every other district belongs to a different workshop.|One eligible district
+Luma|think|The machine found no suitable place this time. The pod can stay pending while it waits for another opportunity.
+Sol|think|Could we ask the model to pick a better hotel? It could look at the map with us.
+Pip|angry|We can't even telephone the model yet. You're asking the guest outside to run the front desk.
+Rin|think|Crew, who selects a suitable node for this pod, the model server or the scheduler?|QUIZ
+Luma|joy|The scheduler. It records a successful placement through the central office, the Kubernetes API server.|Record the assignment
+Rin|neutral|Then the node's own worker, called the kubelet, works with the container runtime to get the assigned pod running.|Kubelet / Start the workload
+Pip|think|So picking a room and actually getting the guest settled are different jobs. Which one failed here?
+Sol|neutral|No room number on this card. Our guest hasn't been assigned anywhere. We should read the rejection slip.
+Luma|shock|The ink changes when you warm it. Hold your lamp closer, Pip. I can make out two words.
+Pip|fear|Insufficient CPU. Is that why the fans are blowing? Is the machine too hot to take anybody else?|Insufficient CPU
+Rin|think|Let's check the booking ledger before drawing conclusions. A room can be reserved even while its guest is asleep.
+Sol|joy|My favorite kind of reservation. Where do they hide the ledger in a hotel without stairs?
+Luma|think|Inside the clock, apparently. Look behind the minute hand. Those little squares are all marked in thousandths.
+Pip|shock|Four thousand squares and Wisp's name is on nearly every one. I want to see his signature.|Open the booking ledger
+#The Arithmetic of Pancakes|CPU requests and limits|How much CPU remains for a new request?|Zero|Two whole CPUs|Four thousand millicpu minus five hundred and thirty-five hundred leaves zero. Current usage is a different measurement.
+Pip|joy|The ledger unfolds into a tablecloth! Somebody's drawn four pancakes on it and divided each into a thousand crumbs.|4 CPUs available to pods
+Sol|sad|I ordered breakfast. You brought me a picture of breakfast.
+Rin|neutral|Each pancake stands for one CPU unit. Each crumb is a thousandth of a CPU, called a millicpu.|1 CPU / 1000 millicpu
+Luma|think|Four thousand millicpu allocatable on this node. That's the capacity Kubernetes has available for pod scheduling here.|Allocatable   4000m
+Pip|neutral|Other guests already had five hundred crumbs booked. That's half of one pancake accounted for.|Other pods   500m
+Sol|shock|Then our lemon booked three thousand five hundred more. What does he want with three and a half pancakes?|Wisp requests   3500m
+Rin|think|A resource request tells the scheduler how much capacity to plan for. Look at the separate meter by his room.
+Luma|shock|He's currently using about sixty millicpu. I can see why somebody thought the hotel was practically empty.|Current sample   60m
+Pip|angry|Then let the model in! It only asks for two thousand. There must be thousands of spare crumbs.
+Rin|neutral|Imagine we let everybody book the same breakfast while the early guests are asleep. What happens when they wake?
+Sol|fear|An international incident involving forks. I see the difficulty. What counts against the scheduling budget?
+Luma|neutral|Here the scheduler adds the requests already assigned to this node. Five hundred plus three thousand five hundred.
+Pip|think|Crew, with four thousand to start, do we have two whole CPUs left for new requests, or zero?|QUIZ
+Sol|sad|Zero. Every crumb has a reservation. The fact that Wisp is eating slowly doesn't change his order.|4000m minus 4000m = 0
+Rin|think|A CPU limit does a different job. It can throttle how much CPU time a running container gets.|Limit / Runtime ceiling
+Luma|neutral|A request can be smaller than a limit. Under suitable conditions a container can use more than its request.
+Pip|think|What if I change only the limit? Would that release enough reservations to get our other guest inside?
+Rin|neutral|The explicit request would still be there. And a limit below that request would make the configuration invalid.
+Sol|shock|There's a grease stain on Wisp's booking form. Underneath I can see another guest's name in pencil.
+Luma|fear|Model rehearsal suite. Somebody copied a form meant for a much heavier program and left the resource request unchanged.|Copied a larger profile
+Pip|sad|We sent him the wrong ticket. He's been waiting in there thinking he's done something terrible.
+Sol|neutral|Then let's fix the reservation properly. How many crumbs does a junior sound keeper really need?
+Rin|think|One sleepy reading won't tell us. Bring the practice recordings and that little rolling cart from the hallway.
+Luma|joy|I found the cart. It's full of drums. How loudly would you like this guest to wake up?
+#The Drum Test|Finding the real bottleneck|What should guide a smaller request?|Representative measurements|One quiet reading|Test realistic demand and leave headroom. Check memory and other placement constraints as well as CPU.
+Sol|joy|Welcome to the hotel percussion contest. Our only contestant appears to be hiding under a pillow.
+Pip|angry|Give him a chance! Wisp has never heard a drum before. Start with the sound of a single paddle.
+Luma|neutral|I'm replaying the practice recordings from our last sound keeper trial. Quiet channel first, then the busy crossing.|Replay a realistic workload
+Rin|think|Use the full test record. Check bursts, response times and memory use. We need a plan that survives a crowd.
+Sol|shock|There goes the entire drum section. The canoes are vibrating and somebody's pancake just landed on the roof.
+Luma|joy|In our recorded trials, Wisp stayed below three hundred millicpu during the busiest section and met his response target.|Practice peak below 300m
+Pip|think|What did the engineer who tested him recommend? There's a little card sewn into the bottom of his suitcase.
+Rin|neutral|Five hundred millicpu for this exercise. They tested that request under competition from other guests and left some room.|Tested agent request   500m
+Sol|think|That gives us three thousand free after the other guests and Wisp each book five hundred.
+Luma|joy|The model needs two thousand. That fits, with a thousand left over for another small guest.|Model needs   2000m
+Pip|shock|There's another page! Somebody has been measuring beds in something called gibibytes. Are those the little square pillows?
+Rin|neutral|That's memory. Our node offers eight gibibytes to pods. The smaller reservations together take two. The model requests four.|Memory   2 plus 4 of 8 GiB
+Sol|joy|Six out of eight. Two spare. I can put the doorman back indoors before his canoe drifts away.
+Luma|think|Crew, should we size Wisp from one quiet reading or from measurements that include a realistic rush?|QUIZ
+Pip|joy|Use the busy recordings too. One sleepy sound keeper could turn into a whole orchestra at lunchtime.
+Rin|neutral|I checked the practice target and approved the tested profile. The release system will replace Wisp's pod with that configuration.|Reviewed replacement
+Sol|fear|Will he lose his notebook when the room changes? He spent all morning drawing little pictures of sounds.
+Pip|joy|He saved them in the workshop archive. I keep telling him to put his name on the cover.
+Luma|neutral|The old reservation has cleared. The replacement and the model pod both have room numbers. Both report ready.|Both pods ready
+Rin|think|Let's try the telephone again. Ask which sound comes after a short tap and two long ones.
+Sol|fear|There goes the frying pan. Again. I'm developing a serious dislike of that particular instrument.
+Pip|shock|Wisp's telephone is ringing inside his own suitcase! Why is he trying to call himself?
+Luma|think|Because the card under his receiver says local host. I think our next problem is an address.|Destination   localhost
+Rin|neutral|Bring the receiver. We're going to trace that call one door at a time.
+#The Telephone in the Case|Pod networking and Services|Which address reaches the other pod through our setup?|The model Service name|Wisp's own localhost|The two pods have separate network spaces. The configured Service gives the agent a stable destination for the model.
+Pip|joy|Hello, suitcase? This is Pip. Please send somebody who understands telephones and can also make a decent sandwich.
+Sol|shock|That's my voice coming out of the lid. Am I inside the suitcase? Give me a moment.
+Rin|neutral|The lid plays back whatever you say. In an ordinary pod like Wisp's, localhost points back into that pod.|Localhost stays in the pod
+Luma|think|Containers sharing his pod can use that local network together. Our model server lives in a separate pod.|Two separate network spaces
+Pip|think|What if we copy the model pod's address off its new room key and stick that under the receiver?
+Rin|neutral|It might work today. When a replacement arrives, it can have a different address. We'd be back here changing stickers.
+Sol|joy|My sister asked the switchboard for the captain. She got a penguin.
+Luma|neutral|We have a Kubernetes Service named shell in the same namespace. The name gives Wisp a stable destination.|Service name   shell
+Pip|shock|How does it know which rooms have a shell? There are at least thirty on this beach.
+Rin|think|Our Service uses a selector. It looks for a particular label on the pods, like a badge saying sound reader.|Selector   app=sound-reader
+Sol|neutral|Here's that badge on the model pod. It matches. Does the switchboard know which telephone to ring?
+Luma|joy|The Service has a port for callers. Its target port corresponds to the one our model server listens on.|Service port to target port
+Rin|think|And our lab has a rule allowing Wisp to reach that destination. A name alone can't give permission.
+Pip|think|Crew, should Wisp call his own localhost again, or the model Service by name?|QUIZ
+Sol|joy|Call the Service. I can't take another conversation with the inside of a suitcase.
+Luma|neutral|The workshop's checked configuration now uses shell and the correct port. Sending our made up sound pattern again.|Practice request sent
+Pip|shock|It answered! A little blue card just popped out of the telephone. It says possible ferry call.
+Rin|think|Good. A working connection tells us the response can get through. Is the prediction actually right?
+Sol|sad|I made those sounds by dropping a spoon into three different saucepans. There's no ferry in that recording.
+Luma|think|Then we have a useful wrong answer. I'll put it in the test book beside the real ferry signal.|Connection works / Recheck
+Pip|fear|The little ferry's making another circle. She's worn a groove in the water. Can we call a better reader?
+Rin|neutral|There's a second practice model outside the hotel. It's on the workshop computer, behind a very particular door.
+Sol|joy|I've got a key. At least I think it's a key. It might be a miniature cheese grater.
+Luma|shock|Put that away. The workshop door has a drawing of a bridge where the keyhole ought to be.|A second route
+#Crossing the Glass|Reaching a local model|Where should the connection test start?|Inside the agent's network|Only at the host keyboard|A successful host request proves the host path. Test the approved route from the actual caller as well.
+Pip|think|There's the second model! Can't we just knock?
+Rin|neutral|These windows mark the edge of our little cluster. The workshop computer hosts a model through a program called Ollama.|Ollama on the host
+Luma|think|Our training cluster uses a tool called k three d. Its Kubernetes nodes run in containers on the workshop computer.|Training cluster   k3d
+Sol|joy|A hotel inside a box. Is the desk inside another hotel too?
+Pip|shock|The computer just answered a request from its own keyboard. Could we skip the bridge and use the same address?
+Rin|think|Remember the suitcase. An address that means here changes meaning with the place you're calling from.
+Luma|neutral|We need a route the agent can reach, and the receiving side must accept the request on that route.|Check both ends
+Sol|think|I found a drawbridge in the approved lab plan. One end lands near Wisp. Where does the other go?
+Rin|neutral|A private gateway on the workshop side. It accepts our authenticated practice request and forwards it to the local reader.|Private lab gateway
+Pip|fear|Can everybody on the pier use it? I don't want strangers listening to the sound keeper's private notes.
+Rin|neutral|We limit the route to authorized callers and use invented recordings. The public waterfront gets no entrance to this bridge.|Approved callers only
+Luma|joy|The workshop test returned an answer. I'm tempted to put a large green tick across the entire map.
+Sol|think|Crew, where should we test Wisp's connection, only at the host keyboard or from the agent's own network?|QUIZ
+Pip|joy|Start where Wisp starts. A bridge could be missing its first plank and look perfectly fine from the other bank.
+Luma|neutral|Testing from Wisp's practice pod. The gateway name resolves. The connection opens. The gateway recognizes our caller.|Name / Connection / Access
+Rin|think|Now send a harmless sample and inspect the response. A reachable gateway can still have trouble talking to its reader.
+Sol|shock|Here's the answer. Three saucepan strikes. Pip, your little assistant just recognized my greatest musical achievement.|Sample classified correctly
+Pip|joy|One right answer! Let me try a real ferry recording from the rehearsal archive before we throw a party.
+Luma|fear|The prediction is right again, but the reply arrived after our model ferry passed the turn.|Correct but too late
+Rin|neutral|Both things matter. Record the time from Wisp sending the request until he can use the completed answer.
+Sol|think|There's a shiny machine in the corner marked acceleration. It has more fans than our entire orchestra.
+Pip|joy|Maybe we can give one to every tiny robot and make everybody faster at everything!
+Luma|shock|Somebody's already printed a reservation for a graphics processor. It's addressed to the wrong guest.|A GPU for whom?
+Rin|think|Take a careful look at who's doing the difficult arithmetic before you carry that machine upstairs.
+#A Fan Club for Wisp|CPU and GPU placement|Who might benefit from a GPU for model inference?|The model workload|Every caller by default|Measure the workload that performs inference. A client making network requests can often run comfortably on a CPU.
+Sol|fear|This graphics machine is heavier than a boat anchor. Did somebody order the matching piano as well?
+Pip|think|Wisp only sends a short description of the sound. Would those fans improve his phone calls?
+Luma|neutral|A graphics processor can accelerate certain calculations in a compatible model. The model server performs that work in our setup.|Inference runs at the server
+Rin|think|But a late answer could also mean a slow connection or a busy queue. Look at the clocks along the bridge.
+Sol|shock|The gateway spent most of the wait holding a tray of requests. The reader was busy with a long rehearsal.|Most time spent waiting
+Pip|angry|That rehearsal finished before breakfast! Has somebody been playing the whole drum contest over and over again?
+Luma|sad|I thought repeat meant just one more time.
+Rin|neutral|Let's finish the extra rehearsal and test the same pattern again under the expected workload. Keep the hardware unchanged.|Change one thing
+Sol|joy|The waiting tray is empty. The answer's back before the ferry reaches the turn. No piano required.|Within the practice deadline
+Pip|think|Then why would anybody rent a graphics machine at all? They could just turn off the drums.
+Luma|neutral|Some models need more computation than our small one. A well supported accelerator might help them meet a tighter deadline.
+Rin|think|Crew, which workload might benefit from a graphics processor for inference, every caller by default or the model workload?|QUIZ
+Sol|joy|The model workload. Help me wheel this thing away from Wisp.
+Pip|think|Could the model pod reserve one for accelerated inference?
+Rin|neutral|First the node needs compatible hardware and drivers. In our example a device plugin advertises a usable graphics resource.|Hardware / Driver / Plugin
+Luma|neutral|Then a pod can ask for the advertised resource through a GPU limit. The scheduler needs a node offering it.|Check advertised resources
+Sol|think|And if the machine lives outside the cluster, a pod's reservation can't book that external computer for us.
+Pip|joy|Which means Wisp can keep his little room on a CPU. I think he'll be happy to hear that.
+Rin|neutral|He might even manage without a cluster in a smaller experiment. Here we wanted to practice placement and networking.|Choose what the lab needs
+Luma|fear|The shell is humming. Wisp has two answers for the next sound. One says ferry, the other says unknown.
+Sol|shock|That's no saucepan. There's something knocking underneath the little boat every time it passes the lighthouse.
+Pip|sad|Wisp is shaking. He's afraid that if he guesses wrong the whole harbor will turn him away again.
+Rin|neutral|Then let's show him the most useful thing a sound keeper can do when two readers disagree.
+Sol|think|I'll bring the ship around. Nobody lean over the side until we know what's making those bubbles.|An unidentified signal
+#A Map Drawn in Steam|Trace the whole request|Where do we look first for a pod with no assigned node?|Scheduling events|The model's answer|If a pod has no assigned node, inspect scheduling events and requests. An application response cannot diagnose a pod that has never been placed.
+Pip|joy|Wisp drew a map in the steam on the window. He left a space at the bottom for a question mark.
+Rin|neutral|Before interpreting that sound, draw both routes we tested.
+Luma|think|First route. Agent pod, then the named Service, then a ready model pod. The answer goes back to the caller.|Agent / Service / Model pod
+Sol|neutral|Second route. Agent pod, private gateway, local Ollama on the workshop computer. Same purpose, different journey.|Agent / Gateway / Host
+Pip|think|Where does the scheduler go? I left a gap between the telephone and the model just in case.
+Luma|joy|Put it beside the hotel map. It places pods. A model request doesn't have to visit its office.|Placement beside the route
+Rin|neutral|Now draw a line around the practice cluster. The workshop model sits outside it, even on the same physical computer.
+Sol|joy|Wisp drew my canoe outside the line. An external pilot!
+Pip|shock|He's added a challenge. Imagine another pod waiting outside the hotel with no room number. Which record comes first?
+Rin|think|Crew, for a pod with no assigned node, do we check scheduling events or ask for the model's answer?|QUIZ
+Luma|neutral|Scheduling events. Confirm the lab context first. List its nodes, then inspect the waiting pod and its events.|Check context / Inspect pod
+Sol|think|And if the warning mentions CPU, compare the pod's request with the room still available on each suitable node.
+Rin|joy|Right. The node list alone won't show all those reservations. Read the node details and check constraints individually.|Compare each eligible node
+Pip|think|If it's already running and the phone won't connect, trace the address and the route from the caller instead.
+Luma|neutral|And for conflicting predictions, keep the uncertainty visible. Wisp has sent us the original pattern for a human check.|Keep the original evidence
+Sol|shock|My sister recognizes the ferry's rehearsal call. There's another sound tucked between its notes. Listen through the shell.
+Pip|sad|Two sounds together. No wonder Wisp was confused. I'm sorry I blamed him for keeping everybody waiting.
+Rin|joy|Tell him his first case helped us discover a second signal. That's a fine start for a sound keeper.
+Luma|shock|The little ferry has reached her berth. Something scratched a number into the bottom of Wisp's suitcase.|A hidden number   0
+Sol|think|Node Zero. I flew over every district in this city and I've never seen that on a map.
+Pip|fear|Look past the glass, under the night ferry. A light just came on beneath the water.
+Luma|shock|One flash. Two. Three. The same spacing as the extra sound hiding inside the recording.|Three flashes below
+Rin|think|Wisp, keep the shell safe. Sol, seal the cabin and bring the wings in close.
+Sol|fear|Everybody breathe in. I've landed on roofs, clocks and breakfast tables. This is my first dive.|Next   Below the ferry

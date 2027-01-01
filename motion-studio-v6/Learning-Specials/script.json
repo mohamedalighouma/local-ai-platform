@@ -1,0 +1,1234 @@
+[
+ {
+  "title": "The Mailbox Below Midnight",
+  "topic": "Models and runtimes",
+  "question": "What runs the trained model?",
+  "correct": "The runtime",
+  "other": "The prompt",
+  "why": "The runtime loads the model and carries out its calculations.",
+  "lines": [
+   {
+    "id": "Pip",
+    "mood": "fear",
+    "text": "Three little flashes underneath the ferry. There they go again. Sol, can you follow them down?",
+    "clue": "Below Cluster City"
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "Kestrel can dive like a kingfisher. Coming back up is where I could use a little practice.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "shock",
+    "text": "Fold those wings! There's a clock tower coming straight for us, and it's nearly midnight.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "fear",
+    "text": "That minute hand just took the paint off my nose. Everybody still inside the boat?",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "shock",
+    "text": "Look at the clock face. Node Zero was a postal code! We've found the sunken sorting hall.",
+    "clue": "Node Zero"
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "I know that blue envelope. I drew that crooked moon before I was brave enough to mail it.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "fear",
+    "text": "The water's climbing the stairs. When it reaches that red stripe, the dispatch tunnel seals until morning.",
+    "clue": "Incoming tide"
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "Thirty urgent letters waiting for delivery. The machine that checks deadlines and destinations has lost its reader.",
+    "clue": "30 urgent letters"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "My sister could help from the ferry. I'll send her pictures of the labels and she can start sorting.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "angry",
+    "text": "Those labels are private too! Nobody gave us permission to send copies outside this room.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Pip's right. We'll keep the letters sealed and do the work here on the postal computer.",
+    "clue": "Keep all data local"
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "There's a small language model on its drive. It learned patterns in text during training.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "I can see the file. Why is it sitting there while our letters float past?",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "It needs a runtime. That's software that loads the model and carries out the calculations.",
+    "clue": "Model and runtime"
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "Like my waffle recipe and the cook who follows it. One of them definitely needs a haircut.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "A request is one job we send to that software. The prompt tells the model what we want.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Crew, which part actually runs the trained model, the prompt or the runtime?",
+    "clue": "QUIZ"
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "The runtime does the work. The prompt might ask whether a delivery can wait until tomorrow.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "First the text gets split into tokens. A token can be a word, part of one, or punctuation.",
+    "clue": "Text becomes tokens"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "The model estimates which token could come next. One gets chosen, then the process repeats with that token included.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "fear",
+    "text": "So a convincing answer could still be wrong. Who checks before a letter goes down the chute?",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "We do. The sorter can suggest a priority. The brass dispatch lever stays in my hand.",
+    "clue": "Human dispatch"
+   },
+   {
+    "id": "Sol",
+    "mood": "shock",
+    "text": "Then whose hand is that on the lever beside yours? It appears to have eight fingers.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "That's an octopus, Sol. Give him your watch. He's been trying to tell us the time.",
+    "clue": ""
+   }
+  ]
+ },
+ {
+  "title": "Minnow One",
+  "topic": "A local Ollama trial",
+  "question": "What should our first input be?",
+  "correct": "A made up label",
+  "other": "A private letter",
+  "why": "Practice data lets us test the route without exposing personal mail.",
+  "lines": [
+   {
+    "id": "Sol",
+    "mood": "sad",
+    "text": "The octopus accepted my watch. Apparently that was a sale, because he gave me a clam.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "Keep the change. I found Ollama on the postal computer. It can serve a model right here.",
+    "clue": "Ollama"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Check the destination before sending anything. Some software can also reach models hosted on other computers.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "This request goes to the same machine. The model is already stored here and outside connections are blocked.",
+    "clue": "Local host only"
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "What about the computer keeping its own copies? There's a little printer under that desk.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "neutral",
+    "text": "Printer's unplugged. We checked the logging settings too. Only timings and anonymous counts go into our report.",
+    "clue": "No private text in logs"
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "Our model is called Qwen two point five, the half billion parameter version. Someone nicknamed it Minnow One.",
+    "clue": "qwen2.5:0.5b"
+   },
+   {
+    "id": "Pip",
+    "mood": "shock",
+    "text": "Half a billion what? I thought you said this was going to be the little one.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "joy",
+    "text": "Parameters are numbers learned during training. Some models have billions more. This one fits our little computer.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "I found the license, the terms for using this particular model. Apache version two.",
+    "clue": "Apache License 2.0"
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Good. We checked those terms for this use. Another model in the same family could have different terms.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "This listing also advertises tools. That means the model can request actions through a compatible application.",
+    "clue": "Tool support"
+   },
+   {
+    "id": "Pip",
+    "mood": "fear",
+    "text": "Could it ask the machine to open a chute and send my letter off before we're ready?",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "It could write a request. We've connected no tools, so nothing it writes can move that lever.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "I wish someone would explain that distinction to the octopus. He's just ordered himself another watch.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "The program needs a model name and a prompt. I have the name. Who has a test label?",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Crew, for our first trial, should I use a private letter or make up a pretend label?",
+    "clue": "QUIZ"
+   },
+   {
+    "id": "Rin",
+    "mood": "joy",
+    "text": "Make one up. We can check the answer ourselves without revealing a single person's address.",
+    "clue": "Practice label"
+   },
+   {
+    "id": "Pip",
+    "mood": "neutral",
+    "text": "Here's my prompt. Reply route now or hold. The tunnel closes at midnight. Deliver before midnight tonight.",
+    "clue": "Deliver before midnight"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "The clock says eleven forty. I'd route it now. Let's see whether Minnow agrees.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "Ollama sent back two words. Route now. The practice card goes into the silver tray.",
+    "clue": "Route now"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "One correct answer. Try another label that says hold until tomorrow afternoon. Keep the clock the same.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "It said hold! Sol, look at that little fish swimming around the edge of the screen.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "fear",
+    "text": "That's a real fish. The bottom drawer is full of water. We need to move this desk.",
+    "clue": ""
+   }
+  ]
+ },
+ {
+  "title": "The Drawer Full of Sea",
+  "topic": "Context and memory",
+  "question": "What can we drop from the prompt?",
+  "correct": "Unrelated history",
+  "other": "The delivery deadline",
+  "why": "Keep the information needed for a decision and reserve room for an answer.",
+  "lines": [
+   {
+    "id": "Sol",
+    "mood": "fear",
+    "text": "Lift on three. One, two, I have seriously underestimated the weight of the postal service.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Slide it onto the dry platform. Pip, get the fish out of the stationery drawer.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "He's back with his family. Why is Minnow taking so long with this practice card?",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "sad",
+    "text": "I included a whole chapter of harbor history. I wanted to explain why the tunnel closes.",
+    "clue": "A very long prompt"
+   },
+   {
+    "id": "Sol",
+    "mood": "shock",
+    "text": "You sent it fourteen pages about the invention of waterproof socks? That mystery was solved years ago.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "The context window is how many tokens the model can consider together. Our setting allows two thousand forty eight.",
+    "clue": "Context window 2048"
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Does that include the question, the instructions, and the answer Minnow is about to give us?",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "Yes. Everything that goes into that window takes up space, even the formatting around our question.",
+    "clue": "Input plus output"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Suppose the input takes two thousand tokens and we want room for sixty four more. We're sixteen over.",
+    "clue": "2000 plus 64"
+   },
+   {
+    "id": "Sol",
+    "mood": "fear",
+    "text": "Something gets left behind, or the request fails. Please tell me the deadline didn't get chopped off.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "sad",
+    "text": "The deadline is missing from this copy. I won't trust that answer. I'll prepare a shorter example.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Why does the memory gauge climb when you add words? The model file hasn't grown at all.",
+    "clue": "Working memory"
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "The file sits on storage. While the model runs, it needs working memory for its parameters and calculations.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "Our processor uses system memory, called RAM. A graphics processor can use its own memory too.",
+    "clue": "RAM and graphics memory"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "So a regular processor, the C P U, can handle this little model all by itself?",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "joy",
+    "text": "It can. A graphics processor, or G P U, can speed things up if the software and hardware work together.",
+    "clue": "CPU or GPU"
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "There's also a key and value cache. It keeps parts of earlier calculations for reuse while generating tokens.",
+    "clue": "KV cache"
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Crew, what should we remove to save space, the delivery deadline or that long history of socks?",
+    "clue": "QUIZ"
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "Farewell, waterproof socks. Keep the deadline, the current time, and the instructions for choosing a tray.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "Longer sequences generally need more cache space. Several requests running together can each need space of their own.",
+    "clue": "More tokens need space"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Long inputs can also increase latency. That's the time we wait for a response after asking.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "The short version gave the right answer. The fish even managed to stay awake this time.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "fear",
+    "text": "The water just passed the second stair. Can anyone tell me how fast this machine really is?",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Get ten identical practice cards and a clock. Sol, you might have to negotiate with that octopus.",
+    "clue": ""
+   }
+  ]
+ },
+ {
+  "title": "A Clock With Eight Hands",
+  "topic": "Ten identical prompts",
+  "question": "What is the mean wait?",
+  "correct": "Three seconds",
+  "other": "Two seconds",
+  "why": "Thirty seconds divided by ten requests gives a mean of three seconds.",
+  "lines": [
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "I've got my watch back. It cost me a clam and exclusive rights to the waffle recipe.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Ten copies of one made up label, exactly the same prompt. Why keep asking the same question?",
+    "clue": "Ten identical prompts"
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "We're measuring speed under repeatable conditions. Different questions could take different amounts of work to answer.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "I recorded the exact model version, this computer, the context setting and the response limit.",
+    "clue": "Context 2048 tokens"
+   },
+   {
+    "id": "Sol",
+    "mood": "neutral",
+    "text": "One request at a time. I'll start the clock when each goes out and stop when the answer finishes.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Also mark when the first token appears. Seeing the answer begin can feel much faster than waiting for it all.",
+    "clue": "Time to first token"
+   },
+   {
+    "id": "Pip",
+    "mood": "neutral",
+    "text": "Then the whole wait from sending the request until the last piece arrives is our end to end time.",
+    "clue": "End to end time"
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "Correct. These are example timings from our postal hall. A different machine could give very different numbers.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "shock",
+    "text": "First card, twelve seconds! I had time to regret selling that recipe and write a formal apology.",
+    "clue": "Cold run 12 seconds"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "We started with the model unloaded. That first request paid the extra cost of loading it into memory.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "That's a cold start. Now the model is still loaded, so our next run is warm.",
+    "clue": "Warm model loaded"
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "Second card, two seconds. Third card, two again. Keep going, Sol. I'll catch them as they come.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "Ten cards finished. Nine warm runs took two seconds each. That's eighteen seconds for those nine.",
+    "clue": "9 times 2 equals 18"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Add the twelve second cold run and we have thirty seconds of waiting across ten requests.",
+    "clue": "30 seconds total"
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Crew, divide that total by ten. Is our mean wait two seconds or three seconds?",
+    "clue": "QUIZ"
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "Three seconds. Funny thing is, I never once saw the clock stop at three.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "The median is the middle of the ordered results. Both middle times are two seconds, so that's our median.",
+    "clue": "Mean 3 and median 2"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Keep the cold time visible. Someone waiting for the first letter experiences every one of those twelve seconds.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "neutral",
+    "text": "I recorded memory before starting and the highest reading during the runs. Both go beside the timings.",
+    "clue": "Baseline and peak memory"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Repeated prompts can benefit from cached work. We should try different labels before promising anything to the ferry.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "Ten correct decisions from one sender on our practice prompt. A perfect run under these very narrow conditions.",
+    "clue": "10 correct on one prompt"
+   },
+   {
+    "id": "Pip",
+    "mood": "shock",
+    "text": "Four brass slots just opened at once. Each one wants an answer before the tide reaches that stripe.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "fear",
+    "text": "Thirty urgent letters are feeding into the slots! The second one is asking while the first is still waiting.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "fear",
+    "text": "Hold dispatch. Our quiet little test just turned into a race, and the clock is already running.",
+    "clue": "Four simultaneous senders"
+   }
+  ]
+ },
+ {
+  "title": "The Chairs That Never Empty",
+  "topic": "Continuous batching",
+  "question": "When one short request finishes, what can happen next?",
+  "correct": "Admit a waiting request",
+  "other": "Wait for every reply",
+  "why": "Continuous batching can admit another request between steps if memory and scheduling limits allow.",
+  "lines": [
+   {
+    "id": "Pip",
+    "mood": "shock",
+    "text": "Duck! Every chute in the ceiling just opened, and I just swallowed a birthday card.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "fear",
+    "text": "Catch that sack before it hits the glass! There is an entire ocean on the other side.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "shock",
+    "text": "Thirty urgent letters arrived together. We previously timed one request at a time.",
+    "clue": "30 urgent letters"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Keep the envelopes sealed. Read only the routing labels. Sol, find the old sorting engine.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "Found it. Four brass slots, four chairs, one wheel and a little sign inviting me to sit down.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "fear",
+    "text": "Those chairs are for letters! Get up before it stamps your trousers and sends you to the lighthouse.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "Look underneath. A local server running V L L M. It serves several requests together.",
+    "clue": "vLLM / Local server"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Let us try a miniature version with two chairs and three practice labels. Pip, turn the wheel.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "A little postcard takes the first chair. A very long shipping label takes the second one.",
+    "clue": "2 active / 1 waiting"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "The model builds each answer in pieces called tokens. In this game each turn gives both another piece.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "Our postcard needs two pieces. The shipping label needs six. The third request waits in line.",
+    "clue": "A needs 2 / B needs 6"
+   },
+   {
+    "id": "Pip",
+    "mood": "shock",
+    "text": "Two turns already! The postcard is finished, but the shipping label has four pieces left to go.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Crew, can we seat another letter now, or must we wait for the long answer to finish?",
+    "clue": "QUIZ"
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "Seat another letter! That third one only needs three turns. It could finish before the shipping label.",
+    "clue": "C joins after turn 2"
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "Exactly. With continuous batching, the server can change the group between steps when it has room.",
+    "clue": "Continuous batching"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Six turns total. Waiting for both original answers would take nine. Real servers also spend time reading prompts.",
+    "clue": "6 turns instead of 9"
+   },
+   {
+    "id": "Pip",
+    "mood": "shock",
+    "text": "Why are the drawers behind me opening in such a funny order? Seven, then two, then eleven.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "The model keeps earlier token calculations handy in what we call the key value cache.",
+    "clue": "Key and value cache"
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Imagine each drawer holds calculations for four tokens. A request with nine tokens needs how many drawers?",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Four twice makes eight. Then one more token, so three drawers with three spaces still empty.",
+    "clue": "9 tokens / 3 blocks"
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "Paged attention lets those blocks live apart. A map keeps their order straight while the answer grows.",
+    "clue": "PagedAttention"
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "Just like my socks. Different drawers, excellent system, only occasionally responsible for a missing left foot.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "We still have a memory limit. Before trusting thirty urgent labels, let us race both setups fairly.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "fear",
+    "text": "Make it quick. The tide just reached the window below the red stripe. Our finish line is getting closer.",
+    "clue": ""
+   }
+  ]
+ },
+ {
+  "title": "The Crooked Finish Line",
+  "topic": "Latency and throughput",
+  "question": "Which measurement tells us how many replies finish each second?",
+  "correct": "Throughput",
+  "other": "First token latency",
+  "why": "Throughput measures completed work per unit of time. First token latency measures the wait until output begins.",
+  "lines": [
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "Welcome to the underwater sorting championship, judged by Pip and a suspicious octopus.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Disqualified already. Your first machine has one letter and the other one has an entire bucket.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "joy",
+    "text": "Excellent judge. Concurrency means how many requests are in progress together. Start both trials with four clients.",
+    "clue": "Concurrency limit   4"
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "Ollama can also handle parallel requests with enough memory. Allow four and record the settings.",
+    "clue": "Ollama / Parallel enabled"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Same machine, one server at a time. Same model revision, matching precision and exactly the same practice labels.",
+    "clue": "Same model and hardware"
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Match the prompt format, context limit and answer length cap. Warm both servers before their timed trials.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "Twelve labels per trial. Each time a client gets an answer, it takes the next waiting label.",
+    "clue": "12 labels / 4 clients"
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "In our imaginary race, Ollama finishes twelve requests in twelve seconds. No failures.",
+    "clue": "Ollama   12 in 12 s"
+   },
+   {
+    "id": "Sol",
+    "mood": "shock",
+    "text": "V L L M takes eight seconds for twelve answers. No failures either. Even the octopus looks impressed.",
+    "clue": "vLLM   12 in 8 s"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Crew, which measure tells us how many replies finish each second, throughput or time until the first token?",
+    "clue": "QUIZ"
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "Throughput. Twelve divided by twelve gives one reply each second. Twelve divided by eight gives one and a half.",
+    "clue": "1 versus 1.5 replies/s"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Why did the slower machine start answering while my screen was still blank?",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "Your first token arrived after one second on Ollama and two on the other server. That was one request.",
+    "clue": "First token   1 s vs 2 s"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Measure full latency too, from sending each request through receiving its final token. Count time spent waiting in line.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "fear",
+    "text": "Six seconds for one reply! That feels long with water climbing past your nose.",
+    "clue": "Slowest vLLM reply   6 s"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Check our priority answers. Somebody could win by putting every letter in the wrong tray.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "sad",
+    "text": "Both got eleven right. Both held an urgent ferry letter because it mentioned the old museum ferry.",
+    "clue": "Both correct   11 of 12"
+   },
+   {
+    "id": "Pip",
+    "mood": "angry",
+    "text": "My friend is working tonight! That museum ferry has a flowerpot growing out of its chimney.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "A human checks every destination against the current directory. Hold ambiguous labels aside. Nobody gets dispatched automatically.",
+    "clue": "Human route check"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Our little race favors V L L M for this rush. I would keep Ollama for quiet experiments.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "Repeat on your own hardware. Record peak memory, errors and slow replies. Twelve labels make a small sample.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "fear",
+    "text": "What is that shiny red lever marked express? It just lit up beside the emergency door.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "shock",
+    "text": "It offers to send everything outside. Somebody even painted the word free.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "angry",
+    "text": "Hands off. These letters stay inside the hall. Let us find out what that lever really costs.",
+    "clue": ""
+   }
+  ]
+ },
+ {
+  "title": "The Price of Free",
+  "topic": "Local and remote costs",
+  "question": "At eight hundred jobs, which option costs less in our example?",
+  "correct": "They cost the same",
+  "other": "The outside service",
+  "why": "Both cost thirty two euros at eight hundred jobs. Privacy requirements still exclude external processing.",
+  "lines": [
+   {
+    "id": "Pip",
+    "mood": "shock",
+    "text": "The paint is peeling. Underneath the word free it says free brass spoon with every annual contract.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "I can see how that happened. Several major life decisions involved a free spoon.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Lock the lever. We can compare prices on paper while the local engine suggests routes for review.",
+    "clue": "External service locked"
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "Imagine a different job using public practice material. Compare equal accuracy and capacity at the same deadline.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Here is our pretend monthly ledger. Equipment costs two hundred forty euros and lasts twenty four months.",
+    "clue": "240 euros / 24 months"
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Ten euros each month for equipment. Even during winter when the harbor barely sends any letters.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Add ten euros for maintenance work and four for idle electricity and cooling. That makes twenty four fixed.",
+    "clue": "Fixed   24 euros monthly"
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "Running each job adds another cent for extra electricity and cooling. Watch that meter turn.",
+    "clue": "Local   1 cent per job"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Through an outside interface called an A P I, we pay separately for input and output.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "neutral",
+    "text": "A thousand input tokens at one cent per thousand cost one cent. Even I can do that.",
+    "clue": "Input   1000 for 1 cent"
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "Five hundred output tokens at six cents per thousand cost three cents. Together that makes four cents.",
+    "clue": "Output   500 for 3 cents"
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Assume no extra provider fees or setup charges. Both options need the same review work, so it cancels.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Each local job saves three cents toward twenty four hundred cents of fixed costs. How many jobs cover that?",
+    "clue": "2400 cents / 3 cents"
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "Eight hundred jobs! I divided by three and only had to borrow one tentacle from our judge.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Crew, at eight hundred jobs per month does either option cost less, or are they equal?",
+    "clue": "QUIZ"
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "Equal. Twenty four euros plus eight locally. Four cents times eight hundred remotely. Both cost thirty two euros.",
+    "clue": "800 jobs / 32 euros each"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "At a hundred jobs, local costs twenty five euros. The outside bill would be just four euros.",
+    "clue": "100 jobs / 25 vs 4"
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "At a thousand, local costs thirty four against forty, provided our machine still meets the deadline.",
+    "clue": "1000 jobs / 34 vs 40"
+   },
+   {
+    "id": "Pip",
+    "mood": "fear",
+    "text": "Nobody gets to peek at these letters. Even for two free spoons.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "neutral",
+    "text": "Agreed. Access limited to our crew, outgoing connections blocked, no private labels saved in the logs.",
+    "clue": "No private logs"
+   },
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "We checked the model license for this use. The sorter can suggest destinations but cannot operate the gates.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Keep that boundary. Put each approved letter through by hand. How many labels still need a decision?",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "shock",
+    "text": "Twenty nine cleared. The last label is wet and Minnow wants to hold it again.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "fear",
+    "text": "That crooked moon stamp is mine. Please, Sol. My letter has somewhere very important to be.",
+    "clue": ""
+   }
+  ]
+ },
+ {
+  "title": "One More Place at the Table",
+  "topic": "The rescue",
+  "question": "What should a first local test measure?",
+  "correct": "Time, memory and quality",
+  "other": "Only the fastest reply",
+  "why": "Start with a small model and a fixed prompt. Check the answer as well as the resources used.",
+  "lines": [
+   {
+    "id": "Sol",
+    "mood": "think",
+    "text": "Careful with the corner. There is a second line under the salt. Can you remember what you wrote?",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "sad",
+    "text": "To the last ferry, the one that waits until every little light along the harbor has answered.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "The directory has two ferries. One retired years ago. Sol, check the route and deadline.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "My sister leaves from pier seven at midnight. Route now. Rin, pull that brass lever!",
+    "clue": "Pier 7 / Active route"
+   },
+   {
+    "id": "Luma",
+    "mood": "fear",
+    "text": "The tide shutter is closing. There is room underneath for one small envelope and absolutely no pilots.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "angry",
+    "text": "Then give it here. I have spent my whole life being the right height for something.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "fear",
+    "text": "I have your scarf. Reach a little farther. Now let go before the rollers take your fingers!",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "shock",
+    "text": "It went through! Wait, are those three lights coming toward us or am I seeing stars?",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "All thirty urgent deliveries confirmed. That last signal came from the night ferry. Your letter arrived.",
+    "clue": "30 of 30 confirmed"
+   },
+   {
+    "id": "Rin",
+    "mood": "joy",
+    "text": "Somebody on deck is unfolding a chair. Pip, what exactly was inside that envelope?",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "sad",
+    "text": "I invited her crew for breakfast after work. Nobody ever comes up to my lighthouse for waffles.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "sad",
+    "text": "I thought if I asked and she said no, the empty chair would feel twice as empty.",
+    "clue": ""
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "Look again. She brought four chairs and a basket. Even the octopus brought his new waffle recipe.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "joy",
+    "text": "I have counted four chairs for five guests. Fortunately I have spent my entire life hovering.",
+    "clue": ""
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Before breakfast, one last favor. The next keeper needs a way to test this sorter safely.",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "think",
+    "text": "Crew, should they record only the fastest reply, or measure time, memory and answer quality together?",
+    "clue": "QUIZ"
+   },
+   {
+    "id": "Sol",
+    "mood": "neutral",
+    "text": "All three. Start in an isolated lab with a small licensed model and a made up label.",
+    "clue": "Viewer mission / Lab only"
+   },
+   {
+    "id": "Luma",
+    "mood": "think",
+    "text": "Run the same prompt ten times. Record model name, context length, peak memory and each response time.",
+    "clue": "10 runs / One prompt"
+   },
+   {
+    "id": "Rin",
+    "mood": "neutral",
+    "text": "Mark the cold start separately. Check every answer against the right route before adding more simultaneous requests.",
+    "clue": "Cold and warm / Accuracy"
+   },
+   {
+    "id": "Pip",
+    "mood": "joy",
+    "text": "Ollama helped us try one label. V L L M kept the chairs moving when everybody arrived together.",
+    "clue": "Test first / Then scale"
+   },
+   {
+    "id": "Sol",
+    "mood": "joy",
+    "text": "A lamp keeper saved the last delivery. Wait, an extra sealed envelope in that basket?",
+    "clue": ""
+   },
+   {
+    "id": "Pip",
+    "mood": "shock",
+    "text": "That is no breakfast invitation. There is a little metal tool pressed against the paper.",
+    "clue": ""
+   },
+   {
+    "id": "Luma",
+    "mood": "fear",
+    "text": "The seal reads Model Context Protocol. Something inside is asking permission to connect to the harbor tools.",
+    "clue": "MCP / Access requested"
+   },
+   {
+    "id": "Rin",
+    "mood": "think",
+    "text": "Nobody open it yet. If all thirty letters arrived, who slipped us number thirty one?",
+    "clue": ""
+   }
+  ]
+ }
+]

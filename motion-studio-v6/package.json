@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "name": "motion-studio-v6",
+  "version": "6.0.0",
+  "description": "The Kubernetes Adventures | Signal Flight episode finishing",
+  "scripts": {
+    "test": "node pipeline.cjs verify",
+    "preview": "node pipeline.cjs preview",
+    "pilot": "node pipeline.cjs pilot",
+    "episode": "node pipeline.cjs episode",
+    "review": "node review.cjs",
+    "test:opening": "node test-opening.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

@@ -1,0 +1,12 @@
+# Kubernetes Motion 2027 — automated review and publishing
+- Active model: Qwen3 8B (local Ollama, no paid API).
+- Automatic runtime: mag-kubernetes-ollama, mag-kubernetes-review-v3, kubernetes-motion-2027-writer-1; Docker restart policies are unless-stopped.
+- Docker starts at this Windows user's sign-in via KubernetesMotion2027Docker (HKCU Run).
+- Review version 3 checks the exact caption, actual rendered infographic text, and supporting quotes from official documentation. The model must pass calibration first. Original files are archived under state/review-originals before a correction is applied. Corrections can use a three-panel animated layout to preserve identity and avoid visual contradictions.
+- Every successful review is bound to the exact catalog content and video SHA-256. The publisher rejects legacy reviews, altered videos, pending/held reviews and duplicate posts.
+- The reviewer processes all 260 episodes in order, repairs and retries failed episodes, and loops until all are approved. Individual decisions are stored in state/ollama-review. Run Get-MotionStatus.cmd for live counts; this is optional.
+- The live publisher checks hourly and schedules approved posts within the next 14 days through Buffer, at most 10 pending items. Posts remain on the 2027 calendar at five per week. It marks AI-assisted posts and records actual Buffer receipts.
+- Upload failures before createPost are safe to retry. Unknown createPost outcomes are reconciled only against an exact matching queued receipt; the writer never blindly retries uncertain writes.
+- Full unattended operation depends on valid Buffer/LinkedIn authorization and a running, online Docker host. Provider-required reconnection cannot be bypassed. While the PC is offline, already queued Buffer posts can still publish.
+- AI review is evidence-assisted quality control, not a guarantee of absolute technical accuracy. Posts that cannot be verified are held rather than blindly released. No need for per-post approval.
+- The test publication from December 26 is a separate bonus episode, not part of the 260-post campaign.

@@ -1,0 +1,1232 @@
+[
+  {
+    "shot": 1,
+    "t": 0.0,
+    "set": "station",
+    "beat": "wake",
+    "blocking": "P 475 695 1.65 reach fear",
+    "camera": "push in",
+    "action": "Pip coaxes the dying lens back to life.",
+    "end": 4.0,
+    "dialogue": [
+      {
+        "t": 1.1,
+        "speaker": "Pip",
+        "expression": "fear",
+        "line": "Come on, little light. Stay with me."
+      }
+    ],
+    "panel": "work/boards/01.jpg"
+  },
+  {
+    "shot": 2,
+    "t": 4.0,
+    "set": "station",
+    "beat": "fail",
+    "blocking": "P 770 532 2.64 shrug shock",
+    "camera": "push in",
+    "action": "The beacon dies. The keeper flinches.",
+    "end": 8.65,
+    "dialogue": [
+      {
+        "t": 5.6,
+        "speaker": "Pip",
+        "expression": "shock",
+        "line": "No! Not again!"
+      }
+    ],
+    "panel": "work/boards/02.jpg"
+  },
+  {
+    "shot": 3,
+    "t": 8.65,
+    "set": "harbor",
+    "beat": "hazard",
+    "blocking": "",
+    "camera": "pull out",
+    "action": "The night ferry drifts toward the rocks.",
+    "end": 14.0,
+    "dialogue": [
+      {
+        "t": 9.3,
+        "speaker": "Pip",
+        "expression": "fear",
+        "line": "Last ferry, turn back! You can't see the rocks!"
+      }
+    ],
+    "panel": "work/boards/03.jpg"
+  },
+  {
+    "shot": 4,
+    "t": 14.0,
+    "set": "station",
+    "beat": "call",
+    "blocking": "P 986 546 2.77 reach sad",
+    "camera": "push in",
+    "action": "Pip sends three desperate pulses.",
+    "end": 19.0,
+    "dialogue": [
+      {
+        "t": 14.7,
+        "speaker": "Pip",
+        "expression": "sad",
+        "line": "Please. Somebody hear me."
+      }
+    ],
+    "panel": "work/boards/04.jpg"
+  },
+  {
+    "shot": 5,
+    "t": 19.0,
+    "set": "city",
+    "beat": "fly",
+    "blocking": "",
+    "camera": "push in",
+    "action": "Kestrel streaks across the floating districts.",
+    "end": 21.1,
+    "dialogue": [],
+    "panel": "work/boards/05.jpg"
+  },
+  {
+    "shot": 6,
+    "t": 21.1,
+    "set": "city",
+    "beat": "title",
+    "blocking": "",
+    "camera": "push in",
+    "action": "The series title rises above Cluster City.",
+    "end": 26.9,
+    "dialogue": [],
+    "panel": "work/boards/06.jpg"
+  },
+  {
+    "shot": 7,
+    "t": 26.9,
+    "set": "bridge",
+    "beat": "ping",
+    "blocking": "S 562 417 2.04 point joy,R 1487 478 -1.65 hold think",
+    "camera": "push in",
+    "action": "Sol mistakes the signal for a breakfast alarm.",
+    "end": 31.35,
+    "dialogue": [
+      {
+        "t": 27.4,
+        "speaker": "Sol",
+        "expression": "joy",
+        "line": "Rin? Your breakfast is trying to contact us."
+      }
+    ],
+    "panel": "work/boards/07.jpg"
+  },
+  {
+    "shot": 8,
+    "t": 31.35,
+    "set": "bridge",
+    "beat": "pulse",
+    "blocking": "R 1355 453 -2.29 point think",
+    "camera": "push in",
+    "action": "Rin recognizes the three flashes.",
+    "end": 36.0,
+    "dialogue": [
+      {
+        "t": 31.6,
+        "speaker": "Rin",
+        "expression": "think",
+        "line": "Three short flashes. That's a harbor distress call."
+      }
+    ],
+    "panel": "work/boards/08.jpg"
+  },
+  {
+    "shot": 9,
+    "t": 36.0,
+    "set": "bridge",
+    "beat": "alert",
+    "blocking": "L 478 490 2.21 reach fear",
+    "camera": "push in",
+    "action": "Luma locates a rising restart count.",
+    "end": 41.55,
+    "dialogue": [
+      {
+        "t": 36.5,
+        "speaker": "Luma",
+        "expression": "fear",
+        "line": "Prometheus alert. Container restarts are climbing at the lighthouse."
+      }
+    ],
+    "panel": "work/boards/09.jpg"
+  },
+  {
+    "shot": 10,
+    "t": 41.55,
+    "set": "bridge",
+    "beat": "worry",
+    "blocking": "S 1002 466 2.72 idle shock",
+    "camera": "push in",
+    "action": "Sol recognizes the ferry.",
+    "end": 45.3,
+    "dialogue": [
+      {
+        "t": 41.9,
+        "speaker": "Sol",
+        "expression": "shock",
+        "line": "That's the last ferry. My sister's driving it!"
+      }
+    ],
+    "panel": "work/boards/10.jpg"
+  },
+  {
+    "shot": 11,
+    "t": 45.3,
+    "set": "bridge",
+    "beat": "launch",
+    "blocking": "S 376 477 1.47 hold fear,R 1391 401 -1.99 point angry,L 845 321 1.1 idle think",
+    "camera": "pull out",
+    "action": "Rin calls for a route inside the cluster.",
+    "end": 51.6,
+    "dialogue": [
+      {
+        "t": 46.6,
+        "speaker": "Rin",
+        "expression": "angry",
+        "line": "Sol, get us inside the cluster. Luma, eyes on that beacon."
+      }
+    ],
+    "panel": "work/boards/11.jpg"
+  },
+  {
+    "shot": 12,
+    "t": 51.6,
+    "set": "bridge",
+    "beat": "route",
+    "blocking": "L 1376 467 -2.25 point joy",
+    "camera": "push in",
+    "action": "Luma plots a tight gap in Node Nine.",
+    "end": 57.15,
+    "dialogue": [
+      {
+        "t": 52.0,
+        "speaker": "Luma",
+        "expression": "joy",
+        "line": "Opening a route through Node Nine. Try to keep the paint on."
+      }
+    ],
+    "panel": "work/boards/12.jpg"
+  },
+  {
+    "shot": 13,
+    "t": 57.15,
+    "set": "bridge",
+    "beat": "go",
+    "blocking": "S 752 438 2.32 hold joy",
+    "camera": "push in",
+    "action": "Sol pushes the throttle.",
+    "end": 59.45,
+    "dialogue": [
+      {
+        "t": 57.5,
+        "speaker": "Sol",
+        "expression": "joy",
+        "line": "I make no promises."
+      }
+    ],
+    "panel": "work/boards/13.jpg"
+  },
+  {
+    "shot": 14,
+    "t": 59.45,
+    "set": "city",
+    "beat": "lift",
+    "blocking": "",
+    "camera": "push in",
+    "action": "Kestrel dives toward the conduit.",
+    "end": 63.6,
+    "dialogue": [],
+    "panel": "work/boards/14.jpg"
+  },
+  {
+    "shot": 15,
+    "t": 63.6,
+    "set": "tunnel",
+    "beat": "flight",
+    "blocking": "",
+    "camera": "push in",
+    "action": "The turbine trails squeeze between ring segments.",
+    "end": 67.0,
+    "dialogue": [
+      {
+        "t": 64.4,
+        "speaker": "Sol",
+        "expression": "fear",
+        "line": "Is that gap getting smaller?"
+      }
+    ],
+    "panel": "work/boards/15.jpg"
+  },
+  {
+    "shot": 16,
+    "t": 67.0,
+    "set": "bridge",
+    "beat": "bank",
+    "blocking": "R 1344 431 -2.23 hold think,S 455 527 1.7 hold shock",
+    "camera": "push in",
+    "action": "The cockpit banks as Rin watches the gap.",
+    "end": 69.55,
+    "dialogue": [
+      {
+        "t": 67.4,
+        "speaker": "Rin",
+        "expression": "think",
+        "line": "Only on your side."
+      }
+    ],
+    "panel": "work/boards/16.jpg"
+  },
+  {
+    "shot": 17,
+    "t": 69.55,
+    "set": "tunnel",
+    "beat": "dodge",
+    "blocking": "",
+    "camera": "pull out",
+    "action": "A near collision rattles the skiff.",
+    "end": 71.85,
+    "dialogue": [],
+    "panel": "work/boards/17.jpg"
+  },
+  {
+    "shot": 18,
+    "t": 71.85,
+    "set": "bridge",
+    "beat": "wing",
+    "blocking": "S 495 407 2.01 shrug shock,L 1324 488 -1.97 wave joy",
+    "camera": "push in",
+    "action": "Luma counts the wings, generously.",
+    "end": 77.0,
+    "dialogue": [
+      {
+        "t": 72.1,
+        "speaker": "Sol",
+        "expression": "shock",
+        "line": "We still have both wings?"
+      },
+      {
+        "t": 75.0,
+        "speaker": "Luma",
+        "expression": "joy",
+        "line": "Counting the one in your lap?"
+      }
+    ],
+    "panel": "work/boards/18.jpg"
+  },
+  {
+    "shot": 19,
+    "t": 77.0,
+    "set": "station",
+    "beat": "arrive",
+    "blocking": "S 355 470 1.32 run think,R 652 513 1.18 run think,P 1444 745 -1.29 wave fear",
+    "camera": "push in",
+    "action": "Pip waves down the two arriving engineers.",
+    "end": 83.15,
+    "dialogue": [
+      {
+        "t": 79.5,
+        "speaker": "Pip",
+        "expression": "fear",
+        "line": "Over here! I'm Pip. I keep the lamps."
+      }
+    ],
+    "panel": "work/boards/19.jpg"
+  },
+  {
+    "shot": 20,
+    "t": 83.15,
+    "set": "station",
+    "beat": "retry",
+    "blocking": "P 1458 567 -2.14 point sad",
+    "camera": "push in",
+    "action": "Another attempt to light the beacon fails.",
+    "end": 88.4,
+    "dialogue": [
+      {
+        "t": 83.6,
+        "speaker": "Pip",
+        "expression": "sad",
+        "line": "The beacon starts up, goes dark, then tries again."
+      }
+    ],
+    "panel": "work/boards/20.jpg"
+  },
+  {
+    "shot": 21,
+    "t": 88.4,
+    "set": "station",
+    "beat": "heat",
+    "blocking": "L 481 482 2.16 point think",
+    "camera": "push in",
+    "action": "A suspicious thermal trace catches Luma’s eye.",
+    "end": 93.55,
+    "dialogue": [
+      {
+        "t": 88.8,
+        "speaker": "Luma",
+        "expression": "think",
+        "line": "My heat sensor's off the scale. Overloaded node, probably."
+      }
+    ],
+    "panel": "work/boards/21.jpg"
+  },
+  {
+    "shot": 22,
+    "t": 93.55,
+    "set": "station",
+    "beat": "question",
+    "blocking": "R 1305 431 -2.29 point think,L 466 620 1.42 idle fear",
+    "camera": "pull out",
+    "action": "Rin asks where the heat is.",
+    "end": 96.8,
+    "dialogue": [
+      {
+        "t": 94.0,
+        "speaker": "Rin",
+        "expression": "think",
+        "line": "Probably? Show me what's hot."
+      }
+    ],
+    "panel": "work/boards/22.jpg"
+  },
+  {
+    "shot": 23,
+    "t": 96.8,
+    "set": "bridge",
+    "beat": "pop",
+    "blocking": "L 1494 467 -1.68 idle shock",
+    "camera": "push in",
+    "action": "A charred sandwich launches from the toaster.",
+    "end": 101.65,
+    "dialogue": [
+      {
+        "t": 99.3,
+        "speaker": "Luma",
+        "expression": "shock",
+        "line": "Your cargo bay."
+      }
+    ],
+    "panel": "work/boards/23.jpg"
+  },
+  {
+    "shot": 24,
+    "t": 101.65,
+    "set": "station",
+    "beat": "caught",
+    "blocking": "S 878 456 2.51 shrug fear",
+    "camera": "push in",
+    "action": "Sol remembers breakfast.",
+    "end": 106.05,
+    "dialogue": [
+      {
+        "t": 102.1,
+        "speaker": "Sol",
+        "expression": "fear",
+        "line": "Oh. I forgot about breakfast."
+      }
+    ],
+    "panel": "work/boards/24.jpg"
+  },
+  {
+    "shot": 25,
+    "t": 106.05,
+    "set": "station",
+    "beat": "bread",
+    "blocking": "R 456 449 1.84 point joy,S 1425 455 -1.82 hold sad",
+    "camera": "push in",
+    "action": "The two engineers contemplate the fossil.",
+    "end": 113.7,
+    "dialogue": [
+      {
+        "t": 106.6,
+        "speaker": "Rin",
+        "expression": "joy",
+        "line": "You brought a toaster?"
+      },
+      {
+        "t": 109.2,
+        "speaker": "Sol",
+        "expression": "sad",
+        "line": "I brought a sandwich. It's a fossil now."
+      }
+    ],
+    "panel": "work/boards/25.jpg"
+  },
+  {
+    "shot": 26,
+    "t": 113.7,
+    "set": "station",
+    "beat": "apology",
+    "blocking": "L 958 490 2.74 idle sad",
+    "camera": "pull out",
+    "action": "Luma retracts the diagnosis.",
+    "end": 118.85,
+    "dialogue": [
+      {
+        "t": 114.2,
+        "speaker": "Luma",
+        "expression": "sad",
+        "line": "Node temperature normal. I owe the district an apology."
+      }
+    ],
+    "panel": "work/boards/26.jpg"
+  },
+  {
+    "shot": 27,
+    "t": 118.85,
+    "set": "harbor",
+    "beat": "wave",
+    "blocking": "P 1390 737 -1.49 wave sad",
+    "camera": "push in",
+    "action": "Pip waves into the empty channel.",
+    "end": 123.22,
+    "dialogue": [
+      {
+        "t": 119.4,
+        "speaker": "Pip",
+        "expression": "sad",
+        "line": "I used to wave at every ferry."
+      }
+    ],
+    "panel": "work/boards/27.jpg"
+  },
+  {
+    "shot": 28,
+    "t": 123.22,
+    "set": "harbor",
+    "beat": "memory",
+    "blocking": "P 1542 761 -1.24 wave sad",
+    "camera": "push in",
+    "action": "A memory of the ferry answering.",
+    "end": 128.2,
+    "dialogue": [
+      {
+        "t": 123.6,
+        "speaker": "Pip",
+        "expression": "sad",
+        "line": "They'd blink their lights back. Even in the fog."
+      }
+    ],
+    "panel": "work/boards/28.jpg"
+  },
+  {
+    "shot": 29,
+    "t": 128.2,
+    "set": "station",
+    "beat": "lonely",
+    "blocking": "P 971 559 2.86 idle sad",
+    "camera": "push in",
+    "action": "Pip fears the ferry crew feels abandoned.",
+    "end": 132.43,
+    "dialogue": [
+      {
+        "t": 128.6,
+        "speaker": "Pip",
+        "expression": "fear",
+        "line": "What if they think I stopped waving?"
+      }
+    ],
+    "panel": "work/boards/29.jpg"
+  },
+  {
+    "shot": 30,
+    "t": 132.43,
+    "set": "station",
+    "beat": "promise",
+    "blocking": "S 548 393 1.74 reach sad,P 1350 651 -1.79 idle sad",
+    "camera": "push in",
+    "action": "Sol makes a promise to Pip.",
+    "end": 136.5,
+    "dialogue": [
+      {
+        "t": 132.9,
+        "speaker": "Sol",
+        "expression": "sad",
+        "line": "My sister looks for you every night."
+      }
+    ],
+    "panel": "work/boards/30.jpg"
+  },
+  {
+    "shot": 31,
+    "t": 136.5,
+    "set": "station",
+    "beat": "together",
+    "blocking": "S 656 404 1.66 reach joy,P 1253 609 -1.67 reach joy",
+    "camera": "push in",
+    "action": "They reach toward each other.",
+    "end": 140.5,
+    "dialogue": [
+      {
+        "t": 137.0,
+        "speaker": "Sol",
+        "expression": "joy",
+        "line": "Help me bring her home."
+      }
+    ],
+    "panel": "work/boards/31.jpg"
+  },
+  {
+    "shot": 32,
+    "t": 140.5,
+    "set": "station",
+    "beat": "ask",
+    "blocking": "R 474 428 1.91 point think,L 1398 445 -1.95 idle think",
+    "camera": "push in",
+    "action": "Rin limits the search to the beacon Pod.",
+    "end": 145.0,
+    "dialogue": [
+      {
+        "t": 141.0,
+        "speaker": "Rin",
+        "expression": "think",
+        "line": "Luma, read the events for the beacon pod."
+      }
+    ],
+    "panel": "work/boards/32.jpg"
+  },
+  {
+    "shot": 33,
+    "t": 145.0,
+    "set": "station",
+    "beat": "event",
+    "blocking": "L 420 476 1.82 point think",
+    "camera": "push in",
+    "action": "A BackOff warning surfaces in Events.",
+    "end": 149.0,
+    "dialogue": [
+      {
+        "t": 145.5,
+        "speaker": "Luma",
+        "expression": "think",
+        "line": "Back off, restarting failed container."
+      }
+    ],
+    "panel": "work/boards/33.jpg"
+  },
+  {
+    "shot": 34,
+    "t": 149.0,
+    "set": "station",
+    "beat": "back",
+    "blocking": "P 1234 534 -2.48 shrug shock",
+    "camera": "push in",
+    "action": "Pip takes the warning personally.",
+    "end": 152.0,
+    "dialogue": [
+      {
+        "t": 149.4,
+        "speaker": "Pip",
+        "expression": "shock",
+        "line": "It actually says back off?"
+      }
+    ],
+    "panel": "work/boards/34.jpg"
+  },
+  {
+    "shot": 35,
+    "t": 152.0,
+    "set": "station",
+    "beat": "wait",
+    "blocking": "S 1470 438 -1.75 point think",
+    "camera": "push in",
+    "action": "Sol spreads out the retries on a time rail.",
+    "end": 157.56,
+    "dialogue": [
+      {
+        "t": 152.4,
+        "speaker": "Sol",
+        "expression": "think",
+        "line": "Kubernetes waits longer between tries. Gives the machine a break."
+      }
+    ],
+    "panel": "work/boards/35.jpg"
+  },
+  {
+    "shot": 36,
+    "t": 157.56,
+    "set": "station",
+    "beat": "why",
+    "blocking": "R 855 440 2.36 idle think",
+    "camera": "push in",
+    "action": "Rin asks why the container exited.",
+    "end": 162.0,
+    "dialogue": [
+      {
+        "t": 158.0,
+        "speaker": "Rin",
+        "expression": "think",
+        "line": "That tells us when. What made it quit?"
+      }
+    ],
+    "panel": "work/boards/36.jpg"
+  },
+  {
+    "shot": 37,
+    "t": 162.0,
+    "set": "station",
+    "beat": "logs",
+    "blocking": "L 439 478 1.84 reach think",
+    "camera": "push in",
+    "action": "Luma reads the previous instance’s last log.",
+    "end": 166.2,
+    "dialogue": [
+      {
+        "t": 162.5,
+        "speaker": "Luma",
+        "expression": "think",
+        "line": "Pulling the previous container's logs. There!"
+      }
+    ],
+    "panel": "work/boards/37.jpg"
+  },
+  {
+    "shot": 38,
+    "t": 166.2,
+    "set": "station",
+    "beat": "bad",
+    "blocking": "L 432 470 1.64 idle shock",
+    "camera": "push in",
+    "action": "The parser rejected the port value.",
+    "end": 170.83,
+    "dialogue": [
+      {
+        "t": 166.6,
+        "speaker": "Luma",
+        "expression": "shock",
+        "line": "Invalid port. Eight, zero, eight... oh."
+      }
+    ],
+    "panel": "work/boards/38.jpg"
+  },
+  {
+    "shot": 39,
+    "t": 170.83,
+    "set": "station",
+    "beat": "guess",
+    "blocking": "P 1474 584 -1.94 point think",
+    "camera": "push in",
+    "action": "Pip repeats the number as four digits.",
+    "end": 174.0,
+    "dialogue": [
+      {
+        "t": 171.1,
+        "speaker": "Pip",
+        "expression": "think",
+        "line": "Eight, zero, eight, zero?"
+      }
+    ],
+    "panel": "work/boards/39.jpg"
+  },
+  {
+    "shot": 40,
+    "t": 174.0,
+    "set": "station",
+    "beat": "letter",
+    "blocking": "R 448 425 1.69 point shock",
+    "camera": "push in",
+    "action": "Rin isolates the capital letter.",
+    "end": 178.8,
+    "dialogue": [
+      {
+        "t": 174.3,
+        "speaker": "Rin",
+        "expression": "shock",
+        "line": "Wait. That last one's a letter. Capital O!"
+      }
+    ],
+    "panel": "work/boards/40.jpg"
+  },
+  {
+    "shot": 41,
+    "t": 178.8,
+    "set": "station",
+    "beat": "diff",
+    "blocking": "S 1484 421 -1.68 point think",
+    "camera": "push in",
+    "action": "Sol compares the last good revision.",
+    "end": 183.74,
+    "dialogue": [
+      {
+        "t": 179.2,
+        "speaker": "Sol",
+        "expression": "think",
+        "line": "The last good version used four digits. Eighty eighty."
+      }
+    ],
+    "panel": "work/boards/41.jpg"
+  },
+  {
+    "shot": 42,
+    "t": 183.74,
+    "set": "station",
+    "beat": "wrong",
+    "blocking": "L 907 510 2.57 idle sad",
+    "camera": "pull out",
+    "action": "Luma accepts the correction.",
+    "end": 189.68,
+    "dialogue": [
+      {
+        "t": 184.2,
+        "speaker": "Luma",
+        "expression": "sad",
+        "line": "I read it wrong too. One little letter sank the whole beacon."
+      }
+    ],
+    "panel": "work/boards/42.jpg"
+  },
+  {
+    "shot": 43,
+    "t": 189.68,
+    "set": "station",
+    "beat": "rush",
+    "blocking": "P 526 601 2.01 reach fear,L 1399 395 -1.94 idle sad",
+    "camera": "push in",
+    "action": "Pip asks for an immediate fix.",
+    "end": 192.7,
+    "dialogue": [
+      {
+        "t": 190.1,
+        "speaker": "Pip",
+        "expression": "fear",
+        "line": "Can't you just change it?"
+      }
+    ],
+    "panel": "work/boards/43.jpg"
+  },
+  {
+    "shot": 44,
+    "t": 192.7,
+    "set": "station",
+    "beat": "lock",
+    "blocking": "L 1454 465 -2.05 idle think",
+    "camera": "push in",
+    "action": "Luma’s access stops at reading evidence.",
+    "end": 198.18,
+    "dialogue": [
+      {
+        "t": 193.0,
+        "speaker": "Luma",
+        "expression": "think",
+        "line": "I can read the logs. I can't write to the cluster."
+      }
+    ],
+    "panel": "work/boards/44.jpg"
+  },
+  {
+    "shot": 45,
+    "t": 198.18,
+    "set": "station",
+    "beat": "joke",
+    "blocking": "R 637 445 2.09 shrug joy,L 1451 559 -1.58 idle sad",
+    "camera": "push in",
+    "action": "Rin reminds Luma about the sandwich.",
+    "end": 203.24,
+    "dialogue": [
+      {
+        "t": 198.6,
+        "speaker": "Rin",
+        "expression": "think",
+        "line": "Good. You nearly sent a fire crew to a sandwich."
+      }
+    ],
+    "panel": "work/boards/45.jpg"
+  },
+  {
+    "shot": 46,
+    "t": 203.24,
+    "set": "harbor",
+    "beat": "danger",
+    "blocking": "",
+    "camera": "push in",
+    "action": "The ferry passes the last buoy.",
+    "end": 207.32,
+    "dialogue": [
+      {
+        "t": 203.6,
+        "speaker": "Sol",
+        "expression": "fear",
+        "line": "She's drifting past the outer buoy!"
+      }
+    ],
+    "panel": "work/boards/46.jpg"
+  },
+  {
+    "shot": 47,
+    "t": 207.32,
+    "set": "station",
+    "beat": "patch",
+    "blocking": "L 466 479 1.9 point think",
+    "camera": "push in",
+    "action": "A one-character proposal changes PORT.",
+    "end": 212.72,
+    "dialogue": [
+      {
+        "t": 207.7,
+        "speaker": "Luma",
+        "expression": "think",
+        "line": "Proposal. In the deployment, set the port to eighty eighty."
+      }
+    ],
+    "panel": "work/boards/47.jpg"
+  },
+  {
+    "shot": 48,
+    "t": 212.72,
+    "set": "station",
+    "beat": "test",
+    "blocking": "R 1460 442 -1.79 point angry",
+    "camera": "push in",
+    "action": "Rin orders an isolated test of the same image.",
+    "end": 218.23,
+    "dialogue": [
+      {
+        "t": 213.1,
+        "speaker": "Rin",
+        "expression": "angry",
+        "line": "Test that exact change first. Same image. Isolated copy."
+      }
+    ],
+    "panel": "work/boards/48.jpg"
+  },
+  {
+    "shot": 49,
+    "t": 218.23,
+    "set": "station",
+    "beat": "pass",
+    "blocking": "S 436 429 1.76 wave joy",
+    "camera": "push in",
+    "action": "The corrected copy starts and passes its health check.",
+    "end": 223.18,
+    "dialogue": [
+      {
+        "t": 218.7,
+        "speaker": "Sol",
+        "expression": "joy",
+        "line": "It starts! Health check passed on eighty eighty."
+      }
+    ],
+    "panel": "work/boards/49.jpg"
+  },
+  {
+    "shot": 50,
+    "t": 223.18,
+    "set": "station",
+    "beat": "review",
+    "blocking": "R 1465 439 -1.76 hold think",
+    "camera": "push in",
+    "action": "Rin inspects the exact diff.",
+    "end": 227.0,
+    "dialogue": [
+      {
+        "t": 223.6,
+        "speaker": "Rin",
+        "expression": "think",
+        "line": "One letter changed. Nothing else."
+      }
+    ],
+    "panel": "work/boards/50.jpg"
+  },
+  {
+    "shot": 51,
+    "t": 227.0,
+    "set": "station",
+    "beat": "approve",
+    "blocking": "R 1366 433 -1.93 reach joy",
+    "camera": "push in",
+    "action": "Rin approves the merge.",
+    "end": 230.3,
+    "dialogue": [
+      {
+        "t": 227.4,
+        "speaker": "Rin",
+        "expression": "joy",
+        "line": "Approved. Merge it."
+      }
+    ],
+    "panel": "work/boards/51.jpg"
+  },
+  {
+    "shot": 52,
+    "t": 230.3,
+    "set": "station",
+    "beat": "sync",
+    "blocking": "L 461 442 1.68 point think",
+    "camera": "push in",
+    "action": "The GitOps controller reconciles the Deployment.",
+    "end": 234.65,
+    "dialogue": [
+      {
+        "t": 230.8,
+        "speaker": "Luma",
+        "expression": "think",
+        "line": "Git Ops is syncing the approved change."
+      }
+    ],
+    "panel": "work/boards/52.jpg"
+  },
+  {
+    "shot": 53,
+    "t": 234.65,
+    "set": "station",
+    "beat": "roll",
+    "blocking": "S 385 476 1.34 hold fear,P 1486 710 -1.36 idle fear",
+    "camera": "push in",
+    "action": "The replacement Pod starts.",
+    "end": 239.5,
+    "dialogue": [
+      {
+        "t": 235.2,
+        "speaker": "Sol",
+        "expression": "fear",
+        "line": "New pod coming up. Come on..."
+      }
+    ],
+    "panel": "work/boards/53.jpg"
+  },
+  {
+    "shot": 54,
+    "t": 239.5,
+    "set": "station",
+    "beat": "wish",
+    "blocking": "P 995 551 2.83 idle fear",
+    "camera": "push in",
+    "action": "Pip waits in the dark.",
+    "end": 243.1,
+    "dialogue": [
+      {
+        "t": 240.0,
+        "speaker": "Pip",
+        "expression": "fear",
+        "line": "Blink. Please blink."
+      }
+    ],
+    "panel": "work/boards/54.jpg"
+  },
+  {
+    "shot": 55,
+    "t": 243.1,
+    "set": "station",
+    "beat": "light",
+    "blocking": "",
+    "camera": "pull out",
+    "action": "The lens fills with light.",
+    "end": 247.0,
+    "dialogue": [],
+    "panel": "work/boards/55.jpg"
+  },
+  {
+    "shot": 56,
+    "t": 247.0,
+    "set": "station",
+    "beat": "ready",
+    "blocking": "L 480 397 1.76 wave joy,P 1460 675 -1.59 wave joy",
+    "camera": "push in",
+    "action": "Readiness and a real beacon check agree.",
+    "end": 251.55,
+    "dialogue": [
+      {
+        "t": 247.4,
+        "speaker": "Luma",
+        "expression": "joy",
+        "line": "Pod ready. Beacon responding!"
+      }
+    ],
+    "panel": "work/boards/56.jpg"
+  },
+  {
+    "shot": 57,
+    "t": 251.55,
+    "set": "station",
+    "beat": "monitor",
+    "blocking": "R 1452 447 -1.78 wave joy",
+    "camera": "push in",
+    "action": "Five minutes later the restart count is still flat.",
+    "end": 257.55,
+    "dialogue": [
+      {
+        "t": 252.0,
+        "speaker": "Rin",
+        "expression": "joy",
+        "line": "Five minutes steady. Prometheus shows no new restarts."
+      }
+    ],
+    "panel": "work/boards/57.jpg"
+  },
+  {
+    "shot": 58,
+    "t": 257.55,
+    "set": "harbor",
+    "beat": "answer",
+    "blocking": "P 1455 711 -1.51 wave joy",
+    "camera": "push in",
+    "action": "The ferry clears the rocks and flashes back.",
+    "end": 262.05,
+    "dialogue": [
+      {
+        "t": 258.0,
+        "speaker": "Pip",
+        "expression": "joy",
+        "line": "She sees us! Look!"
+      }
+    ],
+    "panel": "work/boards/58.jpg"
+  },
+  {
+    "shot": 59,
+    "t": 262.05,
+    "set": "harbor",
+    "beat": "sister",
+    "blocking": "S 1471 439 -1.83 wave joy",
+    "camera": "push in",
+    "action": "Sol recognizes his sister’s greeting.",
+    "end": 266.72,
+    "dialogue": [
+      {
+        "t": 262.5,
+        "speaker": "Sol",
+        "expression": "joy",
+        "line": "Three little flashes. That's my sister."
+      }
+    ],
+    "panel": "work/boards/59.jpg"
+  },
+  {
+    "shot": 60,
+    "t": 266.72,
+    "set": "harbor",
+    "beat": "friends",
+    "blocking": "S 1446 421 -1.56 reach joy,P 629 680 1.77 wave joy",
+    "camera": "push in",
+    "action": "Pip has waved for them both.",
+    "end": 270.6,
+    "dialogue": [
+      {
+        "t": 267.1,
+        "speaker": "Pip",
+        "expression": "joy",
+        "line": "I waved for both of us."
+      }
+    ],
+    "panel": "work/boards/60.jpg"
+  },
+  {
+    "shot": 61,
+    "t": 270.6,
+    "set": "harbor",
+    "beat": "relic",
+    "blocking": "L 470 415 1.67 hold joy,S 1449 441 -1.71 shrug sad",
+    "camera": "pull out",
+    "action": "Luma returns the sandwich. Sol lets it go.",
+    "end": 277.5,
+    "dialogue": [
+      {
+        "t": 271.0,
+        "speaker": "Luma",
+        "expression": "joy",
+        "line": "I have also recovered your sandwich."
+      },
+      {
+        "t": 274.8,
+        "speaker": "Sol",
+        "expression": "sad",
+        "line": "Let it go, Luma."
+      }
+    ],
+    "panel": "work/boards/61.jpg"
+  },
+  {
+    "shot": 62,
+    "t": 277.5,
+    "set": "harbor",
+    "beat": "echo",
+    "blocking": "P 1473 654 -1.87 idle shock",
+    "camera": "push in",
+    "action": "An extra set of flashes rises from below.",
+    "end": 284.02,
+    "dialogue": [
+      {
+        "t": 280.8,
+        "speaker": "Pip",
+        "expression": "shock",
+        "line": "Who's waving back?"
+      }
+    ],
+    "panel": "work/boards/62.jpg"
+  },
+  {
+    "shot": 63,
+    "t": 284.02,
+    "set": "bridge",
+    "beat": "deep",
+    "blocking": "R 470 435 1.83 point think",
+    "camera": "push in",
+    "action": "Rin traces a signal under the city.",
+    "end": 288.97,
+    "dialogue": [
+      {
+        "t": 284.4,
+        "speaker": "Rin",
+        "expression": "think",
+        "line": "That signal's coming from underneath the city."
+      }
+    ],
+    "panel": "work/boards/63.jpg"
+  },
+  {
+    "shot": 64,
+    "t": 288.97,
+    "set": "bridge",
+    "beat": "zero",
+    "blocking": "L 1431 479 -1.89 idle fear",
+    "camera": "push in",
+    "action": "An impossible address resolves.",
+    "end": 293.7,
+    "dialogue": [
+      {
+        "t": 289.3,
+        "speaker": "Luma",
+        "expression": "fear",
+        "line": "Node Zero? That district was never built."
+      }
+    ],
+    "panel": "work/boards/64.jpg"
+  },
+  {
+    "shot": 65,
+    "t": 293.7,
+    "set": "station",
+    "beat": "who",
+    "blocking": "P 963 556 2.75 idle fear",
+    "camera": "push in",
+    "action": "Pip asks who could be down there.",
+    "end": 295.83,
+    "dialogue": [
+      {
+        "t": 294.1,
+        "speaker": "Pip",
+        "expression": "fear",
+        "line": "Then who's down there?"
+      }
+    ],
+    "panel": "work/boards/65.jpg"
+  },
+  {
+    "shot": 66,
+    "t": 295.83,
+    "set": "city",
+    "beat": "end",
+    "blocking": "",
+    "camera": "push in",
+    "action": "The buried signal answers. Cut to the creator credit.",
+    "end": 300,
+    "dialogue": [],
+    "panel": "work/boards/66.jpg"
+  }
+]

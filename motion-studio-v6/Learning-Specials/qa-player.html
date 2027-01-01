@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041927">
+<title>The Queue Beneath the Waves · The Kubernetes Adventures</title>
+<style>
+:root{color-scheme:dark;--ink:#051521;--text:#f6fbf9;--muted:#a3c2d0;--gold:#ffcf6a;--mint:#72ead0;--coral:#ff9985;--stroke:#214055;--panel:#0b2435;--sea:#062134;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 65% -10%,#134459 0,transparent 52%),var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+button,input,select{font:inherit;color:inherit}
+input,select{accent-color:var(--mint)}
+a{color:inherit;text-decoration:none}
+button,select{background:transparent;border:0;padding:0;cursor:pointer}
+a:hover,button:hover{color:var(--mint)}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{display:block;flex:none}
+.icon{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1500px,93%);margin:0 auto}
+.flex{display:flex;align-items:center;gap:12px}
+.apart{justify-content:space-between}
+#mast{height:74px;border-bottom:1px solid #8ccadb2e}
+.brand{font-size:clamp(16px,1.35vw,22px);font-weight:800;letter-spacing:-.7px;line-height:1.1}
+.brand small{display:block;font:600 10px var(--mono);letter-spacing:1px;color:var(--mint);margin-top:5px;text-transform:uppercase}
+nav a{font-size:14px;font-weight:650;padding:8px 13px;border-radius:20px;border:1px solid #477585}
+.head{padding:27px 0 23px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3vw,48px);letter-spacing:-.045em;line-height:1.08;margin:5px 0 10px;font-weight:820}
+.kicker{color:var(--gold);font:700 12px var(--mono);letter-spacing:1.5px;text-transform:uppercase}
+.meta,.muted{color:var(--muted);font-size:14px}
+.meta{display:flex;gap:8px 17px;flex-wrap:wrap}
+.meta b{font-weight:550;color:var(--text)}
+.switch{cursor:pointer;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;white-space:nowrap}
+.switch input{appearance:none;display:inline-block;width:43px;height:25px;border:1px solid #547988;background:#031524;border-radius:18px;margin:0;cursor:pointer;padding:3px}
+.switch input:before{display:block;content:'';border-radius:100%;width:17px;height:17px;background:#b3cbcf}
+.switch input:checked{background:var(--mint);border-color:var(--mint)}
+.switch input:checked:before{transform:translateX(18px);background:#052634}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,380px);gap:22px}
+#theater{background:#020e18;box-shadow:0 12px 38px #0005;border-radius:19px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;outline:1px solid #2a4a60}
+#screen{position:relative;aspect-ratio:16/9;width:100%;margin:auto;background:#050e20;overflow:hidden;container-type:inline-size}
+#film,#intro,#hit{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0}
+#hit{display:grid;place-items:center;z-index:2;outline-offset:-4px}
+#big{display:grid;place-items:center;background:var(--gold);color:var(--ink);border-radius:50%;width:clamp(52px,8cqw,84px);aspect-ratio:1;box-shadow:0 0 0 7px #03182360,0 8px 35px #06141b75}
+#big .icon{width:48%;height:48%;fill:currentColor}
+#hit:hover #big{background:#fff1b1}
+#captions{position:absolute;bottom:4%;left:4%;width:92%;text-align:center;z-index:3;pointer-events:none;color:#fff;font-size:clamp(13px,2.52cqw,54px);line-height:1.29;font-weight:640;letter-spacing:-.012em}
+#captions span{display:inline-block;padding:.22em .55em .28em;background:#00121bf2;border-radius:.32em;max-width:96%;text-wrap:balance}
+#captions b{color:var(--gold);margin-right:.45em}
+#controls{padding:6px 16px 9px;background:#081e2f;width:100%;flex:none}
+input[type=range]{margin:0;width:100%;display:block;cursor:pointer;height:26px;touch-action:pan-y}
+#seek{position:relative}
+#seek input{appearance:none;position:relative;background:transparent;z-index:1}
+#seek input::-webkit-slider-thumb{appearance:none;border:0;width:14px;height:14px;background:var(--mint);border-radius:50%}
+#seek input::-moz-range-thumb{border:0;width:14px;height:14px;background:var(--mint);border-radius:50%}
+#seek input::-moz-range-track{background:transparent}
+#rail{height:5px;position:absolute;left:6px;right:6px;top:11px;background:#345166;border-radius:5px;overflow:hidden}
+#prog{display:block;width:0;height:100%;background:var(--mint)}
+#rail i{position:absolute;top:0;width:3px;height:100%;background:#081e2f}
+.row{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.row button,.row select{min-width:40px;height:38px;display:grid;place-items:center;border-radius:8px}
+.row button:hover,.row select:hover{background:#14374b}
+.row #play .icon{fill:currentColor}
+.row #cc{font:800 13px var(--mono);letter-spacing:.3px}
+#cc[aria-pressed=true]{color:var(--mint);background:#133d48}
+#timer{margin:0 9px;font:13px var(--mono);color:#e2eef2;letter-spacing:-.3px}
+#track{font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--muted);text-align:center}
+select{appearance:none;text-align:center;padding:0 6px;font-size:13px;font-weight:700}
+option{background:#0b2435}
+#theater:fullscreen,#theater.expanded{width:100%;height:100%;border-radius:0;background:#000;isolation:isolate}
+#theater.expanded{position:fixed;inset:0;z-index:100}
+#theater:fullscreen #screen,#theater.expanded #screen{width:min(100%,calc((100dvh - 79px)*16/9));flex:none}
+#theater:fullscreen #controls,#theater.expanded #controls{position:absolute;bottom:0}
+:is(#theater:fullscreen,#theater.expanded){padding-bottom:79px}
+.rail{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.rail h2,.box h3{font-weight:750;letter-spacing:-.5px;font-size:20px}
+.railhead{padding:0 5px 12px}
+#chapters{display:flex;flex-flow:column nowrap;gap:4px;flex:1;height:0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#34546a transparent;padding-right:4px}
+.chapter{border-radius:10px;border:1px solid transparent;display:flex;gap:11px;padding:6px 8px;align-items:center;text-align:left;width:100%;flex:1}
+.chapter:hover{background:#13384b}
+.chapter[aria-current=true]{border-color:#307c7d;background:#113a46}
+.thumb{position:relative;overflow:hidden;border-radius:6px;background:#082038;width:clamp(78px,7vw,107px);flex:none;aspect-ratio:16/9}
+.thumb canvas{display:block;width:100%;height:100%}
+.thumb time{position:absolute;right:3px;bottom:3px;background:#001523dd;color:white;border-radius:3px;font:11px var(--mono);padding:2px 3px}
+.chapter .label{display:flex;flex-direction:column;gap:3px;line-height:1.24}
+.chapter b{font-weight:700;font-size:14px}
+.chapter small{font-size:12px;color:var(--muted)}
+.chapter[aria-current=true] small{color:var(--mint)}
+.railhead button,.textbtn{font:600 13px 'Segoe UI',system-ui,sans-serif;color:var(--mint)}
+#quiz{background:#021423cc;position:absolute;inset:0;z-index:9;display:grid;place-items:center;overflow:auto;padding:12px;overscroll-behavior:contain}
+.quizbox{background:#0a2638;padding:clamp(16px,3vw,36px);width:min(100%,570px);border:1px solid #548297;border-radius:18px;box-shadow:0 10px 40px #0005}
+.quizbox h3{font-size:clamp(17px,2.1vw,28px);line-height:1.24;margin:14px 0 20px;letter-spacing:-.5px}
+#answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#answers button,.action{font-weight:700;background:#153e50;border-radius:10px;text-align:left;padding:13px;border:1px solid #416577;line-height:1.24}
+#answers button:before{display:inline-block;font:700 12px var(--mono);letter-spacing:1px;margin-right:8px;opacity:.82}
+#answers button:first-child:before{content:'A'}
+#answers button:last-child:before{content:'B'}
+#answers .right,.action{background:var(--mint);color:var(--ink)}
+#answers .wrong{background:var(--coral);color:var(--ink)}
+#explain{margin-top:16px;font-size:15px}
+#resume{margin-top:15px;display:block;text-align:center;width:100%;font-size:15px;background:var(--gold);color:#051521}
+#skip{font-size:14px}
+#lab{padding:44px 0;scroll-margin-top:10px}
+.labhead{margin-bottom:20px}
+.labhead h2{font-size:30px;letter-spacing:-1px}
+.pill{display:flex;align-items:center;gap:12px;background:#0a2939;border-radius:12px;padding:9px 16px;font-size:14px}
+.pill b{color:var(--mint);font:700 20px var(--mono)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{padding:clamp(17px,2vw,28px);border-radius:18px;border:1px solid var(--stroke);background:linear-gradient(140deg,#0d3043,#091f30)}
+.box p{margin:6px 0 17px;max-width:62ch}
+#samples{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:23px 0}
+#samples label{text-align:center;color:#b1ccda;font:12px var(--mono);min-width:0}
+#samples input{width:100%;appearance:textfield;-moz-appearance:textfield;display:block;background:#031a29;border-radius:7px;border:1px solid #36576b;font:600 15px var(--mono);color:white;text-align:center;padding:9px 1px;margin-top:5px}
+#samples label:first-child,#samples label:first-child input{color:var(--gold)}
+#samples input::-webkit-inner-spin-button{appearance:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats span{font-size:13px;color:var(--muted)}
+.stats output{display:block;font:700 23px var(--mono);color:var(--text);margin-top:4px;overflow-wrap:anywhere}
+.stats span:first-child output,#jobsVal{color:var(--mint)}
+#jobsVal{font:700 19px var(--mono)}
+#jobs{margin:4px 0 0}
+.ticks{font:12px var(--mono);color:var(--muted);margin:1px 0 18px}
+#result{color:var(--gold)}
+.foot{border-top:1px solid var(--stroke);padding:22px 0 34px;font-size:13px;color:var(--muted)}
+#notice{background:#552c2a;color:#fff1db;padding:12px 17px;border-radius:10px;margin-bottom:12px}
+#checklist{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
+.challenge{display:flex;align-items:center;gap:9px;padding:11px;background:#0a2233;border-radius:10px;text-align:left;line-height:1.22;font-size:13px;font-weight:600}
+.challenge span{background:#1b394b;border-radius:50%;font:13px var(--mono);display:grid;place-items:center;width:30px;height:30px;flex:none}
+.challenge[data-result=pass] span{color:#082837;background:var(--mint)}
+.challenge[data-result=retry] span{color:#082837;background:var(--coral)}
+@media(max-width:1130px){#samples{grid-template-columns:repeat(5,1fr)}.watch{gap:15px;grid-template-columns:minmax(0,1fr) 302px}.chapter{gap:8px;padding:6px}.chapter b{font-size:13px}.chapter small{font-size:11.5px}.row button{min-width:36px}.row{gap:0}#track{font-size:12px}.chapter .thumb{width:73px}}
+@media(max-width:930px){.watch,.boxes{grid-template-columns:1fr}.watch{gap:23px}#chapters{flex:auto;display:grid;grid-template-columns:repeat(2,1fr);height:auto;padding:0}.chapter .thumb{width:85px}.chapter b{font-size:14px}.chapter small{font-size:12px}#checklist{grid-template-columns:repeat(2,1fr)}.head{flex-wrap:wrap;gap:15px}.switch{font-size:13px}.head{padding:22px 0 16px}#lab{padding:30px 0}.railhead{padding-bottom:4px}.foot{flex-wrap:wrap}.row button{min-width:40px}#mast{height:66px}}
+@media(max-width:640px){.wrap{width:92%}.brand small{font-size:8px}.brand{font-size:15px}.brand svg{width:35px}.brand{gap:7px}nav a{font-size:12px;padding:7px 10px}.kicker{font-size:11px}.head{padding-top:18px}.meta{font-size:12px;gap:5px 12px}#track{visibility:hidden}.row button,.row select{min-width:32px;height:34px}.row select{padding:0 3px}.row .icon{width:18px;height:18px}#timer{margin:0 4px;font-size:11px}#controls{padding:3px 6px 7px}#theater{border-radius:10px}#chapters{display:flex;flex-flow:row nowrap;overflow:auto;scroll-snap-type:x mandatory;padding:10px 0}.chapter{display:block;width:44%;flex:0 0 44%;scroll-snap-align:start;padding:6px}.chapter .thumb{display:block;width:100%;margin-bottom:8px}.chapter b{font-size:13px}.chapter .label{min-height:62px}#captions{font-size:clamp(12px,3.5cqw,19px);left:1%;width:98%}.quizbox{padding:14px}.quizbox h3{margin:10px 0;font-size:17px}#answers button,#explain,#resume{font-size:13px;padding:9px}#explain{margin:7px 0;padding:0}#resume{margin-top:10px}.pill{padding:7px 10px;gap:7px;font-size:12px}.pill b{font-size:16px}.labhead h2{font-size:24px}.labhead{gap:5px}#checklist{gap:6px}.challenge{font-size:12px;padding:8px;gap:6px}.box h3{font-size:18px}.stats output{font-size:18px}.foot{font-size:12px}.box .muted{font-size:13px}}
+@media(max-width:365px){#volume{display:none}.brand small{display:none}.row button{min-width:31px}#captions{font-size:11px}.stats{gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8 20 12 6 20.2Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h3.5v16H6zM14.5 4H18v16h-3.5z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M8 3 3 7l5 4M3 7h10a8 8 0 0 1 0 16" transform="translate(0 -1)"/><path d="M4 15v5M9 15h3v5H9Z" stroke-width="1.5"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6M22 9l-6 6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header id="mast" class="flex apart">
+<div class="brand flex"><svg width="51" height="48" viewBox="0 0 58 54" aria-hidden="true"><circle cx="27" cy="27" r="22.5" stroke="#61ddcb" fill="#114050" stroke-width="2.3" stroke-dasharray="82 7 43 9"/><g transform="rotate(-13 27 27)"><rect x="10" y="16" width="34" height="23" rx="4" fill="#ffd367"/><path d="m11 18 15 11q1 1 3 0l14-11M11 37l11-11m21 11L33 26" stroke="#713e28" stroke-width="1.8" fill="none"/><circle cx="27" cy="29" r="4.3" fill="#ef664c"/></g><path fill="#fff5ce" d="m46 2 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="7" cy="41" r="3" fill="#7cf6ef"/></svg><div>The Kubernetes Adventures<small>Journey into the AI Cluster</small></div></div>
+<nav><a href="#lab">Practice lab ↓</a></nav>
+</header>
+<main>
+<div class="head flex apart">
+<div><p class="kicker">Module 03 &nbsp;·&nbsp; Local models</p><h1>The Queue Beneath the Waves</h1>
+<p class="meta"><b>Created by Mohamed Ali Ghouma</b><span>Ollama &amp; vLLM</span><span>30 min · English</span></p></div>
+<label class="switch"><input type="checkbox" id="interactive" role="switch">Pause for questions</label>
+</div>
+<p role="alert" id="notice" hidden></p>
+<div class="watch">
+<section id="theater" aria-label="Episode player">
+<audio preload="auto" src="mix.m4a" id="mix"></audio>
+<div id="screen">
+<video muted playsinline preload="auto" src="opening.mp4" id="intro" aria-label="Opening sequence"></video>
+<canvas id="film" width="1920" height="1080" hidden aria-label="Animated story"></canvas>
+<button id="hit" aria-label="Play episode"><span id="big"><svg class="icon"><use href="#i-play"/></svg></span></button>
+<div id="captions" hidden><span><b id="speaker"></b><span style="display:inline;background:none;padding:0" id="dialogue"></span></span></div>
+</div>
+<div id="controls">
+<div id="seek"><div id="rail"><span id="prog"></span></div><input id="scrub" aria-label="Position in episode" type="range" min="0" max="1800" value="0" step=".1"></div>
+<div class="row">
+<button id="play" aria-label="Play" title="Play or pause (space)"><svg class="icon"><use href="#i-play"/></svg></button>
+<button id="back" aria-label="Replay ten seconds" title="Replay ten seconds"><svg class="icon"><use href="#i-back"/></svg></button>
+<time id="timer">00:00 / 30:00</time><span id="track">Opening</span>
+<button id="volume" aria-label="Mute" title="Mute or unmute"><svg class="icon"><use href="#i-sound"/></svg></button>
+<select id="speed" aria-label="Playback speed" title="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="cc" aria-label="English captions" aria-pressed="true" title="English captions (C)">CC</button>
+<button id="full" aria-label="Full screen" title="Full screen (F)"><svg class="icon"><use href="#i-full"/></svg></button>
+</div></div>
+<div role="dialog" aria-modal="true" aria-labelledby="question" id="quiz" hidden>
+<div class="quizbox">
+<div class="flex apart"><span class="kicker" id="qnum"></span><button id="skip">Skip</button></div>
+<h3 id="question"></h3><div id="answers"></div>
+<p id="explain" aria-live="polite" hidden></p><button id="resume" class="action" hidden>Continue</button>
+</div></div>
+</section>
+<aside aria-label="Chapters" class="rail">
+<div class="railhead flex apart"><h2>Chapters</h2><button id="restart">↶ From the start</button></div>
+<div id="chapters"></div>
+</aside>
+</div>
+<section id="lab">
+<div class="labhead flex apart"><h2>Practice lab</h2><div class="pill">Quiz score <b id="score">0 / 8</b></div></div>
+<div class="boxes">
+<div class="box">
+<div class="flex apart"><h3>Time ten requests</h3><button class="textbtn" id="reset">Reset</button></div>
+<p class="muted">Enter ten response times in seconds. Change the first, cold run and see how it affects the mean and median.</p>
+<div id="samples"></div>
+<div class="stats"><span>Mean<output id="mean"></output></span><span>Median<output id="median"></output></span><span>Total<output id="total"></output></span></div>
+<p class="muted" id="invalid" role="alert" hidden>Enter a nonnegative time for all ten requests.</p>
+</div>
+<div class="box">
+<div class="flex apart"><h3>Compare monthly costs</h3><button class="textbtn" id="cross">Find tie</button></div>
+<p class="muted">For public practice data, compare €24 plus €0.01 per local job with €0.04 per outside job. These are story prices.</p>
+<label for="jobs" class="flex apart"><span>Jobs per month</span><output id="jobsVal"></output></label>
+<input id="jobs" type="range" min="0" max="1600" step="1" value="1000">
+<div class="ticks flex apart"><span>0</span><span>800</span><span>1,600</span></div>
+<div class="stats"><span>Local<output id="local"></output></span><span>Outside<output id="remote"></output></span><span id="winner">Savings<output id="result"></output></span></div>
+</div>
+</div>
+<div class="flex apart" style="margin-top:27px"><h3>Try a question</h3><button class="textbtn" id="clear">Clear answers</button></div>
+<p class="muted">Pick a topic to test yourself. Replay the scene if you need a hint.</p>
+<div id="checklist"></div>
+</section>
+</main>
+<footer class="foot flex apart"><span>Mohamed Ali Ghouma · The Kubernetes Adventures</span><a href="#mast">Back to the episode ↑</a></footer>
+</div>
+<script src="episode.js"></script>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const show=(id,text)=>{$(id).textContent=text};
+const btn=(cls,txt)=>{const b=document.createElement('button');b.className=cls;b.textContent=txt;return b};
+const two=n=>String(n).padStart(2,'0');
+const fmt=t=>two(Math.floor(t/60))+':'+two(Math.floor(t%60));
+const D=1800,OPEN=25,base=i=>35+220*i,clamp=x=>Math.min(D,Math.max(0,x));
+const media=$('mix'),intro=$('intro'),film=$('film'),ctx=film.getContext('2d',{alpha:false}),theater=$('theater');
+const opening=[
+ [.393,3.684,'Signals are calling, lights aglow,'],
+ [3.753,7.212,'Into the cluster, off we go!'],
+ [7.593,11.124,'Pods may wobble, systems sway,'],
+ [11.193,14.460,'We find the answer, save the day!'],
+ [14.793,17.634,'Code, clouds, agents on the ride,'],
+ [17.673,20.954,'Come explore the future from inside!'],
+ [21.033,24.636,'Kubernetes Adventures!']
+].map(([t,end,text])=>({t,end,text,id:''}));
+const number=n=>n.toLocaleString('en-US',{maximumFractionDigits:3});
+const samples=[];
+function calculate(){
+ const x=samples.map(i=>i.valueAsNumber).sort((a,b)=>a-b);
+ const valid=x.every(n=>isFinite(n)&&n>=0);$('invalid').hidden=valid;
+ const sum=x.reduce((a,b)=>a+b,0);
+ ['mean','median','total'].forEach((id,i)=>show(id,valid?number([sum/10,(x[4]+x[5])/2,sum][i])+' s':'—'));
+}
+for(let n=1;n<=10;n++){
+ const label=document.createElement('label'),input=document.createElement('input');
+ label.textContent=n===1?'Cold':two(n);
+ input.type='number';input.min=0;input.step='any';input.inputMode='decimal';input.setAttribute('aria-label','Run '+n+' in seconds');
+ input.oninput=calculate;label.append(input);samples.push(input);$('samples').append(label)
+}
+$('reset').onclick=()=>{samples.forEach((v,i)=>v.value=i?2:12);calculate()};$('reset').onclick();
+function price(){
+ const jobs=$('jobs').valueAsNumber,left=2400+jobs,right=4*jobs;
+ const euros=c=>'€'+(c/100).toFixed(2);
+ show('jobsVal',number(jobs));show('local',euros(left));show('remote',euros(right));
+ $('winner').firstChild.nodeValue=left===right?'Difference':(left<right?'Local':'Outside')+' saves';
+ show('result',left===right?'Tie':euros(Math.abs(left-right)))
+}
+$('jobs').oninput=price;$('cross').onclick=()=>{$('jobs').value=800;price()};price();
+function notice(message){show('notice',message);$('notice').hidden=false}
+if(!window.M03||!M03.draw||M03.chapters?.length!==8){
+ notice('The episode data did not load. Extract the entire folder and keep episode.js next to this page.');
+ return
+}
+const {chapters,draw}=window.M03,answers=Array(8).fill(null),passed=new Set(),tiles=[],tests=[];
+const checkpoints=chapters.map((ch,i)=>base(i)+ch.lines.find(l=>l.clue==='QUIZ').end);
+let preview=true,current=-2,lastT=0,lastDraw=-1,frame=0,cc=true,cue=null,asking=-1,seekIntent=null,fromLab=false,stopped=false,pending=false;
+function refreshScore(){
+ show('score',answers.filter(a=>a===true).length+' / 8');
+ tests.forEach((b,i)=>{
+  const v=answers[i],status=v===true?'pass':v===false?'retry':'none';
+  b.dataset.result=status;
+  b.firstChild.textContent=v===true?'✓':v===false?'↻':two(i+1);
+  b.setAttribute('aria-label',chapters[i].topic+' question, '+(v===true?'correct':v===false?'try again':'not answered'))
+ })
+}
+function icon(name,id){$(id).querySelector('use').setAttribute('href','#i-'+name)}
+function playerState(){
+ const paused=media.paused;
+ icon(paused?'play':'pause','play');$('play').setAttribute('aria-label',paused?'Play':'Pause');
+ $('hit').setAttribute('aria-label',paused?'Play episode':'Pause episode');
+ $('big').hidden=!paused||asking>=0||(!preview&&media.currentTime>0&&!media.ended);
+ if(paused){intro.pause();cancelAnimationFrame(frame)}
+}
+function caption(t,index){
+ const local=index<0?t:t-base(index);
+ const line=!cc?null:(index<0?opening:chapters[index].lines).find(q=>local>=q.t&&local<q.end);
+ if(line===cue)return;
+ cue=line;$('captions').hidden=!line;
+ if(line){show('speaker',line.id||'');$('speaker').hidden=!line.id;show('dialogue',line.text)}
+}
+function label(t,idx){
+ $('scrub').value=t;
+ $('scrub').setAttribute('aria-valuetext',fmt(t)+' of 30:00');
+ $('prog').style.width=100*t/D+'%';show('timer',fmt(t)+' / 30:00');
+ if(idx===current)return;
+ current=idx;
+ show('track',idx<0?'Opening':chapters[idx].title);
+ tiles.forEach((tile,i)=>tile.setAttribute('aria-current',String(i===idx)));
+ if(idx<0)return;
+ const list=$('chapters'),tile=tiles[idx],a=tile.getBoundingClientRect(),b=list.getBoundingClientRect();
+ if(a.bottom>b.bottom+1||a.top<b.top-1)list.scrollTop+=a.top-b.top;
+ if(a.right>b.right+1||a.left<b.left-1)list.scrollLeft+=a.left-b.left;
+}
+function startIntro(){
+ if(!intro.paused||pending||media.paused||media.currentTime>=OPEN||stopped)return;
+ pending=true;
+ intro.play().catch(err=>{if(err.name!=='AbortError'&&media.currentTime<OPEN)notice('Opening video playback is unavailable. Try a current browser with MP4 support.')}).finally(()=>pending=false)
+}
+function paint(t,force=false){
+ const idx=t<35?-1:Math.min(7,Math.floor((t-35)/220));
+ const openingNow=t<OPEN;
+ if(openingNow!==film.hidden){film.hidden=openingNow;intro.hidden=!openingNow}
+ if(openingNow){
+  if(!preview&&intro.readyState>=1){
+   if(Math.abs(intro.currentTime-t)>(force ? .055 : .19)&&!intro.seeking)intro.currentTime=t;
+   startIntro()
+  }
+ }else{
+  if(!intro.paused)intro.pause();
+  const f=Math.floor(t*24);
+  if(force||lastDraw!==f){
+   lastDraw=f;ctx.save();
+   try{draw(ctx,Math.min(t,D-1/24))}finally{ctx.restore()}
+  }
+ }
+ caption(t,idx);label(t,idx);
+}
+function tick(){
+ if(media.paused||asking>=0||stopped)return;
+ const t=clamp(media.currentTime);
+ if($('interactive').checked){
+  const q=checkpoints.findIndex((when,i)=>!passed.has(i)&&lastT<when&&when<=t);
+  if(q!==-1){
+   passed.add(q);media.pause();lastT=checkpoints[q];media.currentTime=lastT;paint(lastT,true);
+   ask(q,false);return
+  }
+ }
+ paint(t);lastT=t;frame=requestAnimationFrame(tick)
+}
+function wake(){cancelAnimationFrame(frame);if(!media.paused&&!stopped&&asking<0)frame=requestAnimationFrame(tick)}
+async function play(){
+ if(asking>=0)return;
+ if(media.ended||media.currentTime>=D-.01){seek(0)}
+ if(preview){preview=false;if(intro.readyState>=1)intro.currentTime=media.currentTime}
+ try{const p=media.play();startIntro();await p;wake()}
+ catch(err){if(err.name!=='AbortError')notice('The soundtrack could not play. Keep mix.m4a beside this page and try a browser with AAC support.')}
+}
+function toggle(){if(asking>=0)return;if(media.paused)play();else media.pause()}
+function seek(target){
+ const t=clamp(target);preview=false;
+ checkpoints.forEach((when,i)=>{if(when>t)passed.delete(i)});
+ lastT=t;
+ if(media.readyState===0)seekIntent=t;
+ try{media.currentTime=t}catch{seekIntent=t}
+ if(t<OPEN&&intro.readyState>=1)intro.currentTime=t;
+ paint(t,true)
+}
+function focusPlayer(){if(!document.fullscreenElement&&!theater.classList.contains('expanded'))theater.scrollIntoView({block:'center',behavior:'instant'})}
+function jump(t){if(asking>=0)closeQuiz(false);focusPlayer();seek(t);play()}
+function closeQuiz(resume){
+ const wasLab=fromLab,q=asking;
+ $('quiz').hidden=true;asking=-1;fromLab=false;
+ $('controls').inert=false;$('screen').inert=false;
+ if(wasLab&&!resume&&tests[q])tests[q].focus();else $('play').focus({preventScroll:true});
+ playerState();
+ if(resume){
+  if(!wasLab&&q>=0){
+   const lines=chapters[q].lines,answer=lines[lines.findIndex(l=>l.clue==='QUIZ')+1];
+   if(answer)seek(base(q)+answer.t-.35)
+  }
+  play()
+ }
+}
+function ask(i,lab){
+ media.pause();fromLab=lab;asking=i;playerState();
+ if(lab)focusPlayer();
+ const ch=chapters[i];
+ $('controls').inert=true;$('screen').inert=true;
+ $('quiz').hidden=false;$('quiz').scrollTop=0;show('question',ch.question);show('qnum','Chapter '+two(i+1)+' / 08');
+ const choices=$('answers');choices.replaceChildren();
+ $('resume').hidden=true;$('explain').hidden=true;show('skip',lab?'Close':'Skip');
+ const options=(ch.flip??[true,false,true,false,false,true,true,false][i])?[ch.other,ch.correct]:[ch.correct,ch.other];
+ for(const answer of options){
+  const b=btn('',answer);
+  b.onclick=()=>{
+   const right=answer===ch.correct;
+   answers[i]=right;refreshScore();
+   Array.from(choices.children).forEach(item=>{item.disabled=true;if(item.textContent===ch.correct)item.className='right';else if(item===b)item.className='wrong'});
+   show('explain',(right?'Correct. ':'The answer is '+ch.correct+'. ')+ch.why);
+   $('explain').hidden=false;show('skip',lab?'Close':'Continue');show('resume',lab?'Replay this chapter':'Resume episode');$('resume').hidden=false;
+   $('resume').focus({preventScroll:true});$('resume').scrollIntoView({block:'nearest',behavior:'instant'})
+  };
+  choices.append(b)
+ }
+ choices.firstChild.focus({preventScroll:true})
+}
+$('skip').onclick=()=>closeQuiz(!fromLab);
+$('resume').onclick=()=>{if(fromLab){const i=asking;closeQuiz(false);jump(base(i))}else closeQuiz(true)};
+$('clear').onclick=()=>{answers.fill(null);passed.clear();refreshScore()};
+$('restart').onclick=()=>jump(0);
+$('hit').onclick=$('play').onclick=toggle;
+$('scrub').oninput=e=>seek(e.target.valueAsNumber);
+$('back').onclick=()=>seek(media.currentTime-10);
+$('speed').onchange=e=>{media.playbackRate=intro.playbackRate=+e.target.value};
+$('volume').onclick=()=>{media.muted=!media.muted;icon(media.muted?'mute':'sound','volume');$('volume').setAttribute('aria-label',media.muted?'Unmute':'Mute')};
+$('cc').onclick=()=>{cc=!cc;$('cc').setAttribute('aria-pressed',String(cc));caption(media.currentTime,current)};
+function expand(){theater.classList.toggle('expanded');document.body.style.overflow=theater.classList.contains('expanded')?'hidden':''}
+$('full').onclick=async()=>{
+ if(document.fullscreenElement){await document.exitFullscreen();return}
+ if(!theater.requestFullscreen||theater.classList.contains('expanded')){expand();return}
+ try{await theater.requestFullscreen()}catch{expand()}
+};
+document.addEventListener('keydown',e=>{
+ if(asking>=0){
+  if(e.key==='Escape')closeQuiz(!fromLab);
+  if(e.key==='Tab'){
+   const nodes=Array.from($('quiz').querySelectorAll('button:not([disabled]):not([hidden])'));
+   if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus()}
+   else if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus()}
+  }
+  return
+ }
+ if(e.key==='Escape'&&theater.classList.contains('expanded')){expand();return}
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return;
+ if(e.key===' '&&!e.target.matches('button,a')){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(media.currentTime+(e.key==='ArrowRight'?10:-10))}
+ if(e.key.toLowerCase()==='c')$('cc').click();
+ if(e.key.toLowerCase()==='f')$('full').click()
+});
+intro.muted=true;
+function openingReady(){
+ for(const tr of intro.textTracks)tr.mode='disabled';
+ if(preview)intro.currentTime=8.86;
+ else if(media.currentTime<OPEN)intro.currentTime=media.currentTime
+}
+intro.onloadedmetadata=openingReady;if(intro.readyState>=1)openingReady();
+media.onloadedmetadata=()=>{if(seekIntent!==null){const t=seekIntent;seekIntent=null;seek(t)}};
+media.onplay=()=>{stopped=false;playerState();wake()};
+media.onplaying=()=>{stopped=false;startIntro();wake()};
+media.onpause=()=>{playerState();if(!preview)paint(clamp(media.currentTime),true)};
+media.onwaiting=()=>{stopped=true;intro.pause()};
+media.onseeked=()=>{stopped=false;paint(clamp(media.currentTime),true);wake()};
+media.onended=()=>{playerState();paint(D,true);show('track','End of episode')};
+media.onerror=()=>notice('The soundtrack could not load. Extract the full folder, including mix.m4a.');
+intro.onerror=()=>notice('The opening file is missing or unsupported. The chapter buttons still open the story.');
+if(media.error)media.onerror();else if(intro.error)intro.onerror();
+for(const [i,ch] of chapters.entries()){
+ const tile=btn('chapter','');
+ tile.innerHTML='<span class="thumb"><canvas width="256" height="144" aria-hidden="true"></canvas><time></time></span><span class="label"><b></b><small></small></span>';
+ tile.querySelector('time').textContent=fmt(base(i));
+ tile.querySelector('b').textContent=ch.title;tile.querySelector('small').textContent=ch.topic;
+ tile.setAttribute('aria-label','Play chapter '+(i+1)+', '+ch.title+', '+fmt(base(i)));
+ tile.onclick=()=>jump(base(i));tiles.push(tile);$('chapters').append(tile);
+ const tick=document.createElement('i');tick.style.left=(100*base(i)/D)+'%';$('rail').append(tick);
+ const task=btn('challenge','');task.append(document.createElement('span'),document.createTextNode(ch.topic));
+ task.onclick=()=>ask(i,true);tests.push(task);$('checklist').append(task)
+}
+refreshScore();paint(0,true);
+const mini=document.createElement('canvas');mini.width=1920;mini.height=1080;
+function thumb(i){
+ if(i===tiles.length){mini.width=mini.height=1;return}
+ const sub=mini.getContext('2d');sub.save();
+ try{
+  draw(sub,base(i)+chapters[i].lines[[0,6,2,1,7,5,4,0][i]].t+.55);
+  const target=tiles[i].querySelector('canvas').getContext('2d');
+  target.imageSmoothingQuality='high';target.drawImage(mini,0,0,256,144)
+ }finally{sub.restore()}
+ requestAnimationFrame(()=>thumb(i+1))
+}
+requestAnimationFrame(()=>thumb(0))
+})();
+</script>
+<script>
+window.addEventListener('load',()=>{
+const v=document.querySelector('#intro'), m=document.querySelector('#mix');
+const c=document.createElement('canvas');c.width=480;c.height=270;
+const x=c.getContext('2d'); x.scale(.25,.25);
+const states=new Set();
+for (const t of [36,41,256,477,700,918,1200,1370,1600,1780]){M03.draw(x,t);states.add(c.toDataURL());}
+function tag(){document.body.dataset.qacheck=[m.duration,v.duration,document.querySelectorAll('button.chapter').length,states.size].join('_');}
+m.addEventListener('loadedmetadata',tag);v.addEventListener('loadedmetadata',tag);tag();
+});
+</script></body></html>

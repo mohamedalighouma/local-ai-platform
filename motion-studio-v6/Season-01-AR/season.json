@@ -1,0 +1,107 @@
+{
+ "01": {
+  "module": "01",
+  "episode": "الخطوة الخامسة",
+  "subject": "Traditional vs. agentic DevOps",
+  "mission": "نجح الـ build ثم أظلم الميناء. تكرر الـ alert ست مرات. أمام لوما خمسة tool calls بصلاحية read-only. أرشده إلى السبب.",
+  "next": "في الحلقة القادمة · حي أضيق من اللازم"
+ },
+ "02": {
+  "module": "02",
+  "episode": "حي أضيق من اللازم",
+  "subject": "Kubernetes for AI",
+  "mission": "يستوعب الحيان agent صغيرا يعمل على CPU. وحده حي المرجان يملك GPU متاحا ومهيأ. يحتاج الـ model server إلى GPU واحد وتتوافر سائر الشروط.",
+  "next": "في الحلقة القادمة · طابور تحت الأمواج"
+ },
+ "03": {
+  "module": "03",
+  "episode": "طابور تحت الأمواج",
+  "subject": "Local models · Ollama and vLLM",
+  "mission": "لدينا اثنا عشر طلبا متطابقا وأربعة clients. في تجربتنا الافتراضية أنهى Ollama العمل في اثنتي عشرة ثانية، وأنهاه vLLM في ثماني ثوان.",
+  "next": "في الحلقة القادمة · الرسالة الحادية والثلاثون"
+ },
+ "04": {
+  "module": "04",
+  "episode": "الرسالة الحادية والثلاثون",
+  "subject": "Model Context Protocol · MCP",
+  "mission": "ظهرت tool باسم get_pod_logs. يجيز التمرين القراءة في namespace اسمه tide-lab فقط. الحقول المطلوبة هي namespace وPod وcontainer.",
+  "next": "في الحلقة القادمة · محققان وأثر واحد"
+ },
+ "05": {
+  "module": "05",
+  "episode": "محققان وأثر واحد",
+  "subject": "kagent and HolmesGPT",
+  "mission": "توقف مقياس المد. لدى بيب restart alert واحد وapplication log واحد. تريد تحقيقا بصلاحية read-only.",
+  "next": "في الحلقة القادمة · موكب الصدى"
+ },
+ "06": {
+  "module": "06",
+  "episode": "موكب الصدى",
+  "subject": "n8n and orchestration",
+  "mission": "وصل الـ firing alert نفسه ثلاث مرات إلى n8n خلال دقيقة. لو أرسلنا قاربا لكل webhook فلن يبقى قارب في الميناء.",
+  "next": "في الحلقة القادمة · سباق التتابع على الرصيف السابع"
+ },
+ "07": {
+  "module": "07",
+  "episode": "سباق التتابع على الرصيف السابع",
+  "subject": "Multi-agent systems and A2A",
+  "mission": "رصد الـ watcher توقف العبّارة. جمع المحقق الأدلة وطلب مراجعتها. أسقط سول التقرير في الماء. كيف نعيد بناءه؟",
+  "next": "في الحلقة القادمة · الدرج الذي يبتلع أيام الثلاثاء"
+ },
+ "08": {
+  "module": "08",
+  "episode": "الدرج الذي يبتلع أيام الثلاثاء",
+  "subject": "LangGraph and agent control",
+  "mission": "لكل صعود إلى البرج كلفة tool call واحد. يسمح الـ graph بثلاثة calls وبـ retry واحد كحد أقصى للعملية الفاشلة. الفشل يُحسب أيضا.",
+  "next": "في الحلقة القادمة · جرس بلا صوت"
+ },
+ "09": {
+  "module": "09",
+  "episode": "جرس بلا صوت",
+  "subject": "Observability and incident detection",
+  "mission": "تعرض الـ dashboard خمسة restarts ظهرا. لم يصل أي notification للحارس. افصل بين مشكلة الـ workload وضياع الإشعار.",
+  "next": "في الحلقة القادمة · المنارة التي نسيت اسمها"
+ },
+ "10": {
+  "module": "10",
+  "episode": "المنارة التي نسيت اسمها",
+  "subject": "CrashLoopBackOff lab",
+  "mission": "يتوقف برنامج المنارة حين يغيب الـ environment variable المسمى BEACON_NAME. ظهرت عبارة CrashLoopBackOff. يريد الحارس استبدال الحي كله.",
+  "next": "في الحلقة القادمة · مفتاح يفتح أكثر مما ينبغي"
+ },
+ "11": {
+  "module": "11",
+  "episode": "مفتاح يفتح أكثر مما ينبغي",
+  "subject": "Security, RBAC and policy",
+  "mission": "يحتاج المحقق إلى logs في namespace واحد. ما زالت مجموعته تتمتع بـ permissions واسعة من تمرين قديم.",
+  "next": "في الحلقة القادمة · الجسر الذي بنى نفسه"
+ },
+ "12": {
+  "module": "12",
+  "episode": "الجسر الذي بنى نفسه",
+  "subject": "Controlled self-healing and GitOps",
+  "mission": "طلبنا وصل الرصيفين الثاني والثالث. يقترح الـ Git change أيضا تحريك جسر آخر خارج نطاق الموافقة.",
+  "next": "في الحلقة القادمة · ضريبة اللؤلؤ"
+ },
+ "13": {
+  "module": "13",
+  "episode": "ضريبة اللؤلؤ",
+  "subject": "Private AI and FinOps",
+  "mission": "تبلغ الكلفة المحلية ثلاثين لؤلؤة شهريا ولؤلؤة لكل job. كلفة الـ remote route أربع لآلئ لكل job. نفترض تساوي الجودة والسعة. الأسعار خيالية.",
+  "next": "في الحلقة القادمة · معرض بناء الأحياء"
+ },
+ "14": {
+  "module": "14",
+  "episode": "معرض بناء الأحياء",
+  "subject": "Platform engineering and Backstage",
+  "mission": "أنشأ Backstage template خدمة خلال دقائق. ضاع أول alert لأن الفريق لم يحدد الـ owner.",
+  "next": "في الحلقة القادمة · آخر ضوء على الخريطة"
+ },
+ "15": {
+  "module": "15",
+  "episode": "آخر ضوء على الخريطة",
+  "subject": "Your 12-week roadmap",
+  "mission": "أمامك اثنا عشر أسبوعا لتعليم الحارس التالي كيف يعيد التجربة في lab معزول عن المدينة.",
+  "next": "إلى اللقاء عند الإشارة التالية!"
+ }
+}

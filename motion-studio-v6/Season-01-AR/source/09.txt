@@ -1,0 +1,200 @@
+#The Sound of Nothing|Follow the symptom|Which fact can we report before we know the cause?|The counter went up|The tower lost power|A rising restart counter is a symptom. The cause needs supporting evidence from the affected workload.
+Pip|fear|There's the runway, there's our shadow, and there's an enormous swinging bell where my landing instructions should be.|Practice harbor   Wednesday
+Sol|neutral|Hold the wings level. I have the second controls. Easy now, you're doing a beautiful job.
+Luma|shock|The warning tower is flashing red. Our practice receiver passed its sound check and the message tray is empty.|Red light   Empty inbox
+Pip|joy|Wheels down! Did everybody feel that? We touched the ground and none of our passengers became luggage.
+Rin|joy|Congratulations, pilot. Your first landing. Would you mind taking us straight back up to that balcony?
+Sol|sad|We used to have a little ceremony after a first flight. There was a badge and usually a cake.
+Pip|think|Keep the cake somewhere safe. The keeper always rings the bell for a new pilot. Something's wrong.
+Luma|neutral|The cockpit display shows five new marks beside the keeper container in our lab lighthouse. Each represents a restart.|Five new restart marks
+Sol|think|Five restarts and no message. Sounds as though somebody switched off the power to the entire warning tower.
+Rin|think|Can we prove that? The red light is still flashing, and the bell is swinging hard enough to move Kestrel.
+Pip|shock|There's a little metal tongue inside the bell. It stops just before touching either side. Watch it.
+Luma|fear|It's attached to an empty message tray. Without a delivery the tongue can't reach the bell.|The tray drives the striker
+Sol|neutral|All right, crew. Which fact can we report right now? A power failure or a rising restart counter?|QUIZ
+Pip|think|The counter went up. The power story was our guess. I'd like to know where those messages went.
+Rin|neutral|Separate the mysteries. Why did the keeper restart? And why was the tower quiet?|Two questions to answer
+Luma|joy|I'll give each mystery its own ribbon. Blue for the keeper, yellow for the missing warning.
+Sol|shock|Those ribbons are tangled around my ankle. If you investigate the keeper first, please remember to untie me.
+Pip|think|Let's trace yellow toward the inbox and blue toward the lighthouse. Where do both ribbons start?
+Rin|neutral|At the observation deck. We can inspect the practice records from there without touching any real equipment.|Read the lab records
+Luma|fear|The deck is moving. Every few seconds it slides beneath a huge glass lens and vanishes completely.
+Sol|joy|Perfect. A lighthouse for people who have always wanted to be examined under a microscope.
+Pip|shock|I see myself inside the lens. Seven little copies of me are waving from the other side.|Why seven copies?
+Rin|think|Seven copies and five new marks. Before you trust those shapes, find the numbers along the bottom.
+Luma|joy|I found a name etched into the glass. Grafana. And a tiny handle marked last seven minutes.
+#Seven Little Keepers|Metrics and identity|The same counter rose from two to seven. How many new restarts?|Five|Seven|With the same series and no reset, the change is seven minus two. The ending value includes earlier restarts.
+Sol|joy|Seven tiny keepers and every single one owes me a flying lesson fee. Finally, a profitable morning.
+Pip|angry|They're pictures on a dashboard, Sol. Look at that little fellow waving. He hasn't even got pockets.
+Rin|neutral|Grafana draws the panel from data it queries. Find the data source before deciding what those pictures mean.|Grafana   Dashboard
+Luma|think|Prometheus. It collects measurements over time. This panel reads a counter for container restarts from our lab exporter.|Prometheus   Metric history
+Pip|think|A counter remembers how many times something happened. Then why does the cockpit show five while this shows seven?
+Rin|joy|Move the handle back to noon. Read the value on the left edge, then the value seven minutes later.
+Luma|neutral|Two restarts at noon. Seven at twelve oh seven. The pictures show the final reading.|12:00   2 restarts
+Sol|think|Before we subtract, did the same container name appear on several copies of the lighthouse? That happened before.
+Pip|shock|There are two lighthouses! The southern one is a museum. People go there to look at old fog.
+Rin|think|Check the namespace, pod and container labels. Use the pod identifier too, where the exporter supplies it.|Match the same workload
+Luma|neutral|Rehearsal namespace. North light pod. Keeper container. Same pod identifier at both ends, with no reset in this recording.|12:07   7 restarts
+Sol|think|If a different pod took over, we could be subtracting the ages of two completely different keepers.
+Rin|joy|Exactly. Counters can start over. Confirm the series and inspect its history before using a simple difference.|Check for a reset
+Pip|think|Crew, our counter went from two to seven without resetting. How many new restarts did we record?|QUIZ
+Sol|joy|Five new restarts. Two old ones came along for the ride. I withdraw five of my lesson invoices.
+Pip|angry|Seven invoices, Sol. Withdraw all seven while you're still standing on the safe side of this railing.
+Luma|shock|The displays agree. Why does the yellow ribbon still lead to an empty tray?
+Rin|neutral|The dashboard shows measurements. A separate rule decides when those measurements deserve an alert.|Inspect the alert rule
+Sol|fear|Follow the ribbon up that moving wall. It runs between two enormous teeth marked true and false.
+Pip|think|That's a strange way to build a clock. How often do those teeth come together?
+Luma|neutral|Every thirty seconds in this exercise. There's a smaller dial inside with a red hand and a blue hand.|Rule check every 30 seconds
+Rin|shock|The blue hand is pointed at three. The red one is pointing at two minutes.
+Sol|joy|I know! Three people have to stand still for two minutes.
+Pip|fear|You might want to read the sign before you put your head between those teeth.
+#Two Minutes of Doubt|Pending and firing|Our rule first held at 12:04. When can it fire after two minutes?|12:06|12:04|The same alert condition must keep holding at each evaluation through the waiting period. In this example the first eligible check is at 12:06.
+Rin|think|Three new restarts in ten minutes. That's the threshold on our practice rule. The second hand measures persistence.|3 new restarts in 10 minutes
+Luma|neutral|The rule checks the rolling count of recent restarts against that threshold.
+Pip|think|Could an old restart leaving that window bring the recent count down?
+Rin|joy|Right. The original counter can keep rising while the recent count drops.
+Sol|shock|The clock just swallowed the oldest dot on the ribbon. I've seen this trick before. Everybody protect your breakfast.
+Luma|neutral|At twelve oh three and thirty seconds, the recent count was two. At twelve oh four it reached three.|12:04   Threshold reached
+Pip|think|That should be the moment the rule rings the bell. Why did the needle only move halfway?
+Rin|neutral|The rule has a waiting period of two minutes. While the condition first holds, the alert is pending.|Pending   Wait 2 minutes
+Sol|think|What happens if the next check drops below three? Does the little clock remember the seconds we already waited?
+Luma|neutral|For this pending alert, the wait starts over if the condition clears and then returns. Let's check each reading.
+Pip|joy|I have the ribbon. Still true at four thirty, five, five thirty and six minutes past noon.|Condition stayed true
+Rin|think|And all those results have the same identifying labels. Follow that single alert through the waiting period.
+Sol|think|Crew, we first crossed at four minutes past noon. With a two minute wait, when could the alert fire?|QUIZ
+Pip|joy|Six minutes past noon! The red hand just moved all the way across and the little door opened.
+Luma|neutral|The rule history agrees. Prometheus marked the alert firing at twelve oh six. I see the exact labels.|12:06   Firing
+Sol|shock|Then our missing warning is somewhere between a firing alert and an empty tray. That's a surprisingly long corridor.
+Rin|neutral|Let's check the delivery records. Did the next system actually receive our alert?
+Pip|fear|The little door is trying to close. Pass me the ribbon before it cuts our only trail in half.
+Luma|joy|Got it. The label says environment rehearsal, district harbor, alert name keeper restarts. There's a reception stamp underneath.|KeeperRestarts   Harbor
+Sol|think|Whose reception stamp looks like a postal pigeon wearing a blue captain's hat? My sister will want royalties.
+Rin|joy|Alertmanager. It handles notification delivery in this setup. We'll need to look at its own record to confirm receipt.|Trace the alert downstream
+Pip|shock|The corridor ends in a room full of bells, and every bell is wearing a little woolly hat.
+Sol|fear|Oh dear. I think I know who made those. I'd recognize that crooked knitting anywhere.
+Luma|think|Before we arrest your sister for knitting, let's check the delivery records.
+#The Woolly Hat Department|Notification routing|An alert reached Alertmanager. What should we check next?|Its route and muting rules|The dashboard colors|The alert labels determine which routing and suppression rules apply. A firing signal can reach Alertmanager without producing a notification.
+Pip|joy|Found it. Alertmanager lists our exact alert. All three labels match the ribbon.|Receipt confirmed
+Rin|neutral|Good. Prometheus detected the problem and Alertmanager received it. We can narrow the search to what happened next.
+Sol|think|There are hundreds of little pigeonholes along this wall. Which one goes to the tray on our balcony?
+Luma|neutral|Follow the routing tree. Its branches look at the labels and direct notifications toward a configured receiver.|Labels select a route
+Pip|think|Environment rehearsal sends us left. District harbor sends us up. The receiver here is called cockpit practice.
+Sol|joy|That's our tray. I remember installing it backward. For three weeks every message landed inside the coffee pot.
+Rin|neutral|We have a destination. Check grouping, delays and anything suppressing delivery.|Receiver   Cockpit practice
+Luma|think|These little straps gather related alerts into bundles. One notification can describe several alerts instead of sending separate messages.
+Pip|shock|The delivery clock says a new bundle waits twenty seconds in this practice route. We might just be early.|Group wait   20 seconds
+Rin|think|Our new group arrived five seconds after twelve oh six. What time is it?
+Sol|neutral|Twelve oh eight. That initial wait ended over a minute ago.
+Luma|think|Crew, now that we know the alert reached Alertmanager, do we check its route and muting rules or dashboard colors?|QUIZ
+Pip|joy|Route and muting rules. A bright red chart won't push a single envelope through that little hole.
+Rin|neutral|Check for inhibition. A larger active problem can suppress related notifications under configured rules.|Inhibition   Related alert
+Sol|think|Like announcing a harbor closure instead of listing every closed pier separately.
+Luma|neutral|Exactly. No matching inhibition shows up here. There is another mark beside our alert, a little crossed bell.
+Pip|fear|Every hat has that mark, a start time and an end time.
+Rin|think|That suggests a silence. It can mute matching notifications for a chosen interval. Let's inspect which labels it matches.|Silence   Timed muting
+Sol|sad|I requested quiet during my sister's rehearsal this morning. The practice foghorn kept playing every time she turned a page.
+Pip|shock|You ordered hats for every bell? Even the one for new pilots?
+Sol|fear|I asked for one quiet foghorn. I even drew an excellent picture.
+Luma|think|The paper request is pinned beneath this hat. The picture's excellent, but the written rule looks rather short.|Inspect the actual rule
+Rin|neutral|Read every condition aloud, Sol. The difference between your picture and that rule might explain our empty tray.
+Pip|fear|Read quickly! The blue ribbon just pulled itself out of my pocket and vanished down the drain.
+#One Hat Too Many|Silence matchers|Which extra label would narrow this silence to the foghorn?|The foghorn alert name|The same district again|An active silence matches alerts that satisfy all its matchers. A specific alert name can exclude unrelated warnings that share a district.
+Sol|neutral|Here goes. Starting at noon, ending at twelve thirty. Environment equals rehearsal. District equals harbor. That's all it says.|12:00 to 12:30
+Pip|think|Our keeper warning belongs to the practice harbor. The foghorn belongs there too. Both fit those two conditions.
+Luma|shock|The silence record names this very alert as muted. Its active interval covers the moment we expected a notification.|Both labels matched
+Rin|neutral|Now we have evidence for the missing warning. The intended target was one foghorn. The actual match was much broader.
+Sol|sad|My sister asked me to give her ten minutes of peace. I gave the entire harbor half an hour.
+Pip|think|You also gave her enough time to finish knitting a hundred tiny hats. How fast can your family knit?
+Luma|joy|Machine washable, machine knitted and apparently edible. Please don't test that.
+Rin|think|Let's try two sample alerts on the paper diagram. Both have the rehearsal and harbor labels. What differs?
+Pip|neutral|The first alert name is foghorn rehearsal. The other one says keeper restarts. Their names are different.|Compare the alert names
+Sol|think|If I add another line saying harbor, will that make the silence twice as careful about whom it covers?
+Luma|neutral|Both still match. Find a condition only the foghorn satisfies.
+Rin|think|Crew, which should we add to the existing conditions? The foghorn alert name or the same district again?|QUIZ
+Pip|joy|Add the foghorn alert name. Now the keeper fails that condition, and the foghorn still matches all three.|Match all 3 conditions
+Sol|neutral|The proposal covers just the remaining rehearsal. Can we remove the old hat?
+Rin|think|The authorized lab operator handles changes. I'll review the affected alerts and timing.|Human review required
+Luma|fear|What if the old silence stays active alongside the narrow one? Would the new rule take priority?
+Rin|neutral|The old match would still suppress our notification. The operator needs to retire the overly broad silence too.
+Pip|shock|The blue ribbon is pulling at my boot. Something underneath this room is trying to ring for help.
+Sol|fear|I've got your scarf. Luma, where does the ribbon lead?
+Luma|think|It runs down to the north lighthouse. The keeper container has restarted again while we've been studying yellow.|Blue trail   Keeper restarts
+Rin|neutral|I've approved the lab correction. Let's verify notification delivery separately before we follow that ribbon into the dark.
+Sol|joy|I'll prepare a harmless warning that nobody could mistake for an emergency.
+Pip|think|Last time you did that, half the practice harbor arrived with little buckets and a very large ladder.
+Sol|joy|This time I'll put the word test on both sides. And the ladder can stay where it is.|Prepare a marked test
+#The Traveling Test Message|End-to-end verification|Which result shows the test reached its intended destination?|Receipt at the test inbox|A green dashboard panel|Inspect the final receiver using the unique test identifier. A successful intermediate check alone cannot establish delivery.
+Luma|neutral|The operator's record confirms the old silence expired early. The narrower one is active for the remaining foghorn rehearsal.|Broad silence retired
+Sol|joy|Meet our test messenger, a small wooden fish with a numbered tail and no interest in becoming lunch.
+Pip|think|Number forty one. It has the keeper alert name and the same routing labels as the warning we missed.|Test ID   41
+Rin|neutral|Our lab fixture marks the test separately in the message. Check the route first. No outside receivers are connected.
+Luma|joy|Confirmed. The practice rule is reading the simulated input, and I see the test pending in Prometheus.|Simulated input only
+Sol|think|Do we have to stand here for two whole minutes again? The fish looks impatient and so do I.
+Rin|joy|Advance the isolated test clock through each evaluation and record the times.
+Pip|shock|Pending, still pending, firing! The fish has entered the matching practice route and stopped beside a bundle of envelopes.|Test alert firing
+Luma|think|Grouping can affect when the next notification leaves. This time we know to check the actual delivery schedule.
+Sol|fear|The fish has vanished. There's a green check on the wall. Did anybody actually see where it went?
+Pip|think|I saw a little fin turning toward the balcony, but it might have been another fish.
+Rin|neutral|Crew, which proves delivery, a green panel here or the numbered receipt at the intended test inbox?|QUIZ
+Luma|joy|The receipt at the test inbox. I'm checking the cockpit tray now. Number forty one arrived intact.|Confirmed   Test 41
+Pip|shock|I heard the striker touch the bell! It's a tiny sound. I thought it would shake the whole tower.
+Sol|sad|That's the warning chime. The one for new pilots has a different tune. We still owe you that one.
+Rin|think|One last check. Replay a marked foghorn alert during its permitted silence. What should happen at the inbox?
+Luma|neutral|No foghorn notification. Also confirm that Alertmanager received it and the expected silence matched.|Verify the quiet case too
+Pip|joy|The crossed bell is beside the foghorn alone. The practice inbox stayed quiet through the observation window.
+Sol|neutral|Both checks passed. I'll record the matching labels and receiver.
+Luma|shock|A real rehearsal warning just arrived behind our test fish. Same lighthouse, new message. The keeper still needs us.|Notification path restored
+Rin|neutral|Restoring delivery fixed one problem. Keep the other investigation open. The blue ribbon leads down this service shaft.
+Pip|fear|I've never flown through a service shaft before. Is there a rule about folding your wings?
+Sol|joy|There is now. Fold them before the walls do it for you. I'll take the second controls.
+Luma|fear|Look ahead. Every flash opens a little door. The same boots keep falling out.
+#Boots Before Breakfast|Events and previous logs|Which record might explain the last container exit?|Its previous log|The silence end time|An earlier instance of the same container may have recorded its startup failure. Correlate that output with the right pod and events.
+Pip|shock|There go the boots again. A little keeper steps outside, takes one look at the sea and disappears.
+Sol|think|The right boot has a new scratch. Is this the same person?
+Rin|neutral|Open the read-only practice records. We need the north light pod and the keeper container we tracked upstairs.|North light   Keeper
+Luma|think|The pod identifier matches. I can see repeated container starts and a warning about delaying another restart.|Repeated starts and delays
+Pip|neutral|The event ribbon has one warning with a little count beside it. I expected a separate ribbon for every crash.
+Rin|think|Similar events can be combined. Their history may also be incomplete. Compare them with other records.|Events may be grouped
+Sol|shock|Here's one at twelve oh six, right when the alert began firing. Does that mean the bell broke the keeper?
+Luma|neutral|The first restarts happened earlier. The timing alone cannot tell us what caused them.
+Pip|think|The current log's almost empty. The keeper never finishes a sentence.
+Rin|neutral|Check the previous instance. It might have recorded something before exiting.
+Sol|think|Crew, which record could explain that last exit? The previous container log or the time the silence ended?|QUIZ
+Pip|joy|The previous log. I found a torn strip in the reader. It's still warm and smells like lighthouse oil.|Previous keeper log
+Luma|think|First line, loading the lamp. Second line, checking identity. Third line, required setting missing. Then the recording ends.|Required setting missing
+Rin|neutral|Preserve the timestamp and source. That supports a startup configuration problem. We still have to identify the missing setting.
+Sol|sad|He forgot something. I once forgot my own address after a long flight.
+Pip|think|Maybe nobody ever gave him what he needed. I hate it when a machine blames the smallest person aboard.
+Luma|neutral|Let's write the timeline together. At noon the counter was two. By twelve oh four the threshold was reached.|12:04   Pending
+Rin|think|At twelve oh six the alert fired. An active silence matched it. By twelve oh seven the counter read seven.|12:06   Firing
+Sol|neutral|The broad silence explains the missing notification. The startup message points to a different problem at the lighthouse.
+Pip|fear|Look at his coat! There's an empty rectangle where his name should be.
+Luma|shock|Every lighthouse has a nameplate. This one has two screws and a clean patch.
+Rin|think|We have a lead. Tell the next investigator exactly what's still uncertain.|Document the open question
+Sol|joy|I can write the report if Pip can keep us steady. My handwriting improves dramatically when I'm right side up.
+Pip|shock|Sol, your report is floating toward the ceiling. I think I just discovered what this other lever does.
+#One Bell for a Pilot|Incident handoff|What still needs investigation after the bell works?|The keeper’s startup failure|Whether the fish arrived|Delivery was confirmed separately. The workload still fails, and its suspected configuration issue needs a direct check.
+Sol|fear|Gently back to the middle, Pip. That lever controls cabin gravity.
+Pip|joy|I caught the report and two emergency spoons. Your handwriting looks much better upside down, by the way.
+Rin|neutral|Read our two findings. Start with the verified delivery problem.|Verified   Delivery restored
+Sol|neutral|The keeper alert reached Alertmanager. A silence intended for the foghorn also matched the keeper's district and environment.
+Luma|joy|The numbered keeper test arrived. The foghorn notification stayed muted as expected.|Two delivery checks passed
+Pip|think|For the blue ribbon, we saw repeated restarts in the same pod and warnings about delays between attempts.
+Sol|neutral|Previous output from its keeper container reported a missing required setting during startup. The setting itself remains unidentified.|Startup   Setting missing
+Rin|think|Good. Put an owner and a next check on it. If everybody owns a mystery, it can wait forever.
+Luma|neutral|I'll compare the application requirements with the lab deployment configuration. Rin will review the evidence before anyone proposes a correction.|Next   Check configuration
+Pip|sad|I was so excited when our fish made it through. For a moment I thought we'd saved the keeper too.
+Sol|joy|We made sure his call for help could reach somebody. That's a pretty good first day as a pilot.
+Rin|think|Crew, after confirming the fish arrived, which mystery still needs work? Its delivery or the keeper's startup failure?|QUIZ
+Pip|neutral|The keeper's startup failure. A louder warning won't give him the setting he's missing. Let's get down there.
+Luma|shock|Wait. Another envelope just arrived on a completely different route. It has your picture on the front, Pip.
+Sol|joy|I was hoping for a crowd. A cockpit full of friends will do.
+Pip|fear|Is it about the gravity lever? I put it back, I promise.
+Rin|joy|Your first flight certificate! You brought us safely here and followed the warning home.|Pilot   First flight complete
+Sol|joy|The keeper prepared the bell ceremony before his shift. My sister sent a message asking us to finish it.
+Luma|joy|One ring for finding your way through the fog. Another for bringing everyone back. The third belongs to you.
+Pip|sad|Could we keep the third one until the keeper can hear it with us? He should get to finish.
+Rin|joy|We'll save it. Set Kestrel beside the lighthouse steps. The tide is low enough to reach the front door.
+Sol|shock|The door's opening! The keeper has a card with enormous letters.
+Pip|fear|It says, please tell me my name before the minute ends. Underneath, there's a little clock counting backward.|One minute   No name
+Luma|shock|The minute ended. The door closed. That same hand is pushing out the same card.

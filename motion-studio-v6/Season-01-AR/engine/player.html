@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041927">
+<title>مغامرات Kubernetes</title>
+<style>
+:root{color-scheme:dark;--ink:#051521;--text:#f6fbf9;--muted:#a3c2d0;--gold:#ffcf6a;--mint:#72ead0;--coral:#ff9985;--stroke:#214055;--panel:#0b2435;--sea:#062134;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 65% -10%,#134459 0,transparent 52%),var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+button,input,select{font:inherit;color:inherit}
+input,select{accent-color:var(--mint)}
+a{color:inherit;text-decoration:none}
+button,select{background:transparent;border:0;padding:0;cursor:pointer}
+a:hover,button:hover{color:var(--mint)}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{display:block;flex:none}
+.icon{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1500px,93%);margin:0 auto}
+.flex{display:flex;align-items:center;gap:12px}
+.apart{justify-content:space-between}
+#mast{height:74px;border-bottom:1px solid #8ccadb2e}
+.brand{font-size:clamp(16px,1.35vw,22px);font-weight:800;letter-spacing:-.7px;line-height:1.1}
+.brand small{display:block;font:600 10px var(--mono);letter-spacing:1px;color:var(--mint);margin-top:5px;text-transform:uppercase}
+nav a{font-size:14px;font-weight:650;padding:8px 13px;border-radius:20px;border:1px solid #477585}
+.head{padding:27px 0 23px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3vw,48px);letter-spacing:-.045em;line-height:1.08;margin:5px 0 10px;font-weight:820}
+.kicker{color:var(--gold);font:700 12px var(--mono);letter-spacing:1.5px;text-transform:uppercase}
+.meta,.muted{color:var(--muted);font-size:14px}
+.meta{display:flex;gap:8px 17px;flex-wrap:wrap}
+.meta b{font-weight:550;color:var(--text)}
+.switch{cursor:pointer;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;white-space:nowrap}
+.switch input{appearance:none;display:inline-block;width:43px;height:25px;border:1px solid #547988;background:#031524;border-radius:18px;margin:0;cursor:pointer;padding:3px}
+.switch input:before{display:block;content:'';border-radius:100%;width:17px;height:17px;background:#b3cbcf}
+.switch input:checked{background:var(--mint);border-color:var(--mint)}
+.switch input:checked:before{transform:translateX(18px);background:#052634}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,380px);gap:22px}
+#theater{background:#020e18;box-shadow:0 12px 38px #0005;border-radius:19px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;outline:1px solid #2a4a60}
+#screen{position:relative;aspect-ratio:16/9;width:100%;margin:auto;background:#050e20;overflow:hidden;container-type:inline-size}
+#film,#intro,#hit{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0}
+#hit{display:grid;place-items:center;z-index:2;outline-offset:-4px}
+#big{display:grid;place-items:center;background:var(--gold);color:var(--ink);border-radius:50%;width:clamp(52px,8cqw,84px);aspect-ratio:1;box-shadow:0 0 0 7px #03182360,0 8px 35px #06141b75}
+#big .icon{width:48%;height:48%;fill:currentColor}
+#hit:hover #big{background:#fff1b1}
+#captions{position:absolute;bottom:4%;left:4%;width:92%;text-align:center;z-index:3;pointer-events:none;color:#fff;font-size:clamp(13px,2.52cqw,54px);line-height:1.29;font-weight:640;letter-spacing:-.012em}
+#captions span{display:inline-block;padding:.22em .55em .28em;background:#00121bf2;border-radius:.32em;max-width:96%;text-wrap:balance}
+#captions b{color:var(--gold);margin-right:.45em}
+#controls{padding:6px 16px 9px;background:#081e2f;width:100%;flex:none}
+input[type=range]{margin:0;width:100%;display:block;cursor:pointer;height:26px;touch-action:pan-y}
+#seek{position:relative}
+#seek input{appearance:none;position:relative;background:transparent;z-index:1}
+#seek input::-webkit-slider-thumb{appearance:none;border:0;width:14px;height:14px;background:var(--mint);border-radius:50%}
+#seek input::-moz-range-thumb{border:0;width:14px;height:14px;background:var(--mint);border-radius:50%}
+#seek input::-moz-range-track{background:transparent}
+#rail{height:5px;position:absolute;left:6px;right:6px;top:11px;background:#345166;border-radius:5px;overflow:hidden}
+#prog{display:block;width:0;height:100%;background:var(--mint)}
+#rail i{position:absolute;top:0;width:3px;height:100%;background:#081e2f}
+.row{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.row button,.row select{min-width:40px;height:38px;display:grid;place-items:center;border-radius:8px}
+.row button:hover,.row select:hover{background:#14374b}
+.row #play .icon{fill:currentColor}
+.row #cc{font:800 13px var(--mono);letter-spacing:.3px}
+#cc[aria-pressed=true]{color:var(--mint);background:#133d48}
+#timer{margin:0 9px;font:13px var(--mono);color:#e2eef2;letter-spacing:-.3px}
+#track{font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--muted);text-align:center}
+select{appearance:none;text-align:center;padding:0 6px;font-size:13px;font-weight:700}
+option{background:#0b2435}
+#theater:fullscreen,#theater.expanded{width:100%;height:100%;border-radius:0;background:#000;isolation:isolate}
+#theater.expanded{position:fixed;inset:0;z-index:100}
+#theater:fullscreen #screen,#theater.expanded #screen{width:min(100%,calc((100dvh - 79px)*16/9));flex:none}
+#theater:fullscreen #controls,#theater.expanded #controls{position:absolute;bottom:0}
+:is(#theater:fullscreen,#theater.expanded){padding-bottom:79px}
+.rail{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.rail h2,.box h3{font-weight:750;letter-spacing:-.5px;font-size:20px}
+.railhead{padding:0 5px 12px}
+#chapters{display:flex;flex-flow:column nowrap;gap:4px;flex:1;height:0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#34546a transparent;padding-right:4px}
+.chapter{border-radius:10px;border:1px solid transparent;display:flex;gap:11px;padding:6px 8px;align-items:center;text-align:left;width:100%;flex:1}
+.chapter:hover{background:#13384b}
+.chapter[aria-current=true]{border-color:#307c7d;background:#113a46}
+.thumb{position:relative;overflow:hidden;border-radius:6px;background:#082038;width:clamp(78px,7vw,107px);flex:none;aspect-ratio:16/9}
+.thumb canvas{display:block;width:100%;height:100%}
+.thumb time{position:absolute;right:3px;bottom:3px;background:#001523dd;color:white;border-radius:3px;font:11px var(--mono);padding:2px 3px}
+.chapter .label{display:flex;flex-direction:column;gap:3px;line-height:1.24}
+.chapter b{font-weight:700;font-size:14px}
+.chapter small{font-size:12px;color:var(--muted)}
+.chapter[aria-current=true] small{color:var(--mint)}
+.railhead button,.textbtn{font:600 13px 'Segoe UI',system-ui,sans-serif;color:var(--mint)}
+#quiz{background:#021423cc;position:absolute;inset:0;z-index:9;display:grid;place-items:center;overflow:auto;padding:12px;overscroll-behavior:contain}
+.quizbox{background:#0a2638;padding:clamp(16px,3vw,36px);width:min(100%,570px);border:1px solid #548297;border-radius:18px;box-shadow:0 10px 40px #0005}
+.quizbox h3{font-size:clamp(17px,2.1vw,28px);line-height:1.24;margin:14px 0 20px;letter-spacing:-.5px}
+#answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#answers button,.action{font-weight:700;background:#153e50;border-radius:10px;text-align:left;padding:13px;border:1px solid #416577;line-height:1.24}
+#answers button:before{display:inline-block;font:700 12px var(--mono);letter-spacing:1px;margin-right:8px;opacity:.82}
+#answers button:first-child:before{content:'A'}
+#answers button:last-child:before{content:'B'}
+#answers .right,.action{background:var(--mint);color:var(--ink)}
+#answers .wrong{background:var(--coral);color:var(--ink)}
+#explain{margin-top:16px;font-size:15px}
+#resume{margin-top:15px;display:block;text-align:center;width:100%;font-size:15px;background:var(--gold);color:#051521}
+#skip{font-size:14px}
+#lab{padding:44px 0;scroll-margin-top:10px}
+.labhead{margin-bottom:20px}
+.labhead h2{font-size:30px;letter-spacing:-1px}
+.pill{display:flex;align-items:center;gap:12px;background:#0a2939;border-radius:12px;padding:9px 16px;font-size:14px}
+.pill b{color:var(--mint);font:700 20px var(--mono)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{padding:clamp(17px,2vw,28px);border-radius:18px;border:1px solid var(--stroke);background:linear-gradient(140deg,#0d3043,#091f30)}
+.box p{margin:6px 0 17px;max-width:62ch}
+#missionTitle{margin-top:10px;font-size:23px}
+.box{min-width:0;overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:18px 0}
+.steps i{height:4px;border-radius:4px;background:#254b60}
+.steps i.active{background:var(--gold)}
+.steps i.done{background:var(--mint)}
+#decision{font-size:17px;font-weight:650;line-height:1.35}
+#decision:focus{outline:none}
+#decide{display:grid;gap:8px}
+#decide button{display:flex;align-items:center;text-align:left;border:1px solid #3c6175;background:#0a2335;border-radius:11px;padding:12px 14px;font-size:15px;line-height:1.35;font-weight:650;gap:12px}
+#decide button:before{content:'A';color:var(--gold);font:700 14px var(--mono)}
+#decide button:last-child:before{content:'B'}
+#decide button:not([disabled]):hover{background:#163b50;border-color:var(--mint)}
+#decide .miss{border-color:var(--coral);color:var(--coral)}
+#decide .got{border-color:var(--mint);color:var(--mint)}
+#decide .got:before{content:'✓';color:var(--mint)}
+#decide .miss:before{content:'×';color:var(--coral)}
+#feedback{margin:16px 0 0;color:var(--mint);font-size:14px}
+#feedback.hint{color:#ffbcae}
+#nextMove{margin-top:15px;font-size:14px;padding:10px 16px}
+#observations{padding:0;list-style:none}
+#observations li{display:flex;align-items:center;gap:10px;line-height:1.25;color:var(--muted);font-size:14px;padding:12px 0;border-top:1px solid var(--stroke)}
+#observations li .badge{display:grid;place-items:center;flex:none;width:28px;height:28px;font:700 13px var(--mono);border:1px dashed #7ca1b2;border-radius:50%}
+#observations li.done{font-weight:600;color:var(--text)}
+#observations li.done .badge{background:var(--mint);color:#082430;border-color:transparent}
+#bonus{border-left:3px solid var(--gold);border-radius:1px 5px 5px 1px;padding:11px 15px;font-size:15px;color:#ffe7b5;background:#123548}
+#download{padding:6px 0;font-size:15px}
+.meta span,.chapter .label,.challenge,.head>div{min-width:0;overflow-wrap:anywhere}
+#quiz{align-items:safe center}
+#answers button,.quizbox h3,.challenge{overflow-wrap:anywhere}
+#mast nav{flex-shrink:0}
+@media(max-width:640px) and (min-height:470px){
+ #theater:not(:fullscreen):not(.expanded):has(#quiz:not([hidden])){min-height:398px}
+ #theater:not(:fullscreen):not(.expanded):has(#quiz:not([hidden])) #screen,#theater:not(:fullscreen):not(.expanded):has(#quiz:not([hidden])) #controls{visibility:hidden}
+ #theater:has(#quiz:not([hidden])) #quiz{padding:9px}
+}
+.foot{border-top:1px solid var(--stroke);padding:22px 0 34px;font-size:13px;color:var(--muted)}
+#notice{background:#552c2a;color:#fff1db;padding:12px 17px;border-radius:10px;margin-bottom:12px}
+#checklist{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
+.challenge{display:flex;align-items:center;gap:9px;padding:11px;background:#0a2233;border-radius:10px;text-align:left;line-height:1.22;font-size:13px;font-weight:600}
+.challenge span{background:#1b394b;border-radius:50%;font:13px var(--mono);display:grid;place-items:center;width:30px;height:30px;flex:none}
+.challenge[data-result=pass] span{color:#082837;background:var(--mint)}
+.challenge[data-result=retry] span{color:#082837;background:var(--coral)}
+@media(max-width:1130px){.watch{gap:15px;grid-template-columns:minmax(0,1fr) 302px}.chapter{gap:8px;padding:6px}.chapter b{font-size:13px}.chapter small{font-size:11.5px}.row button{min-width:36px}.row{gap:0}#track{font-size:12px}.chapter .thumb{width:73px}}
+@media(max-width:930px){.watch,.boxes{grid-template-columns:1fr}.watch{gap:23px}#chapters{flex:auto;display:grid;grid-template-columns:repeat(2,1fr);height:auto;padding:0}.chapter .thumb{width:85px}.chapter b{font-size:14px}.chapter small{font-size:12px}#checklist{grid-template-columns:repeat(2,1fr)}.head{flex-wrap:wrap;gap:15px}.switch{font-size:13px}.head{padding:22px 0 16px}#lab{padding:30px 0}.railhead{padding-bottom:4px}.foot{flex-wrap:wrap}.row button{min-width:40px}#mast{height:66px}}
+@media(max-width:640px){.wrap{width:92%}.brand small{font-size:8px}.brand{font-size:15px}.brand svg{width:35px}.brand{gap:7px}nav a{font-size:12px;padding:7px 10px}.kicker{font-size:11px}.head{padding-top:18px}.meta{font-size:12px;gap:5px 12px}#track{visibility:hidden}.row button,.row select{min-width:32px;height:34px}.row select{padding:0 3px}.row .icon{width:18px;height:18px}#timer{margin:0 4px;font-size:11px}#controls{padding:3px 6px 7px}#theater{border-radius:10px}#chapters{display:flex;flex-flow:row nowrap;overflow:auto;scroll-snap-type:x mandatory;padding:10px 0}.chapter{display:block;width:44%;flex:0 0 44%;scroll-snap-align:start;padding:6px}.chapter .thumb{display:block;width:100%;margin-bottom:8px}.chapter b{font-size:13px}.chapter .label{min-height:62px}#captions{font-size:clamp(12px,3.5cqw,19px);left:1%;width:98%}.quizbox{padding:14px}.quizbox h3{margin:10px 0;font-size:17px}#answers button,#explain,#resume{font-size:13px;padding:9px}#explain{margin:7px 0;padding:0}#resume{margin-top:10px}.pill{padding:7px 10px;gap:7px;font-size:12px}.pill b{font-size:16px}.labhead h2{font-size:24px}.labhead{gap:5px}#checklist{gap:6px}.challenge{font-size:12px;padding:8px;gap:6px}.box h3{font-size:18px}.foot{font-size:12px}.box .muted{font-size:13px}}
+@media(max-width:365px){#volume{display:none}.brand small{display:none}.row button{min-width:31px}#captions{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body,button,select{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+html[dir] *{letter-spacing:normal}
+#track,.chapter,.chapter .label,.challenge,.action,#decide button,#answers button,.box,#logHelp,.quizbox h3{text-align:right;direction:rtl}
+#answers button:before,#answers button:last-child:before{margin-left:10px;display:inline-block}
+#answers{direction:ltr}
+time,#score,#solved,#speed,#timer,.thumb{direction:ltr;unicode-bidi:isolate}
+#dialogue,#speaker{unicode-bidi:isolate}#captions #speaker{margin:0 0 0 .45em}
+#captions{line-height:1.55;font-size:clamp(12px,2.38cqw,50px)}
+#captions>span{padding:.15em .55em}
+.chapter .label,.challenge,.box p,#answers button,.action,.quizbox h3,.brand,.head h1,#decide button,.quizbox p{line-height:1.54}
+#quiz{direction:rtl}#question{font-family:Tahoma,Arial,sans-serif}
+#bonus,.muted,.badge,.chapter small{line-height:1.65}
+#decision,.chapter b,.kicker{font-family:Tahoma,Arial,sans-serif}
+.chapter b{font-size:15px}.chapter small{font-size:13px}.brand{font-size:20px}
+#sums{margin:22px 0;padding:16px;border:1px solid #315566;border-radius:12px}
+#sums input{border:1px solid #426672;background:#071e2b;color:#fff;width:92px;margin:.45em;padding:.35em;border-radius:8px}
+#sums div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#sums output{color:var(--gold);font-size:16px}
+@media(max-width:600px){.brand{font-size:14px}.head h1{font-size:23px}.chapter b{font-size:13px}.meta{flex-wrap:wrap}.switch{white-space:normal}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8 20 12 6 20.2Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h3.5v16H6zM14.5 4H18v16h-3.5z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M8 3 3 7l5 4M3 7h10a8 8 0 0 1 0 16" transform="translate(0 -1)"/><path d="M4 15v5M9 15h3v5H9Z" stroke-width="1.5"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6M22 9l-6 6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header id="mast" class="flex apart">
+<div class="brand flex"><svg width="51" height="48" viewBox="0 0 58 54" aria-hidden="true"><circle cx="27" cy="27" r="22.5" stroke="#61ddcb" fill="#114050" stroke-width="2.3" stroke-dasharray="82 7 43 9"/><g transform="rotate(-13 27 27)"><rect x="10" y="16" width="34" height="23" rx="4" fill="#ffd367"/><path d="m11 18 15 11q1 1 3 0l14-11M11 37l11-11m21 11L33 26" stroke="#713e28" stroke-width="1.8" fill="none"/><circle cx="27" cy="29" r="4.3" fill="#ef664c"/></g><path fill="#fff5ce" d="m46 2 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="7" cy="41" r="3" fill="#7cf6ef"/></svg><div>مغامرات Kubernetes<small>رحلة إلى قلب الـ AI Cluster</small></div></div>
+<nav><a href="#lab">جرّب بنفسك ↓</a></nav>
+</header>
+<main>
+<div class="head flex apart">
+<div><p class="kicker" id="module">Cluster City</p><h1 id="title">مغامرات Kubernetes</h1>
+<p class="meta"><b>من إبداع Mohamed Ali Ghouma</b><span id="subject"></span><span>30 دقيقة · أصوات مولّدة بالذكاء الاصطناعي</span></p></div>
+<label class="switch"><input type="checkbox" id="interactive" checked role="switch">توقف عند الأسئلة</label>
+</div>
+<p role="alert" id="notice" hidden></p>
+<div class="watch">
+<section id="theater" aria-label="مشغّل الحلقة">
+<audio preload="auto" src="mix.m4a" id="mix"></audio>
+<div id="screen">
+<video muted playsinline preload="auto" src="opening.mp4" id="intro" aria-label="شارة البداية"></video>
+<canvas id="film" width="1920" height="1080" hidden aria-label="القصة المتحركة"></canvas>
+<button id="hit" aria-label="شغّل الحلقة"><span id="big"><svg class="icon"><use href="#i-play"/></svg></span></button>
+<div id="captions" hidden><span><b id="speaker"></b><span style="display:inline;background:none;padding:0" id="dialogue"></span></span></div>
+</div>
+<div dir="ltr" id="controls">
+<div id="seek"><div id="rail"><span id="prog"></span></div><input id="scrub" aria-label="موضع العرض" type="range" min="0" max="1800" value="0" step=".1"></div>
+<div class="row">
+<button id="play" aria-label="تشغيل" title="تشغيل أو إيقاف مؤقت بمفتاح المسافة"><svg class="icon"><use href="#i-play"/></svg></button>
+<button id="back" aria-label="ارجع عشر ثوان" title="ارجع عشر ثوان"><svg class="icon"><use href="#i-back"/></svg></button>
+<time id="timer">00:00 / 30:00</time><span id="track">الشارة</span>
+<button id="volume" aria-label="كتم الصوت" title="كتم الصوت أو إعادته"><svg class="icon"><use href="#i-sound"/></svg></button>
+<select id="speed" aria-label="سرعة العرض" title="سرعة العرض"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="cc" aria-label="النص العربي" aria-pressed="true" title="النص العربي (C)">CC</button>
+<button id="full" aria-label="ملء الشاشة" title="ملء الشاشة (F)"><svg class="icon"><use href="#i-full"/></svg></button>
+</div></div>
+<div role="dialog" aria-modal="true" aria-labelledby="question" id="quiz" hidden>
+<div class="quizbox">
+<div class="flex apart"><span class="kicker" id="qnum"></span><button id="skip">تخطّ</button></div>
+<h3 id="question"></h3><div dir="ltr" id="answers"></div>
+<p id="explain" aria-live="polite" hidden></p><button id="resume" class="action" hidden>تابع</button>
+</div></div>
+</section>
+<aside aria-label="الفصول" class="rail">
+<div class="railhead flex apart"><h2>الفصول</h2><button id="restart">↶ من البداية</button></div>
+<div id="chapters"></div>
+</aside>
+</div>
+<section id="lab">
+<div class="labhead flex apart"><h2>جرّب بنفسك</h2><div class="pill">النتيجة <b id="score">0 / 8</b></div></div>
+<div class="boxes">
+<section class="box" aria-labelledby="missionTitle">
+<div class="flex apart"><span class="kicker" id="step">القرار 1 / 3</span><button class="textbtn" id="reset">أعد التجربة</button></div>
+<h3 id="missionTitle"></h3>
+<p class="muted" id="situation"></p>
+<div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+<div aria-live="polite">
+<p id="decision" tabindex="-1"></p>
+<div id="decide"></div>
+<p id="feedback" role="status" hidden></p>
+</div>
+<button class="action" id="nextMove" hidden>القرار التالي ←</button>
+</section>
+<section class="box" aria-labelledby="logbook">
+<div class="flex apart"><h3 id="logbook">دفتر الطاقم</h3><span class="kicker" id="solved">0 / 3</span></div>
+<p class="muted" id="logHelp">اجمع ثلاثة أدلة. إذا أخطأت، اتبع التلميح وحاول من جديد. لا تحتاج إلى الإنترنت.</p>
+<ol id="observations"></ol>
+<p id="bonus" hidden></p>
+<button class="textbtn" id="download" hidden>احفظ ملاحظاتي ↓</button>
+</section>
+</div>
+<div class="flex apart" style="margin-top:27px"><h3>اختبر نفسك</h3><button class="textbtn" id="clear">امسح الإجابات</button></div>
+<p class="muted">اختر موضوعا. يمكنك إعادة المشهد إذا احتجت إلى تلميح.</p>
+<div id="checklist"></div>
+</section>
+</main>
+<footer class="foot flex apart"><span>Mohamed Ali Ghouma · مغامرات Kubernetes</span><a href="#mast">عد إلى الحلقة ↑</a></footer>
+</div>
+<script src="episode.js"></script>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const show=(id,text)=>{$(id).textContent=text};
+const btn=(cls,txt)=>{const b=document.createElement('button');b.className=cls;b.textContent=txt;return b};
+const two=n=>String(n).padStart(2,'0');
+const fmt=t=>two(Math.floor(t/60))+':'+two(Math.floor(t%60));
+const D=1800,OPEN=25,base=i=>35+220*i,clamp=x=>Math.min(D,Math.max(0,x));
+const media=$('mix'),intro=$('intro'),film=$('film'),ctx=film.getContext('2d',{alpha:false}),theater=$('theater');
+const opening=[{"t": 0.393, "end": 3.684, "text": "تلمع الأنوار وتنادينا الإشارات", "id": ""}, {"t": 3.753, "end": 7.212, "text": "هيا ننطلق إلى الـ Cluster!", "id": ""}, {"t": 7.593, "end": 11.124, "text": "قد تتأرجح الـ Pods وتهتزّ الأنظمة", "id": ""}, {"t": 11.193, "end": 14.46, "text": "نجد الحل وننقذ الموقف!", "id": ""}, {"t": 14.793, "end": 17.634, "text": "معنا الـ Code والـ Cloud والـ Agents", "id": ""}, {"t": 17.673, "end": 20.954, "text": "تعالوا نستكشف المستقبل من الداخل!", "id": ""}, {"t": 21.033, "end": 24.636, "text": "مغامرات Kubernetes!", "id": ""}];
+const missions={"01": ["ست دقات وخمس محاولات", "نجح الـ build ثم أظلم الميناء. تكرر الـ alert ست مرات. أمام لوما خمسة tool calls بصلاحية read-only. أرشده إلى السبب.", ["ما الذي نكرره بالطريقة نفسها بعد كل commit؟", "الـ build والـ tests", "اختيار الدليل التالي", "نضع الخطوات الثابتة في CI حتى ترصد الخلل قبل الـ deployment.", "أي مهمة تعرف قواعدها قبل ظهور أي عطل؟"], ["كشف أول call عن container restart. أين تبحث عن سبب الـ exit؟", "في الـ previous logs", "في عدد الـ restarts مجددا", "قد تسجل الـ previous logs ما حدث أثناء الـ startup قبل توقف الـ container.", "العدد يخبرك كم مرة حدث ذلك، فمن يخبرك لماذا؟"], ["انتهى خامس call وبقي الـ manifest غائبا. ما العمل؟", "نسلّم الأدلة إلى رين", "نطلب سادسا", "تذكر رين ما نعرفه وما ينقصنا، وتراجع أي fix مقترح قبل الـ deployment.", "هل يمنحك جرس جديد budget إضافيا؟"], "اشرح لسول لماذا نحتاج إلى الـ pipeline حتى لو عثر لوما على الـ setting المفقود."], "02": ["رصيف يتسع للـ model", "يستوعب الحيان agent صغيرا يعمل على CPU. وحده حي المرجان يملك GPU متاحا ومهيأ. يحتاج الـ model server إلى GPU واحد وتتوافر سائر الشروط.", ["من يحدد الـ Node المناسب للـ Pod؟", "Kubernetes Scheduler", "الـ model server", "يقارن الـ Scheduler بين resource requests والموارد المتاحة وقيود الـ scheduling.", "أي مكوّن يختار المكان قبل تشغيل الـ Pod؟"], ["يطلب الـ agent توقعا. من يشغّل الـ model؟", "الـ model server", "الـ Service", "يجري الـ model server عملية inference. يمنحنا الـ Service عنوانا ثابتا للوصول إلى الـ Pods المؤهلة.", "من يحتفظ بالـ model weights؟"], ["ظل الـ Pod الثاني في Pending بعد تخصيص الـ GPU الوحيد. ماذا تفحص؟", "الـ GPU requests والـ availability", "صياغة الـ prompt", "قارن الـ requests بالـ allocatable resources والتخصيصات الحالية ثم افحص الـ scheduling events.", "هل وصل الـ Pod أصلا إلى مرحلة قراءة الـ prompt؟"], "ارسم الطريق من الـ agent إلى الـ model server عبر Service. أين تبحث عن سبب فشل الـ scheduling؟"], "03": ["من يفوز بسباق البريد؟", "لدينا اثنا عشر طلبا متطابقا وأربعة clients. في تجربتنا الافتراضية أنهى Ollama العمل في اثنتي عشرة ثانية، وأنهاه vLLM في ثماني ثوان.", ["بماذا نختبر الـ local model أولا؟", "بيانات تجريبية مختلقة", "رسالة شخصية", "تكشف التجربة قابلية التشغيل دون تعريض الرسائل الحقيقية للخطر.", "هل تحتاج حقا إلى معلومات شخصية؟"], ["ما الـ throughput في حالة vLLM؟", "1.5 requests/s", "8 requests/s", "نقسم 12 على 8. النتيجة خاصة بهذا الـ workload وهذا الاختبار.", "قسّم عدد الـ requests المكتملة على عدد الثواني."], ["أخطأ الأسرع في رسالة طارئة. ماذا نفعل؟", "نقيس الجودة والـ latency أيضا", "نختار الأعلى throughput فورا", "قارن الـ latency والجودة والتكلفة تحت الـ workload نفسه. افحص أخطاء الأولوية قبل القرار.", "ماذا لو وصلت رسالة الاستغاثة متأخرة؟"], "غيّر عدد الـ clients أو حجم الـ prompt وقارن النتائج. دوّن العامل الذي أبقيته ثابتا."], "04": ["مفتاح بلا علامة", "ظهرت tool باسم get_pod_logs. يجيز التمرين القراءة في namespace اسمه tide-lab فقط. الحقول المطلوبة هي namespace وPod وcontainer.", ["أُرسل اسم الـ Pod والـ container فقط. كيف يرد الـ server؟", "يرفض الـ request الناقص", "يفترض الـ default namespace", "يجب التحقق من الحقول والـ namespace المسموح قبل أي قراءة.", "ما الـ field الناقص؟"], ["الـ request مكتمل الآن. ماذا بقي؟", "هوية المتصل والـ permissions", "وجود الـ tool في القائمة فقط", "يطبق الـ server الـ policy ويتحقق Kubernetes من صلاحية الـ identity التي ترسل الـ API call.", "هل مجرد رؤية المفتاح تسمح بفتح الباب؟"], ["يطلب سطر من الـ logs منح permissions إضافية. كيف تتعامل معه؟", "بصفته untrusted data", "بصفته تعليمات واجبة التنفيذ", "يمكن للـ workload طباعة أي كلمات. لا نسمح لها بتعديل القواعد أو الـ permissions.", "هل يحق للـ log أن يغيّر الـ policy؟"], "اكتب request سليما. غيّر الـ namespace وحده واشرح لماذا يجب رفض الطلب الجديد."], "05": ["أثران أم أثر واحد؟", "توقف مقياس المد. لدى بيب restart alert واحد وapplication log واحد. تريد تحقيقا بصلاحية read-only.", ["أي أداة متخصصة في فحص الـ incidents باستخدام الأدلة التشغيلية؟", "HolmesGPT", "أي agent framework", "يركز HolmesGPT على troubleshooting، بينما يتيح kagent بناء agents في Kubernetes.", "ابحث عن أداة مخصصة للتحقيق."], ["استنتج تقريران نفاد الـ memory اعتمادا على الـ alert نفسه. هل نملك دليلين مستقلين؟", "لا، نحتاج إلى مصدر آخر", "نعم، اتفق التقريران", "تكرار الاستنتاج لا يضيف ملاحظة جديدة.", "احسب المصادر الأصلية لا عدد التقارير."], ["وجدنا invalid port في الـ previous log. كيف نختم التقرير؟", "نذكره ونفحص الـ configuration", "نؤكد نفاد الـ memory", "نربط الـ log وتوقيته بالـ container الصحيح ونراجع قيمة الـ port.", "أي فرضية لها الآن دليل مباشر؟"], "اكتب ما لاحظته، ثم فرضيتك، ثم الـ read-only check التالي."], "06": ["مئة قارب صغير", "وصل الـ firing alert نفسه ثلاث مرات إلى n8n خلال دقيقة. لو أرسلنا قاربا لكل webhook فلن يبقى قارب في الميناء.", ["ماذا يفحص الـ workflow قبل بدء تحقيق آخر؟", "الـ incident ID والحالة الحالية", "وقت وصول الـ webhook فقط", "يفيد المفتاح الثابت في الـ deduplication ما دام الـ incident نشطا.", "هل اختلاف وقت الوصول يجعل العطل جديدا؟"], ["حدث timeout ولدينا retry واحد. كيف نصممه؟", "نستخدم الـ idempotency key نفسه", "ننشئ قضية جديدة كل مرة", "نحدد عدد المحاولات ونمنع تكرار الأثر باستخدام المفتاح نفسه في نظام يدعم ذلك.", "تذكر القوارب الزائدة."], ["حدث timeout آخر. ماذا نرسل إلى سول؟", "إشعار فشل مع case ID", "رسالة تعلن نجاح الـ recovery", "نرسل الـ error للمسؤول ونحتفظ بسياق الفشل.", "هل شاهدت دليلا على الـ recovery؟"], "ارسم مسار الـ workflow من الاستقبال إلى الإشعار، وحدد موضع الـ deduplication ومسار الـ timeout."], "07": ["المظروف المبتل", "رصد الـ watcher توقف العبّارة. جمع المحقق الأدلة وطلب مراجعتها. أسقط سول التقرير في الماء. كيف نعيد بناءه؟", ["ما الذي يمكن إبقاؤه rule-based إذا كان الـ threshold دقيقا؟", "الـ trigger لدى الـ watcher", "البحث المفتوح عن السبب", "تكفي قاعدة ثابتة لاكتشاف تجاوز الـ threshold.", "أي قرار له شرط محدد سلفا؟"], ["أي protocol مصمم لتبادل المهام بين agents مستقلين؟", "A2A", "MCP", "يتيح A2A تبادل مهام بين agents. يربط MCP التطبيقات بالـ tools ومصادر المعلومات.", "هنا نسلّم مهمة كاملة إلى agent آخر."], ["أي handoff يستطيع المراجع فحصه؟", "case ID والأدلة والشكوك والـ owner", "رقم confidence فقط", "يعرف المراجع أين يجد المصدر ومن يتحمل مسؤولية القرار.", "من يعيد بناء التحقيق بعد ضياع الورقة؟"], "اقترح شرطا على الـ gateway قبل نقل القضية إلى agent آخر."], "08": ["كيف نخرج من الثلاثاء؟", "لكل صعود إلى البرج كلفة tool call واحد. يسمح الـ graph بثلاثة calls وبـ retry واحد كحد أقصى للعملية الفاشلة. الفشل يُحسب أيضا.", ["لم نجد الـ previous log في أول call. ماذا نخزّن في الـ state؟", "الدليل الناقص وبقاء محاولتين", "اسم اليوم وحده", "نحتاج إلى سجل لما فحصناه والـ budget المتبقي.", "هل تعود المحاولة المفقودة إذا فشلت؟"], ["انتهى طلب الـ events بـ timeout في المرة الثانية. هل نعيده؟", "مرة واحدة بآخر call", "حتى ينجح", "يسمح الشرطان بمحاولة واحدة أخرى.", "احسب ما تبقى من الـ budget."], ["أعاد ثالث call أحداثا لا تخصنا. أي edge نختار؟", "الـ escalation مع ذكر الفجوات", "العودة إلى أول node", "نفد الـ budget والسبب ما زال مجهولا. يحتاج الأمر إلى مراجع بشري.", "كم call بقي؟"], "ارسم graph فيه success وretry وescalation واكتب شرط كل edge."], "09": ["لماذا صمت الجرس؟", "تعرض الـ dashboard خمسة restarts ظهرا. لم يصل أي notification للحارس. افصل بين مشكلة الـ workload وضياع الإشعار.", ["ما الذي يقيس ما حدث فعلا؟", "الـ restart count", "تخمين بشأن عطل في الـ disk", "العداد يقيس الظاهرة. يحتاج عطل الـ disk إلى دليل مستقل.", "أي معلومة يمكن قراءتها الآن؟"], ["يعرض Prometheus حالة firing. أين تبحث عن الـ notification المفقود؟", "Alertmanager routing وsilences", "ألوان الـ dashboard", "افحص مسار الإرسال والـ receiver والـ silences وحالة التسليم.", "من يقرر وجهة الإشعارات؟"], ["يشير الـ previous log إلى ملف مفقود. ما الفحص المفيد؟", "مطابقة الـ Pod والوقت والـ events", "افتراض تأثر كل replica", "تحقق من هوية الـ container والفترة الزمنية نفسها قبل التعميم.", "هل تحمل كل الرسائل الـ UID نفسه؟"], "اكتب سؤالا عن الـ restart وآخر عن اختفاء الـ notification."], "10": ["اسم الحارس المفقود", "يتوقف برنامج المنارة حين يغيب الـ environment variable المسمى BEACON_NAME. ظهرت عبارة CrashLoopBackOff. يريد الحارس استبدال الحي كله.", ["ماذا تخبرنا الـ waiting reason؟", "هناك تأخير قبل الـ restart", "الـ Node معطل حتما", "عندما يفشل الـ container مرارا قد يزداد الانتظار بين المحاولات. نحتاج إلى دليل لمعرفة السبب.", "الساعة تخبرك متى ستبدأ المحاولة."], ["أين تبحث إذا لم تُنتج المحاولة الحالية أي output؟", "في الـ previous container log", "في آخر build ناجح", "قد تبيّن آخر رسالة قبل الـ exit سبب التوقف.", "أي سجل يخص المحاولة السابقة؟"], ["ثبت غياب BEACON_NAME في الـ manifest. كيف نتحقق بعد الإصلاح؟", "نفحص readiness والسلوك والـ restarts", "نكتفي باختفاء التحذير لحظة", "نختبر عمل المنارة ونراقب استقرار الـ restart count خلال فترة محددة.", "هل يستطيع البحارة رؤية الضوء فعلا؟"], "افصل بين الـ waiting reason والدليل والـ variable المفقود وخطة التحقق."], "11": ["اختبار مفتاح الحارس", "يحتاج المحقق إلى logs في namespace واحد. ما زالت مجموعته تتمتع بـ permissions واسعة من تمرين قديم.", ["أي صلاحية يحتاج لقراءة الـ logs؟", "get على pods/log داخل الـ namespace", "قراءة كل Secret", "للـ subresource المسمى pods/log صلاحية مستقلة. نحدد النطاق والـ verb بدقة.", "ما المورد المطلوب فعلا؟"], ["أضفنا Role محدودا ولا تزال الـ Secrets متاحة. لماذا؟", "هناك binding آخر يمنحها", "يلغي الـ Role الجديد كل ما قبله", "تتراكم الصلاحيات في Kubernetes RBAC. راجع الـ bindings وعضوية المجموعات.", "أي مجموعة قديمة ما زالت فعالة؟"], ["مَن ينفذ التغيير بعد الموافقة؟", "هوية أخرى ذات permissions محدودة", "المحقق بصلاحية read-only", "نفصل التحقيق عن التنفيذ ونحصر الصلاحية في التغيير الموافق عليه.", "مَن يجب أن يبقى read-only؟"], "اذكر فحصا يجب أن ينجح وآخر يجب أن يفشل وقاعدة ضمن admission policy."], "12": ["الجسر الخطأ", "طلبنا وصل الرصيفين الثاني والثالث. يقترح الـ Git change أيضا تحريك جسر آخر خارج نطاق الموافقة.", ["ماذا يطلب المراجع؟", "diff أصغر ضمن النطاق", "الموافقة على الجسرين", "نحصر التغيير ثم نراجع الـ tests وخطة الـ rollback.", "كم جسرا تشمل الموافقة؟"], ["نجح الـ sync وفشل اختبار العبور. ما الاستنتاج؟", "تطابقت الـ desired state وفشل العبور", "نجحت كل health checks", "نجاح الـ reconciliation وحده لا يثبت أن الطريق يعمل للمستخدم.", "ما الذي قاسه اختبار العبور؟"], ["تحقق شرط الـ rollback المتفق عليه. ما الإجراء؟", "استعادة الـ revision السليم عبر Git", "إخفاء الـ alert", "نتبع خطة الـ rollback ونراقب الـ sync ونكرر اختبار العبور.", "ما المصدر المعتمد للـ desired state؟"], "اختر rollback trigger قابلا للقياس واختبارا يثبت وصول المسافر."], "13": ["عُدّ اللآلئ", "تبلغ الكلفة المحلية ثلاثين لؤلؤة شهريا ولؤلؤة لكل job. كلفة الـ remote route أربع لآلئ لكل job. نفترض تساوي الجودة والسعة. الأسعار خيالية.", ["أيهما أرخص لعشرة jobs عامة؟", "الكلفة متساوية", "الطريق المحلي", "محليا 30 + 10 = 40، وعن بعد 4 × 10 = 40. هنا نقطة التعادل.", "أضف الكلفة الثابتة للمسار المحلي."], ["كم يوفر الخيار الأرخص لعشرين job عامة؟", "30 لؤلؤة", "60 لؤلؤة", "الكلفة المحلية 50 والأخرى 80. الفرق 30.", "احسب كل مسار على حدة ثم اطرح."], ["تفرض الـ data policy إبقاء قضية خاصة محليا. الطريق الآخر أرخص. ماذا تختار؟", "أطبق الـ policy أولا", "أختار الأرخص دائما", "نقارن الكلفة بين الخيارات المسموح بها فقط.", "هل الطريق الأرخص مسموح أصلا؟"], "أعد الحساب لخمس قضايا عامة. اختر مقياس جودة إلى جانب الكلفة."], "14": ["افتتاح المعرض", "أنشأ Backstage template خدمة خلال دقائق. ضاع أول alert لأن الفريق لم يحدد الـ owner.", ["أي input يجب طلبه قبل الإنشاء؟", "فريق مسؤول فعلي", "لون اللافتة", "نسجل الـ owner وموقع الـ runbook ووجهة الـ alerts.", "من يستيقظ عند دق الجرس؟"], ["ما الـ default role الملائم للمحقق؟", "قراءات محدودة لخدمته", "وصول غير محدود لكل الأحياء", "نحدد الـ resources والـ verbs اللازمة فقط.", "هل يحتاج إلى مفاتيح المدينة كلها؟"], ["أعلن الـ portal النجاح. كيف تختبر بيب الرحلة كاملة؟", "تطلق lab alert آمنا وتتتبع وصوله", "تعدّ عناصر الـ catalog", "تتبع الإشارة من الـ monitoring إلى الشخص المسؤول وتحقق من الـ runbook.", "هل وصلت الرسالة إلى الفريق الصحيح؟"], "حدّد الـ inputs والـ resources والـ owner وحالة فشل يجب أن تعالجها الـ platform."], "15": ["اثنا عشر أسبوعا لإعادة الضوء", "أمامك اثنا عشر أسبوعا لتعليم الحارس التالي كيف يعيد التجربة في lab معزول عن المدينة.", ["ما أول إنجاز مفيد؟", "incident يمكن تكراره في الـ lab", "قائمة بالبرامج المثبتة", "وثّق العطل المتوقع وشروط النجاح وتأكد من عزل الـ lab.", "ماذا يمكن لزميلك أن يعيد بنفسه؟"], ["في الأسبوع السادس، كيف تختبر التقارير قبل أتمتة الـ handoff؟", "أقارنها بالأدلة الفعلية", "أسمح بتنفيذ كل fix", "راجع المراجع والأخطاء وحالات نقص الأدلة وتأكد من حدود الصلاحيات.", "هل رأى المحقق ما يدعيه؟"], ["ماذا تعرض في الأسبوع الثاني عشر؟", "تجربة موثقة مع recovery checks", "رسم للخطة فقط", "اعرض العطل ثم الأدلة والموافقة والإصلاح ونتائج التحقق.", "من أين يعرف المشاهد أن الخدمة تعافت؟"], "قسّم الرحلة إلى أربع مراحل. حدّد اختبارا تتوقع أن يفشل بأمان والدليل الذي ستحتفظ به."]};
+function notice(message){show('notice',message);$('notice').hidden=false}
+if(!window.MS6?.draw||window.MS6.chapters?.length!==8){
+ notice('تعذّر تحميل الحلقة. استخرج المجلد كاملا وأبقِ episode.js بجوار هذه الصفحة.');
+ return
+}
+const {chapters,draw}=window.MS6,answers=Array(8).fill(null),passed=new Set(),tiles=[],tests=[];
+const subject=chapters[0].subject;
+const episode=chapters[0].episode;
+const moduleCode=String(chapters[0].module).padStart(2,'0');
+const mission=missions[moduleCode];
+if(moduleCode==='03'){
+ const panel=document.createElement('section');
+ panel.id='sums';
+ panel.innerHTML='<h3>سباق الـ models</h3><div><label>عدد الـ requests <input type="number" id="count" min="1" value="12"></label><label>الوقت بالثواني <input type="number" step=".1" min=".1" id="seconds" value="8"></label><output id="rate"></output></div><div><label>عدد الـ jobs في الشهر <input type="number" id="jobs" min="0" value="800"></label><output id="cost"></output></div><p class="muted">أسعار افتراضية من الحلقة بغرض التمرين فقط.</p>';
+ $('lab').append(panel);
+ function calc(){
+   let n=$('count').valueAsNumber,s=$('seconds').valueAsNumber,j=$('jobs').valueAsNumber;
+   show('rate',n>0&&s>0?'Throughput = '+(n/s).toFixed(2)+' requests/s':'أدخل قيمتين موجبتين');
+   show('cost',j>=0?'Local €'+(24+.01*j).toFixed(2)+' · Remote €'+(.04*j).toFixed(2):'أدخل عددا صالحا');
+ }
+ panel.oninput=calc;calc();
+}
+if(!mission||!subject||!episode){
+ notice('بيانات الحلقة ناقصة. تحقق من ملف episode.js.');
+ return
+}
+document.title=episode+' · مغامرات Kubernetes';
+show('module','الوحدة '+moduleCode+'   ·   Cluster City');
+show('title',episode);show('subject',subject);
+show('missionTitle',mission[0]);show('situation',mission[1]);show('bonus',mission[5]);
+const choicesMade=[];
+let step=0;
+function updateLog(){
+ const parts=$('observations');parts.replaceChildren();
+ show('solved',choicesMade.length+' / 3');
+ for(let i=0;i<3;i++){
+  const entry=document.createElement('li'),badge=document.createElement('span');
+  const solved=i<choicesMade.length;
+  entry.className=solved?'done':'';
+  badge.className='badge';badge.textContent=solved?'✓':two(i+1);
+  entry.append(badge,document.createTextNode(solved?mission[2+i][1]:i===step?'حان دورك':'بانتظار الدليل التالي'));
+  parts.append(entry);
+  document.querySelectorAll('.steps i')[i].className=solved?'done':i===step?'active':'';
+ }
+ const done=choicesMade.length===3;
+ $('download').hidden=$('bonus').hidden=!done;
+ show('logHelp',done?'أتممت القرارات الثلاثة. بقي سؤال أخير للطاقم…':'اجمع ثلاثة أدلة. إذا أخطأت، اتبع التلميح وحاول من جديد. لا تحتاج إلى الإنترنت.');
+}
+function newDecision(){
+ const [prompt,correct,other,why,hint]=mission[2+step];
+ show('step','القرار '+(step+1)+' / 3');
+ show('decision',prompt);
+ $('feedback').hidden=$('nextMove').hidden=true;
+ const targets=$('decide');targets.replaceChildren();
+ const options=(Number(moduleCode)+step)%2?[other,correct]:[correct,other];
+ let attempts=0;
+ for(const answer of options){
+  const b=btn('',answer);
+  b.onclick=()=>{
+   if(choicesMade.length>step)return;
+   attempts++;
+   const ok=answer===correct;
+   $('feedback').className=ok?'':'hint';
+   show('feedback',ok?why:'حاول مجددا. '+hint);$('feedback').hidden=false;
+   b.className=ok?'got':'miss';
+   if(!ok){
+    b.disabled=true;
+    targets.querySelector('button:not([disabled])').focus({preventScroll:true});
+    return;
+   }
+   for(const a of targets.children)a.disabled=true;
+   choicesMade.push(attempts);
+   updateLog();
+   if(step<2){
+    $('nextMove').hidden=false;$('nextMove').focus({preventScroll:true});
+   }else{
+    show('step','انحل اللغز!');
+    $('download').focus({preventScroll:true});
+   }
+  };
+  targets.append(b)
+ }
+ updateLog();
+}
+$('nextMove').onclick=()=>{
+ if(step>=2||step!==choicesMade.length-1)return;
+ step++;newDecision();$('decision').focus({preventScroll:true});
+};
+function resetMission(){
+ step=0;choicesMade.length=0;newDecision()
+}
+$('reset').onclick=resetMission;
+$('download').onclick=()=>{
+ if(choicesMade.length!==3)return;
+ const report=['الوحدة '+moduleCode+' · '+episode,subject,'مغامرات Kubernetes · Mohamed Ali Ghouma','',mission[0],mission[1]];
+ choicesMade.forEach((attempts,i)=>{
+  const [prompt,answer,,why]=mission[2+i];
+  report.push('',(i+1)+'. '+prompt,answer,why,attempts===1?'من أول محاولة':'بعد تلميح')
+ });
+ report.push('','سؤال أخير',mission[5],'','ملاحظاتي','');
+ const anchor=document.createElement('a'),url=URL.createObjectURL(new Blob([report.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+ anchor.download='Module-'+moduleCode+'-Crew-Log.txt';anchor.href=url;document.body.append(anchor);anchor.click();anchor.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+resetMission();
+const checkpoints=chapters.map((ch,i)=>base(i)+ch.lines.find(l=>l.clue==='QUIZ').end);
+let preview=true,current=-2,lastT=0,lastDraw=-1,frame=0,cc=true,cue=null,asking=-1,seekIntent=null,fromLab=false,stopped=false,pending=false;
+function refreshScore(){
+ show('score',answers.filter(a=>a===true).length+' / 8');
+ tests.forEach((b,i)=>{
+  const v=answers[i],status=v===true?'pass':v===false?'retry':'none';
+  b.dataset.result=status;
+  b.firstChild.textContent=v===true?'✓':v===false?'↻':two(i+1);
+  b.setAttribute('aria-label',chapters[i].topic+'، '+(v===true?'صحيح':v===false?'حاول من جديد':'بلا إجابة'))
+ })
+}
+function icon(name,id){$(id).querySelector('use').setAttribute('href','#i-'+name)}
+function playerState(){
+ const paused=media.paused;
+ icon(paused?'play':'pause','play');$('play').setAttribute('aria-label',paused?'تشغيل':'توقّف');
+ $('hit').setAttribute('aria-label',paused?'شغّل الحلقة':'أوقف الحلقة مؤقتا');
+ $('big').hidden=!paused||asking>=0||(!preview&&media.currentTime>0&&!media.ended);
+ if(paused){intro.pause();cancelAnimationFrame(frame)}
+}
+function caption(t,index){
+ const local=index<0?t:t-base(index);
+ const line=!cc?null:(index<0?opening:chapters[index].lines).find(q=>local>=q.t&&local<q.end);
+ if(line===cue)return;
+ cue=line;$('captions').hidden=!line;
+ if(line){show('speaker',({Sol:'سول',Rin:'رين',Pip:'بيب',Luma:'لوما'})[line.id]||'');$('speaker').hidden=!line.id;show('dialogue',line.text)}
+}
+function label(t,idx){
+ $('scrub').value=t;
+ $('scrub').setAttribute('aria-valuetext',fmt(t)+' من 30:00');
+ $('prog').style.width=100*t/D+'%';show('timer',fmt(t)+' / 30:00');
+ if(idx===current)return;
+ current=idx;
+ show('track',idx<0?'الشارة':chapters[idx].title);
+ tiles.forEach((tile,i)=>tile.setAttribute('aria-current',String(i===idx)));
+ if(idx<0)return;
+ const list=$('chapters'),tile=tiles[idx],a=tile.getBoundingClientRect(),b=list.getBoundingClientRect();
+ if(a.bottom>b.bottom+1||a.top<b.top-1)list.scrollTop+=a.top-b.top;
+ if(a.right>b.right+1||a.left<b.left-1)list.scrollLeft+=a.left-b.left;
+}
+function startIntro(){
+ if(!intro.paused||pending||media.paused||media.currentTime>=OPEN||stopped)return;
+ pending=true;
+ intro.play().catch(err=>{if(err.name!=='AbortError'&&media.currentTime<OPEN)notice('تعذّر عرض الشارة. استخدم متصفحا يدعم MP4.')}).finally(()=>pending=false)
+}
+function paint(t,force=false){
+ const idx=t<35?-1:Math.min(7,Math.floor((t-35)/220));
+ const openingNow=t<OPEN;
+ if(openingNow!==film.hidden){film.hidden=openingNow;intro.hidden=!openingNow}
+ if(openingNow){
+  if(!preview&&intro.readyState>=1){
+   if(Math.abs(intro.currentTime-t)>(force ? .055 : .19)&&!intro.seeking)intro.currentTime=t;
+   startIntro()
+  }
+ }else{
+  if(!intro.paused)intro.pause();
+  const f=Math.floor(t*24);
+  if(force||lastDraw!==f){
+   lastDraw=f;ctx.save();
+   try{draw(ctx,Math.min(t,D-1/24))}finally{ctx.restore()}
+  }
+ }
+ caption(t,idx);label(t,idx);
+}
+function tick(){
+ if(media.paused||asking>=0||stopped)return;
+ const t=clamp(media.currentTime);
+ if($('interactive').checked){
+  const q=checkpoints.findIndex((when,i)=>!passed.has(i)&&lastT<when&&when<=t);
+  if(q!==-1){
+   passed.add(q);media.pause();lastT=checkpoints[q];media.currentTime=lastT;paint(lastT,true);
+   ask(q,false);return
+  }
+ }
+ paint(t);lastT=t;frame=requestAnimationFrame(tick)
+}
+function wake(){cancelAnimationFrame(frame);if(!media.paused&&!stopped&&asking<0)frame=requestAnimationFrame(tick)}
+async function play(){
+ if(asking>=0)return;
+ if(media.ended||media.currentTime>=D-.01){seek(0)}
+ if(preview){preview=false;if(intro.readyState>=1)intro.currentTime=media.currentTime}
+ try{const p=media.play();startIntro();await p;wake()}
+ catch(err){if(err.name!=='AbortError')notice('تعذّر تشغيل الصوت. تحقّق من ملف mix.m4a ودعم AAC.')}
+}
+function toggle(){if(asking>=0)return;if(media.paused)play();else media.pause()}
+function seek(target){
+ const t=clamp(target);preview=false;
+ checkpoints.forEach((when,i)=>{if(when>t)passed.delete(i)});
+ lastT=t;
+ if(media.readyState===0)seekIntent=t;
+ try{media.currentTime=t}catch{seekIntent=t}
+ if(t<OPEN&&intro.readyState>=1)intro.currentTime=t;
+ paint(t,true)
+}
+function focusPlayer(){if(!document.fullscreenElement&&!theater.classList.contains('expanded'))theater.scrollIntoView({block:'center',behavior:'instant'})}
+function jump(t){if(asking>=0)closeQuiz(false);focusPlayer();seek(t);play()}
+function closeQuiz(resume){
+ const wasLab=fromLab,q=asking;
+ $('quiz').hidden=true;asking=-1;fromLab=false;
+ $('controls').inert=false;$('screen').inert=false;
+ if(wasLab&&!resume&&tests[q])tests[q].focus();else $('play').focus({preventScroll:true});
+ playerState();
+ if(resume){
+  if(!wasLab&&q>=0){
+   const lines=chapters[q].lines,answer=lines[lines.findIndex(l=>l.clue==='QUIZ')+1];
+   if(answer)seek(base(q)+answer.t-.35)
+  }
+  play()
+ }
+}
+function ask(i,lab){
+ media.pause();fromLab=lab;asking=i;playerState();
+ if(lab)focusPlayer();
+ const ch=chapters[i];
+ $('controls').inert=true;$('screen').inert=true;
+ $('quiz').hidden=false;$('quiz').scrollTop=0;show('question',ch.question);show('qnum','الفصل '+two(i+1)+' / 08');
+ const choices=$('answers');choices.replaceChildren();
+ $('resume').hidden=true;$('explain').hidden=true;show('skip',lab?'أغلق':'تخطّ');
+ const options=ch.flip?[ch.other,ch.correct]:[ch.correct,ch.other];
+ for(const answer of options){
+  const b=btn('',answer);
+  b.onclick=()=>{
+   const right=answer===ch.correct;
+   answers[i]=right;refreshScore();
+   Array.from(choices.children).forEach(item=>{item.disabled=true;if(item.textContent===ch.correct)item.className='right';else if(item===b)item.className='wrong'});
+   show('explain',(right?'أحسنت! ':'الإجابة الصحيحة هي '+ch.correct+'. ')+ch.why);
+   $('explain').hidden=false;show('skip',lab?'أغلق':'تابع');show('resume',lab?'أعد هذا الفصل':'تابع الحلقة');$('resume').hidden=false;
+   $('resume').focus({preventScroll:true});$('resume').scrollIntoView({block:'nearest',behavior:'instant'})
+  };
+  choices.append(b)
+ }
+ choices.firstChild.focus({preventScroll:true})
+}
+$('skip').onclick=()=>closeQuiz(!fromLab);
+$('resume').onclick=()=>{if(fromLab){const i=asking;closeQuiz(false);jump(base(i))}else closeQuiz(true)};
+$('clear').onclick=()=>{answers.fill(null);passed.clear();refreshScore()};
+$('restart').onclick=()=>jump(0);
+$('hit').onclick=$('play').onclick=toggle;
+$('scrub').oninput=e=>seek(e.target.valueAsNumber);
+$('back').onclick=()=>seek(media.currentTime-10);
+$('speed').onchange=e=>{media.playbackRate=intro.playbackRate=+e.target.value};
+$('volume').onclick=()=>{media.muted=!media.muted;icon(media.muted?'mute':'sound','volume');$('volume').setAttribute('aria-label',media.muted?'إعادة الصوت':'كتم الصوت')};
+$('cc').onclick=()=>{cc=!cc;$('cc').setAttribute('aria-pressed',String(cc));caption(media.currentTime,current)};
+function expand(){theater.classList.toggle('expanded');document.body.style.overflow=theater.classList.contains('expanded')?'hidden':''}
+$('full').onclick=async()=>{
+ if(document.fullscreenElement){await document.exitFullscreen();return}
+ if(!theater.requestFullscreen||theater.classList.contains('expanded')){expand();return}
+ try{await theater.requestFullscreen()}catch{expand()}
+};
+document.addEventListener('keydown',e=>{
+ if(asking>=0){
+  if(e.key==='Escape')closeQuiz(!fromLab);
+  if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&['a','b'].includes(e.key.toLowerCase())){
+   const target=$('answers').children[e.key.toLowerCase()==='a'?0:1];
+   if(target&&!target.disabled){e.preventDefault();target.click()}
+  }
+  if(e.key==='Tab'){
+   const nodes=Array.from($('quiz').querySelectorAll('button:not([disabled]):not([hidden])'));
+   if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus()}
+   else if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus()}
+  }
+  return
+ }
+ if(e.key==='Escape'&&theater.classList.contains('expanded')){expand();return}
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return;
+ if(e.key===' '&&!e.target.matches('button,a')){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(media.currentTime+(e.key==='ArrowRight'?10:-10))}
+ if(e.key.toLowerCase()==='c')$('cc').click();
+ if(e.key.toLowerCase()==='f')$('full').click()
+});
+intro.muted=true;
+function openingReady(){
+ for(const tr of intro.textTracks)tr.mode='disabled';
+ if(preview)intro.currentTime=8.86;
+ else if(media.currentTime<OPEN)intro.currentTime=media.currentTime
+}
+intro.onloadedmetadata=openingReady;if(intro.readyState>=1)openingReady();
+media.onloadedmetadata=()=>{if(seekIntent!==null){const t=seekIntent;seekIntent=null;seek(t)}};
+media.onplay=()=>{stopped=false;playerState();wake()};
+media.onplaying=()=>{stopped=false;startIntro();wake()};
+media.onpause=()=>{playerState();if(!preview)paint(clamp(media.currentTime),true)};
+media.onwaiting=()=>{stopped=true;intro.pause()};
+media.onseeked=()=>{stopped=false;paint(clamp(media.currentTime),true);wake()};
+media.onended=()=>{playerState();paint(D,true);show('track','نهاية الحلقة')};
+media.onerror=()=>notice('تعذّر تحميل الصوت. استخرج المجلد كاملا مع mix.m4a.');
+intro.onerror=()=>notice('ملف الشارة مفقود أو غير مدعوم. يمكنك فتح القصة من الفصول.');
+if(media.error)media.onerror();else if(intro.error)intro.onerror();
+for(const [i,ch] of chapters.entries()){
+ const tile=btn('chapter','');
+ tile.innerHTML='<span class="thumb"><canvas width="256" height="144" aria-hidden="true"></canvas><time></time></span><span class="label"><b></b><small></small></span>';
+ tile.querySelector('time').textContent=fmt(base(i));
+ tile.querySelector('b').textContent=ch.title;tile.querySelector('small').textContent=ch.topic;
+ tile.setAttribute('aria-label','شغّل الفصل '+(i+1)+', '+ch.title+', '+fmt(base(i)));
+ tile.onclick=()=>jump(base(i));tiles.push(tile);$('chapters').append(tile);
+ const tick=document.createElement('i');tick.style.left=(100*base(i)/D)+'%';$('rail').append(tick);
+ const task=btn('challenge','');task.append(document.createElement('span'),document.createTextNode(ch.topic));
+ task.onclick=()=>ask(i,true);tests.push(task);$('checklist').append(task)
+}
+refreshScore();paint(0,true);
+// Automated local player check. Call only in a fresh, isolated QA tab after the
+// media metadata has loaded. It never starts playback or contacts a service.
+window.verifyLesson=()=>{
+ let checks=0;
+ const expect=(ok,what)=>{if(!ok)throw Error(what);checks++};
+ if(!preview||!media.paused||asking>=0||choicesMade.length||answers.some(v=>v!==null))return {ok:false,error:'Use a fresh page for QA'};
+ const x=scrollX,y=scrollY,focus=document.activeElement;
+ try{
+  expect(document.documentElement.dir==='rtl' && document.documentElement.lang==='ar','RTL player');
+  expect(document.getElementById('interactive').checked,'Pause at questions');
+  if(moduleCode==='03')expect($('rate').textContent.includes('1.50') && $('cost').textContent.split('32.00').length===3,'Calculator');
+  expect(media.duration===1800&&intro.duration===25,'media duration');
+  expect($('notice').hidden,'media error');
+  expect(tiles.length===8&&tests.length===8,'chapter count');
+  expect(checkpoints.every((v,i)=>v>base(i)&&v<base(i)+220),'decision timing');
+  for(const [i,ch] of chapters.entries()){
+   expect(String(ch.module).padStart(2,'0')===moduleCode&&ch.subject===subject&&ch.episode===episode,'chapter identity '+i);
+   expect(ch.lines.filter(l=>l.clue==='QUIZ').length===1&&typeof ch.flip==='boolean','chapter decision '+i);
+   expect(ch.correct.trim()!==ch.other.trim()&&[ch.question,ch.why,ch.correct,ch.other].every(v=>v?.trim()),'question fields '+i);
+   tests[i].click();
+   expect(!$('quiz').hidden&&$('question').textContent===ch.question,'question display '+i);
+   const answer=$('answers').children[ch.flip?1:0];
+   expect(answer.textContent===ch.correct,'answer order '+i);
+   answer.click();
+   expect(answer.classList.contains('right')&&tests[i].dataset.result==='pass'&&!$('explain').hidden,'feedback '+i);
+   $('skip').click()
+  }
+  const score=$('score').textContent;
+  expect(score==='8 / 8','score');
+  for(let i=0;i<3;i++){
+   const choices=Array.from($('decide').children);
+   expect(choices.length===2&&choices[0].textContent!==choices[1].textContent,'practice choices '+i);
+   const correct=choices.find(v=>v.textContent===mission[2+i][1]);
+   choices.find(v=>v!==correct).click();
+   expect(!$('feedback').hidden&&choicesMade.length===i,'practice hint '+i);
+   correct.click();
+   expect(choicesMade.length===i+1,'practice result '+i);
+   if(i<2)$('nextMove').click()
+  }
+  expect(!$('bonus').hidden&&!$('download').hidden,'practice completion');
+  return {ok:true,module:moduleCode,chapters:tiles.length,quizzes:tests.length,practice:choicesMade.length,score,checks}
+ }catch(e){return {ok:false,error:e.message,checks}}
+ finally{
+  if(asking>=0)closeQuiz(false);
+  $('clear').click();resetMission();focus?.focus({preventScroll:true});window.scrollTo({left:x,top:y,behavior:'instant'})
+ }
+};
+
+const mini=document.createElement('canvas');mini.width=1920;mini.height=1080;
+function thumb(i){
+ if(i===tiles.length){mini.width=mini.height=1;return}
+ const sub=mini.getContext('2d');sub.save();
+ try{
+  draw(sub,base(i)+chapters[i].lines[[0,6,2,1,7,5,4,0][i]].t+.55);
+  const target=tiles[i].querySelector('canvas').getContext('2d');
+  target.imageSmoothingQuality='high';target.drawImage(mini,0,0,256,144)
+ }finally{sub.restore()}
+ requestAnimationFrame(()=>thumb(i+1))
+}
+requestAnimationFrame(()=>thumb(0))
+})();
+</script>
+</body></html>

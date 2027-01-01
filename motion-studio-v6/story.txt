@@ -1,0 +1,63 @@
+1.1|Pip|fear|Come on, little light. Stay with me.
+5.6|Pip|shock|No! Not again!
+9.3|Pip|fear|Last ferry, turn back! You can't see the rocks!
+14.7|Pip|sad|Please. Somebody hear me.
+27.4|Sol|joy|Rin? Your breakfast is trying to contact us.
+31.6|Rin|think|Three short flashes. That's a harbor distress call.
+36.5|Luma|fear|Prometheus alert. Container restarts are climbing at the lighthouse.
+41.9|Sol|shock|That's the last ferry. My sister's driving it!
+46.6|Rin|angry|Sol, get us inside the cluster. Luma, eyes on that beacon.
+52|Luma|joy|Opening a route through Node Nine. Try to keep the paint on.
+57.5|Sol|joy|I make no promises.
+64.4|Sol|fear|Is that gap getting smaller?
+67.4|Rin|think|Only on your side.
+72.1|Sol|shock|We still have both wings?
+75|Luma|joy|Counting the one in your lap?
+79.5|Pip|fear|Over here! I'm Pip. I keep the lamps.
+83.6|Pip|sad|The beacon starts up, goes dark, then tries again.
+88.8|Luma|think|My heat sensor's off the scale. Overloaded node, probably.
+94|Rin|think|Probably? Show me what's hot.
+99.3|Luma|shock|Your cargo bay.
+102.1|Sol|fear|Oh. I forgot about breakfast.
+106.6|Rin|joy|You brought a toaster?
+109.2|Sol|sad|I brought a sandwich. It's a fossil now.
+114.2|Luma|sad|Node temperature normal. I owe the district an apology.
+119.4|Pip|sad|I used to wave at every ferry.
+123.6|Pip|sad|They'd blink their lights back. Even in the fog.
+128.6|Pip|fear|What if they think I stopped waving?
+132.9|Sol|sad|My sister looks for you every night.
+137|Sol|joy|Help me bring her home.
+141|Rin|think|Luma, read the events for the beacon pod.
+145.5|Luma|think|Back off, restarting failed container.
+149.4|Pip|shock|It actually says back off?
+152.4|Sol|think|Kubernetes waits longer between tries. Gives the machine a break.
+158|Rin|think|That tells us when. What made it quit?
+162.5|Luma|think|Pulling the previous container's logs. There!
+166.6|Luma|shock|Invalid port. Eight, zero, eight... oh.
+171.1|Pip|think|Eight, zero, eight, zero?
+174.3|Rin|shock|Wait. That last one's a letter. Capital O!
+179.2|Sol|think|The last good version used four digits. Eighty eighty.
+184.2|Luma|sad|I read it wrong too. One little letter sank the whole beacon.
+190.1|Pip|fear|Can't you just change it?
+193|Luma|think|I can read the logs. I can't write to the cluster.
+198.6|Rin|think|Good. You nearly sent a fire crew to a sandwich.
+203.6|Sol|fear|She's drifting past the outer buoy!
+207.7|Luma|think|Proposal. In the deployment, set the port to eighty eighty.
+213.1|Rin|angry|Test that exact change first. Same image. Isolated copy.
+218.7|Sol|joy|It starts! Health check passed on eighty eighty.
+223.6|Rin|think|One letter changed. Nothing else.
+227.4|Rin|joy|Approved. Merge it.
+230.8|Luma|think|Git Ops is syncing the approved change.
+235.2|Sol|fear|New pod coming up. Come on...
+240|Pip|fear|Blink. Please blink.
+247.4|Luma|joy|Pod ready. Beacon responding!
+252|Rin|joy|Five minutes steady. Prometheus shows no new restarts.
+258|Pip|joy|She sees us! Look!
+262.5|Sol|joy|Three little flashes. That's my sister.
+267.1|Pip|joy|I waved for both of us.
+271|Luma|joy|I have also recovered your sandwich.
+274.8|Sol|sad|Let it go, Luma.
+280.8|Pip|shock|Who's waving back?
+284.4|Rin|think|That signal's coming from underneath the city.
+289.3|Luma|fear|Node Zero? That district was never built.
+294.1|Pip|fear|Then who's down there?

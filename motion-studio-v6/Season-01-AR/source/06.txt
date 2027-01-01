@@ -1,0 +1,200 @@
+#The Laundry Armada|Workflow orchestration|Which task can use an ordinary fixed rule?|Check a required field|Interpret a strange pattern|A fixed rule can check whether an expected field is present. Save model calls for decisions that actually need interpretation.
+Sol|fear|Boat ninety nine, please stop trying to overtake boat six. There is only one channel through my left boot!
+Pip|shock|A hundred captains in my laundry basket, arguing over a rescue!|100 boats / One warning
+Rin|neutral|Close the training lock. Keep these boats inside the rehearsal basin until we find out who summoned the fleet.
+Luma|think|Every captain has a copy of the same shoe counter warning. We already repaired that counter this morning.
+Sol|sad|Why must I command a navy to retrieve my socks?
+Pip|joy|I found a hatch under the basket. There's a network of pipes painted on the floor beneath it.
+Rin|think|Follow the arrows. They lead from the warning desk to a machine that orders a boat for each message.|Every message orders a boat
+Luma|shock|The arrows go straight through. Nobody checks whether another boat has already been sent for that same problem.
+Sol|think|Whose machine is this? Look at the painted wheel.
+Pip|neutral|It's called n8n. My workshop uses it to send a reminder when somebody borrows the good scissors.|n8n / Workflow automation
+Rin|neutral|It connects steps into a workflow. A trigger starts the work. Each following step can transform data or choose a route.|Trigger / Steps / Branches
+Luma|joy|I could ask a language model to read every warning, count the fields and decide which bits are missing.
+Sol|think|Crew, which job can use a simple fixed rule, checking a required field or interpreting a strange pattern?|QUIZ
+Pip|joy|Check the field directly. If a form needs a ticket number, look for the number before asking a detective.
+Rin|neutral|Right. We can test that rule with two examples. One has the field. The other doesn't. No model needed.|Test both branches
+Luma|think|Save a model for the part where evidence is confusing. Even then, start with the observations we already have.
+Sol|shock|Boat forty just sent me a message. The dispatch machine is blowing its whistle again. Another order is coming.
+Pip|fear|I thought we closed the lock! Why is that light still flashing at the top of the pipe?
+Rin|think|The lock holds the boats here. It doesn't stop the warning desk from trying to reach the dispatch machine.
+Luma|neutral|Let's divert the rehearsal messages into a recorder. We can build a safer route with a pretend destination.|Replay into a test receiver
+Sol|joy|Good. I'll volunteer my hat as the pretend harbor. It already holds two captains and a sandwich.
+Pip|shock|The first message is here. It's a parcel of folded flags with a tiny doorbell tied to the bow.|A parcel of alerts
+Luma|fear|Some of those flags are green and others are red. Are they asking us to go or come back?
+Rin|think|Untie the bow carefully. There's more than one story in that parcel.
+#The Bell in the Parcel|Receiving a webhook|What do we inspect inside a grouped notification?|Each alert and its state|Only the outside label|A notification can group several alerts. Check individual states and notice if the sender reports omitted alerts.
+Sol|shock|Every step rings the bell in my pocket!
+Pip|angry|Stand still, Admiral. The outside label says Alertmanager. That's the warning desk that sent our practice parcel.|Sender   Alertmanager
+Rin|neutral|It can send a notification to a configured web address. Our workflow starts when its webhook receives that request.|Webhook receives a request
+Luma|think|We've configured the practice receiver to check the sender's credentials before accepting the message. What else should we check?
+Pip|neutral|The size of the parcel and the shape of the contents. Last week somebody tried to mail an accordion.
+Sol|joy|The box was tiny! What's inside this one?
+Luma|think|A group label for our rehearsal workshop. Overall status firing. Inside there's an array containing three separate alerts.|Group status   firing
+Pip|shock|The first one says shoe counter resolved. The second says laundry pump firing. The third says dryer firing.|1 resolved / 2 firing
+Sol|fear|If I followed the outside label, I'd send another boat to the shoe counter. We just got everybody out.
+Rin|neutral|That's why our workflow opens the group and processes the individual alerts. Read the status attached to each one.
+Luma|think|A group can still be firing while one member has recovered. The label outside describes the group as a whole.
+Pip|think|Crew, should we use the outside label alone, or inspect each alert and its own state?|QUIZ
+Sol|neutral|Read each one. The pump and dryer need attention. The counter might need its existing case closed.
+Rin|think|Now inspect the small number beside the parcel seal. It tells us whether the sender left any alerts out.|Check truncatedAlerts
+Luma|joy|Zero omitted in this sample. If that number were positive, our list would be incomplete.
+Pip|fear|Would an alert missing from the list mean the problem went away while the parcel was traveling?
+Rin|neutral|No. Missing information needs a check. We'll use explicit recovery information from our configured sender to close cases.|Missing does not mean fixed
+Sol|think|What if someone sends a parcel with a perfectly valid seal and a completely broken list of alerts?
+Luma|neutral|Reject the invalid input, record a safe reason and flag the integration problem. Don't dispatch anything from that parcel.|Validate before routing
+Pip|joy|I've separated the practice flags. One for the recovered counter. One for the pump. One for the dryer.
+Sol|shock|Look at the pipe. An identical pump flag just came through. Now there are two sitting in my hand.
+Luma|think|Each has the same little pattern of ridges, like the end of a thumb dipped in blue paint.|Matching fingerprints
+Rin|joy|That's our next clue. Bring the flags to the stamping desk. We'll need a book that remembers.
+Pip|fear|The stamping desk has two clerks and only one pencil. You know how this sort of thing ends.
+#A Book That Remembers|Deduplicating alerts|What identifies a repeated firing in our lab?|Same source, print and start|Same delivery time|This exercise combines source, alert fingerprint and a stable start time to identify one occurrence. A later recurrence can open a fresh case.
+Pip|joy|Two pencils, two orders for the same boat.
+Sol|sad|This is why I prefer working alone. Except when lifting furniture.
+Rin|think|First let's decide which deliveries describe the same incident. Hold the two blue pump flags beside each other.
+Luma|neutral|Our sender gives each alert a fingerprint based on the labels that identify it. These two carry the same fingerprint.|Fingerprint   pump A
+Pip|think|The message text changed a bit. The first says two buckets full. The second says three buckets full.
+Rin|neutral|Those changing readings are annotations in this example. The identifying labels stayed the same, so the fingerprint still matches.|New reading / Same labels
+Sol|think|Could we keep a list of fingerprints forever and throw away every message we've ever seen before?
+Luma|shock|Then tomorrow's pump failure could disappear. The same labeled alert can fire again after the first incident ends.
+Pip|neutral|Look at the time marked started. Both flags say nine twenty. One reached us a minute after the other.|Both started at 09:20
+Rin|think|In our lab the sender keeps that start time stable for one occurrence. Use it with the fingerprint and source.
+Sol|joy|Source, fingerprint, start time. Three little stamps make the case key. I'll draw them inside my hat.|Source / Fingerprint / Start
+Luma|neutral|We keep the source because two different practice clusters could send matching labels and coincidentally share a start time.
+Pip|think|Crew, which identifies this repeat, matching delivery times or the same source, fingerprint and start?|QUIZ
+Sol|joy|The three stamps. Delivery times can change every time a messenger stops for a pie.
+Rin|neutral|This is our chosen rule. Verify how the actual sender handles restarts and timestamps before relying on it elsewhere.|Verify sender behavior
+Luma|think|A recovered flag for that same occurrence should update its case. It shouldn't open a second investigation.
+Pip|shock|Then a brand new start at ten fifteen gets a new case even if the pump has the same name.|New start / New occurrence
+Sol|fear|What if an old red flag arrives after the green one? This tube seems capable of sending yesterday to tomorrow.
+Rin|neutral|Keep a record of the closed occurrence. Late repeats for that old key stay closed under our rules.|Closed stays closed
+Luma|think|We'll retain those records through our expected replay window and review anything arriving too late to classify safely.
+Pip|joy|I wrote the key in the ledger. Now each clerk can check the book before placing a boat order.
+Sol|shock|They both looked at the empty page at exactly the same moment. I just heard two pencils scratch.
+Rin|fear|Close the tray! We're about to learn why checking the book and writing in it must go together.
+Luma|think|Two order slips, one key. Even the second clerk's handwriting is identical to the first.
+#Two Pencils at Noon|Atomic claims and receipts|When may this workflow acknowledge accepted work?|After durable acceptance|Before saving anything|The receiver stores the work durably before confirming acceptance. A retry can then find the existing case if the response goes missing.
+Sol|joy|Ladies and gentlemen, the synchronized writing team will now demonstrate how to make one mistake twice.
+Pip|neutral|First clerk looks for the pump key. Empty page. Second clerk looks before the first writes anything. Also empty.
+Luma|shock|Both think they're first. They each launch a separate investigation. That's a race between two deliveries.|Two checks can race
+Rin|think|Our practice ledger uses a database. We can require that each case key appears only once.|Unique case key
+Sol|think|How does that stop the second clerk from sending a boat while the first is still deciding what to write?
+Rin|neutral|Nobody acts on a glance at an empty page. Each asks the database to create the same unique case.
+Luma|joy|One insertion succeeds. The conflicting request finds the case already claimed. Only the winner creates the initial work item.|One successful claim
+Pip|fear|What if the power fails after we write the case but before we put the investigation in the tray?
+Rin|neutral|Store both changes in one transaction. Either the case and pending work are committed together, or neither is saved.|Case and work together
+Sol|neutral|The pending tray survives a restart. Another worker can find the unfinished job after the lights come back.
+Luma|think|The warning desk is waiting for our receipt. It might send another copy if we make it wait too long.
+Pip|think|Crew, do we confirm acceptance immediately before saving anything, or after the work is stored safely?|QUIZ
+Sol|joy|After it's stored. A cheerful wave from a clerk who lost the parcel would be very little comfort.
+Rin|neutral|Our webhook sends a success response once the transaction commits. The investigation can finish separately.|Accepted is not completed
+Luma|shock|I pulled the receipt string and it snapped. The sender didn't get our confirmation. Here comes the same parcel again.
+Pip|joy|Same key. The ledger finds the existing work. No new job. This time the duplicate gets its receipt.|Lost receipt / Safe replay
+Sol|think|And if the ledger itself is unavailable? I refuse to tell the sender we've saved something we haven't.
+Rin|neutral|Right. Our receiver reports temporary failure. The sender's configured retry policy determines what happens next.|Storage failure / No success
+Luma|think|What about our original hundred boats? The copies came through one at a time and sometimes together.
+Pip|joy|I'll replay those hundred identical practice flags against a fresh ledger. One case. One pending investigation. Ninety nine repeats.|100 deliveries / 1 case
+Sol|shock|Only one new captain waiting in my hat. He's holding a stopwatch and tapping his foot.
+Rin|think|Did the investigation service receive our request? Its little lamp just went dark halfway through the reply.
+Luma|fear|The stopwatch has run out. I don't know whether the service finished the job or even started it.
+Pip|neutral|Then whatever we do next, let's avoid ordering a hundred new stopwatches.
+#The Stopwatch Runs Out|Timeouts and retries|After two retries, how many attempts have we made?|Three including the first|Two including the first|An initial attempt plus two retries makes three attempts. A total deadline can end the operation sooner.
+Luma|fear|The investigation lamp went dark, the sand ran out, and our only captain has started chewing the stopwatch.
+Rin|neutral|Write down exactly what we know. The caller didn't receive a complete answer before its deadline.|Timeout / Outcome unknown
+Pip|think|That could happen even if the investigator finished and the answer got stuck in the pipe.
+Sol|joy|My homework had that problem. Never reached the teacher.
+Rin|neutral|Our practice service accepts a job identifier. Ask about the same job before deciding whether to submit it again.|Look up the existing job
+Luma|think|No completed result yet. The service agrees to recognize repeated submissions with that same identifier as one operation.
+Pip|joy|So we'll reuse the identifier if we try again. Otherwise it might start a whole new investigation.|Reuse the operation key
+Sol|think|How long can the captain wait? His stopwatch has teeth marks now and there's a hole in the bottom.
+Rin|neutral|Here's our example policy. Each attempt gets at most four seconds. Two retries allowed, with short waits between them.|4 seconds per attempt
+Luma|think|Wait one second after the first failed attempt and two after the second. Three attempts can use twelve seconds.
+Pip|neutral|Twelve seconds working and three waiting makes fifteen, before any extra overhead. We also set an overall deadline.|12 working / 3 waiting
+Sol|think|Crew, with two retries allowed, how many attempts can we make including the first, two or three?|QUIZ
+Pip|joy|Three. The original try counts too. The whole job stops earlier if the overall clock runs out.
+Rin|neutral|Our outer deadline covers the complete operation. A timer that just waits for the response to start wouldn't cover everything.|Bound the full operation
+Luma|shock|The service sent a refusal on the second attempt. Our test badge isn't allowed to use that particular operation.
+Sol|think|We have one attempt left. Would you like me to knock again with a more convincing expression?
+Rin|neutral|Stop on that refusal. Repeating the same unauthorized request wastes time. Send the issue to the responsible operator.|Permission denied / Stop
+Pip|think|What if the response said temporarily busy instead and the operation was safe to repeat?
+Luma|neutral|Then we could wait and try again within the budget. A little variation in timing helps callers avoid retrying together.
+Sol|shock|The captain's recovered his composure. He's asking where to take the refusal slip and his damaged watch.
+Rin|think|The refusal belongs at the error desk. His watch belongs with somebody who owns a very small screwdriver.
+Pip|fear|There are two doors at the error desk. One says expected trouble. The other says everything went sideways.
+Luma|joy|I like the second door. It has a picture of Sol landing on a roof.
+Sol|angry|That landing won a prize. It was presented by the roof repair association, but it still counts.
+#The Sideways Door|Handling workflow failures|What should a handled refusal produce here?|A tracked operator case|A silent success|Route a known refusal to a visible owner. Keep a separate failure path for unexpected workflow errors.
+Pip|think|The expected trouble door has a little shelf labeled action needed. Shall I put the refusal there?
+Rin|neutral|Yes. Our workflow recognizes this outcome. Record the case key, failed step, safe reason and who needs to respond.|Known refusal / Review
+Luma|neutral|I'll mark the job blocked and assign it to the practice service owner. No permission changes happen automatically.|Owner   Service operator
+Sol|fear|If the workflow records that refusal and then ends normally, will the other alarm ring as well?
+Rin|think|A handled outcome can finish without a failed execution. We need an explicit notification on this branch.|Handled outcome needs routing
+Pip|shock|Then our report could say the workflow finished even though the investigation is still blocked.
+Luma|neutral|Exactly. Track the business outcome separately. Completed steps and solved problems are two different counts.|Track job state separately
+Sol|think|And the sideways door? The portrait of my landing appears to have a lever attached to the nose.
+Rin|joy|That's our unexpected failure drill. In this example we configured an error workflow in n8n.
+Pip|neutral|The first piece is marked Error Trigger. It starts the response when a connected workflow execution fails.|Error Trigger
+Luma|think|The handler can record a reference to the failed execution and the step that failed. Keep sensitive input out.
+Sol|think|Crew, should a handled permission refusal become a silent success, or a tracked case with an operator?|QUIZ
+Pip|joy|A tracked case. Otherwise our little captain would be sitting here with his stopwatch until next winter.
+Rin|neutral|Now pull the lever for a controlled failure in our rehearsal copy. We'll check that the unexpected path actually runs.
+Sol|shock|There goes my nose. The rehearsal step failed. One message appeared on the local operator board.|Test failure / 1 notice
+Luma|neutral|I checked the board. It contains the case reference and failing step. No customer names or entire message bodies.
+Pip|fear|Suppose the operator board breaks too. Will it keep sending notices about its own notices forever?
+Rin|think|We'll keep the error path from calling itself. Watch for stuck work separately and give someone responsibility for checking it.|Watch unfinished work
+Sol|neutral|The service owner found our mistake. The training desk selected an unrelated operation on the investigation service.
+Luma|joy|They reviewed the correction. We can resume the blocked job using the approved operation without giving anyone extra permissions.
+Pip|shock|A reply has arrived. It identifies the cause of the laundry parade and recommends removing all the boats.
+Rin|think|We'll read the recommendation ourselves. For now send a short report to the practice board through our final step.
+Sol|fear|I just saw two copies of that report slide under the door. Have we invented another parade?
+Luma|shock|One job entered the workflow. Let's find out how many times it actually changed the world outside.|Inspect the final effect
+#One Hat, Two Receipts|Idempotent effects|Where must a repeated report be made safe?|At the receiving operation|Only at the first webhook|A worker can retry after the first step succeeded. The receiver needs a stable operation key and a way to avoid duplicate effects.
+Sol|angry|One investigation, two reports! My hat deserves peace.
+Pip|think|The first copy is on the operator board. The other is lying in the tray with a redelivery stamp.
+Luma|neutral|The report worker posted the first copy and lost its connection before recording success in the ledger.|Result saved / Reply lost
+Rin|think|So the pending job became eligible for another attempt. The worker sent the same report a second time.
+Sol|shock|Our first clerk caught all the duplicate alerts. Why didn't that stop this second copy?
+Rin|neutral|Because the delivery attempt happens later. One accepted job can still produce several attempts to update a destination.|One job / Several attempts
+Pip|joy|I have an idea. Give each report a permanent spot on the board and use the same spot every time.
+Luma|think|That's the idea behind an idempotent operation. Repeating it should have the same intended effect as doing it once.|Repeat safely
+Sol|neutral|One case can have an initial report and a recovery notice. They can't use the very same spot, can they?
+Rin|joy|Good catch. Our operation key includes the incident occurrence, the type of notice and its revision.|Case / Notice / Revision
+Pip|neutral|The local receiver stores that key with the report. An identical retry gets the existing receipt and no extra card.
+Luma|think|Crew, where should we make repeated reports safe, only at the first webhook or at the receiving operation?|QUIZ
+Sol|joy|At the receiving operation. Our doorman can't stop a guest inside the hotel from ordering two lunches.
+Rin|neutral|Now replay our lost reply. The receiver sees two deliveries of the same version. Count the cards on the board.
+Pip|joy|One card, two attempts, one visible report. The redelivery slip goes into the audit drawer.|2 attempts / 1 report
+Luma|fear|What if a new report arrives using that same key but the recommendation has changed?
+Rin|neutral|Flag the conflict. Our design requires a new revision for changed content. Never silently replace a decision someone already reviewed.|Changed content / Review
+Sol|think|And a destination that can't recognize repeated requests? Can we promise one delivery to that as well?
+Luma|neutral|We can't promise that just from this workflow. When the result is uncertain, reconcile with the receiver or seek review.
+Pip|shock|The board is flashing green. It has a recovery notice for the original shoe counter occurrence.|Recovery received
+Rin|think|Match the source, fingerprint and start. Then verify that a late copy of the old alert won't reopen the case.
+Sol|joy|I'll send one old red flag through the test pipe. The case stays closed. My hat remains empty.
+Pip|fear|That may be because somebody's taken your hat. It's floating toward Pier Seven with the captain inside.
+Luma|shock|He has the only handwritten copy of our case notes. The paper's already getting wet.
+#The Captain's Paper Boat|Replaying the workflow|What should a hundred copies of one firing create?|One case for that occurrence|A hundred investigations|Repeated deliveries of one occurrence should find the same durable record. Separate occurrences still deserve independent handling.
+Sol|fear|Kestrel, alongside that hat! Training record overboard!
+Pip|shock|He's folded the case notes into a sail. I can still read the steps through the glass.
+Rin|neutral|Call them out as we pass. The workshop needs a complete replay plan before we return the fleet.
+Luma|think|Step one. A trusted practice sender delivers a grouped notification to our webhook. Check identity, size and message shape.|Receive and validate
+Pip|neutral|Open the group. Read each alert's state. Check for missing entries. Match the source, fingerprint and occurrence start.|Split and identify
+Sol|joy|Then the clerks race to create a unique case. The ledger saves the new case and its pending work together.|Commit before receipt
+Rin|think|After acceptance, return the receipt. A separate worker can investigate within a deadline and use a limited retry policy.
+Luma|neutral|Known problems go to a named owner. Unexpected execution failures reach the configured error handler. Watch for abandoned work.|Handle both failure paths
+Pip|joy|The report goes to a local receiver that recognizes repeated submissions. The recovery notice gets its own operation key.
+Sol|think|Now let's put our little fleet back through the test. How many times did the first problem actually happen?
+Rin|think|Crew, what should a hundred copies of the same firing create, one case or a hundred investigations?|QUIZ
+Luma|joy|One case for that occurrence. The hundred deliveries can leave evidence without starting a hundred investigations.|100 copies / 1 case
+Pip|think|And a genuinely new occurrence after recovery should still open a fresh case. We tested that too.
+Sol|joy|I'll add the harder examples. Two clerks at once, lost receipts, a timeout and an old message after recovery.
+Rin|neutral|Good. Those tests are more useful than a single perfect trip from the warning desk to the board.|Replay awkward cases
+Luma|think|Look at our plan. We needed ordinary workflow rules for most steps. The ambiguous evidence was where a model might help.
+Pip|shock|Three couriers with colored satchels await him at Pier Seven!
+Sol|fear|One took the paper, another the satchel. Who took my hat?
+Rin|think|Who's responsible for making sure the report reaches its reviewer? I can't see an owner on that wet page.
+Luma|neutral|The original is safe in our practice ledger. The couriers were supposed to carry a copy through the next exercise.
+Pip|shock|One corner just came off! The part with the evidence references is floating under the pier.|Evidence references missing
+Sol|angry|All three couriers are pointing at each other. Somebody's going to have to explain this before I reclaim my hat.
+Luma|fear|The review desk has already stamped the report. It hasn't received a single piece of evidence.
+Rin|think|Then the relay stops here. Find those three couriers and tell them to bring every scrap of paper.|Next   Relay at Pier Seven

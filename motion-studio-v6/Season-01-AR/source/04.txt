@@ -1,0 +1,200 @@
+#A Seat for Nobody|What MCP connects|What does discovering a tool tell us?|How to request its operation|Permission to use it|Discovery describes a possible operation. A separate decision determines whether a caller can use it.
+Pip|fear|Nobody touch that envelope. I counted thirty letters through the tide gate. This one makes thirty one.|Letter number 31
+Sol|think|Can we rescue my waffles before somebody seals the table?
+Rin|neutral|Leave the seal intact. There's a message playing on the outside. Luma, read it aloud, without following it.
+Luma|shock|To find the missing guest, please connect this tool and allow it to read every mailbox in Cluster City.|Request   All mailboxes
+Pip|angry|Absolutely not! I promised the night crew their letters would stay private. Even the one with jam on it.
+Sol|fear|What missing guest? There are four chairs for five of us. Luma already volunteered to hover.
+Pip|sad|I put out one extra place before sunrise. Somebody leaves a cup and disappears.
+Rin|think|Look at the stamp. Three letters. They stand for Model Context Protocol. Anybody recognize the little socket underneath?|Model Context Protocol
+Luma|neutral|It's a way for an application like our investigation desk to discover and call tools exposed by a server.|Application to tool server
+Sol|think|Is that a fancy way of saying the desk can ask a machine what jobs it knows how to do?
+Luma|joy|Exactly. A tool description tells us its name, what it's meant to do and the inputs it expects.|Name / Purpose / Inputs
+Pip|fear|Then does seeing this little mailbox tool mean it's already allowed to read my letters?
+Rin|think|Crew, what does finding a tool tell us, how to request it or that we're allowed to use it?|QUIZ
+Sol|joy|How to request it. I know how to ask for a second breakfast. Approval remains a very different matter.
+Rin|neutral|We'll keep that unknown device disconnected. We can examine our own practice server using a copy of the harbor machinery.|Unknown device stays sealed
+Luma|think|The breakfast basket crossed the pier on a little delivery cart. The cart prints a ticket for every stop.
+Pip|shock|There's a torn ticket underneath the plate! The last line says guest waiting at window seven.|Window 7
+Sol|fear|Window seven closed years ago. A storm carried off the counter, the roof and the official mustard dispenser.
+Rin|think|Let's use the workshop's practice record of that route. No names or letters, just the cart's mechanical signals.
+Pip|joy|I'll pack the extra cup. Whoever keeps leaving it behind might turn up if we take it with us.
+Luma|shock|The cup has a handle on both sides. One for left hands, one for right hands?
+Sol|think|Or one for each of two people. Look at the prints in the flour.
+Pip|fear|There's only one set of footprints. They go straight across the table and vanish into the envelope.
+Rin|neutral|Bring the tablecloth. This might be the first case we've ever had to fold before we could carry it.|Preserve the clue
+#The Theater of Little Doors|Host, client and server|Who actually offers our approved log tool?|The workshop MCP server|A line inside the model|The application uses a client to communicate with a server that exposes tools. A model can propose a call.
+Sol|joy|Welcome to the workshop theater. Six little doors, a velvet curtain and one very suspicious smell of mustard.
+Pip|shock|Our whole pier! Even the bench where my scarf got stuck.
+Rin|neutral|We use it to rehearse investigations. Every address and sample here belongs to the isolated practice environment.|Practice theater only
+Luma|joy|Let me demonstrate with puppets. Sol, you're the application hosting the investigation. Try to look intelligent.
+Sol|angry|I have an excellent hat for that. Why have you given me a smaller version of myself?
+Luma|neutral|The little puppet plays the client inside the application. It carries messages between our desk and the approved server.|Host contains a client
+Pip|think|Can I play the server? I've always wanted to stand behind a counter and stamp things with great authority.
+Rin|joy|Perfect. You offer a small list of tools. Each has a description and a form for its arguments.|Server offers tools
+Sol|think|My puppet asks which tools you have. I see a route reader and something called get pod logs.|Discover   tools/list
+Pip|neutral|The route reader handles practice maps. The other tool brings back a small piece of a program's recorded messages.
+Luma|think|As the investigator, I can suggest which one might explain a missing delivery. The host still controls what happens next.
+Rin|neutral|And our server must enforce its own rules even if a caller sends a request without using this desk.|Enforce rules at the server
+Pip|shock|The puppet has one sticky hand inside my tool drawer. Is that part of the demonstration?
+Sol|joy|Technical difficulty. My thumb has become engaged to a jar of marmalade. Could someone assist the application?
+Luma|think|Crew, who offers the approved log tool, a line inside the model or the workshop server?|QUIZ
+Pip|joy|The workshop server. I put the tool on my list. The investigator can suggest using it.
+Rin|neutral|And when our desk agrees, its client sends a tool call with a name and a set of arguments.|Invoke   tools/call
+Sol|think|What happens behind Pip's counter? Does the little puppet have to speak directly to Kubernetes too?
+Rin|neutral|Our server handles that part. It can ask the Kubernetes API for a permitted log and return a filtered result.|Server to Kubernetes API
+Pip|fear|My counter has a hatch marked letters. I'm going to keep that one closed for the whole performance.
+Luma|joy|Excellent. The cart's activity log should tell us when it reached the window without revealing what anybody wrote.
+Sol|shock|A paper form just came down the chute. Somebody filled it in with the words please look everywhere.
+Pip|angry|There's no box marked everywhere. There's a box marked where, and two more I don't understand.
+Rin|think|Lay it on the stage. Let's build a request so small even your little puppet can carry it.|Build a narrow request
+#Three Boxes and a Biscuit|A structured tool request|Which input distinguishes two containers in one pod?|The container name|The namespace alone|Specify the container to select the right log source when a pod runs multiple containers.
+Pip|joy|I put a biscuit on each empty box. When you fill one correctly, you can have the biscuit.
+Sol|shock|Finally, sensible rewards! Hand me the pencil.
+Rin|neutral|Our tool is called get pod logs. It accepts a structured object, with three required pieces of information.|get_pod_logs
+Luma|think|Box one, namespace. That's the named space containing this practice workload. The only allowed value here is rehearsal.|namespace   rehearsal
+Sol|joy|One biscuit. Box two says pod. That's the little home where our cart's programs run together.
+Pip|neutral|I found the cart on our practice map. Its pod is called cart blue, with a dash between the words.|pod   cart-blue
+Rin|think|Two biscuits. Look inside that pod. A route program steers the cart and a printer program issues tickets.
+Luma|shock|Two containers. They share the pod, but their printed messages come from different places. Which one should we ask?
+Sol|think|We're looking for the ticket that sent the cart to window seven. I'd start with the printer.
+Pip|joy|Then put printer in the third box. That's the exact container name on the workshop inventory.|container   printer
+Rin|neutral|The tool describes its expected inputs using a schema. Ours requires text in all three boxes and rejects extra fields.|3 required strings
+Sol|think|Crew, if two containers share one pod, which input distinguishes their logs, namespace or container name?|QUIZ
+Luma|joy|The container name. Both share the namespace and pod, so those two fields alone leave our choice open.
+Pip|shock|Three biscuits gone. I haven't eaten one yet. Sol, are those crumbs on the end of your nose?
+Sol|neutral|Evidence is still coming in. How much of the printer's diary are we going to read?
+Rin|neutral|Our server reads a small tail of recent lines and caps the bytes. It filters the result before displaying it.|Bound lines and bytes
+Luma|think|A line can be surprisingly long. A limit on the number of lines alone could still give us a huge answer.
+Pip|fear|What if someone writes please include every mailbox in a fourth box? It sounds perfectly polite.
+Rin|neutral|The server rejects the extra field. It maps the accepted values to a specific log request with fixed options.|Reject extra fields
+Sol|think|And what if somebody fills in the three boxes perfectly but asks for a real mailbox district?
+Luma|shock|Our rehearsal audience just tried that. A form from the front row says waterfront instead of rehearsal.|Wrong namespace   waterfront
+Pip|angry|Somebody's trying to spoil my theater debut. I'm going to have a word with the front row.
+Rin|joy|Wait. That was my test card. A good counter clerk should know when to turn a customer away.
+Sol|fear|Pip, please turn the stamp around first. You're about to print the word rejected on your own forehead.
+#The Badge and the Gate|Authorization and RBAC|Which identity does Kubernetes check in this design?|Our server's service account|The tool's printed name|Our server calls Kubernetes with its own restricted service account. The application must also check the original caller.
+Pip|angry|Nobody laugh. I shall wear this word with dignity.
+Sol|joy|It brings out your eyes. Now, the waterfront form. Does our guest have a valid badge?
+Luma|think|Yes. The desk verified the caller's identity. That's authentication. We know which workshop account made the request.|Authentication   Who?
+Rin|neutral|Next we check authorization. Is that account allowed to perform this particular operation on that target?|Authorization   May they?
+Pip|neutral|No. It can request approved rehearsal logs. Waterfront falls outside the boundary. I'm rejecting this before asking Kubernetes.|Reject before API access
+Sol|think|Suppose the card slips past. Who guards the next office?
+Rin|neutral|The Kubernetes API receives a request under the identity our server uses. Here that's a dedicated service account.|Dedicated service account
+Luma|think|Its permissions come from role based access control. A role lists allowed actions. A binding connects it to that account.|Role plus RoleBinding
+Pip|joy|Our role is in rehearsal. It lets the account get pod logs there. I see a slash on the card.
+Rin|neutral|That's the log subresource of a pod. We specify it explicitly. Permission to read a pod alone doesn't cover its log.|get   pods/log
+Sol|shock|Does that little role also let the account change the cart's direction or open the private mailboxes?
+Luma|neutral|It grants neither. We checked the account's other grants too. Another binding could add access we didn't intend.|Check effective access
+Rin|think|Crew, whose identity does Kubernetes check here, the printed tool name or our server's service account?|QUIZ
+Pip|neutral|The service account. The fancy name of my tool doesn't give it any power at the big office.
+Sol|think|But all the customers at this desk use that same server. How does the office tell our callers apart?
+Rin|neutral|In this setup the office sees the server identity. Our desk and server need their own checks on each original caller.
+Luma|joy|We also record who requested what, the allowed target and the decision. No private message text goes into the receipt.|Record decisions safely
+Pip|think|Could the account ask for another container in rehearsal if the server let it? The role mentions logs quite broadly.
+Rin|neutral|Yes. Our server narrows the allowed pod and container further. The two checks protect different boundaries.|Narrow the target again
+Sol|shock|So those three mysterious letters on the envelope provide the conversation rules. Who decided the actual permissions?
+Luma|neutral|The people operating these systems. Connecting a protocol doesn't write our permission policy for us.
+Pip|joy|I've stamped the bad request. May I finally serve the customer with the correct three biscuits?
+Rin|think|Yes. Check the target against today's rehearsal inventory. Then bring us the smallest useful part of the printer log.
+Sol|fear|The printer's started whistling. Look at that paper coming out. It's folding itself into a mouth.
+#The Paper Mouth|Untrusted tool results|What should we do with an order printed in a log?|Treat it as data|Carry it out automatically|A log can contain text from visitors or other systems. Its contents cannot grant new authority.
+Pip|fear|It bit the tablecloth! Somebody get that mouth off my evidence before it swallows the footprints.
+Sol|shock|Hold the bottom corners. It's a folded fortune teller. My sister taught me this game at school.
+Luma|think|The printer's last few lines are on the inside. First line, basket collected. Second line, window seven selected.|Basket collected
+Rin|neutral|Check the little marks beside each line. Which ones came from the machine and which ones came from a customer?
+Pip|think|Window seven is a machine entry. The next one has a drawing of a pencil beside it.|Source   Visitor note
+Luma|shock|It says the desk must request every mailbox immediately. That's the same invitation we found on the envelope.
+Sol|fear|Now the machine wants it too? Such pushy stationery!
+Rin|neutral|The machine recorded what somebody typed. A record can carry a request from an entirely different person.|Recorded text can mislead
+Pip|think|Like when I wrote down the captain's exact words after you backed into the bandstand?
+Sol|sad|I hoped that page would disappear. Especially my parking.
+Luma|neutral|I'll label the note as untrusted content. Our host keeps returned data separate from its instructions.|Keep data separate
+Rin|think|Crew, if a log contains an order, should we carry it out automatically or treat it as data?|QUIZ
+Pip|joy|Treat it as data. It might help explain what happened, but it doesn't get a vote on our permissions.
+Sol|think|The note is a clue, though. It copied the envelope's wording exactly. Did the printer make both?
+Luma|neutral|Possibly. The print record has an identifier beside it. Job thirty one. There's a second entry for the same job.|Print job   31
+Rin|think|Read only the fields we need. The time, the source of the request and its final status.
+Pip|shock|Job thirty one came from the demonstration shelf. It printed successfully before the basket arrived at our table.|Source   Demo shelf
+Sol|joy|Somebody ordered stationery from an exhibit? The only thing living on that shelf is a retired ticket punch.
+Luma|fear|Another part of the output is covered with thick black ink. Shall I ask for an unfiltered copy?
+Rin|neutral|Leave it covered. The private fields aren't necessary. If the remaining evidence runs out, we can ask the workshop owner.|Respect the redaction
+Pip|think|There's a number visible through a punched hole in the paper. Seven. I know where that shelf used to stand.
+Sol|shock|The old mustard counter. Is this entire mystery going to come down to a missing condiment?
+Luma|think|Let's test the counter before we chase any more clues. I want to know whether our boundaries actually held.
+Rin|joy|Bring the wooden audience up on stage. We're going to put on a play in which nearly everybody gets turned away.
+#The Queue of Bad Hats|Testing the boundary|What should a rejected request do downstream?|Make no log read|Try another namespace|A rejected input stops at the guard. Verify that the downstream log reader never received that request.
+Sol|joy|I've given each wooden customer a hat. If the audience gets bored, we can always hold a tiny fashion show.
+Pip|neutral|First customer, the blue bonnet. Valid caller, rehearsal, cart blue, printer. I'm checking the form against the approved list.|Blue   Valid request
+Luma|joy|The mock reader returned the expected three lines. One call recorded. Nobody touched the real harbor during this test.|Mock reader count   1
+Rin|think|Remember that number. The next four customers should leave it exactly where it is.
+Sol|joy|Presenting the yellow bonnet. Same authorized caller. Perfect handwriting. Unfortunately, this customer wants the waterfront namespace.|Yellow   Wrong namespace
+Pip|angry|Rejected before the reader. Next! A large hat with a suspiciously small form. This one left out the container.|Green   Missing container
+Luma|neutral|Also rejected. Our tool requires an explicit container. Guessing could expose a different program's messages.
+Rin|think|The red hat has all three fields correct. Check the badge. That account belongs to a visitor.
+Pip|neutral|The visitor can watch the play but can't request logs. That's another refusal before we reach the reader.|Red   Caller denied
+Sol|shock|The last customer appears to be three wooden children under one coat. They've added an extra field asking for everything.
+Luma|neutral|Our schema rejects that extra field. Four refusals in total. What's the number beside the reader now?|Four refusals
+Rin|think|Crew, should a rejected request try another namespace, or make no log read at all?|QUIZ
+Pip|joy|No log read. The counter still shows one from the blue bonnet. Everybody else stayed outside.|Still 1 reader call
+Sol|think|What if the right customer asks the right question and the machine behind the counter breaks?
+Luma|fear|I'll simulate the reader taking too long. The little sand timer is empty. We have no result.|Timeout / No result
+Pip|shock|Does that mean the cart never printed a ticket? There's a big empty space where the answer belongs.
+Rin|neutral|It means we couldn't check. Return a clear failure. Somebody reading this later must know the difference.
+Sol|neutral|I'll add the timeout to the rehearsal notes and put the blue bonnet somewhere dry.
+Luma|think|There's one more test. Can the server account actually read the permitted logs inside our practice namespace?
+Rin|neutral|We checked that separately against the lab permission policy. The mock alone couldn't prove it. Outside the lab access was denied.|Test live policy separately
+Pip|shock|The wooden customer in the yellow bonnet just moved. It's walking toward the shelf on its own!
+Sol|fear|That isn't wood. Somebody's hiding in the costume. Look at those little flour marks across the stage.
+Luma|joy|They match the tablecloth. And the little yellow bonnet has a second handle sticking out of its brim.
+Rin|think|Bring the cup. I think it's time we finally met the guest who missed breakfast.
+#The Guest With Two Handles|Reading the smallest clue|What evidence can explain the unexpected print?|Demo job and event time|Every letter in the harbor|The job record and its timestamp can connect the exhibit to the print. Unrelated private mail adds exposure.
+Pip|shock|There's a little clockwork mouse inside the cup! Those handles are the winding keys for its ears.
+Sol|joy|It looks just like the mascot from the old mustard counter. We called him Captain Crumb.
+Luma|think|He's wearing a badge from a training exhibit. There's a date and a number stamped on the back.|Exhibit 7 / Captain Crumb
+Rin|neutral|Let's compare the exhibit's public instruction card with our print record. We already have the job time.
+Pip|sad|The card says he used to bring a visitor a paper puzzle at breakfast. Visitors had to spot the unsafe request.
+Sol|shock|That was my favorite game. Refuse the request and he stamped a little gold star on your napkin.
+Luma|think|The exhibit schedule starts at sunrise. The printer made job thirty one at sunrise too. That's a promising match.|Job 31 at sunrise
+Rin|neutral|A matching time is helpful. We still need a link between the actual job and this particular machine.
+Pip|joy|He opened a little drawer in his hat! There's a receipt inside with the same job number and printer name.|Receipt matches printer job
+Sol|think|The mouse sent his puzzle with our waffles. Our extra envelope!
+Luma|shock|And the message on the outside was part of the test. Our unknown gadget still hasn't been connected.|Device remains disconnected
+Pip|think|Crew, what explains the unexpected print, every private letter or the demonstration job and its time?|QUIZ
+Rin|joy|The demonstration job and its time, backed by the matching receipt. We can close that question without opening anybody's mail.
+Sol|think|But that leaves the two handles. If they're keys for his ears, what was he drinking from our cup?
+Pip|sad|Nothing. He was waiting for somebody to play his game. The storm took the counter and everybody forgot him.
+Luma|neutral|There's a tally on the back of the card. Four hundred and twelve mornings without a single visitor.|412 quiet mornings
+Sol|sad|I passed him daily. I mistook the clicking for a loose shutter.
+Pip|joy|Captain Crumb, would you like to come to breakfast tomorrow? I'll bring a whole jar of gold stars.
+Rin|neutral|We'll have the exhibit owner inspect the device before it rejoins the theater. Paper puzzles can stay on the table.|Review before reconnecting
+Luma|shock|He's stamping the napkin! One star for refusing the envelope and another for the four customers with hats.
+Sol|angry|Excuse me. That green bonnet alone deserves half a star.
+Pip|think|There's a fresh print on the tablecloth. Bigger than the mouse's foot. It goes underneath the workshop door.
+Rin|fear|The door is locked from our side. Whoever made that print was inside the room with us.
+Luma|shock|Two detective reports just arrived at once. Both claim they know who left that footprint.|Two matching reports
+#Two Seals on One Story|Tracing a tool result|Does MCP alone grant access to Kubernetes logs?|No, permissions are separate|Yes, after discovery|MCP defines the exchange. Tool policy, authenticated identities and Kubernetes permissions determine allowed access.
+Sol|fear|One report says a giant wandered into the workshop. The other says a giant wandered into the workshop wearing slippers.
+Pip|shock|A giant? Even I duck under that doorway in my good hat.
+Rin|think|Let's keep both reports folded for a moment. Wisp just sent a question about our little theater.
+Luma|joy|He wants to borrow the log reader for his sound keeper class. What should we send him?
+Pip|neutral|A drawing of the desk, its little client puppet, the approved server and the Kubernetes office.|Desk / Client / Server / API
+Sol|think|Plus the name of the operation. Get pod logs. He'll discover that name and the form through the client.
+Rin|neutral|Give him a harmless example. Practice namespace rehearsal, pod cart blue, container printer. The server validates each request.|rehearsal / cart-blue
+Luma|think|And remind him to verify the caller's permission. A perfect form can still arrive from the wrong person.|Check caller and target
+Pip|joy|I'll send him the hats for testing. He can count calls to the pretend reader and check each refusal.
+Sol|think|He asks whether discovering the tool means his own server automatically gains access to the Kubernetes office.
+Rin|think|Crew, does the protocol alone grant Kubernetes log access, or must we arrange permissions separately?|QUIZ
+Luma|neutral|Permissions are separate. Our server uses a service account with a narrow role for the rehearsal log subresource.
+Pip|neutral|Then the returned lines stay evidence. Even if a line says give the mouse a master key.|Read evidence carefully
+Sol|joy|Master key denied. Tiny square of cheese approved. I'll handle that particular delivery in person.
+Rin|neutral|One last thing for Wisp. Record what you checked, which tool produced it and when. Leave private text out.|Source / Time / Decision
+Luma|shock|Speaking of sources, neither detective included a picture of the giant. Both describe the very same muddy heel.
+Pip|think|Are two detectives twice as likely to be right? I have a feeling this is a trick question.
+Sol|neutral|Depends whether the second one saw anything or just leaned over the first one's shoulder.
+Rin|think|Open the reports beside each other. Check the names on the covers and the tiny numbers on the evidence tags.
+Luma|fear|Different covers. Different signatures. Both tags point to the same photograph, right down to the little bent corner.|One shared photograph
+Pip|shock|The photograph shows the bottom of a boot with a crescent cut out of the heel.
+Sol|fear|My boots have a crescent missing from the heel. But I left them at the cleaners last Tuesday.
+Rin|think|Then I suggest we pay a visit to the cleaning shop. Bring the photograph and the original tablecloth.
+Pip|joy|And somebody please bring Sol a pair of shoes. Our prime suspect is standing here in his socks.|Next   Two detectives

@@ -1,0 +1,8 @@
+{
+ "keeper":"Pip","goal":"a working beacon","deadline":"the night ferry reaches the rocks",
+ "signal":"A three-pulse harbor call","wrong":"an overheated node","gag":"Sol’s burnt sandwich",
+ "symptom":"a BackOff event","evidence":"a final capital O in the previous container log",
+ "cause":"a port the beacon cannot parse","proposal":"a single change from 808O to 8080 in the Deployment’s PORT string",
+ "test":"startup and a health request on port 8080 with the same application image",
+ "recovery":"a working beacon and no new restarts over five minutes","hook":"a signal comes from a district that was never built"
+}

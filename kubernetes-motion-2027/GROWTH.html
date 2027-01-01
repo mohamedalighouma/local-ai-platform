@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src file: 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kubernetes in Motion · Growth review</title>
+<style>
+@font-face{font-family:Inter;src:url('studio/fonts/Inter_400Regular.ttf')}@font-face{font-family:Space;src:url('studio/fonts/SpaceGrotesk_700Bold.ttf')}@font-face{font-family:DM;src:url('studio/fonts/DMMono_400Regular.ttf')}
+:root{--ink:#10273a;--green:#00695d;--mint:#8defcb;--amber:#ffb970;--rule:#c5d6d3;--sub:#40586b}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f8f8f4;font:16px/1.53 Inter,system-ui,sans-serif}
+header{background:var(--ink);color:#fff}article,main{max-width:1180px;padding:35px 5%;margin:auto}
+nav,form,.top{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap}
+a{color:var(--green)}nav a,.hero span{color:var(--mint)}h1,h2,h3,b,strong{font-family:Space,system-ui,sans-serif;line-height:1.08;letter-spacing:-.04em;margin:0}h1{font-size:clamp(38px,5vw,68px);margin-top:32px}h2{font-size:32px}h3{font-size:24px}p{margin:10px 0;color:var(--sub)}
+nav,.tag,small,label{font:14px/1.5 DM,monospace}.tag{color:var(--green)}header p{color:#d2e3ed}header .top{align-items:flex-end}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:25px 0 15px;gap:25px}b{display:block;font-size:clamp(32px,5vw,50px)}.numbers b{color:var(--mint)}.numbers>div{border-top:1px solid #49667b;padding-top:16px}article small{color:#d2e3ed}section{margin-bottom:38px}form{align-items:flex-end;margin-bottom:16px}label{flex:1;min-width:125px;color:var(--green)}input,select,button{font:16px Inter,system-ui,sans-serif;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #95afa8;border-radius:6px;background:white;color:var(--ink)}button{cursor:pointer;background:var(--green);color:white;width:auto;border:1px solid var(--green)}
+.track{position:relative;background:#26465a;height:12px;border-radius:8px;overflow:hidden}.track div{height:100%;background:var(--mint)}.track i{width:3px;height:12px;background:var(--amber);position:absolute;top:0}
+#report{padding:21px 24px;background:#def4eb;border-radius:8px}.notes{border-top:1px solid var(--rule);padding:24px 0}.notes h3{margin:10px 0 14px}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{font-size:15px;padding:14px 8px;border-block-end:1px solid var(--rule)}th{font-family:Space,Arial}td:first-child{color:var(--green);font-family:DM,monospace;white-space:nowrap}strong{font-size:19px}
+@media(max-width:680px){.metrics{grid-template-columns:1fr;gap:10px}.numbers>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.numbers small{max-width:52%}nav{font-size:12px}article,main{padding:26px 6%}#import{max-width:100%}td,th{font-size:13px;padding:10px 5px}}
+</style></head>
+<body>
+<header><article><nav><span>KUBERNETES IN MOTION &nbsp; / &nbsp; 2027</span><a href="START-HERE.html">Browse the 260 episodes ↗</a></nav>
+<h1 class="hero">The road to <span>50,000</span></h1>
+<p>Mohamed Ali Ghouma · Five Kubernetes diagrams per week · English</p>
+<div class="metrics numbers"><div><b id="actual">6,803</b><small>Followers recorded</small></div><div><b id="gap">43,197</b><small>Net followers to go</small></div><div><b id="pace">831</b><small>Needed per remaining week</small></div></div>
+<div class="track"><div id="bar"></div><i id="line"></i></div><p id="legend"></p>
+</article></header>
+<main>
+<section>
+<div class="top"><h2>Weekly check-in</h2><span class="tag">BASELINE &nbsp; 26 DEC 2026 &nbsp; / &nbsp; 6,803</span></div>
+<p>Use your actual follower count after each Friday. The target line is a planning reference. It does not predict reach or attribute follows to individual posts.</p>
+<form id="inputs"><label>WEEKS COMPLETED<select id="week"></select></label><label>FOLLOWERS<input type="number" step="1" min="0" max="999999999" id="followers" required value="6803"></label><label>NET IN 28 DAYS<input type="number" id="trend" step="1" placeholder="Optional"></label><button type="submit">Update pace</button></form>
+<div id="report" role="status"></div>
+<details><summary>Load the local automation report</summary><p>Choose state/week.json when it contains an authorized follower total. Files stay on this device. The page keeps entries in the current browser where local storage is available.</p><input type="file" id="import" accept=".json"><p id="msg" role="status"></p></details>
+</section>
+<section>
+<h2>What earns a follow?</h2>
+<p>Make a specific promise in the profile headline and deliver it in every video.</p>
+<h3 style="color:var(--green);line-height:1.26">DevOps Engineer · Kubernetes troubleshooting in motion · Five practical diagrams every week</h3>
+<div class="metrics">
+<div class="notes"><span class="tag">WEEKS 01–04</span><h3>Test the opening</h3><p>Compare a question with a concrete production symptom. Keep the scope narrow. Start with <a href="START-HERE.html#traffic">network traffic</a> and <a href="START-HERE.html#k006">Pending Pods</a>. Feature the diagram that brings in the most useful technical questions.</p></div>
+<div class="notes"><span class="tag">WEEKS 05–13</span><h3>Identify repeat interest</h3><p>Compare posts at the same age. Use median saves and comments per 1,000 impressions when available. Group by subject and visual format. A single high-reach day needs a follow-up test.</p></div>
+<div class="notes"><span class="tag">WEEKS 14–52</span><h3>Refine the next month</h3><p>Review the next four weeks for Kubernetes changes, especially version-dependent behavior. Turn recurring questions into examples using a demo cluster. Track the net audience change after each review.</p></div>
+</div></section>
+<section><h2>How to read the numbers</h2>
+<table><thead><tr><th>Signal</th><th>Next test</th></tr></thead><tbody>
+<tr><td>Low reach</td><td>Put the observable symptom in the first line. Keep the diagram, weekday and publication time constant for the next comparison.</td></tr>
+<tr><td>Few saves</td><td>Give readers a diagnostic command and the one field they should examine. Test whether saves per 1,000 impressions improve.</td></tr>
+<tr><td>Few follows</td><td>Check whether a visitor can see the series promise in the headline and Featured section. Compare weekly net growth over four weeks.</td></tr>
+<tr><td>Missing data</td><td>Leave unavailable metrics blank. Use LinkedIn analytics to cross-check the native post and follower totals.</td></tr>
+</tbody></table>
+<p>All proposed times use Europe/Paris. Monday, Wednesday and Friday at 08:15. Tuesday and Thursday at 12:15. These are starting times to test.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('en-US'),start=6803,goal=50000;
+for(let i=0;i<=52;i++)$('week').add(new Option(i===0?'00 · Start':String(i).padStart(2,'0')+' · '+new Date(Date.UTC(2027,0,8+7*(i-1))).toLocaleDateString('en-US',{day:'numeric',month:'short',timeZone:'UTC'}),String(i)));
+function paint(){
+ const actual=Number($('followers').value),done=Number($('week').value),weeks=52-done,trend=$('trend').value,ref=Math.round(start+(goal-start)*done/52),diff=actual-ref,gap=Math.max(0,goal-actual);
+ if(!Number.isSafeInteger(actual)||actual<0||done<0||done>52)return;
+ $('actual').textContent=fmt(actual);$('gap').textContent=fmt(gap);$('pace').textContent=!gap?'0':weeks?fmt(Math.ceil(gap/weeks)):'—';
+ $('bar').style.width=Math.min(100,100*actual/goal)+'%';$('line').style.left='calc('+Math.min(100,100*ref/goal)+'% - 3px)';
+ $('legend').textContent='Mint shows your recorded total. The amber mark shows a straight-line target of '+fmt(ref)+' after '+done+' weeks.';
+ let text=gap===0?'The recorded count has reached the goal.':!weeks?'The 52 weeks are complete. Record the remaining gap before setting the next goal.':fmt(weeks*5)+' episodes remain. '+(diff===0?'The recorded total matches the reference.':'The recorded total is '+fmt(Math.abs(diff))+(diff>0?' ahead of':' below')+' the reference.');
+ if(trend!==''&&weeks&&gap>0) text+=' At the last 28-day rate of '+fmt(trend)+' net followers, the year would end at about '+fmt(Math.max(0,Math.round(actual+Number(trend)*weeks/4)))+' if that rate stayed constant.';
+ $('report').textContent=text;
+ try{localStorage.setItem('magKube2027-checkin',JSON.stringify({actual,done,trend}))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem('magKube2027-checkin'));if(s){$('followers').value=s.actual;$('week').value=s.done;$('trend').value=s.trend}}catch(e){}
+$('inputs').onsubmit=e=>{e.preventDefault();paint()};paint();
+$('import').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const a=JSON.parse(await f.text()).audience;if(!a||!Number.isInteger(a.followers)||a.followers<0||!/^\d{4}-\d{2}-\d{2}$/.test(a.as_of))throw Error();
+$('week').value=Math.min(52,Math.max(0,Math.floor((Date.parse(a.as_of)-Date.UTC(2027,0,8))/604800000)+1));$('followers').value=a.followers;$('trend').value=a.net_28d??'';paint();$('msg').textContent='Local snapshot loaded for '+a.as_of+'.'}catch(err){$('msg').textContent='No valid audience snapshot found. Enter the count from LinkedIn.'}};
+</script></body></html>

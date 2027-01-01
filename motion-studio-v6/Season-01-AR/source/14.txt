@@ -1,0 +1,200 @@
+#The Empty Caretaker Booth|What the portal promises|Which result shows this service has a caretaker?|A team accepts responsibility|A pretty catalog card|A card helps people find a service. Ownership also requires a responsible team, a contact path and a handoff that works.
+Sol|joy|Welcome to the Build a District Fair! Two tickets for the wheel, one for the haunted filing cabinet.
+Pip|fear|Forget the wheel. Our ferry lamp has started flashing the word help, and the caretaker booth is empty.|A lamp needs help
+Luma|think|The booth has a shiny portal called Backstage. There's a search window. I'll look up our lamp.|Search the catalog
+Rin|neutral|Check the service name on the practice ferry. We're working on the little harbor model inside the fair.
+Pip|joy|Nightlight. Here it is. Beautiful picture, three silver stars and a tiny button marked contact the owner.
+Sol|shock|Next door that button made my hat ring!
+Luma|think|The contact button points at a group named Pending. It appears on every new card from this booth.|Owner listed as Pending
+Rin|neutral|That's a placeholder somebody created for a demonstration. Does anyone on that team actually take responsibility for these services?
+Pip|sad|I waited on the line for ten minutes. Somebody played a recording of a duck learning the trumpet.
+Sol|joy|He's improving. Last week he only knew one note. Let's have a look behind the curtain.
+Luma|shock|There are dozens of identical cards! Each has a different picture, but they all send help requests here.|Shared broken contact
+Rin|think|A developer portal can bring services, documentation and tools together. It can't make a team appear by magic.
+Pip|think|Crew, what shows we found a caretaker, a pretty catalog card or a team accepting responsibility?|QUIZ
+Sol|neutral|A team accepting responsibility. Ideally one that's aware of this arrangement before somebody hands it a ringing hat.
+Luma|joy|The Lamp Guild built the ferry light. Their lead confirms they'll own Nightlight and take the practice calls.|Lamp Guild accepts Nightlight
+Rin|think|Good. Record that agreement and check their contact route. Now find out how the wrong owner got onto every card.
+Pip|shock|Look at the blue tent. A little printing press is growing a district every time somebody pulls that lever.
+Sol|fear|That's impressive. Also, there's a district growing directly underneath my left foot. Could somebody stop the press?
+Luma|neutral|The fair operator paused new requests. Existing model services stay under their individual teams while we investigate.|New requests paused
+Rin|think|We'll trace one request from the form to the finished card. Where does the team name first go missing?
+Pip|angry|The front of the press asks for a team. The back has a stamp saying Pending permanently glued on.
+Sol|shock|Somebody designed a form with a question and a machine that carefully ignores the answer.
+Luma|think|That sign promises a district in thirty seconds.
+Rin|joy|Then let's enter the slowest competition at the fair. Find out what a service needs on its second day.
+#The Second Day Contest|A platform contract|Who should handle a broken business rule?|The service team|The template maintainers|Our contract assigns application behavior to the service owner. The platform team maintains the shared creation path.
+Pip|neutral|Second day contest. Here's the entry form. What happens when the first visitor arrives, and the first thing breaks?
+Sol|think|I point at whoever hired me. Is that allowed?
+Rin|joy|Only if they agreed to it. We need a platform contract. What do people get, and who maintains each part?|Define the platform contract
+Luma|neutral|Let's interview a customer. Pip, what did you actually need when you asked for a ferry lamp service?
+Pip|think|A place to put the code, a way to test it and somebody to tell me when the lamp stops.|Code / Test / Alert
+Sol|neutral|I'd like directions for those seventeen identical blue switches.
+Rin|think|The platform team can maintain the starter files, deployment checks, monitoring connection and instructions for using the service path.|Shared path   platform team
+Luma|joy|The Lamp Guild owns Nightlight's behavior, answers incident calls and keeps its service instructions accurate as the code changes.|Nightlight   Lamp Guild
+Pip|shock|So if Nightlight blinks for the wrong ferry, I call the guild. What if no new service can be created?
+Sol|think|That sounds like the shared printing press. The platform team should help. Give both teams a way to exchange evidence.
+Rin|neutral|Exactly. Also write down what's outside this offer. This template supports a small, stateless service in the practice harbor.|Lab service / No storage
+Luma|think|If someone needs a permanent passenger database, they need a separate design. This starter makes no promise about durable storage.
+Pip|joy|Two windows. Application problems left, shared platform failures right.
+Sol|shock|The duck went through both. Who handles musical emergencies?
+Luma|think|Crew, Nightlight follows the wrong business rule. Do the template maintainers own that or the service team?|QUIZ
+Rin|neutral|The service team, under this contract. The platform team can help if shared infrastructure contributed to the problem.
+Pip|think|What if both teams believe the other side owns it? That's how the hat ended up ringing.
+Sol|neutral|The first responder keeps the case until another team accepts the handoff. No throwing a ringing hat through a window.|Accepted handoff required
+Luma|joy|I'll put that in the support guide. Inputs, outputs, ownership, limits, escalation and the expected first response.
+Rin|think|Can someone using the platform tell what succeeded and what still needs approval? Put that in the contract too.
+Pip|shock|Our first customer is here! It's the tiny robot who once tried to reserve an entire district.
+Sol|fear|Hide the paper. His last reservation needed two carts.
+Luma|neutral|It's asking for a second practice lamp named Sideglow. The guild has agreed to own that one too.|Test request   Sideglow
+Rin|joy|Perfect. Give our customer a clean form, and let's follow every piece of its answer through the machine.
+#A Form With a Trapdoor|Template inputs|Where must the target restriction also be enforced?|In the trusted backend|Only on the form|Form choices help users. The backend and downstream policy must also reject unsupported targets and unauthorized requests.
+Pip|joy|Our little customer wants a green lamp for lost luggage. It blinks when a suitcase reaches the correct pier.
+Sol|think|Good. My suitcase sometimes takes independent holidays.
+Luma|neutral|A Backstage software template can describe a form and a series of actions. First we define what the form collects.|Parameters and actions
+Rin|think|Choose a unique service name, a verified owning group, a short purpose and one of our supported size options.|Name / Owner / Purpose / Size
+Pip|think|Sideglow, Lamp Guild, guide lost luggage, small. Do I have to type the cluster address too?
+Sol|fear|Last time I copied an address, twelve anchors arrived.
+Rin|neutral|The supported target comes from a controlled mapping. Our lab template can only propose delivery to its approved practice area.|Target from policy
+Luma|think|Our form offers a group picker. The backend also checks the group exists and the requester may use it.|Verify the selected group
+Pip|shock|I typed Pending for old times' sake. It bounced right out and landed in the recycling bin.
+Sol|joy|Good. Try our guild name from a practice account that has no permission to create anything for them.
+Luma|neutral|Rejected by the backend check. The name is real, but this particular caller isn't allowed to act for the guild.|Real group / Wrong caller
+Rin|think|Now let's test an unsupported destination in our isolated validation fixture. The form never offers it to ordinary users.
+Pip|fear|If the form never shows that option, why would anybody bother checking it again inside the machine?
+Sol|neutral|A service can receive a request without our pretty form. The people behind the desk still have to check it.
+Pip|think|Crew, should only the form restrict destinations, or must the trusted backend enforce that rule too?|QUIZ
+Luma|neutral|The trusted backend must enforce it too. Our test request was rejected before any action could create files.|Unsupported target rejected
+Rin|joy|We also check the final rendered files at delivery. An approved input can still be translated incorrectly by a template.
+Sol|shock|This hatch wants a password printed on the card!
+Pip|angry|Absolutely not. A public card is a terrible place for a secret. Can we remove that field?
+Rin|neutral|Yes. Our starter doesn't collect passwords. The backend uses a separately managed identity with only the permissions it needs.|No credentials on the form
+Luma|think|Legitimate guild requester, unique name, supported size, approved target. The request can proceed to a preview.
+Pip|joy|I put a little tray under the press. Will a complete district fall out at once?
+Sol|neutral|Start smaller. A drawing or an ambitious postcard.
+Luma|shock|Five sheets just came out. Four say Sideglow. The fifth one is addressed to somebody called Example Service.
+#Five Sheets of Trouble|Follow a template step|What should happen to the mismatched preview?|Stop and correct the template|Publish it anyway|Inspect rendered outputs before publishing. A placeholder left in one file can connect the new service to the wrong monitoring target.
+Sol|fear|Example Service lives in every demo and never answers.
+Rin|think|Lay the sheets in order. Our isolated preview uses actions designed for a dry run. No repository was published.|Preview only
+Luma|neutral|The first action loads our approved starter. It substitutes validated answers into the files that make up this example.|Render approved starter
+Pip|joy|First sheet, a small application with a health check. Second, an example test that calls it and expects success.
+Sol|neutral|Third, a deployment plan for the practice harbor. I can see the size choice and the service name.
+Luma|think|Fourth, the catalog descriptor. It identifies a service component named Sideglow, with the Lamp Guild as owner.|Component   Sideglow
+Rin|neutral|We marked its lifecycle experimental because this is a practice service. The card links to its source and operating guide.|Lifecycle   experimental
+Pip|shock|Fifth sheet, monitoring rules. The name printed at the top is Sideglow. Underneath, the filter still says Example Service.|Wrong monitoring filter
+Sol|think|So if Sideglow went dark, the screen might happily show us how somebody else's lamp was doing.
+Luma|sad|Exactly. I checked the name on the cover and missed the value the monitoring query actually uses.
+Rin|think|Write a check that compares the service identity across the application labels, monitor and alert route. Make the old preview fail.
+Pip|joy|It failed! I've never been so pleased to see a red crab waving a flag at me.
+Sol|think|Crew, do we publish this preview anyway or stop and correct the template before it goes any further?|QUIZ
+Rin|neutral|Stop and correct the template. Otherwise every new service could inherit the same invisible mistake.
+Luma|think|I found a fixed word in the monitoring file. Our template author replaced it with the validated service name.
+Pip|neutral|Run the preview again. All five sheets agree on Sideglow. Can we try a different service name too?|Matching labels and query
+Sol|joy|Try Hatphone. Customers already want the ringing to stop.
+Luma|neutral|The second preview follows the new name correctly. Both tests pass, and the old broken sample still fails.|Two names tested
+Rin|think|A dry run only covers the behavior those actions simulate. We'll need a separate controlled trial for real integration.
+Pip|fear|That last machine's licking a stamp. Does it know?
+Rin|neutral|We checked each action used in this preview. Publishing and registration are disabled here. We'll test those separately.
+Sol|think|Who gets to switch on the last machine?
+Luma|shock|There's only one key on the hook, and the label says it opens every machine at the fair.
+Pip|angry|We already had an adventure about that key. Somebody please bring me a much smaller key ring.
+#The Four Little Key Rings|Separate identities|What does the catalog owner field grant by itself?|No cluster access|Permission to deploy|The owner field documents responsibility. Runtime permissions come from separately configured authorization controls.
+Sol|shock|Four little rings. The master key's gone home.
+Pip|think|Requester, printer. Who carries the other two?
+Rin|neutral|One for our delivery controller. The last belongs to the running application. Each has a different purpose.|Four separate identities
+Luma|think|The requester can ask for a supported starter. The portal checks that identity before accepting the task.|Check who may request
+Sol|neutral|The printer needs permission to prepare files and publish to our designated lab project. Does it need a cluster key?
+Pip|joy|No. It hands over a drawing. The approved delivery path takes care of getting the drawing into the model district.|Printer cannot deploy
+Rin|neutral|Our delivery identity can apply approved lab resources within its assigned scope. We check the destination and allowed resource kinds.
+Luma|think|The running service displays lamp signals. It doesn't need to read Kubernetes objects or change any other service.|No cluster reads needed
+Sol|shock|Won't the lamp inherit the owner's keys?
+Rin|neutral|The runtime gets its own service account. For this workload we disable automatic mounting of its Kubernetes API token.|No mounted API token
+Pip|think|But who will look at the logs if the lamp goes out? We've used all four little rings.
+Luma|joy|The shared investigator already has a separate restricted identity. It reads permitted lab evidence without borrowing the lamp's identity.
+Sol|think|Suppose I put my name on the catalog card as owner. Could I suddenly deploy a district of my own?
+Pip|think|Crew, does the owner field itself grant permission to deploy, or does it grant no cluster access?|QUIZ
+Rin|neutral|No cluster access by itself. A catalog entry helps us find the responsible team. Actual permissions have separate controls.
+Luma|think|Our tests confirm the investigator can read permitted pod logs and cannot read Secrets or alter the deployment.|Read logs / No edits
+Pip|joy|The lamp can't read pod logs either. Good.
+Sol|neutral|I'll try the printer against a destination outside the assigned lab project. The policy test rejects the request.
+Rin|think|Good. A hidden button would be a weak defense. We tested the actual decisions using isolated test identities.
+Luma|shock|Our customer has returned the little ring. It's holding a sign that says I only asked for a lamp.
+Pip|sad|That's fair. We made it listen to an entire conversation about keys before it could turn anything on.
+Sol|joy|Let's take the complicated keys behind the counter. Show the customer the result and the next step.
+Rin|neutral|The reviewed template is ready for one controlled trial in the lab. One starter, one owner and a clear exit.|One controlled trial
+Luma|fear|We have time, unless somebody needs another hat.
+#The Lamp That Looked Fine|Signals and alerts|Which signal catches a wrong lamp color?|A test of the visitor result|A running process alone|A process can run while returning the wrong result. Exercise the visible service behavior as well as workload health.
+Pip|joy|The guild submitted Sideglow again. This time the printer made a real folder in the isolated fair repository.|Lab files created
+Luma|neutral|The registration step sent the descriptor location to the catalog. We waited for processing and checked the resulting card.|Catalog entry verified
+Sol|think|The owner link goes to the Lamp Guild. I can open their guide and the delivery proposal. Where's the lamp?
+Rin|neutral|Still waiting for the separate approval. Creating a repository and registering a card don't automatically authorize deployment.
+Pip|think|I checked the proposed target, size, permissions and recovery plan with the guild. The reviewer just approved them.|Reviewed lab delivery
+Luma|joy|The delivery controller applied the change. The new pod is ready. A traveler brings a green suitcase to pier seven.
+Sol|shock|And the lamp glows blue. The traveler looks confused. The suitcase looks frankly disappointed.|Expected green / Got blue
+Pip|fear|All the health lights on the screen are green! Is the screen showing us the same lamp?
+Rin|think|Check the service label first. Good. Which question does the green light answer? Read the little description underneath.
+Luma|neutral|The process responded to a basic health request. It says nothing about whether green luggage gets a green signal.|Basic health passed
+Sol|joy|Our machine is awake, wearing two different shoes.
+Pip|think|I'll send a pretend green suitcase and compare the color in the response with the color we expected.
+Luma|neutral|That's a synthetic check. We can repeat a safe visitor journey without using real travelers or luggage details.|Synthetic visitor check
+Rin|think|Crew, what catches this mistake, a running process alone or a test of the visitor's actual result?|QUIZ
+Sol|neutral|A test of the visitor result. Even the suitcase could tell us that. Let's add a blue example too.
+Pip|shock|Green returns blue. Blue returns blue. The first example fails and the second passes. Our test can tell them apart.
+Rin|think|Record request counts, wrong results and response time. Keep suitcase numbers and passenger names out of metric labels.|Rate / Errors / Duration
+Luma|neutral|Our practice rule alerts after two consecutive wrong previews. The second green preview just failed. A message is leaving the tower.
+Sol|joy|Listen! The phone is ringing outside my hat!
+Pip|fear|Wait. The guild haven't answered. The bell is getting louder and there's a red light above the caretaker booth.
+Rin|neutral|Check the alert destination and receipt. Creating an alert doesn't prove it reached a team that can respond.
+Luma|shock|The service label is right. The team name is right. But the message is waiting in the wrong queue.|Route receipt missing
+Sol|think|Weekdays only? Somebody check the fair calendar.
+Pip|angry|Every day is Saturday at the fair. We've built a caretaker booth that never opens when we need it.
+#The Permanent Saturday|Incident handoff|What proves the incident handoff worked?|The right team acknowledges|The alert was created|Check delivery and acknowledgement separately. A time limit and escalation path cover an absent responder.
+Rin|think|Open the guild agreement. The practice team promised coverage during all fair sessions. Where does the weekday rule come from?
+Luma|neutral|An old route in the shared notification service. The template supplied the right team. The schedule behind it was wrong.|Shared routing fault
+Pip|shock|Is the blue lamp their fault too?
+Sol|think|Two faults. The guild owns the color rule. The platform team owns the shared notification route. Keep two little slips.|Two faults / Two owners
+Rin|neutral|Use the agreed backup contact when the acknowledgement timer expires. The first responder keeps the case until the next accepts.
+Luma|joy|The backup answered. The guild lead accepted the lamp issue. The platform operator accepted the schedule repair.|Both owners acknowledged
+Pip|think|Can our investigator find out why everything's blue?
+Rin|neutral|Give it the case number, the practice namespace, the permitted service and a limit on evidence requests.
+Sol|neutral|The investigator checks recent events and a short filtered application log. It can propose an explanation without changing anything.|Read-only investigation
+Luma|think|The log says unknown color, using default blue. The input is written in capitals. Our lookup table uses lowercase.
+Pip|joy|Try the same pretend suitcase with lowercase green. There! It lights correctly. The suitcase has forgiven us.|Case-sensitive lookup
+Rin|think|That's strong evidence. The guild will test a proposed fix against both versions and an unsupported color before requesting delivery.
+Sol|think|Crew, what proves the handoff worked, an alert appearing or the right team acknowledging the case?|QUIZ
+Luma|neutral|The right team acknowledges. We also need evidence of a fix before the case can be closed.
+Pip|joy|The guild's reviewed update is through. Both spellings of green now return green. Unknown colors return a clear error.|Color checks pass
+Sol|think|The platform operator corrected the schedule through its own review. Let's send a labeled test notification during Saturday hours.
+Luma|shock|It arrived! And the guild acknowledged it. I'm seeing a different receipt from the original backup contact.
+Rin|neutral|Good. The primary route works again. Confirm the recovery message reaches them too, so no one thinks it's still broken.|Recovery notice received
+Pip|think|Now can we replace the Pending owner on all those cards? There must be a hundred tiny services waiting.
+Sol|fear|Slowly. A hundred cards with one new mistake would give us a very busy Saturday.
+Rin|neutral|List the affected entries. Get each team's agreement. Offer a reviewed migration and verify each handoff before closing it.
+Luma|think|Updating a starter doesn't automatically rewrite every project created from an old copy. We need a plan for existing services.|Existing projects need review
+Pip|shock|Nobody recognizes this lighthouse card. The pier is empty.
+Sol|fear|I know every pier. None goes that far.
+#The Last Empty Card|Prove the platform works|Which trial gives us useful platform feedback?|A new team uses the guide|The author repeats the demo|A new team reveals assumptions the author may overlook. Check whether it can create, operate and recover the service through the supported path.
+Pip|think|Before we chase the lighthouse, the judge wants one last test. A newcomer must try it.
+Sol|joy|I'll wear false eyebrows. Call me Captain Nobody.
+Rin|neutral|Someone genuinely new, Sol. The model ferry crew volunteered. Give them the guide and let them decide what to do.|New team trial
+Luma|think|Our observers will record where they hesitate, whether the contact works and how long it takes to reach a useful service.
+Pip|shock|They're stuck on the first question. The form asks for an owning group. They've typed the name of their ferry.
+Sol|think|On a ferry, everything belongs to the boat.
+Rin|joy|Improve the help text. Show an example group, explain who agrees to ownership and give a contact for missing teams.|Explain the owner choice
+Luma|neutral|Second attempt. A verified group, supported size, approved target. They found the preview and spotted the check summary unassisted.
+Pip|joy|Now they're following the guide to send a practice failure. The right team answered and the instructions helped them recover.|Practice recovery completed
+Sol|shock|They also found a button I never noticed. Retire this service. Do we have instructions for that?
+Rin|neutral|We do now. Review dependencies, preserve required records, remove delivery intent through approval and confirm cleanup before retiring the entry.|Plan retirement too
+Luma|think|The new team needed help once. That's more useful to know than how fast we can perform our own rehearsed demonstration.
+Pip|think|Crew, which trial teaches us more, the author repeating a demo or a new team using the guide?|QUIZ
+Sol|joy|A new team. Captain Nobody recommends clearer exit signs.
+Rin|think|We'll keep tracking successful first deployments, time to recovery and requests for help. One team is just a start.|Measure repeated outcomes
+Luma|neutral|The booth is open again for the approved starter. Existing projects stay on the migration list until their owners verify them.
+Pip|joy|And Nightlight finally has a caretaker. Listen. The little duck has stopped playing his trumpet.
+Sol|sad|I liked the silences between the notes.
+Luma|shock|The empty lighthouse card just changed. It isn't a service entry at all. It's a folded invitation behind the card.
+Rin|think|There's a map inside. Twelve dark windows, one for every week until the harbor lights festival.|Twelve weeks to opening
+Pip|fear|The last window is all the way out at the empty pier. Somebody's standing there holding a lantern.
+Sol|neutral|They need a crew to teach lighthouse rescue.
+Luma|shock|It's addressed to the four of us and one more person. The name on the fifth ticket keeps changing.
+Pip|joy|Turn it toward the window. That's a mirror. The person watching us gets the fifth ticket!

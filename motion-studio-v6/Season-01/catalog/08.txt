@@ -1,0 +1,200 @@
+#The Wednesday Ticket|A loop without an exit|What would prove we left the loop?|Reach a different landing|Climb faster|Revisiting the same decision with the same information can repeat the same outcome. Look for actual progress or a safe exit.
+Sol|joy|Good morning, passengers. Today is Tuesday, and the special in the tower cafe is a magnificent plum pie.|Tuesday again
+Pip|fear|Duck, Sol! In three seconds that pie is going to land right in your lap.
+Sol|shock|How could you possibly know that? And why did you bring a spoon instead of a shield?
+Pip|sad|I've eaten this breakfast four times. Last time I saved your trousers and the pie hit the captain.
+Luma|think|The ferry beneath our feet has passed the same green buoy four times too. Are we anchored?
+Rin|neutral|Check the glass around us. We're inside the practice harbor. The real ferry is already halfway home.|Practice clock tower
+Pip|fear|The practice harbor needs Wednesday! My first flying lesson starts at sunrise, right here in the simulator.
+Sol|joy|We could start now. First lesson, never turn a corner without checking which direction time is going.
+Rin|think|Look at the stair rail. A little mechanical bird collects a ticket at the bottom of every flight.|Follow the brass bird
+Luma|shock|Its ticket says find out why the clock stopped. It takes the stairs marked investigate every single time.
+Pip|think|It reaches that red door, reads the very same question and drops through the floor to breakfast.|Same question at every turn
+Sol|angry|Right. I'm taking the stairs two at a time. Nobody gets between my student and his wings.
+Rin|fear|Wait! Before you run, crew, which proves we escaped? Faster climbing, or reaching a different landing?|QUIZ
+Pip|joy|A different landing! Sol already tried running. That's how pie got inside his hat.
+Luma|think|The bird seems to expect an answer eventually, just because it keeps asking. I've done that myself.
+Rin|neutral|The training program repeats Tuesday whenever its investigator returns to the start. We need to inspect that route.|Rehearsal resets on return
+Sol|shock|There's a railway map under the pastry counter. Somebody drew a circle where the stairs should be.
+Pip|think|I see the investigation door. Where's the door marked I have absolutely no idea?
+Luma|sad|There isn't one. Every time the bird comes back empty, the floor sends it down again.|No exit for uncertainty
+Rin|joy|Kestrel has a spare navigation table. Let's copy the route there and try a better design on paper.
+Sol|fear|The floor's opening! Grab a wing, grab the map, and somebody please grab my good hat.
+Pip|shock|I caught the bird. There's a folded message underneath its wing with your name on it, Luma.
+Luma|think|It's my handwriting. Apparently I already tried to help and left myself a warning about the stairs.|A note from last Tuesday
+Rin|neutral|Read it aloud before the table resets. Especially the part somebody underlined with a fork.
+#Draw the Missing Door|Nodes and edges|Which part chooses a path using the latest result?|A conditional edge|The drawing color|A conditional edge uses the current state to select the next step. Node functions do the work and return updates.
+Luma|shock|It says, dear future me, stop asking the pastry chef. He can only answer questions about pastry.
+Pip|joy|That's useful advice in any emergency. Is there anything about getting to Wednesday?
+Luma|think|Draw the rooms before walking through them. The bird follows a workflow built with something called LangGraph.|LangGraph
+Rin|neutral|Here's the copy on our table. Each room represents a node, a function that does one piece of work.|Node   A piece of work
+Sol|think|I claim this room with the beautiful window. What do I have to do besides admire the view?
+Rin|joy|Observe. Read the incident card and pass along the details. That window overlooks the broken clock.
+Pip|think|My room should decide which clues we need. I'll call it the planning room and put chairs everywhere.|Observe   Then plan
+Luma|neutral|I'll sit in the tool room. Give me an allowed question and I'll bring back what the tool reports.|Call an approved tool
+Sol|joy|Rin gets the room with the scales. That's where we weigh the clues and decide our findings.
+Rin|neutral|Exactly. Draw a line from the tool room to evaluation. That connection is an edge in our graph.|Edge   A connection
+Pip|shock|I drew it with a blue pencil and the bird ran the wrong way. Should I use red?
+Luma|think|Look at the arrowhead. You just sent every evaluated clue straight back to the tool room.
+Rin|joy|Try a fork instead. Enough evidence goes to a report. A missing clue might justify another permitted check.|Different results can branch
+Sol|think|Crew, what picks the next path from our latest result? The pencil color or a conditional edge?|QUIZ
+Pip|joy|The conditional edge! We have a whole box of pencils and only one of them still has a point.
+Rin|neutral|We'll also need a route for exhausted investigators. It leads to a human who can review unresolved cases.|Add a review route
+Luma|shock|When you drew that last arrow, a tiny door appeared in the tower wall. I can see daylight.
+Sol|fear|It disappeared again. Our bird reached the fork, checked its empty pockets and rolled down the stairs.
+Pip|think|How can it choose a door based on evidence if it leaves every clue behind in another room?
+Luma|sad|Last Tuesday I wrote my investigation on a napkin. The chef cleared it away between courses.
+Rin|joy|Then give the bird something it can carry from one room to the next. Something with separate compartments.
+Sol|neutral|You may borrow my flight bag. The left pocket holds maps, the right holds emergency spoons.
+Pip|shock|What's this hidden pocket? It has three little silver buttons and the words spend these carefully.|Three silver buttons
+Luma|fear|Those are the only buttons keeping the stairs attached to the wall. Please put the spoon down.
+#Three Silver Buttons|State and tool budgets|One of three calls found no log. How many calls remain?|Two calls|Three calls|The attempt spent one call even though no log was available. Record that gap and carry the remaining budget forward.
+Rin|think|Those buttons count down our three allowed calls in this exercise.|Maximum   3 tool calls
+Sol|shock|Three? We had five brass tickets at the lantern festival. Has everybody forgotten how generous that festival was?
+Luma|joy|Different budget. We have read only tools for logs and events.|Logs and events only
+Pip|think|I'll sew on a case number. Otherwise every bird could claim our breakfast.
+Rin|neutral|Good. Write the target too. Our clock application is in the rehearsal namespace, inside the pod named Tuesday.|Target   Tuesday pod
+Sol|neutral|Case seven. Target Tuesday. Three calls remaining. No observations yet. Who gets to change these entries?
+Rin|think|Our graph carries shared state. Each node returns updates, and our design says how those updates fit together.|State travels between rooms
+Luma|joy|When a new clue arrives, I'll add it to the evidence list. I want to keep the older clues.
+Pip|think|For the buttons, we need the new number to replace the old one. Otherwise we'd have three plus two.
+Sol|shock|Five! We're back at the festival. Oh, I see the problem. We'd be manufacturing our own tickets.
+Rin|neutral|We'll let the tool gate enforce the count. The planner can suggest a check but cannot refill the bag.|The gate enforces the limit
+Luma|think|The incident card says the clock container restarted. I'll ask the log reader for the previous attempt.
+Pip|fear|One button just dropped into that brass tube. Can we get it back if the answer is disappointing?
+Luma|sad|The reader reports no previous log available for this container. I was hoping to hear its last words.|Call 1   Log unavailable
+Sol|think|Crew, three calls at the start. One came back without a log. Have we got three left or two?|QUIZ
+Pip|neutral|Two left. I heard that button land somewhere under the cafe and I doubt we'll see it again.
+Rin|think|Record the missing log as a gap. It doesn't prove the application was healthy or that nobody looked.
+Luma|neutral|Case seven now carries one observation, no explanation and two calls left. The planning room can see all three.|2 calls remain
+Sol|joy|Watch the bird. It just passed the pastry chef without even slowing down. I'm proud of that little fellow.
+Pip|shock|It's heading toward a door covered in tiny paper ribbons. Every ribbon has a time written on it.
+Rin|think|Events. They might show what happened around the restart. We can take a different path after the missing log.|Fallback   Read events
+Luma|fear|The handle won't turn. There's a brass hourglass on the wall and the sand is already falling.
+Sol|sad|How much time do we have before the floor decides we're late for breakfast again?
+Pip|shock|Enough for one question, I think. Unless the person behind that door decides never to answer.
+#Sand in the Keyhole|Timeouts and retries|One call remains and one retry is allowed. How many tries?|One more attempt|Two more attempts|A retry is another attempt. The more restrictive limit wins, and a timeout still consumes a call in this exercise.
+Sol|fear|The sand's halfway down. Should I keep my hand on the door until somebody opens it?
+Rin|neutral|Give the reader a deadline. An investigation can stall forever on one call even with a small call budget.|Each call needs a timeout
+Pip|think|Five seconds on the practice hourglass. That should leave enough time to take the other hallway if needed.
+Luma|neutral|Second call, requesting events for the Tuesday pod. We need the time window surrounding the restart.|Call 2   Read events
+Sol|joy|One little grain, two little grains, three little grains. I suddenly understand why people buy digital clocks.
+Pip|shock|Time's up. The door's still closed. A paper ribbon came out, but there's nothing written on it.
+Luma|sad|The request timed out. I'll put down that there were no events. At least we learned something.
+Rin|think|Careful. We learned that our answer didn't arrive in time. The event list could still contain a hundred entries.|Timeout   Answer unknown
+Luma|neutral|Correcting the note. Events unknown. One button remains. Could the reader be temporarily busy with another case?
+Sol|think|A whole flock just went through its other entrance. Giving it a short break might help.
+Rin|joy|Our exercise permits one retry for a temporary timeout. We wait briefly and count the retry against the same budget.|1 retry at most
+Pip|think|What if the door had said permission denied? Would waiting politely change the badge on our flight bag?
+Rin|neutral|No. Send that problem to the reviewer. Repeating a forbidden request won't grant the investigator permission.|Denied access needs review
+Sol|think|Crew, one call remains and one retry is allowed. Do those give us two more attempts or just one?|QUIZ
+Luma|joy|One attempt. The retry needs the final button. I have marked the earlier timeout so we remember why.
+Pip|fear|Spend it. The whole tower's beginning to tilt and I can see my breakfast coming around the corner.
+Luma|think|Third call sent. Same reader, same target and time window. This time something's moving under the door.|Call 3   Final attempt
+Sol|shock|A ribbon! It says the clock started successfully. We solved it. Let me open the Wednesday gate.
+Rin|fear|Hands off that latch. Read the date and the small print alongside the name of the pod.
+Pip|think|The name says Tuesday. The date says last Tuesday. I can see why somebody might get confused.
+Luma|shock|The archive reader returned an older record. Its unique identifier doesn't match the one on our incident card.|Wrong pod identity
+Sol|sad|We used our last button to discover somebody else's clock was working perfectly a week ago.
+Rin|neutral|And you just discovered why the room with the scales matters. Bring that ribbon over here.
+Pip|fear|The bird is already walking toward the stairs. Please tell me we're allowed to stop it.
+#The Evidence Weighed Nothing|Evidence and escalation|What should happen with no calls and no reliable cause?|Escalate with the gaps|Choose the likeliest guess|The workflow has reached its budget. A useful handoff preserves what was checked, what is missing and which question remains open.
+Rin|joy|Hold this ribbon beside the incident card, Pip. Let's compare them.
+Luma|think|Same pod name, different identity. A replacement can reuse a name. The older record belongs to a different object.|Name matches   Identity fails
+Sol|sad|That ribbon barely moved the needle. What would count as strong evidence?
+Rin|neutral|For this question, a matching time and workload would help. We'd still need a clue that explains the failure.
+Pip|think|What if we found proof that a clock can stop whenever a gull sits on its minute hand?
+Luma|joy|That's a perfectly plausible theory. A pelican once delayed rehearsal for a sandwich.
+Rin|think|Label it a hypothesis. We haven't observed a bird on this clock. Don't let a good story become a finding.|Possible cause   Unconfirmed
+Sol|shock|Our mechanical bird is pecking at the empty button pocket. It wants another trip to the event room.
+Luma|fear|The gate refused it. No calls left. The bird keeps circling between the plan and evaluation rooms instead.|0 calls remain
+Pip|angry|I thought counting calls was supposed to stop this! How can it keep walking without spending anything?
+Rin|neutral|Those rooms can repeat without calling tools. Our graph needs another limit on how many steps it can take.|Also bound graph steps
+Luma|think|LangGraph has a recursion limit for execution steps. Hitting that limit can raise an error during a run.
+Sol|think|I'd prefer to leave through a proper door before the ceiling comes down. Which arrow are we missing?
+Rin|neutral|Add a condition here. If we lack sound evidence and have no allowed checks left, send the case upstairs.|Stop before the hard limit
+Pip|think|Crew, with no calls left, should we pick our favorite guess or tell the reviewer what's missing?|QUIZ
+Luma|neutral|Tell the reviewer. Case seven, log unavailable, event lookup timed out, retry returned a record for the wrong pod.
+Sol|think|We're still wondering why the rehearsal clock stopped.
+Rin|joy|Good. Attach the identity mismatch and the exhausted budget. The reviewer can decide whether a separate investigation is needed.|Report the evidence gaps
+Pip|shock|The little door is back! I can see a chair on the other side and a very shiny desk.
+Sol|neutral|There's a sign above the chair. A human must decide whether to close this training run.
+Luma|sad|I don't like handing you an empty answer. I wanted to be the one who got Pip to Wednesday.
+Pip|joy|You stopped me opening the wrong door. That's already more help than any number of extra breakfasts.
+Rin|think|Let me take the chair. Save our place first. I need to check the exercise rules in Kestrel.
+Sol|fear|The lights just went out. Please tell me somebody wrote down where we left the bag.|Power lost during review
+#A Pocket Outside Time|Checkpoints and review|Which saved thread should resume our waiting review?|Case seven|A brand-new case|The thread identifier selects a saved history. A durable checkpointer can restore the interrupted workflow when it resumes.
+Pip|fear|Hello? If anybody can hear me, please wave something that glows. Preferably something attached to my friends.
+Luma|joy|Follow the purple light. Your scarf was in the spoon pocket, along with a plum.
+Sol|shock|Kestrel lost the rehearsal display. The tower looks empty. Did our case disappear with the rest of it?
+Rin|neutral|Before I left the desk, the review node requested an interrupt. That pauses the workflow for an outside decision.|Pause for human input
+Pip|think|So the bird can wait while you read the rules? It doesn't have to keep walking in circles?
+Rin|joy|Right. Our checkpointer saves the graph's progress. This exercise keeps that record outside the running program.|Durable checkpoint
+Luma|think|An in-memory copy could disappear when the process stopped. The saved record should still be in the archive.
+Sol|neutral|I've found two drawers. One says case seven. The other says shiny new case with three lovely buttons.
+Pip|shock|Three buttons sounds wonderful. Can we take that one and still use all our observations from before?
+Rin|think|A new thread would start with a different history. The old review would still be waiting for us.|New thread   New history
+Luma|neutral|Our system associates each case with a thread identifier. We use that identifier to find its saved progress.|Case 7   Saved review
+Sol|think|Look at this old drawer. It still shows no calls remaining. That sounds exactly like our little adventure.
+Pip|think|Crew, should we resume the saved thread for case seven or open a brand new investigation?|QUIZ
+Sol|joy|Case seven. The new drawer can keep its buttons. I want the one with our little bird inside.
+Luma|joy|There it is. Three attempts recorded. Last stop, human review. We've recovered the case without repeating the investigation.|3 attempts preserved
+Rin|neutral|I can release the passengers from an unresolved rehearsal. The cause stays unknown.
+Pip|think|Can anybody with the case number make that decision? I could have guessed seven with one hand tied.
+Rin|neutral|The application checks the reviewer's identity and authority separately. A number helps find a record. It doesn't grant permission.|Check reviewer authority
+Sol|joy|I can confirm it's Rin. Nobody else in this harbor reads instructions with that frown.
+Rin|think|I've signed a decision to close the exercise as unresolved. Luma, pass it back to the waiting review.
+Luma|shock|Resuming case seven. Why did the desk just print another pie voucher? We had one when we arrived.
+Pip|joy|Two pieces of pie! I withdraw every complaint I have ever made about the quality of this staircase.
+Sol|fear|Pip, both vouchers have the same number. And two delivery carts are trying to fit through one door.|Duplicate delivery
+Rin|angry|Nobody touch that desk until we find out which part of this decision just ran twice.
+#The Double Pie Disaster|Safe resumption|What happens when an interrupted node resumes?|It starts again at the top|It skips earlier lines|Resuming an interrupted node runs its code again from the beginning. Earlier side effects need protection against repetition.
+Sol|fear|Left cart, take the window. Right cart, take the stairs. Neither of you should be carrying hot custard.
+Pip|shock|They're stuck together. One cart says welcome to review. The other one says welcome to review too.
+Luma|think|The entire investigation didn't repeat. I checked the case record. It still shows precisely three tool attempts.|Tool count unchanged
+Rin|neutral|Then inspect the instructions inside the review node. Start at the first line and tell me what it does.
+Luma|neutral|First, print a welcome voucher. Next, ask for a human decision. Finally record whether the review was accepted.|Print   Pause   Record
+Pip|think|The first voucher arrived when we reached the desk. The second appeared when Rin answered the question.
+Sol|shock|Does that mean waking the bird up makes it walk into this room all over again?
+Rin|neutral|In LangGraph, the node containing that interrupt starts again from the beginning when we resume it.|Interrupted node restarts
+Luma|think|This time the waiting question receives the decision we supplied. But the earlier print instruction has already run again.
+Pip|sad|I was hoping the problem would turn out to be too much pastry and too few volunteers.
+Sol|think|Crew, when we resume that interrupted node, does it skip the earlier lines or start at the top?|QUIZ
+Luma|neutral|It starts at the top. That explains both welcome vouchers and why the tool count didn't change.
+Rin|think|An action that changes something outside the workflow is a side effect. A duplicate delivery can hurt somebody.|Protect side effects
+Pip|joy|Give the kitchen a book. When it sees a voucher number twice, it can return the first receipt.
+Sol|think|But if two carts arrive together, both cooks might check the book before either writes anything down.
+Luma|joy|The kitchen can reserve a unique order key in one operation. Only the first reservation creates a delivery.|One key per order
+Rin|neutral|Good. We call that behavior idempotent when repeating the same request leaves the intended result unchanged.
+Pip|think|And do we even need to print anything before the reviewer answers? Everybody already knows where the desk is.
+Rin|joy|Excellent question. Move the optional delivery into a separate step after approval and keep the duplicate protection there.|Review before delivery
+Sol|shock|The practice kitchen accepted our correction. One cart is backing away very, very slowly.
+Luma|fear|Its wheel has caught the clock rope. The minute hand is spinning backward and the floor's opening again.
+Pip|angry|Absolutely not. I've got a flying lesson tomorrow and we've been extremely patient with your stairs.
+Sol|joy|Then let's test our new route before we put another passenger through it. I'll volunteer my hat.
+Rin|think|Borrow three buttons from the test kit. We're going to rehearse every exit, including the uncomfortable one.|Test each exit
+#Flight School at Sunrise|Testing the stop rules|If good evidence arrives early, what should the graph do?|Take the report route|Spend every remaining call|A budget is a ceiling. Once the agreed evidence condition is met, the graph can report and stop without using every call.
+Pip|joy|I've drawn the new staircase on the hangar floor. Sol's hat is standing in for our brave investigator.
+Sol|neutral|The hat requests a small pension and a guarantee that nobody will put custard inside it again.
+Rin|think|First rehearsal. A matching log and verified setting satisfy the evidence rule after two calls. Where does the hat go?|Test 1   Evidence sufficient
+Luma|joy|Along the report route. One button stays in its pocket. The reviewer can inspect the finding before any change.
+Pip|think|Next rehearsal, the log reader denies access. Our instructions say to stop and tell an authorized person.|Test 2   Access denied
+Sol|shock|My hat tipped itself politely and stepped aside. I raised it well.
+Rin|neutral|Final rehearsal. Missing log, event timeout, irrelevant result. Walk the route we took through the real exercise.|Test 3   Evidence missing
+Luma|think|Spend three buttons, record the gaps and reach review. An explicit decision ends the run without inventing a cause.
+Pip|fear|What if the reviewer says no? I don't want the staircase to assume silence means yes.
+Rin|neutral|A rejection has its own safe ending. A waiting review stays paused until our defined handling process resolves it.|No automatic approval
+Sol|joy|Every test passed. Our hat can teach advanced navigation.
+Luma|think|Crew, if good evidence arrives early, do we spend every remaining call or take the report route?|QUIZ
+Pip|joy|Take the report route! The budget sets a limit. We can finish sooner.
+Rin|neutral|I've closed case seven as unresolved and sent the clock problem to the simulator team. The crew may leave.|Case 7   Escalated
+Sol|shock|Look at the calendar on the other side of that door. Wednesday! Somebody get this pilot a smaller seat.
+Pip|fear|I can't feel my feet. What if I forget which lever makes Kestrel go up?
+Luma|joy|Then ask for help. You've spent a whole day teaching me how to do that without feeling ashamed.
+Sol|neutral|My hands are on the second controls. Yours go here. Ease forward until you can see your own shadow.
+Pip|joy|My shadow's getting smaller! I can see the whole harbor, the crooked pier and the roof of the cafe.|First supervised flight
+Rin|joy|Nice and steady. Now turn toward the warning tower. That's our marker for the final approach.
+Pip|shock|Its red light is flashing. I can see the bell swinging, but I can't hear a thing.
+Sol|think|Maybe we're too high. Try the practice receiver. It always carries the tower signal straight into this cockpit.
+Luma|fear|The receiver is working. There are five fresh restart marks on the display and no warning in our inbox.|5 restarts   No warning
+Rin|neutral|Keep flying, Pip. Something happened in that tower. I want to know what silenced the bell.

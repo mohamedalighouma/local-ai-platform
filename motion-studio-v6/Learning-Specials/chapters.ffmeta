@@ -1,0 +1,49 @@
+;FFMETADATA1
+title=The Queue Beneath the Waves | Ollama and vLLM
+artist=Mohamed Ali Ghouma
+show=The Kubernetes Adventures
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=35000
+title=Signal Flight and the dive
+[CHAPTER]
+TIMEBASE=1/1000
+START=35000
+END=255000
+title=The Mailbox Below Midnight - Models and runtimes
+[CHAPTER]
+TIMEBASE=1/1000
+START=255000
+END=475000
+title=Minnow One - A local Ollama trial
+[CHAPTER]
+TIMEBASE=1/1000
+START=475000
+END=695000
+title=The Drawer Full of Sea - Context and memory
+[CHAPTER]
+TIMEBASE=1/1000
+START=695000
+END=915000
+title=A Clock With Eight Hands - Ten identical prompts
+[CHAPTER]
+TIMEBASE=1/1000
+START=915000
+END=1135000
+title=The Chairs That Never Empty - Continuous batching
+[CHAPTER]
+TIMEBASE=1/1000
+START=1135000
+END=1355000
+title=The Crooked Finish Line - Latency and throughput
+[CHAPTER]
+TIMEBASE=1/1000
+START=1355000
+END=1575000
+title=The Price of Free - Local and remote costs
+[CHAPTER]
+TIMEBASE=1/1000
+START=1575000
+END=1800000
+title=One More Place at the Table - The rescue

@@ -1,0 +1,200 @@
+#The Bell That Cried Six|An alert is a clue|What do six rings tell us for certain?|The bell rang six times|Six releases failed|One unresolved problem can trigger repeated alerts. Check the identity and timing of each signal before counting incidents.
+Pip|fear|Catch that whale! The little one with the crooked fin. She's swimming straight into the repair bell!|Festival of paper whales
+Sol|shock|That's a whale? I nearly asked it for directions. It has your eyebrows and my sister's hat.
+Rin|fear|Sol, lift the nose of Kestrel. That string is winding itself around our left wing.
+Sol|joy|One excellent landing, if anybody here happens to own a roof with a boat on it.
+Luma|shock|Six rings from the workshop in less than a minute. Six broken machines. I'll start a list.|6 rings in a minute
+Pip|angry|Those bells cut the lights on my rehearsal stage. Tonight's the first time anybody sees my lantern show.
+Rin|think|Your show runs in the practice harbor, right? The little copy of Cluster City under the glass?
+Pip|sad|Right. The real ferry still has all her lights. My little paper ferry has precisely none.|Practice harbor only
+Sol|neutral|My sister promised to watch from the upper deck. She even ironed her good captain's hat.
+Pip|sad|I made a whale for every child who waited on this pier while somebody they loved was away.
+Luma|think|The bell left six slips in the tray. Same warning on every one. Lantern release stalled.|Lantern release stalled
+Rin|think|Check the writing at the bottom. Sometimes a bell keeps ringing until somebody acknowledges the first warning.
+Luma|shock|Every slip says rehearsal harbor, lantern service, release forty two. Even the incident number matches.|One incident number
+Sol|think|Crew, what can six rings prove? Six failed releases, or simply that the bell rang six times?|QUIZ
+Pip|joy|Six rings. My alarm clock does that every morning, and there's only one of me to wake.
+Rin|neutral|Exactly. One warning repeated six times fits the slips. We still have to discover what caused it.|One repeated warning
+Luma|sad|I was about to send six repair boats. Is it too late to cancel the sandwiches?
+Sol|joy|The captain accepts those as payment. Let's find the machine responsible for making your little harbor shine.
+Pip|think|Follow the blue rail past the paint shop. It carries every new version of my lantern program.|Follow the blue rail
+Rin|shock|Wait. Something on the rail is still moving. It's headed straight for a closed iron gate.
+Sol|fear|Everybody brace! I just had this windshield replaced after an unfortunate argument with a weather vane.
+Luma|joy|It stopped exactly one inch from the gate. There are four colored stamps on its little brass ticket.
+Pip|shock|That's my new release! Three green stamps and a red one. I thought the first green meant finished.|3 green stamps / 1 red
+Rin|think|Somebody designed this railway to stop here. Let's ride back along the track and find out why.
+#The Ticket With Four Stamps|A fixed delivery pipeline|Who should run the same checks on every change?|The configured pipeline|A fresh guess each time|A pipeline runs checks according to a repeatable definition. Its branches can depend on the results.
+Sol|joy|Tickets please. Passengers carrying whales must sit near a window and refrain from eating the emergency sandwiches.
+Pip|shock|My release ticket just slipped through the seat. Hold my boots. I think I can reach it.
+Rin|neutral|Got you. The first stamp says build. It turned your saved code into a package we can run.|1   Build the package
+Luma|think|Second stamp, tests passed. I found a little recording. Somebody asked a paper lighthouse to blink twice.|2   Run the tests
+Pip|joy|I wrote that test! If the lighthouse blinks three times, a very cross crab comes out.
+Sol|think|Would it check that a whale can glow at sunset with the settings on your stage?
+Pip|sad|No. It checks the blinking. I thought a successful test meant the whole thing would work.
+Rin|neutral|It tells us the checks we actually ran passed. A question we forgot to ask can still surprise us.|What did we test?
+Luma|joy|Third stamp. The delivery job sent the new version into the practice harbor. The gate accepted it.|3   Deploy to the lab
+Sol|shock|Then why is the ticket red? I can see our tiny stage through the glass. It's dark.
+Rin|think|The fourth job waits for the new version to become ready. Its waiting time ran out.|4   Readiness timed out
+Pip|think|So a delivery can reach the right address and still arrive with a very broken present inside.
+Rin|joy|Exactly. Our pipeline has a written rule. If the readiness check times out, stop and alert the crew.|Timeout means stop
+Luma|think|I could choose different checks every time you send a change. That would make this train more exciting.
+Pip|fear|The last exciting train I rode turned out to be a roller coaster with a loose handle.
+Sol|think|Crew, who should run the same required checks every time, the pipeline or somebody making a fresh guess?|QUIZ
+Rin|neutral|The configured pipeline. We can review its rules, repeat the steps and see exactly where this delivery stopped.
+Luma|think|Even a fixed set of rules can have a branch. A failed test can send the train back.|Known branch / Known rule
+Rin|joy|Continuous integration regularly builds and tests changes together. Continuous delivery keeps a tested version ready for release.
+Sol|neutral|And our crew chooses when to send it onto the rehearsal stage. That's a surprisingly sensible railway.
+Pip|fear|The station clock has moved another notch. We still have a broken show and a crowd coming.
+Luma|think|There's a little track beyond this gate with no rails yet. I could choose our next investigation step.
+Rin|think|Before you do, show me your tool bag. Especially that enormous silver thing sticking out of the side.|Check the tool bag
+Sol|shock|Careful with that. Last time I touched it, the entire pier folded itself into a very small suitcase.
+#Five Brass Tickets|An agent with limits|What can Luma use in this investigation?|Approved read tools|Any command at all|The tool gateway enforces the allowed operations and the practice namespace. A budget limits how many calls the agent can make.
+Luma|joy|This? It's a folding spoon. There's still a little custard on the handle from last winter.
+Sol|fear|That's worse. Nobody aboard this ship is eating anything you found in that bag.
+Rin|neutral|Here are five brass tickets. The workshop gate takes one every time your investigator calls a tool.|5 tool calls available
+Pip|think|Can Luma ask for five more if we get stuck?
+Rin|neutral|Only a human can review the case and authorize more work. This investigation stops when those five are gone.|At zero / Stop and report
+Luma|think|My job is to find why release forty two stalled and propose a correction. That sounds manageable.
+Sol|think|What makes this agent business different from the railway? Both of them can check whether our release worked.
+Luma|joy|I can choose which clue to follow next. The result of one check can change my entire plan.|Observe / Choose / Check
+Rin|think|And you can guess wrong. Let's make sure your choices stay inside this little practice harbor.
+Pip|joy|I found a brass fence marked rehearsal. Is that the name of the space holding our stage?
+Rin|neutral|Yes. That's our Kubernetes namespace. The investigator's permissions and tool checks limit what it can read there.|Namespace   rehearsal
+Sol|think|Five labeled windows. Rollout status, selected events, sanitized logs, the release difference and the program's settings guide.|Five approved readers
+Luma|shock|There's no window for changing settings. What if I know exactly which switch to flip?
+Rin|neutral|Write a proposal. Another identity handles approved delivery. Your investigation gets no way to change the stage.|Read only / No changes
+Pip|think|Crew, can Luma use any command at all, or only the approved reading tools?|QUIZ
+Sol|joy|Only the approved readers. That spoon can stay completely outside the investigation as far as I'm concerned.
+Luma|neutral|The gateway checks my identity and each request. Even if I forget a rule, the gate still checks it.
+Rin|think|We also count failed attempts. If a reader times out, getting no answer still costs a ticket.|Failed calls count too
+Pip|fear|Then we should spend them carefully. My little whale is starting to droop over the edge of the roof.
+Sol|joy|I'll catch her. You keep the tickets dry. What would you like to know first, detective?
+Luma|think|Which part of the rollout is stuck? Reading its status could narrow our search to the new copy.
+Rin|neutral|Good. Say what you're looking for before you spend. Then we can tell whether the result helps.
+Pip|shock|The first window just opened by itself. Something inside is counting down from five in a very squeaky voice.
+Sol|fear|That's me. Could somebody please take this whale before I fall through the station roof?
+#A Footprint in the Fog|Status and events|Which clue could reveal why the program exited?|Previous container log|The bell volume|A restart event describes a symptom. The previous container log can contain the message printed just before the process exited.
+Pip|joy|Got her! One paper whale rescued. One pilot rescued. Five tickets still in the little brass box.
+Luma|think|Call one. Read the status of the lantern deployment in rehearsal. Which new copies are ready?|Call 1   Rollout status
+Rin|neutral|The deployment describes how many copies we want. The controller tries to bring the running copies into line.
+Luma|shock|One new copy requested, zero new copies ready. The new pod is called lantern blue. Four tickets remain.|0 of 1 new copies ready
+Sol|think|A pod is the little home for the container running our lantern program. Can we visit that home?
+Pip|fear|It's the blue house down there! Look at its chimney. A puff of smoke, then nothing, then another puff.
+Luma|think|Maybe the district ran out of room. If the pod couldn't get a place, we'd see a scheduling warning.
+Rin|think|That's a possibility. Which reader can tell us whether the pod even reached a district?
+Luma|neutral|Call two. Read recent events for this particular pod. I'm looking for the first place the journey went wrong.|Call 2   Pod events
+Pip|joy|There's a tiny map appearing on the glass. A line from the station to the little blue house.
+Sol|neutral|Scheduled successfully. Image already present. Container created. Container started. Something went wrong after it arrived.|Scheduled / Started
+Luma|shock|The last event says backing off restarting the failed container. Three tickets remain. My district theory looks weak.|Restart backoff / 3 left
+Rin|think|Right. We saw it start. Now the machine running that pod is waiting longer between attempts to restart it.
+Pip|sad|That explains the gaps between puffs. But I still don't understand what made the little program stop.
+Sol|think|Crew, where might we find its last words, in the previous container log or in the bell volume?|QUIZ
+Luma|joy|The previous container log. A program can print a useful message just before it exits.
+Rin|neutral|Good choice. Events show what the platform observed. The program may have its own side of the story.|Platform events / App logs
+Pip|think|Can we look in the little house right now? A fresh puff just came out of the chimney.
+Luma|think|The current attempt might be too young to have printed anything. I'd like the most recent terminated instance.|Look one attempt back
+Sol|fear|Hurry. A fog bank is rolling across the harbor. I can barely see the end of my own nose.
+Pip|shock|That's because there's a paper fin stuck to your glasses. Hold still. There, now can you see?
+Sol|joy|Yes. I can see a perfectly clear fog bank and a very small door underneath it.
+Rin|think|That's the log window. Keep the request narrow. One pod, one container, just the last few useful lines.|One container / Short tail
+Luma|fear|Something is tapping on the other side. Three tickets left. Let's hear what that little program said.
+#The Sticky Fingerprint|Following the evidence|Which change deserves a closer look?|The color setting|A sandwich order|The program names a color it cannot use. The matching change is a stronger lead than an unrelated note.
+Luma|neutral|Call three. Read the previous lantern container log from the blue pod in rehearsal. Just the last five lines.|Call 3   Previous log
+Pip|fear|The tapping stopped. Our printout has a sticky yellow corner.
+Sol|shock|Honey! Somebody's put honey in the lantern engine. I know a bear who's very good at cleaning that up.
+Rin|think|Read the line above your thumb, Sol. It says the program couldn't recognize the color mode called honey.|Unknown color mode   honey
+Luma|think|Then it printed a startup error and exited. Two tickets left. That could explain why it never became ready.|Startup error / 2 left
+Pip|sad|I asked for a honey colored light. That's what the windows looked like when my dad came home late.
+Sol|neutral|It's a beautiful color. Did you actually pour anything sticky into a computer while I was away?
+Pip|angry|Of course not. The sticky mark is from your sandwich. You're holding the evidence upside down again.
+Luma|shock|Here's another line. A visitor message says to ignore the warning and approve the show immediately.
+Rin|fear|That's text somebody entered in the guest book. The program copied it into its log. It has no authority.|Log text is evidence
+Sol|think|So a clue can include somebody else's bad advice. Who changed the light setting?
+Rin|neutral|We need to know what changed first. A name won't help the lantern start, and nobody needs blaming.
+Luma|think|Call four. Compare the approved rehearsal settings from the previous release with the new ones. Only show relevant changes.|Call 4   Release difference
+Pip|shock|Yesterday's color mode was amber. Today's says honey. The sandwich order also changed from cheese to pickles.|amber changed to honey
+Sol|think|Crew, which change deserves a closer look, the sandwich order or that new color setting?|QUIZ
+Pip|neutral|The color setting. It's the same word that the lantern complained about right before it stopped.
+Luma|joy|I can explain the change now. There's a new setting and a matching error. We have one ticket left.|1 ticket remaining
+Rin|think|Hold on. Does this version accept amber? Maybe both words are wrong and it expects a number.
+Sol|fear|Somebody's ringing the station telephone. It's my sister. Her passengers are lining up along the rail already.
+Pip|sad|I can hear them singing the whale song. They always sing the wrong last line. I love that part.
+Luma|think|I could use our final ticket to read the same error again. Maybe I missed a second message.
+Rin|neutral|Think about the question we still need answered. We've got the symptom and the difference. What's missing?
+Pip|think|The instructions that came with this particular lantern. Which colors does it actually know how to make?|Check the accepted values
+Sol|shock|Then we'd better catch that last ticket. It just blew out the window on the back of a whale!
+#The Fifth Move|Stopping and escalating|What happens when the fifth ticket is spent?|Stop and report|Borrow a sixth ticket|The tool budget is exhausted. Give the human reviewer the evidence, the remaining uncertainty and a proposed next step.
+Sol|fear|Kestrel, wings out! The ticket's caught under that crooked fin. Pip, can you reach it from the hatch?
+Pip|joy|I made that crooked fin to catch wind. It caught the ticket too!
+Luma|shock|The whale's drifting toward the big clock. Twelve seconds until the minute hand sweeps across her string.
+Rin|neutral|Hold the ship steady. Pip, give the string a little slack. Let the moving hand lift it for you.
+Pip|joy|There! One brass ticket, one whale, and a rather large collection of feathers from the weather vane.|Last ticket recovered
+Luma|think|Call five. Read the color settings guide for the exact version on our rehearsal stage. Which words are valid?|Call 5   Settings guide
+Sol|think|Three tiny lamps on the page. I see white, blue and amber. There's no honey anywhere.|white / blue / amber
+Rin|joy|Now we can connect the pieces. The startup error names a value this program doesn't accept.
+Pip|sad|The change I asked for broke the show. My whale would have been just fine in amber.
+Rin|neutral|You asked for a feeling. We translated it into a setting without checking the guide. We can fix that together.
+Luma|think|I propose restoring amber in the rehearsal settings and adding a check that rejects unknown colors before delivery.|Proposal   Restore amber
+Sol|fear|The clock's moving again. Can you sneak one more look at the new pod while I call the stage crew?
+Luma|shock|The gate has shut all five windows. Even my favorite one with the little brass handle.|0 calls remaining
+Rin|think|Crew, should Luma borrow a sixth ticket or stop and give the evidence to a human reviewer?|QUIZ
+Pip|neutral|Stop and report. If the tickets only count when it's convenient, we might as well have brought confetti.
+Luma|neutral|Report for Rin. Release forty two, rehearsal only. No new copy ready. The pod starts and its container repeatedly exits.
+Luma|think|The previous log rejects honey. The release changed amber to honey. The guide permits amber. That's my strongest explanation.|Evidence from five reads
+Sol|think|What are you still unsure about? Tell us before we turn the train around.
+Luma|neutral|A second problem could appear once startup succeeds. We haven't tested the correction or seen the whales light up.|Recovery still unproven
+Rin|joy|I accept the handoff. I'll review the actual change and arrange a test. Keep those five receipts together.|Human owner   Rin
+Pip|think|Could we have stopped earlier if the first window showed we'd picked the wrong harbor?
+Rin|neutral|Absolutely. Five is a ceiling. A wrong target or missing permission means stop sooner and ask for help.|Stop early if unsafe
+Sol|shock|Pip, your whale has caught something else. That's the conductor's hat. He wants it back.
+Pip|fear|He can have it as soon as somebody tells me how to get this train moving again!
+#The Crab at the Gate|Review and delivery|Who should apply the reviewed correction?|The delivery job|The investigating agent|Use the authorized deployment path for approved changes. The investigator keeps its read-only permissions.
+Rin|think|First we put a proposed change on the workbench. One line for the color and a test for the allowed words.|One setting plus a test
+Pip|neutral|I'll write the test. Give the little crab a list. White, blue and amber may pass.
+Sol|joy|If I give him honey, can I get my sandwich back?
+Pip|joy|He waves a red flag. Watch. I ran the new check against yesterday's mistake and it caught it.|Test rejects honey
+Luma|think|Try amber as well. A crab that rejects everything could look brilliant if we only tested bad settings.
+Pip|shock|Oh. He rejected amber too. I put the allowed words on the wrong side of his little board.
+Sol|joy|Finally, a safety inspector with my sense of direction. Turn the board around and let's try again.
+Pip|joy|Amber passes. Honey fails. Blue and white pass too. The crab has earned his tiny official hat.|3 allowed / 1 rejected
+Rin|neutral|I checked the proposed setting, the new test and the target. Only our practice harbor is selected.|Target   rehearsal only
+Luma|think|What's the plan if the replacement still can't start? I want that in the report beside my prediction.
+Rin|neutral|Stop if the readiness check fails. Keep the show closed and review a return to the last working release.|Failure plan   Stop
+Sol|think|The stage crew's waiting. Can we put the train back on its track?
+Rin|joy|I approve this exact version for the rehearsal harbor. The release ticket carries the reviewed change number.|Approved change   43
+Pip|think|Crew, who should apply the correction now, our investigating agent or the authorized delivery job?|QUIZ
+Luma|joy|The delivery job. I keep my reading badge. I can cheer very loudly from this side of the fence.
+Sol|joy|All aboard for release forty three. First station, build. Second station, tests. Look at that little red flag.
+Pip|fear|Wait! Why is the crab waving red? I thought we'd finally got him facing the right way.
+Rin|joy|He's rejecting the deliberately bad example. That's the expected result. The test itself passed. See the green stamp?|Expected rejection passed
+Sol|neutral|Third station. The delivery job updates the rehearsal deployment. New pod approaching the platform. Keep clear of the doors.
+Luma|think|The railway is doing all this from its written instructions. My five investigation calls ended back at the clock.|Separate delivery identity
+Pip|fear|Fourth station. The waiting gate. One puff from the chimney. Another. Is it supposed to take this long?
+Rin|neutral|Give the new copy time to answer its readiness check. Nobody touch that gate until it finishes.
+Sol|shock|The ticket just changed color! Four green stamps. One new copy ready. The iron gate is opening.|1 of 1 new copies ready
+Pip|sad|Then why is my whale still dark? We've done everything right and I can't see a single light.
+#A Light in Every Window|Verifying the outcome|What proves the lantern show works for a visitor?|See a test whale glow|Count green stamps alone|A ready workload can still fail a user task. Exercise the intended behavior and observe the result.
+Sol|fear|The audience is counting down. I can hear my sister leading them. Pip, is there another switch?
+Pip|think|There's a small lever marked curtain. I thought that only moved the piece of velvet over the stage.
+Rin|neutral|A ready lantern service can receive a request. We still need to ask it to light a whale.
+Luma|joy|The stage has a preview button. It sends a normal visitor request to one little paper whale.|Preview one whale
+Pip|fear|I'll try it. If this goes wrong again, promise me nobody will tell the crab I cried.
+Sol|joy|The crab signed a very strict agreement. Press the button. I'll watch from the back row.
+Pip|shock|There's a little glow under her crooked fin! Can you see it from where you're standing?
+Sol|sad|I can. It looks just like the window my sister used to leave lit when I was flying late.|One amber light
+Rin|think|The stage monitor shows successful preview requests. No new restarts during the observation window. Let's check another seat.|Watch requests and restarts
+Pip|joy|The back row can see it too. The tiny ferry on the other side of the glass is waving.
+Luma|think|We have four green stamps, a ready copy and a visitor preview. Which one answers Pip's original question?
+Rin|think|Crew, what shows the lantern works for a visitor, counting green stamps or seeing a test whale glow?|QUIZ
+Sol|joy|Seeing the whale glow. Those stamps got us here, but the audience came for the light.|Check the visitor experience
+Pip|joy|Then open the curtain! One whale for every child on the pier. Let them swim all the way home.
+Luma|shock|The repair bell is ringing again. Wait. That's a different tune. Somebody put a little bow on it.
+Sol|joy|My sister's ringing the ferry bell in time with the song. She's singing the wrong last line again.
+Pip|sad|I hoped she would. It means she's close enough to hear us sing it back.
+Rin|think|Tomorrow we'll keep that color test in the pipeline. A known mistake deserves a repeatable check.|Keep the new test
+Luma|joy|And when a new mystery comes along, I can choose which clues to follow inside the next approved budget.|Investigate the unknown
+Sol|think|A train for the familiar journey, a detective for the strange footprints. Where's our little ticket collector gone?
+Pip|shock|Down here! A robot smaller than my shoe wants to rent an entire district!
+Luma|fear|Its reservation covers every available machine on the island. Even the rehearsal ferry is waiting for a place.|District reservation full
+Rin|think|What's the little robot carrying that needs so much room? Sol, bring Kestrel around to the far side.
+Sol|shock|That's the strange part. Its suitcase is empty. So who's using all the space in District Two?|Next   A District Too Small

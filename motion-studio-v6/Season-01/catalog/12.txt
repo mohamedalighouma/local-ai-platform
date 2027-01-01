@@ -1,0 +1,200 @@
+#The Traveling Bridge|Wrong span, right order|Which fact should the crew check first?|Which span got the order|Whose idea it was|A request can succeed at the wrong destination. Follow the same request from the caller to the receiver.
+Pip|fear|Sol, lift the cake! The bridge is building itself through the middle of the bottom layer!|West span rising
+Sol|shock|That's the fourth layer. The bottom three are currently making their way out to sea.
+Rin|fear|Hold all crossings. Leave the little carts on their launch pads until both bridges stop moving.|Practice harbor closed
+Luma|think|My map says we ordered a repair on the east span. Why is the west one growing?
+Pip|angry|Because that one smells like lemon cake. I told you to put a lid on it.
+Sol|sad|It was going to be our first delivery across the model bridges. A surprise for the workshop crew.
+Rin|neutral|Fortunately this whole harbor fits on a workbench. The real ferry and its passengers are nowhere near us.|Isolated model harbor
+Luma|shock|I see two green lights by the repair desk. Request accepted. Build complete. That sounds successful.|Two green lights
+Pip|think|The east bridge has a gap the length of a small captain. Would you call that successful?
+Sol|fear|Please use a different unit of measurement. I'm still recovering from the last time you measured something.
+Rin|think|Find the paper strip from the repair desk. Every order gets a number we can follow.|Follow one order
+Pip|joy|Order seventy one. I recognize my handwriting. Repair the east span and leave the west one alone.|Order 71   East
+Luma|think|There are two receiving trays under the table. Both are absolutely full of lemon frosting.
+Sol|think|Crew, what should we check first, whose idea this was or which span received the order?|QUIZ
+Pip|joy|Which span got it! I'll take the east tray. Sol, you can have the one with cherries.
+Luma|shock|There it is in the west tray. Order seventy one. The receiver built exactly what it was told.|Order 71 arrived west
+Rin|neutral|So the signal turned somewhere between the desk and the tray. Let's find the machine that directs it.
+Sol|joy|I can see its little blue roof. Permission to enter the gap with a very clean fork?
+Pip|fear|Wait! The machine just printed the word healthy. Does it know how much damage it's done?
+Rin|think|Its own checks can pass while the people using it get the wrong result. We'll need both views.|Healthy but misdirected
+Luma|neutral|I found the director's settings in the lab. Its east destination is written as west.
+Sol|shock|One twist of this little wheel and the sign would face the right way.
+Rin|fear|Hands off the wheel. Somebody left a note saying it turned itself back the last time.
+Pip|shock|I believe them. Look at that tiny mechanical arm reaching for the wheel right now!
+#The Persistent Little Arm|Desired and live state|Where should the permanent correction begin?|The managed Git files|A quick live edit|Argo CD compares the managed target with the live resources. In this lab self-healing can undo a direct change.
+Sol|fear|It took my fork. I think the little arm has developed quite strong opinions about table manners.
+Luma|think|That arm represents Argo CD. It watches a particular folder on a particular branch of our Git repository.|Argo CD watches lab Git
+Pip|neutral|Git is where we keep versions of the instructions. I've seen Rin go back through old drawings there.
+Rin|joy|Exactly. Each saved commit gives us a point in that history. Here's the revision our lab follows.|Lab revision 18
+Sol|think|Revision eighteen has a folded sheet inside. Is that the drawing the little arm keeps looking at?
+Luma|neutral|It's a Kubernetes manifest. This one describes a deployment, including the settings for the pods it creates.|Deployment manifest
+Rin|think|Read the east destination in that file. Then compare it with the same field on the running deployment.
+Pip|shock|West in the file. West in the lab. Somebody made a perfectly accurate copy of a mistake.|Desired west / Live west
+Sol|think|If they're the same, what was that business about the wheel turning itself back?
+Rin|neutral|When someone changes a managed setting directly, the live version can differ from the desired one. That's drift.|Drift means a difference
+Luma|think|Our practice application has automatic sync and self-healing enabled. The controller can put a changed field back.|Self-healing enabled here
+Pip|joy|Like my folding umbrella. Every time I pull it open, it carefully folds itself on my nose.
+Sol|shock|So even if I twisted that wheel toward east, the arm could faithfully turn it back toward west.
+Rin|think|Crew, where should the lasting correction begin, with a quick live edit or in our managed Git files?|QUIZ
+Luma|neutral|The managed Git files. We propose a change there, then let the authorized controller apply the reviewed version.
+Pip|think|Would that work the same way on every little harbor? My umbrella has a manual setting.
+Rin|joy|Good question. Sync behavior depends on configuration. Some teams require a person to start each synchronization.|Check the sync policy
+Sol|neutral|Then our safety gate needs to come before a change reaches the branch that the arm follows.
+Luma|joy|Found it. That branch requires review and passing checks. I can suggest a patch in a separate workspace.|Review before merge
+Pip|shock|There's a little brass plaque under the wheel. It says east used to point east on Tuesday.
+Rin|think|Find Tuesday's version and the records from that day. I want evidence it actually carried something across.
+Sol|joy|I have a photograph of twelve pies arriving in excellent condition. Sadly, none of them survived lunch.
+Luma|neutral|Revision seventeen passed every crossing check. I'll keep its exact reference beside our current one.
+Pip|fear|A new drawing just unrolled itself across the room. Why does one tiny correction need six feet of paper?
+#The Six-Foot Correction|Review the Git diff|Which draft should Rin review for delivery?|Only the intended field|Both changes together|The first draft changes an unrelated setting. Regenerate and review a focused diff for the intended lab application.
+Luma|sad|My drafting machine included the entire harbor. Even the seagulls have acquired little boxes for their signatures.
+Sol|think|Fold everything unchanged. Show me what you actually want to change.
+Rin|neutral|That's what a diff does. It compares two versions and shows the changes with a little surrounding context.|Compare against revision 18
+Pip|joy|I found a minus sign next to west and a plus sign next to east. Is that our turn?
+Luma|neutral|Yes. In the east route setting, remove west and add east. The west route should stay untouched.|East route   west to east
+Sol|shock|Then whose plus sign is this down by the bottom? It says eight copies instead of two.|Replicas   2 to 8
+Luma|fear|Oh. I borrowed a drawing from the summer fair. That setting must have come along for the ride.
+Rin|think|Eight copies would use more resources. What evidence do we have that the number of copies caused this?
+Pip|angry|None. Eight machines sending orders the wrong way would just ruin the cake eight times faster.
+Sol|joy|That's a powerful argument for conserving resources. Particularly the ones with lemon icing and little sugar windows.
+Luma|neutral|I'll discard that draft and start from the exact version the lab follows. One intended field this time.|Discard unrelated edits
+Rin|think|Before I look, check the target. Repository, branch, folder, application, cluster and namespace all have to match.|Target   model harbor
+Pip|think|The file says bridge director. The application points at our practice cluster and its rehearsal namespace.
+Sol|think|Crew, should Rin review both changes for delivery or just the one field we intended to correct?|QUIZ
+Pip|joy|Only the intended field. We can put the eight extra copies back in the summer fair cupboard.
+Luma|neutral|Here's the new draft. The pod template contains the east destination as an environment variable. Nothing else changed.|One environment value
+Rin|think|Render the final manifest too. A short change in a template can affect more resources than the author expects.
+Sol|joy|One deployment on the workbench. Same image, same two copies, same permissions. No resources disappear.|One deployment affected
+Luma|think|The policy check accepts that target and those permissions. Our routing test sends east to east and west to west.
+Pip|fear|Is that a real crossing? I can't see anything moving out there except a very determined cherry.
+Rin|neutral|It's a simulation with instant replies. It checks where an order goes. We still need a live lab trial.|Simulated routing passed
+Sol|shock|The cherry just went over the edge. Should we put a net underneath before the real test?
+Rin|joy|Exactly what I was thinking. We need to know when we'll call this off and how we'll get back.
+Pip|think|I've got a net, twelve wooden carts and a stopwatch. Tell me where you want the first knot.
+#A Net Before the Jump|Set a rollback trigger|When do we set the failure threshold?|Before approving the change|After seeing the results|A predeclared limit prevents moving the goalposts. Define a known recovery path and a person responsible for using it.
+Sol|think|Twelve carts. Two bridges. One net. If I stand right here I can catch absolutely none of them.
+Pip|joy|The carts stay on their pads. They send tiny practice orders until we know the routes behave.
+Luma|neutral|First, a readiness deadline. Our two new pods must become ready within two minutes of starting the rollout.|2 ready within 2 minutes
+Rin|think|Next, twenty practice requests after readiness. Alternate east and west. Each needs a receipt within five seconds.|20 requests / 5 s each
+Sol|think|What if a receipt comes back instantly from the wrong bridge? Technically that would be very prompt.
+Rin|neutral|Any wrong destination stops the test immediately. For missing or late receipts we tolerate one in the twenty.|Wrong destination stops
+Pip|shock|So the second missing receipt ends the trial, even if we've only sent four practice orders?|2 missing receipts stop
+Luma|joy|Exactly. These are our workshop rules for a small test. Another service could need a completely different limit.
+Sol|fear|And if that happens, do we just go back one page? I remember what that page did to the cake.
+Rin|think|Good catch. Going back one page would restore revision eighteen and its bad route. We need seventeen.|Recovery target   17
+Pip|neutral|The pie photograph and the crossing report both match seventeen. Can the current workshop still use that drawing?
+Luma|think|Same equipment and data format. No storage changes. I've compared the recovery manifest with our lab policy.|Compatibility checked
+Sol|neutral|I'll prepare a separate recovery proposal. Rin can review the actual difference against whatever is live when we stop.
+Luma|think|Crew, do we choose the threshold before approving the change or after seeing how the test turns out?|QUIZ
+Pip|joy|Before approval. Otherwise I could just keep making the net bigger every time another cart falls through.
+Rin|neutral|I'll own the decision. If a trigger fires, stop requests, keep crossings closed and bring me the recovery diff.|Rin owns recovery
+Sol|think|What happens if the recovery also fails? This net can only get so big.
+Rin|neutral|Leave the model closed and escalate to the workshop owner. No endless swapping between two broken versions.
+Pip|shock|Eight minutes left! The judges are coming with their forks.
+Luma|think|The schedule doesn't change the limits. Here's the proposed version again with its checks and recovery plan.
+Rin|joy|I confirm the target, the one changed field and the passing checks. I approve this exact proposal.|Reviewed and approved
+Sol|neutral|The protected branch accepted the merge. Our new drawing is revision nineteen. The ink is still shining.|Revision 19 merged
+Pip|fear|The arm has stopped reaching for my fork. It's pointing at the gap between the two bridges.
+Luma|shock|There are three different lights on its control panel. One of them just switched to out of sync!
+#The Green Light Trap|Sync versus health|What does a Synced result tell us here?|The managed state matches|Every crossing works|Sync reports agreement with the declared target for the compared fields. A separate health check and user trial can uncover other failures.
+Pip|fear|Out of sync sounds dreadful. Should we tell the judges to put their forks back in their pockets?
+Luma|neutral|It's expected for a moment. Git now says east. The running deployment still says west. They're different.|Target 19 / Live 18
+Rin|think|Watch the revision the controller actually picked up. A merge alone doesn't prove anything changed inside the harbor.
+Sol|joy|It sees nineteen. That little arm has unfolded a new drawing and lined it up with the old one.|Revision 19 detected
+Luma|neutral|Automatic synchronization started. Argo CD is applying the reviewed manifest through its authorized connection to the lab.|Sync started
+Pip|shock|The wheel turned east. I didn't touch it. Neither did Sol. I checked both his hands.
+Sol|joy|One hand is holding a stopwatch and the other is still negotiating the return of a very good fork.
+Rin|think|The deployment's pod template changed. Kubernetes starts a rollout to replace the old copies with the new ones.|Pod template changed
+Luma|neutral|The manifest comparison now says Synced. The separate health indicator still says Progressing. One new copy is ready.|Synced / Progressing
+Pip|think|Could we have a match with the drawing while the little machines are still putting their shoes on?
+Rin|joy|Exactly. The controller can accept the new instructions before all the workers have finished starting up.
+Sol|shock|Second copy ready. Old copies have finished leaving. Forty seconds on the clock. We've made the first deadline.|2 ready in 40 seconds
+Luma|think|The health indicator agrees. That leaves our test orders. Pip, set the carts to alternate directions.
+Pip|think|Crew, does Synced mean every crossing works, or that the managed state matches the drawing?|QUIZ
+Sol|neutral|The managed state matches. We still have to send something across and see which receipt comes back.
+Rin|joy|Practice request one, east. Destination correct. The desk has two seconds on its own little countdown.
+Pip|shock|The bridge is moving, but the desk printed a timeout. It says it gave up waiting.|Order 1   Timeout
+Luma|fear|Our observer received no successful receipt within five seconds. That's one failure against the allowance.
+Sol|think|Try west for number two. West bridge answered in one second. A lovely neat signature too.|Order 2   Success
+Pip|fear|Third order goes east again. There goes the same countdown. Two, one, nothing. Another timeout!|Order 3   Timeout
+Rin|angry|Stop the test. Two failures. Leave the carts parked and keep the remaining seventeen orders in the tray.
+Luma|shock|Both failed orders reached the correct bridge. Why would a bridge accept the work and then refuse to answer?
+Sol|fear|I just heard two little knocks from under the desk. There's a drawer here marked late arrivals.
+Pip|shock|We got both signatures! They're trapped in the drawer, underneath an extremely large and extremely sticky receipt.
+#The Drawer of Late Arrivals|Recover through Git|Which recovery target has evidence behind it?|Revision seventeen|The most recent version|The known working revision has compatible settings and a passing record. Review the recovery as a new Git change.
+Pip|think|The first signature took three seconds to reach the desk. That's inside our five second limit, isn't it?
+Rin|neutral|The bridge answered the desk in three seconds. The desk had already given the caller an error after two.|Desk timeout   2 seconds
+Sol|shock|So the delivery worker gets a lovely signature and the person who asked still gets told it failed.
+Luma|think|Exactly. Retrying work blindly could build another span. We'll keep the request numbers and check the actual outcome.|Check before retrying
+Pip|sad|I pictured all those carts crossing together. I nearly pressed retry.
+Rin|joy|You stopped when it mattered. We can repair the picture later. Right now let's bring back a known version.
+Sol|neutral|I compared seventeen with the current drawing. The east route is correct in both. The waiting time is different.
+Luma|shock|Revision eighteen shortened the desk timeout from six seconds to two. Our first patch only repaired the route.|17 used 6 seconds
+Pip|think|The simulation answered instantly. That timer never had a chance.
+Rin|neutral|Record that gap in the test. Now show me exactly what a return to seventeen would change.
+Sol|joy|One field in the pod template. Restore the six second wait. The east route stays east. Same lab.|Recovery diff   2 to 6 s
+Luma|think|Should I ask Argo CD to jump back through its history while automatic sync is still enabled?
+Rin|neutral|No. We'll keep our desired state in Git. Prepare a new reviewed commit restoring the known settings.|New recovery commit
+Sol|think|Crew, which target has evidence behind it, revision seventeen or simply the most recent version?|QUIZ
+Pip|neutral|Seventeen. I can show you the passing record, the equipment check and the old drawing beside it.
+Luma|think|A simple reversal of our latest change would point east to west again. This recovery keeps our routing correction.
+Rin|neutral|The recovery checks pass. No other changes landed in the meantime. I approve restoring this field on the workbench.|Recovery approved
+Sol|joy|Merged as revision twenty. A new page with an old setting. Nobody had to tear out the embarrassing pages.|Revision 20 merged
+Pip|fear|Will the controller know which drawing to use when the ink is still wet on two pages?
+Luma|think|We'll verify its observed revision again. Here comes twenty. The old two second setting has disappeared.
+Rin|neutral|Keep the dates, revisions, order numbers and trigger in our report. Leave the frosting and customer details out.
+Sol|shock|A little hatch under the desk just opened. My fork has returned with a flag tied around it.
+Pip|joy|The flag says ready. Don't get excited. We've learned a few things about flags this evening.
+Luma|fear|New copies are starting. The judges are coming down the pier. Who's going to tell them about the cake?
+#The Most Expensive Crumb|Verify the recovery|What closes the case after a successful sync?|A fresh end-to-end trial|The merge notification|Verify the restored settings, workload health and the actual user path. A merged recovery still needs confirmation.
+Sol|sad|I'll tell them. I underestimated the height of that bridge.
+Pip|joy|Tell them we've invented a new dessert. It's called a very small amount of lemon with considerable scenery.
+Rin|think|Before dessert, check the controller and the live deployment. Which version does the workbench actually show?
+Luma|neutral|Revision twenty is Synced. The live template has a six second timeout and the correct east destination.|Live timeout   6 seconds
+Sol|neutral|Both replacement pods are ready after fifty seconds. The old copies are gone. Health is back to green.|2 ready in 50 seconds
+Pip|think|Do the two failures still count when we try again? I kept their little slips in my pocket.
+Rin|neutral|Keep those for the incident record. This is a new trial against a different revision. Start with fresh numbers.|New trial / Fresh IDs
+Luma|joy|First request east. The desk kept listening. A valid signature reached the caller in just over three seconds.|East receipt   3.2 seconds
+Sol|shock|I never knew three seconds could feel so long. West answered in one. Send the next pair.
+Pip|joy|We've got ten clean receipts. My hands are shaking. I'll put them in the rack instead of my pocket.
+Luma|think|Fifteen, sixteen, seventeen. The slowest so far took four seconds. No order has crossed to the wrong side.|Slowest receipt   4 seconds
+Rin|neutral|Finish the agreed sample. We don't get to stop early for good news just because the judges are hungry.
+Pip|joy|Twenty correct receipts! Ten east and ten west. Every caller got an answer inside the five second limit.|20 of 20 passed
+Sol|think|Crew, what closes this case, the notice that we merged or a fresh trial from end to end?|QUIZ
+Luma|joy|A fresh end to end trial, together with the live checks. Let's send a single empty cart across first.
+Rin|think|Empty cart is across. Both bridge sensors agree. The workbench can reopen under observation. Keep watching for late errors.|Reopen under observation
+Sol|neutral|One crumb left. Send it east or west?
+Pip|joy|East. The long way. I want to watch that desk wait patiently for the receipt one more time.
+Luma|shock|A little paper flag just popped out of the crumb. There's something written on it in tiny blue ink.
+Sol|fear|Please tell me it isn't another error. I don't think the crew could survive another round of dessert.
+Pip|sad|It's a message from the workshop. We saved you a seat. They were expecting us to join them.
+Rin|joy|Then let's go. Save the verified result and the limits of the test before you shut the case.
+Luma|think|Twenty good orders on one model harbor. We haven't tested heavy traffic or a broken bridge sensor.|Limits   one small trial
+Sol|shock|Hang on. The last judge just opened a silver box. I think our crumb has won a prize.
+#The Little Silver Box|Prevent the next failure|Which test would have caught the short timeout?|A delayed receipt|Another instant reply|A delayed response exercises the timeout path. Add it to the repeatable checks alongside route and error cases.
+Pip|joy|It's a silver box shaped like a bridge! Inside there's a ribbon for the most expensive crumb in town.
+Sol|shock|Expensive? It was flour, two eggs and a lemon. The lemon was a gift from my sister.
+Luma|think|They counted the work of rescuing it. Investigation, review, recovery, retesting and one emergency fork negotiation.
+Rin|neutral|We can make the next rescue shorter. What would have exposed the second defect before we approved nineteen?|Test the missed condition
+Pip|think|A bridge that takes three seconds to sign. I can put a little clockwork snail in charge of the stamp.|Delay the receipt by 3 s
+Sol|joy|He arrived yesterday for last winter's job interview.
+Luma|neutral|I replayed that delay against the short timeout in a separate test. The caller gets the same error.|Short timeout reproduced
+Rin|think|Now try our recovered version. Use the same input and the same delay. Change only the desk setting.
+Pip|joy|It passes. And when I send an east order to a fake west receiver, the route test catches it.|Two independent checks
+Sol|think|What if the bridge takes seven seconds? Our desk will still be waiting after the visitor deadline.
+Rin|neutral|Exactly. Six seconds restored known behavior. It doesn't guarantee our five second objective for every possible delay.|Desk limit differs from goal
+Luma|think|I'll propose a separate design review for that gap. We may need a clearer message about work still in progress.
+Pip|neutral|And a way to look up an order by number before somebody builds it twice. Put that beside the snail.|Track completed orders
+Sol|think|Crew, which test would have caught our short timeout, another instant reply or a delayed receipt?|QUIZ
+Pip|joy|A delayed receipt. The snail has earned his badge. We'll attach it when he reaches the end of the desk.
+Rin|think|The controller corrects drift. Who checks the drawing itself?
+Luma|neutral|People review the proposal. Policy checks constrain it. Tests challenge it. The user trial tells us what happened.|Review / Test / Verify
+Sol|joy|And somebody keeps the old drawings. I vote we give that job to the arm with impeccable table manners.
+Pip|shock|The silver box has a second compartment! There are three pearls inside and a tiny bill for four.
+Luma|think|It's from a service offering to read incident reports. Apparently they charge for the questions and the answers.|A bill for four pearls
+Rin|fear|Our reports can contain private cargo details. Nobody sends a copy anywhere until we know the rules.
+Sol|shock|A second bill just appeared. I haven't asked a single question. How can we possibly owe them more?
+Pip|think|Maybe the first question was free and the answer took a very long time to finish.
+Luma|fear|Look! This bill came from our own machine room.

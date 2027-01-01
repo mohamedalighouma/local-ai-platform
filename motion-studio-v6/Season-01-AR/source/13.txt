@@ -1,0 +1,200 @@
+#A Pearl Too Few|What counts as a cost?|Which question comes before comparing prices?|May the data go there?|Which offer is cheapest?|Decide which routes may handle the information first. Prices only matter among eligible options.
+Sol|shock|The silver box has teeth! Pip, pull your hand away before it takes anything besides the pearls.
+Pip|angry|Those were our three prize pearls! It wants another.
+Luma|think|Two slips inside. The first is a sample invoice for an outside model. The second is our machine room bill.|Two very different bills
+Rin|neutral|Look at the crest. This is a market puzzle from the workshop judges. Nobody has actually sent a report.|Practice market only
+Sol|joy|Good. I'd prepared a speech about shellfish and pilots' rights.
+Pip|shock|Wait. There's a real prize at the bottom. A little pearl lamp for the night ferry!
+Luma|neutral|The lamp goes to whoever designs a service that can afford to keep it glowing through winter.|Keep the ferry lamp lit
+Rin|think|Here's the work. Investigate incidents in our simulated cargo harbor. Some reports can travel. Others must stay inside.
+Pip|think|The outside desk advertises a bargain. One question costs almost nothing. I can see the word almost from here.
+Sol|neutral|The machine room says we own the equipment. Why is there a bill for something we already own?
+Rin|joy|That's our puzzle. FinOps brings engineering, finance and the people using a service together to work out its value.|FinOps and shared decisions
+Luma|think|I've put the cheapest route first on our map. The outside desk gets all the reports unless we object.
+Pip|fear|Even the list of private cargo? My sister leaves a little note in every parcel she sends me.
+Rin|neutral|Stop the map. We need a rule before any report approaches a model, including one in our own workshop.|Check the information first
+Pip|think|Crew, do we ask which offer is cheapest first, or whether the data may go there?|QUIZ
+Sol|neutral|May the data go there? A bargain route is useless if we're forbidden to put our cargo aboard.
+Luma|think|I'll sort our invented reports into restricted, approved public examples and anything we don't understand yet.|Restricted / Public / Unknown
+Rin|joy|Hold the unknown ones for review. We can use completely made up examples for the entire contest.
+Pip|shock|There's a tiny blue envelope walking toward the outside desk. It has my handwriting on it.
+Sol|fear|Envelopes don't walk. Unless somebody has fitted them with legs. Did you fit them with legs?
+Pip|sad|I only wanted the mail to find its own way home. These ones were supposed to follow me.
+Luma|shock|The blue one has an approved public stamp. The sealed pocket on the back has no stamp at all.|One unclassified pocket
+Rin|fear|Close the sorting gate. Check the pocket without opening it in front of half the market.
+Sol|think|We've found the first problem with bargain transport. Nobody checked what else was riding along.
+#One Pocket Too Many|Information boundaries|What happens when the private route is full?|Hold and escalate|Use the public backup|A fallback must respect the same information policy. Delay or request human help when no approved route is available.
+Pip|think|It's a practice envelope. Front says crane stopped. The back has a tiny copy of the cargo register.|Public note / Private cargo
+Sol|shock|Was the crane carrying that whole cargo register?
+Luma|sad|I attached everything the investigator could read. I thought the extra information would make my answer more useful.
+Rin|neutral|Start with the minimum evidence for the question. A fault code, a relative time and a fictional equipment label.|Collect only what is needed
+Pip|joy|I've got a little pair of scissors. Can I cut the pocket off and send the rest?
+Rin|think|Only if our rules allow that transformation and an appropriate check clears the result. Today the whole envelope stays inside.
+Sol|think|Even a small note could identify somebody when you put the route, the cargo and the time together.
+Luma|neutral|I'll draw a boundary around our local server. We need to check where requests, logs and backups can go.|Check storage and logging
+Pip|fear|There's an arrow coming out the back of your little drawing. It's pointing straight into the clouds.
+Luma|shock|That's a fallback route. If the local queue fills up, somebody wanted the public desk to answer instead.
+Rin|neutral|Remove it from this design for restricted reports. A timeout doesn't change what we're allowed to send.|No public fallback
+Sol|joy|What about a persuasive timeout in a captain's hat?
+Pip|angry|Especially that one. I've seen what a captain's hat can get away with around here.
+Luma|think|Crew, the private route is full. Use the public backup, or hold the report and ask for help?|QUIZ
+Rin|neutral|Hold it and escalate. Set a waiting limit and give the operator a way to see the delay.
+Sol|think|I'll test the rule with a fake restricted label and a deliberately busy local desk. No real cargo anywhere.
+Pip|joy|The envelope waited. A bell rang for the operator. Nothing reached our pretend outside desk.|Restricted test held
+Luma|think|For public test cards we still check the approved destination and handling terms. Locality alone doesn't guarantee confidentiality.
+Rin|neutral|Record the route decision and a random test identifier. Leave private content out of the cost ledger.|Record counts, omit content
+Pip|shock|The silver box just gave us a pearl back. It's got a little square carved into it.
+Sol|think|That's a token counter. The outside desk says it charges by the word. Is that what tokens are?
+Luma|joy|Let's ask the mechanical oyster. It has two jaws and a remarkably detailed price list.
+Pip|fear|Which jaw should I talk to? The left one just swallowed half the name of my street.
+Rin|shock|That's exactly why we use invented examples. Give it the sample invoice and stand well back.
+#The Two-Jawed Oyster|Input and output tokens|What costs eight pearls on this price list?|800 in and 200 out|800 in and nothing out|Input costs five pearls per thousand tokens. Output costs twenty per thousand. Add both parts of the bill.
+Sol|neutral|Left jaw reads what we send. Right jaw reads what comes back. Both are wearing little gold earrings.
+Pip|shock|I sent it the word lighthouse. It split my lighthouse into pieces! Does it charge for the rubble?
+Luma|think|A token is a piece of encoded text. A word can take several tokens. Different models can divide it differently.|Tokens can split words
+Rin|neutral|Use the counts for the actual model and pricing rules. A word count alone won't settle this bill.
+Sol|joy|These are pretend harbor prices. Five pearls per thousand input tokens and twenty per thousand output tokens.|Input 5 / Output 20 per 1k
+Pip|think|Here's the invoice from the box. Four hundred input tokens. That's four tenths of five, so two pearls.|400 in costs 2
+Luma|neutral|One hundred output tokens. One tenth of twenty is another two pearls. Both jaws together take four.|100 out costs 2
+Sol|shock|So that's why three prize pearls weren't enough. We could have afforded a much shorter explanation.
+Rin|think|For our larger practice cases, use the measured average on the test cards. Eight hundred in and two hundred out.|Average   800 in / 200 out
+Pip|neutral|Eight hundred input tokens at five per thousand. I slide four pearls into the left tray.
+Sol|joy|Two hundred output tokens at twenty per thousand. Four more for the right. Our oyster has expensive taste.|4 plus 4 equals 8
+Luma|think|The input can include instructions, previous messages and the evidence we attach. The question alone can look very small.
+Rin|neutral|This price list has no other fees. A real contract might treat cached input, tools or minimum charges differently.
+Sol|think|Crew, which costs eight pearls here, eight hundred in alone or eight hundred in and two hundred out?|QUIZ
+Pip|joy|Eight hundred in and two hundred out. Four for the question and its baggage, four for the answer.
+Luma|shock|I found another line on the invoice. The investigator asked the same question twice after a delay.
+Rin|think|Count every billed attempt. One incident can have several requests. A failed investigation can still consume resources.|One case can cost two calls
+Sol|fear|What if we answered everything with one little yes?
+Pip|angry|Then the crane would still be broken and we'd have paid a shellfish to be agreeable.
+Luma|joy|I want to count useful answers. We'll need a fair test for what qualifies as useful.
+Rin|neutral|Agreed. Hold that thought while we visit the machine room. Its invoice arrives even when nobody asks anything.
+Sol|shock|The door is warm. Either somebody is busy working inside or the bakery has expanded downstairs.
+Pip|joy|If it's the bakery, I'll take a detective pastry.
+Luma|fear|Something's turning behind that door. And that hum has been running since before the market opened.
+#The Sleeping Furnace|Fixed and variable costs|How much for a month with no jobs in this example?|Twelve hundred pearls|Zero pearls|The equipment allocation, upkeep and idle power continue for the month. Only the extra per-job charge falls to zero.
+Sol|shock|A sleeping machine with a blanket! Who puts a blanket on a computer that already feels this warm?
+Rin|fear|That's a painted curtain on the model. Keep the actual cooling vents clear. Look at the spinning meter.
+Pip|think|An empty question tray and a moving meter? How?
+Luma|neutral|Some equipment uses power while waiting. The workshop also pays to keep it working and available.|Idle equipment has a cost
+Sol|neutral|The box cost eighteen thousand pearls. Our pretend ledger spreads that over thirty months of expected use.|18,000 over 30 months
+Pip|joy|Divide both numbers by ten. Eighteen hundred divided by three gives six hundred pearls every month.|Equipment   600 monthly
+Rin|think|Add four hundred for maintenance and operator time. Two hundred more for the power and cooling while it waits.|Upkeep 400 / Idle power 200
+Luma|neutral|That makes twelve hundred fixed pearls a month in this example. We also measured extra energy during work.|Fixed cost   1,200
+Sol|think|Two pearls per attempt for extra electricity and cooling. We already counted idle power, so only add the increase.|Extra   2 per attempt
+Pip|shock|So one lonely question in an otherwise empty month would cost twelve hundred and two pearls?
+Rin|neutral|For a dedicated machine allocated entirely to that service, yes. A shared machine needs a defensible allocation rule.
+Sol|joy|Let's split it according to cake consumption. That's our usual method.
+Pip|angry|That's how you earn dish duty. Try measuring reserved time.
+Luma|think|If teams reserve capacity, we can allocate by reserved time and explain how we handle unused hours.
+Rin|think|Crew, what does our dedicated machine cost in a month with zero jobs, nothing or twelve hundred pearls?|QUIZ
+Sol|neutral|Twelve hundred pearls. The extra charge disappears, but the equipment and the people looking after it still count.
+Pip|think|Our outside desk would cost nothing that month under its pretend rules. So let's give the oyster the prize.
+Luma|joy|Wait until you see the other end of the market. There's a line of four hundred questions coming in.
+Rin|think|First check whether our machine could finish that many within the required hours. A cheap backlog stays a backlog.|Check available capacity
+Sol|neutral|The contest supplies enough hours for these examples. No second machine needed. Bigger volumes would need a new estimate.
+Pip|shock|The questions have formed a queue around the bakery. One of them is asking whether the queue is necessary.
+Luma|joy|Good. We'll line them up in groups of a hundred. Can somebody get me two identical buckets?
+Rin|think|What are you planning to put inside those buckets? The judges have just put their shoes on the table.
+Sol|fear|Please tell me this next demonstration doesn't require another indoor ocean. My boots still remember the last one.
+#Two Buckets and a Tide|Break-even volume|At what volume do the monthly bills match?|Two hundred attempts|One hundred attempts|The local route saves six pearls per attempt before fixed costs. Divide twelve hundred by six to find the tie.
+Luma|joy|No water today. These are pearl buckets. One measures the public desk and the other measures our local machine.
+Sol|shock|The local bucket already has twelve hundred pearls inside. I think our judge may have a favorite.
+Pip|neutral|That's the fixed monthly cost. The next hundred attempts add two hundred pearls. Fourteen hundred altogether.|Local at 100   1,400
+Rin|think|For the outside desk we assumed eight pearls per attempt. One hundred attempts use eight hundred pearls.|Outside at 100   800
+Sol|joy|Six hundred less outside. That's a lot of cake.
+Luma|think|Try four hundred attempts in a fresh month. The outside desk needs eight times four hundred pearls.|Outside at 400   3,200
+Pip|shock|Thirty two hundred! The bucket's overflowing. Somebody give that judge a hat to catch the rest.
+Rin|neutral|The local machine needs twelve hundred fixed plus eight hundred extra. Two thousand pearls for the same attempt count.|Local at 400   2,000
+Sol|think|The winner changed! Where exactly did the bills meet?
+Pip|think|Each local attempt costs two extra pearls. Each outside attempt costs eight. That's six saved each time.|Difference   6 per attempt
+Luma|joy|How many groups of six do we need to cover the twelve hundred pearls that started in my bucket?
+Sol|neutral|A hundred groups give us six hundred pearls. Double that and the fixed cost is covered.
+Pip|think|Crew, when are the monthly bills equal, at one hundred attempts or at two hundred attempts?|QUIZ
+Rin|neutral|Two hundred. The local bill is twelve hundred plus four hundred. Outside is eight times two hundred.
+Luma|joy|Sixteen hundred pearls each. Balanced perfectly. Hold still while I take a picture of this exceptionally satisfying moment.|At 200   both 1,600
+Sol|shock|Why did the left bucket go down? Pip, are you sitting on the edge of it?
+Pip|angry|These six little reports fell out. They're marked incomplete. Were you going to count them as good answers?
+Luma|sad|I counted all the attempts because they cost us money. I forgot to ask how many fixed the puzzle.
+Rin|think|The invoice calculation is useful. But the judges wanted a working investigation service. Let's check what each attempt achieved.|Count useful outcomes
+Sol|neutral|We should give both desks the same cases. No giving the hard ones to whoever gets the smaller bucket.
+Pip|joy|I've got ten practice incidents from the workshop. We wrote the explanations ourselves before we hid the clues.
+Luma|think|Hide the names of the desks too. The judge can score each answer without knowing which produced it.
+Rin|neutral|Give me a pencil, the agreed answer key and a clear rule about what counts as good evidence.
+Sol|shock|The oyster wants a pencil too. It looks nervous.
+#A Race With No Names|Measure useful outcomes|Which trial gives us the fairest comparison?|Same cases and scoring rule|Different cases per desk|Use the same allowed cases and rubric. Measure quality and end-to-end delay along with resource use and cost.
+Rin|neutral|Here are the rules. Ten invented public incidents each, same cases. No retries.|10 shared cases per desk
+Pip|think|What if an answer sounds wonderful and explains the crane perfectly, but the report was about a bridge?
+Sol|joy|A prize for imagination and an invitation to leave.
+Rin|neutral|A pass needs the right cause and a supporting clue from the case. Invented evidence earns no point.|Cause plus evidence
+Luma|think|Each record gets an anonymous case number, route code, input and output token counts and the final pass decision.|Counts and pass decision
+Pip|neutral|I'll start my watch when the case enters the queue and stop it when the whole reply arrives.
+Sol|think|I'll record peak memory on our own server. We can't see inside the outside desk, so I'll mark that unknown.|Peak memory where visible
+Luma|joy|Case six says the crane refused to start. One answer blames a missing permit and quotes the rejection slip.
+Rin|think|Correct. The other blames a tired crane. Where's the evidence?
+Pip|shock|These two reports both say missing permit. One points to a line that doesn't appear anywhere in the file.
+Rin|neutral|Then only the supported answer passes. Put both decisions on the sheet before we uncover the route names.
+Sol|joy|Pens down. Desk with the striped flag got eight right. The spotted flag got six right.
+Luma|think|Crew, which trial is fairer, different incidents per desk or the same cases and the same scoring rule?|QUIZ
+Pip|joy|Same cases and scoring rule. Now lift the cloth. I want to know who drew the tired crane.
+Sol|shock|The outside desk got eight of ten. Our local machine got six. The tired crane drew itself, apparently.|Outside 8 / Local 6
+Luma|neutral|Median time to a complete answer was four seconds outside and seven locally. These are our fictional practice results.|Median   4 s versus 7 s
+Pip|think|The local server reached three gigabytes of memory in this run. Can we promise it always fits in three?
+Rin|neutral|No. Longer inputs and simultaneous requests can change that peak. We sent these one at a time.|Local peak   3 GB
+Sol|think|Ten incidents seem a small sample. What about different cases?
+Luma|neutral|Then the success rate could shift. We'll try other mixes and measure the slow cases before making promises.
+Pip|joy|For now, can we find the price of getting one useful answer? I've saved the two buckets.
+Rin|think|Bring back the month with two hundred attempts. Equal bills make a good hiding place for unequal results.
+Sol|shock|The oyster has put on a striped scarf. It knew all along! Who else read the judge's answer key?
+Luma|fear|Nobody, I hope. Wait until you see what happens when we divide by the number of good answers.
+#The Vanishing Bargain|Cost per successful case|What divides the bill for cost per success?|Successful cases|Every attempt|Keep the full cost of all attempts in the numerator. Divide by the number of cases meeting the agreed standard.
+Pip|neutral|Two hundred cases, one attempt each. Equal bills of sixteen hundred.|200 cases / One try each
+Luma|think|Suppose the practice rates hold. Eight good results in ten would give the outside desk one hundred sixty successes.|Outside   160 successes
+Sol|joy|Sixteen hundred divided by one hundred sixty. Ten pearls per success.|Outside   10 per success
+Rin|neutral|The local machine gets six in ten under that assumption. At two hundred attempts we expect one hundred twenty passes.|Local   120 successes
+Pip|shock|Sixteen hundred divided by one hundred twenty. A little over thirteen pearls! I thought the bills were equal.
+Luma|joy|They are. The same bill bought fewer good answers. The local estimate is about thirteen and a third per success.|Local   about 13.33
+Sol|think|Can we subtract the failed attempts before dividing?
+Rin|neutral|Keep their cost. We paid for them. If a person has to finish the case, estimate that extra work too.
+Pip|think|Our model covers the desk bills only. We haven't priced the time it takes a person to rescue a failed case.|Human follow-up excluded
+Luma|neutral|Exactly. Now imagine a month with three hundred attempts. Local costs twelve hundred plus six hundred. Eighteen hundred pearls.
+Sol|joy|Six tenths of three hundred gives one hundred eighty good cases. Eighteen hundred divided by that is ten again.
+Pip|shock|Another tie! A hundred attempts later than before.|Tie per success   300
+Rin|think|Crew, when calculating cost per success, do we divide the total bill by every attempt or by successful cases?|QUIZ
+Luma|neutral|Successful cases. If none pass, there's no finite price per success to report. Tell everyone the trial failed.
+Sol|think|At four hundred attempts the local bill was two thousand. Six in ten gives two hundred forty useful results.
+Pip|joy|About eight and a third each. That's cheaper than ten. Local wins the estimate if our assumptions hold.|At 400   local about 8.33
+Rin|neutral|If the mix changes, test again. Averages can also hide late replies. Which jobs actually need an answer quickly?
+Luma|think|The judges divided their four hundred reports. Three hundred restricted maintenance reports can wait for the local team.
+Pip|fear|A hundred public practice signals need a quicker first review. The lamp dims whenever too many of them wait.
+Sol|think|Four seconds outside sounds quicker than seven locally. Can we guarantee every one will arrive in five seconds?
+Rin|neutral|A median can't tell us that. Let's count how many replies missed five seconds on the individual sheets.
+Pip|shock|One outside reply took seventeen seconds. That's long enough for my lamp to blink out twice.
+Luma|fear|Market's closing. One plan, one demonstration and one warning.
+Sol|joy|Good. I brought both flags and a very big hat.
+#A Lamp for the Night Ferry|Hybrid placement|What happens to unclassified reports?|Wait for classification|Take the cheaper route|Hybrid placement needs explicit eligibility rules. Unclassified reports wait for review rather than inheriting a cheaper default.
+Pip|fear|First shutter down! Our ferry still needs that lamp.
+Rin|think|Show me the route plan. Start with what each desk may receive. We'll check the price after that.
+Luma|neutral|Restricted maintenance reports stay with the approved private service. Three hundred attempts cost eighteen hundred pearls including fixed costs.|Private   300 for 1,800
+Sol|neutral|A hundred approved public examples can go to the outside desk. Eight pearls each makes eight hundred more.|Public   100 for 800
+Pip|joy|Twenty six hundred total. That's six hundred more than keeping all four hundred local. What do we gain?|Hybrid total   2,600
+Luma|think|Potentially faster answers for the public queue. We saw a lower median on our sample, but one very slow case.
+Rin|neutral|So propose a trial. Measure delay, useful results and total cost by route. Hold the lamp steady while we test.
+Sol|shock|There's a third tray. A little envelope with a public front and a pocket nobody remembers attaching.
+Pip|joy|Our runaway letter! Off with the little legs.
+Luma|think|Local, outside, or hold it for classification?
+Rin|neutral|Our contest policy requires a classification even for local processing. The desk needs to know which controls apply.|Unknown needs review
+Pip|think|Crew, should an unclassified report take the cheaper route or wait for somebody to classify it?|QUIZ
+Sol|neutral|Wait for classification. And if the private queue fills up, keep that public shortcut closed for restricted reports.
+Luma|joy|A public example just timed out. The operator got the alert. We counted its cost and kept the failed result.|Timeout counted
+Rin|think|Try the busy private desk too. No spill to the public queue. Can the operator see how long it's waiting?
+Pip|joy|Yes. The wait clock is visible, the report stayed inside, and the ledger contains only the practice identifier.|Private route stayed private
+Sol|shock|The judges are winding the lamp! Is it ours?
+Luma|neutral|The note says we earned a supervised trial. We have to report what changes when the winter traffic arrives.|Review the winter workload
+Pip|sad|Look at the ferry. That little light is exactly the color of a window when somebody's waiting up for you.
+Sol|joy|My sister will know who chose it. She can recognize one of your lanterns halfway across the harbor.
+Rin|think|Before we leave, who will look after the lamp if it stops working next month?
+Luma|shock|Its catalog card says owner pending. Every service at the fair says that.
+Pip|fear|Every single service? There are whole districts lighting up over there. Who answers if their bells ring?
+Sol|shock|Someone's put a little sign on the caretaker's booth. It says please build your own caretaker.

@@ -1,0 +1,200 @@
+#The Ink That Swam Away|Dividing responsibilities|Who owns the final release decision in this drill?|The human operator|The fastest courier|Our workshop gives agents separate duties. An accountable human decides whether a proposed release can proceed.
+Pip|fear|Grab the purple corner! The evidence is floating under Pier Seven and the reviewer has already stamped the report.|Pier Seven / Relay stopped
+Sol|shock|My hat has legs! Wait. A courier's hiding underneath it.
+Luma|neutral|The training ledger is safe. The three couriers only damaged a copy. We can reconstruct what each one received.
+Rin|angry|Keep the gate shut. Nobody sends the practice fleet anywhere until we understand why that stamp appeared.|Hold the release
+Pip|think|First courier, green satchel. His card says Scout. He watched the laundry warning desk all morning.
+Luma|joy|Scout is our watcher. A fixed rule tells him when a warning needs attention. He records what triggered it.|Scout   Detect
+Sol|think|Second courier, purple satchel. There's a magnifying glass stitched to the flap. Her name is Pearl.
+Rin|neutral|Pearl investigates. She can use approved readers to gather evidence, propose an explanation and say where she's uncertain.|Pearl   Investigate
+Pip|shock|And the third one has a scarlet satchel with a big rubber stamp. The name tag says Finch.
+Luma|neutral|Finch reviews. He should check the evidence and challenge Pearl's explanation before passing anything to the operator.|Finch   Review
+Sol|think|Who got the operator's satchel? There's a fourth hook on the wall and somebody's left it empty.
+Rin|joy|I'm wearing it. The operator owns the decision that could change the rehearsal. That's a human job in this drill.|Rin   Decide
+Pip|think|Crew, who gets the final release decision, the fastest courier or our human operator?|QUIZ
+Sol|joy|The human operator. Otherwise that tiny fellow running away with my hat would be in charge of the entire harbor.
+Luma|shock|There's something odd about the stamp. The word starts with an A, but the rest has washed off.
+Pip|fear|Approved? Accepted? Abandon ship? I wish somebody had invented a shorter word for paper that survives the sea.
+Rin|neutral|Find the duplicate record in the ledger. Meanwhile, give the couriers three dry bags and separate jobs.
+Sol|think|Different jobs make sense. Why do we need different agents? Couldn't Luma just wear three hats?
+Luma|joy|I absolutely could. The question is whether separating the work gives us enough benefit to justify the extra handoffs.
+Pip|sad|Every handoff is another chance to drop a corner. Especially when that corner has all the important bits on it.
+Rin|neutral|Then today's challenge is to pass a case along this pier without losing the source, the owner or the doubts.|Source / Owner / Doubts
+Sol|shock|Pearl just handed me a card asking if I can investigate a missing ticket. She's auditioning me!
+Luma|think|Turn it over. That's her own introduction. She wants to know whether we recognize the service she offers.
+Pip|joy|It unfolds into a map. That's our starting point.
+#A Business Card That Floats|Discovering an agent|Does an Agent Card grant a caller permission?|No, verify access separately|Yes, it lists the skill|An Agent Card advertises skills and connection details. The receiving service still checks identity and authorization.
+Sol|joy|Pearl offers incident investigation, timeline reconstruction and a surprisingly elegant drawing of a squid playing the accordion.
+Pip|think|That's her signature. This card shows where to reach her and what kinds of requests she understands.|Agent Card   Skills
+Rin|neutral|The workshop uses a protocol called Agent to Agent. People shorten it to A2A.|A2A   Agent to Agent
+Luma|think|Different teams can build agents with different machinery inside. They still need a shared way to exchange tasks and results.
+Sol|neutral|So Pearl can tell us what she does without sending us a diagram of every gear in her head.
+Pip|joy|There's a tiny picture of a folded map. Her card says she accepts a structured case description.
+Rin|think|Check the card against our trusted workshop directory. I can print a card that says I run the moon.
+Sol|shock|You too? Which contact address actually belongs to Pearl?
+Luma|neutral|Our operator maintains an approved directory. This card matches the entry for the investigator in our practice environment.|Verify the destination
+Pip|think|The card mentions an identity check. Will Scout have to show his badge when he asks Pearl for help?
+Rin|neutral|Yes. Our service verifies who is asking and whether that caller can request this particular skill for this case.|Check caller and skill
+Luma|shock|Another card just floated past. It claims the same name and offers to recover every missing secret in the city.
+Sol|angry|Into the untrusted tray with that one. Our case concerns wet paper. Nobody asked for secrets.|Ignore the unknown card
+Pip|think|Crew, does listing a skill on a card give you permission to use it, or do we check access separately?|QUIZ
+Rin|joy|Check access separately. Reading a theater program doesn't give you permission to drive the orchestra home.
+Sol|think|What if Scout asks Pearl to approve a departure? It might save an entire trip down the pier.
+Luma|neutral|Our policy denies that. Pearl can investigate. She can't approve a departure or transfer the operator's authority.|Investigate only
+Pip|joy|All right. Scout knows where Pearl is and what he can ask. What does he actually send?
+Rin|neutral|A message describing the task and its limits. Give the incident a reference we can follow across the relay.
+Sol|shock|I see two empty circles on the map. One says task. The other says case. Aren't they the same?
+Luma|think|A single case can need several different tasks. We may ask one agent to investigate and another to review.
+Pip|neutral|So the case stays the same while the job changes. I'll put the case number on every bag.|One case / Separate tasks
+Rin|joy|Good. Now choose a different mark for each task so a late answer reaches the right desk.
+Sol|fear|Scout's carrying identical red marbles. This could get confusing.
+#Marbles in a Bottle|Messages and task states|What does accepting a task prove?|It was taken for processing|Its conclusion is correct|Acceptance describes progress. Read the resulting evidence and review its quality before making an operational decision.
+Pip|joy|I painted numbers on the marbles. Case seven goes in the glass bottle. The little brass label says investigation one.|Case 7 / Investigation 1
+Luma|think|Scout's first message describes a practice warning. The laundry desk recorded one occurrence but launched a hundred toy boats.
+Rin|neutral|Add when it happened, the affected service and the question. Why did one occurrence lead to so many orders?|Question   Why 100 orders?
+Sol|think|I'll include the boundary. Read the practice records, make no changes, and return a report before the tide turns.
+Pip|shock|Pearl sent something back already! Her desk says submitted. Is she the fastest detective on the coast?|Submitted
+Luma|neutral|That's her initial response. See the second light?
+Rin|think|Now it says working. We can follow that task without commissioning a brand new investigation every time we get curious.|Working
+Sol|joy|Careful. Asking about dinner once got me three dinners.
+Pip|fear|A yellow light! Pearl needs more input. She has two laundry desks with the same name and different practice locations.|Input required
+Luma|neutral|Send Scout's original source identifier to clarify this specific task.
+Rin|joy|Exactly. Keep the question and its reply together. Guessing a location could connect the report to a completely different incident.
+Sol|think|Crew, does accepting a task prove the answer is correct, or just that the work was taken for processing?|QUIZ
+Pip|neutral|It was taken for processing. We haven't even seen the answer yet. Pearl's still looking through the ledger.
+Luma|think|There's also a difference between the message delivering a question and the longer task whose progress we're watching.
+Sol|shock|The glass bottle is glowing green. A folded chart just rolled through the neck. It says completed.|Completed / Report attached
+Rin|neutral|The finished report is an artifact, an output of the task. We can pass that to Finch for review.|Artifact   Incident report
+Pip|think|What if the task had failed? Could we send the half finished chart anyway and let him guess the rest?
+Luma|neutral|We could report a failure and preserve any useful evidence with clear limitations. We couldn't present a finished diagnosis.
+Sol|think|And even a completed task could deliver a bad conclusion. That's why we're still carrying the scarlet bag.
+Rin|joy|Correct. Let's inspect the chart before it leaves our hands. Where did Pearl find the count of boat orders?
+Pip|fear|There's a drawing of a drawer with a handle and three letters on the front. I recognize that drawer.
+Luma|joy|We used one just like it in the theater. Pearl used a different protocol to ask for a tool.|Inside Pearl's investigation
+Sol|shock|Two protocols? Someone may need to referee that bottle.
+Rin|think|We can settle this with two ropes, a pair of bells and one very willing volunteer.
+#Two Ropes, Two Bells|A2A compared with MCP|Which link delegates a review to another agent?|The A2A link|The log tool call|A2A connects agents for delegated work. An investigator can use MCP to call a log tool while completing that work.
+Sol|fear|Why attach one rope to my ankle and another to lunch?
+Pip|joy|The blue rope runs between agents. Watch me pull it when Scout asks Pearl to investigate case seven.|Blue   Agent to agent
+Luma|neutral|The blue bell represents their Agent to Agent exchange. Scout can describe a goal and receive a task result.
+Rin|think|Pearl needs to inspect a small part of the cart log. Where does the other rope go?
+Sol|neutral|It goes from Pearl's desk to an approved tool server. Pulling that bell asks for one particular operation.|Gold   Agent to tool
+Pip|think|Model Context Protocol. The same one we used at the puppet theater. We called it MCP.
+Luma|joy|Right. The tool takes a namespace, a pod and a container. Pearl requests a narrow log excerpt from the practice harbor.|MCP   Read selected logs
+Sol|shock|The gold bell just stole my lunch. I'm hoping that's an optional feature of this demonstration.
+Rin|neutral|Our drawing shows the roles in this design. Pearl decides which evidence to seek. The reader performs its defined operation.
+Pip|think|Then Pearl attaches her report to the task result. Scout can ask Finch to review it through the blue route.|A2A   Delegate a review
+Luma|neutral|The reviewer doesn't need Pearl's entire private notebook. He needs the report and permission to check its evidence.
+Sol|think|Crew, which delegates review, the tool call or the blue agent link?|QUIZ
+Pip|joy|The blue link. The gold one is how the investigator asked a tool for records while doing her job.
+Rin|think|Imagine we only needed one fixed log read. Would we need a second detective, a task bottle and all this rope?
+Sol|joy|No. One approved tool call could be enough. I might get to keep my sandwich as well.
+Luma|neutral|And for a simple threshold, even a tool using a language model may be unnecessary. Scout uses a fixed comparison.|Keep simple checks simple
+Pip|shock|I've tied both ropes to the same post. Now someone has hung a gate across the pier.
+Rin|neutral|That marks a communication boundary. The workshop routes selected traffic through a gateway to enforce shared controls.|Gateway at the boundary
+Sol|fear|Another badge? I'm wearing half the city's stationery already.
+Luma|think|It can check the caller and intended destination, limit traffic and record a safe trace of the exchange.
+Pip|joy|Can the receiving service trust every request after that?
+Rin|angry|Absolutely not. Each receiving service still checks whether this particular operation and resource are allowed.|Check at the destination too
+Sol|shock|Speaking of limits, a second bottle just arrived from the same desk. It has our case number on it.
+Luma|fear|The report inside is drier than ours. It's also missing something more important than a corner.
+#The Blank Corner|Structured handoffs|Which missing field prevents a reviewer checking a claim?|Evidence references|The courier's favorite color|A reviewer needs a way to locate the supporting observations. A short conclusion alone can hide a mistake.
+Pip|think|Both copies report a hundred boats. One wet, one dry.
+Sol|shock|The wet one lost a corner. The dry one has a blank space in exactly the same place.
+Luma|fear|Then the water wasn't the whole problem. Whoever copied this form left out the evidence references before it reached the pier.|Missing evidence references
+Rin|neutral|Let's reconstruct the useful fields from our protected ledger. We need a report that survives a change of hands.
+Pip|joy|First, case seven. Rehearsal laundry desk. Start of the exercise, nine twenty. Investigation one. Pearl wrote this version.|Case / Scope / Time / Author
+Sol|neutral|Observation. A single warning occurrence produced a hundred dispatch records. The intake ledger and the order book show the counts.|Observed   1 to 100
+Luma|think|Put the exact record references beside that claim. Intake page twelve and dispatch batch forty. Both are available to the reviewer.|Intake 12 / Dispatch 40
+Rin|think|Now separate the observation from the explanation. What do we think caused that pattern?
+Pip|neutral|Our old rehearsal workflow ordered a boat for each incoming message. It didn't check whether that occurrence already had a case.
+Sol|think|What's still uncertain? We know messages repeated. We don't know why the sender repeated every single one.
+Luma|joy|Right. The old route explains the extra orders. A missing receipt is one possible reason for repeats, still unconfirmed.|Cause of repeats uncertain
+Rin|think|Crew, which missing field stops Finch checking our claim, the courier's favorite color or the evidence references?|QUIZ
+Pip|joy|Evidence references. Although I still approve of scarlet.
+Sol|neutral|Recommended next step. Replay the duplicate messages against the corrected route in the practice harbor. Keep the real fleet out.
+Luma|think|Put an owner and a deadline beside it. Finch reviews this copy by noon. Rin decides what happens after that.|Owner   Finch until noon
+Rin|neutral|And label this report revision two. If the contents change again, nobody should confuse a review of the old copy with today's.|Report revision   2
+Pip|shock|For confidence, should I write a very impressive number?
+Sol|think|Say what supports the claim and where the doubt remains. A dramatic number wouldn't fix the missing receipt.
+Luma|neutral|Our workshop checks these fields before accepting a handoff. That's our report design. The protocol lets us exchange it.|Validate the report
+Rin|think|A filled box could still contain nonsense. Ask Finch to check the references against the protected source.
+Pip|fear|His bag is empty. Where did the evidence copy go?
+Sol|shock|Look at the stitching. There's a second pocket hidden underneath the flap with a tiny ink stain.
+Luma|joy|And inside, a dry receipt. We can finally read the word on the original stamp.
+Rin|neutral|Bring it into the light. I want to know exactly what Finch thought he was signing.
+#Accepted by Accident|Review and decision rights|What did the original stamp acknowledge?|Delivery of a document|Permission to launch|The original stamp acknowledged receipt. It carried no authorization to act on the recommendation.
+Pip|shock|Accepted for delivery. That's the whole stamp. The rain washed away everything after the first letter.|Accepted for delivery
+Sol|joy|Finch confirmed receipt! We've spent all morning arguing about an abbreviation.
+Luma|sad|I told everybody the reviewer had stamped the report. I never checked what the stamp actually meant.
+Rin|neutral|You saw a mark and made an assumption. Good thing we kept the release gate shut while we checked.
+Pip|think|A bag for receipt, a magnifier for review, a key for approval.|Receipt / Review / Approval
+Sol|neutral|The ledger should use clear words too. If the picture washes off, we can still tell what happened.
+Luma|neutral|Finch is reading revision two. His first question asks whether the records show a hundred distinct orders or one order printed repeatedly.
+Rin|joy|That's a useful challenge. Which evidence would distinguish those two possibilities?
+Pip|think|The order book. Each dispatch has its own identifier. A duplicate print could repeat a single identifier on several pieces of paper.|Count distinct order IDs
+Sol|shock|There are a hundred different order identifiers in batch forty. One of them lists my left boot as its destination.
+Luma|think|Finch checked the source independently. He agreed the reason for repeats remains uncertain.|Reviewer checked batch 40
+Rin|think|Crew, what did the original stamp acknowledge, permission to launch or delivery of the document?|QUIZ
+Pip|joy|Delivery. Finch can review the new report now. Only our human operator holds the actual release key.
+Sol|neutral|He's recommending the test replay. He hasn't ordered a change, launched a boat or asked anybody for a bigger badge.
+Luma|fear|The practice clock just chimed noon. A second review arrived with a recommendation to stop the replay.
+Rin|think|Don't count votes. Check the case, the task and the report revision attached to each recommendation.|Check the reviewed revision
+Pip|shock|The stop recommendation is for revision one. It says the evidence was missing. That's the wet copy!
+Sol|joy|Both decisions make sense for the document each reviewer saw. We were about to argue about two different pages.
+Rin|neutral|Record the earlier objection and its resolution. I've checked the new evidence. I approve a replay in rehearsal only.|Rin authorizes lab replay
+Luma|think|We'll send only the necessary fields through the gateway. The rest of the original report stays in the ledger.
+Pip|joy|The first practice message reached the corrected workflow. One case appeared. Ninety nine copies are right behind it.|Replay in progress
+Sol|fear|The gateway just turned orange. Is that a warning or has somebody spilled marmalade on the lamp?
+Luma|neutral|A traffic limit. We're sending faster than the practice route accepts. Let's slow down before trying anything else.
+Rin|think|And count the results carefully. A test that quietly loses half its messages could look wonderfully successful.
+#The Hundredth Marble|Measuring the relay|Which comparison tells us whether review helped?|Same cases with and without|Two unrelated busy days|Run comparable cases through both paths and score outcomes, time and cost. A longer relay should earn its place.
+Sol|neutral|One marble for every message accepted by the practice receiver. Ninety seven in the jar. Three still outside the gate.|97 accepted / 3 waiting
+Pip|think|The sender kept the three unaccepted messages. Can we send them again without confusing those already inside?
+Rin|neutral|Our rehearsal has a bounded retry plan. Reuse their identifiers and respect the allowed rate. Check the receiver afterward.
+Luma|joy|One hundred accepted deliveries recorded. One case. One completed practice investigation. No missing marbles in this replay.|100 accepted / 1 case
+Sol|shock|That last marble under my hat explains the rattling.
+Pip|think|Was having three couriers worth it? We spent half the morning putting their papers back together.
+Rin|neutral|Good question. Here's a small experiment with fictional results. We ran the same ten practice cases through two paths.|10 matched practice cases
+Luma|think|Both used the same detection rule and the same evidence. The first path had an investigator and a human operator.
+Sol|neutral|The second added a separate agent review before the human decision. We held the model settings and task budgets fixed.|Add one review stage
+Pip|joy|The first path produced seven supported recommendations. The second produced nine. That's two more in ten.|Supported   7 versus 9
+Luma|neutral|But typical waiting time rose from twelve seconds to twenty. Extra model calls also used more resources.|Median   12 s versus 20 s
+Rin|think|Crew, compare two unrelated busy days, or the same cases with and without the review stage?|QUIZ
+Sol|joy|Use the same cases. Otherwise one side might get ten missing hats and the other a missing ocean.
+Pip|think|Two more supported answers sounds good. Would you keep the extra reviewer for every single incident?
+Rin|neutral|I'd try more unseen cases. Check serious misses separately. Decide how much delay and cost each kind of case can tolerate.
+Luma|think|A review that catches a dangerous error might be worth the wait. A routine receipt could go straight through fixed checks.|Match effort to the risk
+Sol|joy|Let's report the numbers as an example. Nobody should buy a second detective on the strength of our ten marbles.
+Pip|shock|Somebody has scratched a tiny clock face into the hundredth marble. The hands point to Tuesday morning.
+Luma|fear|That's tomorrow. The harbor calendar says Monday, but the practice clock tower just rang the Tuesday bell.
+Rin|neutral|Before we leave, confirm the replay result reached the operator and the case owner signed the record.|Close the handoff
+Sol|neutral|Receipt confirmed. Review recorded. Human decision recorded. A hundred boats remain safely inside the rehearsal basin.
+Pip|joy|And a brand new lesson ticket for Wednesday! Sol promised to teach me how to fly Kestrel at sunrise.
+Luma|shock|That might be difficult. Every page after Tuesday has fallen off the clock tower's calendar.
+Rin|think|Take us to the tower. If Wednesday is missing, I want to see who signed for Tuesday.
+#The Ticket for Tomorrow|Ending a delegation|What should end an unsuccessful relay?|An explicit stop and owner|Endless new referrals|A deadline or exhausted handoff budget should return responsibility to a named person. Repeated delegation alone cannot supply new evidence.
+Pip|fear|Don't let my Wednesday ticket get wet. I practiced takeoffs with two umbrellas.
+Sol|joy|My instructor only pointed out which way the ground was.
+Luma|think|The clock tower has a task record attached to its door. Find out why the clock stopped. Issued Tuesday.|Clock tower task
+Rin|neutral|Check ownership before we lose the case again.
+Pip|shock|The first investigator sent it to a second one. The second sent it back. There are hundreds of little arrows.|Repeated referrals
+Sol|think|Did either bring a fresh observation? A stuck gear, a broken spring, anything that might help?
+Luma|sad|Every note repeats the same question. Neither investigator says what information is missing. Nobody called the tower keeper.|No new evidence
+Rin|neutral|A relay needs an ending. In our workshop we set a deadline and a maximum number of handoffs for each case.
+Pip|think|What if a new agent takes over and starts counting again from zero? We'd be stuck here forever.
+Luma|neutral|Keep a shared count with the case. Each handoff consumes the same budget, even if a different agent receives it.|One shared budget
+Sol|think|Crew, when nobody can make progress, should we keep referring the task or stop with a named owner?|QUIZ
+Pip|neutral|Stop and name the person responsible. Tell them what we tried, what we saw and what we still need.
+Rin|joy|That's the handoff I want. Give the tower keeper our evidence without claiming we've repaired the clock.
+Luma|neutral|Report sent in the simulator. No progress across repeated referrals. Need an inspection of the actual decision at the stairs.|Tower keeper notified
+Sol|shock|The door is opening! There's a brass bird on the bottom step with a little ticket in its beak.
+Pip|joy|It's carrying the investigation question. Look, the stairs turn left toward a room marked evidence.
+Rin|fear|Wait. There's another staircase overhead with the same bird, the same ticket and a suspicious patch of purple on the floor.
+Luma|think|That's plum filling. The tower cafe serves pie on Tuesdays. Why would there be pie on the ceiling?
+Sol|joy|I'll order a slice for scientific purposes.
+Pip|shock|There's the ferry outside again. Same green buoy, same little wave from the captain. Didn't we just pass her?|The same green buoy
+Rin|neutral|Write the time on your ticket. If we come back to this landing, compare it with the tower clock.
+Luma|fear|The brass bird has dropped through a trapdoor. Sol, move away from the table. The ceiling is opening!
+Pip|shock|My Wednesday ticket's turned into a Tuesday breakfast voucher. Why have I suddenly got a spoon in my hand?
+Sol|joy|Welcome to the tower cafe. It's Tuesday. Haven't I said that before?|Next   Tuesday again

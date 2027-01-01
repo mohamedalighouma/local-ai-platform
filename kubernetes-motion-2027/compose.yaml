@@ -1,0 +1,18 @@
+name: kubernetes-motion-2027
+services:
+  writer:
+    build: .
+    env_file: .env
+    volumes:
+      - ./state:/state
+      - ./calendar_plan.py:/app/calendar_plan.py:ro
+      - ./app.py:/app/app.py:ro
+      - ./test_motion.py:/app/test_motion.py:ro
+      - ./motion:/app/motion:ro
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: ["ALL"]
+    read_only: true
+    tmpfs:
+      - /tmp

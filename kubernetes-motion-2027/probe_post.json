@@ -1,0 +1,182 @@
+{
+  "id": "w1-mon",
+  "lang": "en",
+  "topic": "Service selector mismatch",
+  "hook": "Two Pods are Ready. Why does the Service have no usable backends?",
+  "body": "Imagine two Ready Pods labelled app=payments, while their Service selects app=payment. The Service exists, but its selector does not match either Pod.\n\nCheck the Service selector, then compare it with Pod labels and the associated EndpointSlices. A mismatch explains why these Pods are not selected.\n\nReadiness is not a substitute for matching labels. Fixing the selector or workload labels requires checking which other resources depend on them first.\n\nThe diagram is a hypothetical sandbox scenario, not a production incident.",
+  "source": "https://kubernetes.io/docs/concepts/services-networking/service/",
+  "slides": [
+    {
+      "title": "Ready does not mean routed",
+      "text": "The Service selects app=payment; both Pods have app=payments.",
+      "nodes": [
+        {
+          "label": "Client",
+          "status": "request",
+          "tone": "neutral"
+        },
+        {
+          "label": "Service",
+          "status": "app=payment",
+          "tone": "warn"
+        },
+        {
+          "label": "Pod A",
+          "status": "app=payments",
+          "tone": "good"
+        },
+        {
+          "label": "Pod B",
+          "status": "app=payments",
+          "tone": "good"
+        }
+      ],
+      "edges": [
+        {
+          "start": 0,
+          "end": 1,
+          "state": "flow"
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "state": "blocked"
+        },
+        {
+          "start": 1,
+          "end": 3,
+          "state": "blocked"
+        }
+      ]
+    },
+    {
+      "title": "Follow the selector",
+      "text": "Neither Pod matches the Service selector.",
+      "nodes": [
+        {
+          "label": "Service",
+          "status": "app=payment",
+          "tone": "warn"
+        },
+        {
+          "label": "Selector",
+          "status": "no match",
+          "tone": "warn"
+        },
+        {
+          "label": "Pod A",
+          "status": "app=payments",
+          "tone": "neutral"
+        },
+        {
+          "label": "Pod B",
+          "status": "app=payments",
+          "tone": "neutral"
+        }
+      ],
+      "edges": [
+        {
+          "start": 0,
+          "end": 1,
+          "state": "link"
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "state": "blocked"
+        },
+        {
+          "start": 1,
+          "end": 3,
+          "state": "blocked"
+        }
+      ]
+    },
+    {
+      "title": "Verify the backends",
+      "text": "Inspect the Service and its associated EndpointSlices.",
+      "nodes": [
+        {
+          "label": "Service",
+          "status": "selector",
+          "tone": "neutral"
+        },
+        {
+          "label": "EndpointSlice",
+          "status": "no matching Pods",
+          "tone": "warn"
+        },
+        {
+          "label": "Pod A",
+          "status": "Ready",
+          "tone": "neutral"
+        },
+        {
+          "label": "Pod B",
+          "status": "Ready",
+          "tone": "neutral"
+        }
+      ],
+      "edges": [
+        {
+          "start": 0,
+          "end": 1,
+          "state": "link"
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "state": "blocked"
+        },
+        {
+          "start": 1,
+          "end": 3,
+          "state": "blocked"
+        }
+      ]
+    },
+    {
+      "title": "Align the labels",
+      "text": "Illustration: the selector now matches both Ready Pods.",
+      "nodes": [
+        {
+          "label": "Client",
+          "status": "request",
+          "tone": "neutral"
+        },
+        {
+          "label": "Service",
+          "status": "app=payments",
+          "tone": "good"
+        },
+        {
+          "label": "Pod A",
+          "status": "app=payments",
+          "tone": "good"
+        },
+        {
+          "label": "Pod B",
+          "status": "app=payments",
+          "tone": "good"
+        }
+      ],
+      "edges": [
+        {
+          "start": 0,
+          "end": 1,
+          "state": "flow"
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "state": "flow"
+        },
+        {
+          "start": 1,
+          "end": 3,
+          "state": "flow"
+        }
+      ]
+    }
+  ]
+}

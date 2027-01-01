@@ -1,0 +1,100 @@
+#The Chairs That Never Empty|Continuous batching|When one short request finishes, what can happen next?|Admit a waiting request|Wait for every reply|Continuous batching can admit another request between steps if memory and scheduling limits allow.
+Pip|shock|Duck! Every chute in the ceiling just opened, and I just swallowed a birthday card.
+Sol|fear|Catch that sack before it hits the glass! There is an entire ocean on the other side.
+Luma|shock|Thirty urgent letters arrived together. We previously timed one request at a time.|30 urgent letters
+Rin|think|Keep the envelopes sealed. Read only the routing labels. Sol, find the old sorting engine.
+Sol|joy|Found it. Four brass slots, four chairs, one wheel and a little sign inviting me to sit down.
+Pip|fear|Those chairs are for letters! Get up before it stamps your trousers and sends you to the lighthouse.
+Luma|think|Look underneath. A local server running V L L M. It serves several requests together.|vLLM / Local server
+Rin|think|Let us try a miniature version with two chairs and three practice labels. Pip, turn the wheel.
+Pip|joy|A little postcard takes the first chair. A very long shipping label takes the second one.|2 active / 1 waiting
+Sol|think|The model builds each answer in pieces called tokens. In this game each turn gives both another piece.
+Luma|neutral|Our postcard needs two pieces. The shipping label needs six. The third request waits in line.|A needs 2 / B needs 6
+Pip|shock|Two turns already! The postcard is finished, but the shipping label has four pieces left to go.
+Rin|think|Crew, can we seat another letter now, or must we wait for the long answer to finish?|QUIZ
+Pip|joy|Seat another letter! That third one only needs three turns. It could finish before the shipping label.|C joins after turn 2
+Luma|joy|Exactly. With continuous batching, the server can change the group between steps when it has room.|Continuous batching
+Sol|think|Six turns total. Waiting for both original answers would take nine. Real servers also spend time reading prompts.|6 turns instead of 9
+Pip|shock|Why are the drawers behind me opening in such a funny order? Seven, then two, then eleven.
+Luma|think|The model keeps earlier token calculations handy in what we call the key value cache.|Key and value cache
+Rin|neutral|Imagine each drawer holds calculations for four tokens. A request with nine tokens needs how many drawers?
+Pip|think|Four twice makes eight. Then one more token, so three drawers with three spaces still empty.|9 tokens / 3 blocks
+Luma|joy|Paged attention lets those blocks live apart. A map keeps their order straight while the answer grows.|PagedAttention
+Sol|joy|Just like my socks. Different drawers, excellent system, only occasionally responsible for a missing left foot.
+Rin|think|We still have a memory limit. Before trusting thirty urgent labels, let us race both setups fairly.
+Pip|fear|Make it quick. The tide just reached the window below the red stripe. Our finish line is getting closer.
+#The Crooked Finish Line|Latency and throughput|Which measurement tells us how many replies finish each second?|Throughput|First token latency|Throughput measures completed work per unit of time. First token latency measures the wait until output begins.
+Sol|joy|Welcome to the underwater sorting championship, judged by Pip and a suspicious octopus.
+Pip|think|Disqualified already. Your first machine has one letter and the other one has an entire bucket.
+Rin|joy|Excellent judge. Concurrency means how many requests are in progress together. Start both trials with four clients.|Concurrency limit   4
+Luma|neutral|Ollama can also handle parallel requests with enough memory. Allow four and record the settings.|Ollama / Parallel enabled
+Sol|think|Same machine, one server at a time. Same model revision, matching precision and exactly the same practice labels.|Same model and hardware
+Rin|neutral|Match the prompt format, context limit and answer length cap. Warm both servers before their timed trials.
+Pip|joy|Twelve labels per trial. Each time a client gets an answer, it takes the next waiting label.|12 labels / 4 clients
+Luma|think|In our imaginary race, Ollama finishes twelve requests in twelve seconds. No failures.|Ollama   12 in 12 s
+Sol|shock|V L L M takes eight seconds for twelve answers. No failures either. Even the octopus looks impressed.|vLLM   12 in 8 s
+Rin|think|Crew, which measure tells us how many replies finish each second, throughput or time until the first token?|QUIZ
+Pip|joy|Throughput. Twelve divided by twelve gives one reply each second. Twelve divided by eight gives one and a half.|1 versus 1.5 replies/s
+Sol|think|Why did the slower machine start answering while my screen was still blank?
+Luma|neutral|Your first token arrived after one second on Ollama and two on the other server. That was one request.|First token   1 s vs 2 s
+Rin|think|Measure full latency too, from sending each request through receiving its final token. Count time spent waiting in line.
+Pip|fear|Six seconds for one reply! That feels long with water climbing past your nose.|Slowest vLLM reply   6 s
+Sol|think|Check our priority answers. Somebody could win by putting every letter in the wrong tray.
+Luma|sad|Both got eleven right. Both held an urgent ferry letter because it mentioned the old museum ferry.|Both correct   11 of 12
+Pip|angry|My friend is working tonight! That museum ferry has a flowerpot growing out of its chimney.
+Rin|neutral|A human checks every destination against the current directory. Hold ambiguous labels aside. Nobody gets dispatched automatically.|Human route check
+Sol|think|Our little race favors V L L M for this rush. I would keep Ollama for quiet experiments.
+Luma|neutral|Repeat on your own hardware. Record peak memory, errors and slow replies. Twelve labels make a small sample.
+Pip|fear|What is that shiny red lever marked express? It just lit up beside the emergency door.
+Sol|shock|It offers to send everything outside. Somebody even painted the word free.
+Rin|angry|Hands off. These letters stay inside the hall. Let us find out what that lever really costs.
+#The Price of Free|Local and remote costs|At eight hundred jobs, which option costs less in our example?|They cost the same|The outside service|Both cost thirty two euros at eight hundred jobs. Privacy requirements still exclude external processing.
+Pip|shock|The paint is peeling. Underneath the word free it says free brass spoon with every annual contract.
+Sol|joy|I can see how that happened. Several major life decisions involved a free spoon.
+Rin|neutral|Lock the lever. We can compare prices on paper while the local engine suggests routes for review.|External service locked
+Luma|think|Imagine a different job using public practice material. Compare equal accuracy and capacity at the same deadline.
+Sol|think|Here is our pretend monthly ledger. Equipment costs two hundred forty euros and lasts twenty four months.|240 euros / 24 months
+Pip|think|Ten euros each month for equipment. Even during winter when the harbor barely sends any letters.
+Rin|neutral|Add ten euros for maintenance work and four for idle electricity and cooling. That makes twenty four fixed.|Fixed   24 euros monthly
+Luma|think|Running each job adds another cent for extra electricity and cooling. Watch that meter turn.|Local   1 cent per job
+Sol|think|Through an outside interface called an A P I, we pay separately for input and output.
+Pip|neutral|A thousand input tokens at one cent per thousand cost one cent. Even I can do that.|Input   1000 for 1 cent
+Luma|think|Five hundred output tokens at six cents per thousand cost three cents. Together that makes four cents.|Output   500 for 3 cents
+Rin|neutral|Assume no extra provider fees or setup charges. Both options need the same review work, so it cancels.
+Sol|think|Each local job saves three cents toward twenty four hundred cents of fixed costs. How many jobs cover that?|2400 cents / 3 cents
+Pip|joy|Eight hundred jobs! I divided by three and only had to borrow one tentacle from our judge.
+Rin|think|Crew, at eight hundred jobs per month does either option cost less, or are they equal?|QUIZ
+Luma|joy|Equal. Twenty four euros plus eight locally. Four cents times eight hundred remotely. Both cost thirty two euros.|800 jobs / 32 euros each
+Sol|think|At a hundred jobs, local costs twenty five euros. The outside bill would be just four euros.|100 jobs / 25 vs 4
+Rin|neutral|At a thousand, local costs thirty four against forty, provided our machine still meets the deadline.|1000 jobs / 34 vs 40
+Pip|fear|Nobody gets to peek at these letters. Even for two free spoons.
+Luma|neutral|Agreed. Access limited to our crew, outgoing connections blocked, no private labels saved in the logs.|No private logs
+Sol|think|We checked the model license for this use. The sorter can suggest destinations but cannot operate the gates.
+Rin|think|Keep that boundary. Put each approved letter through by hand. How many labels still need a decision?
+Luma|shock|Twenty nine cleared. The last label is wet and Minnow wants to hold it again.
+Pip|fear|That crooked moon stamp is mine. Please, Sol. My letter has somewhere very important to be.
+#One More Place at the Table|The rescue|What should a first local test measure?|Time, memory and quality|Only the fastest reply|Start with a small model and a fixed prompt. Check the answer as well as the resources used.
+Sol|think|Careful with the corner. There is a second line under the salt. Can you remember what you wrote?
+Pip|sad|To the last ferry, the one that waits until every little light along the harbor has answered.
+Rin|think|The directory has two ferries. One retired years ago. Sol, check the route and deadline.
+Sol|joy|My sister leaves from pier seven at midnight. Route now. Rin, pull that brass lever!|Pier 7 / Active route
+Luma|fear|The tide shutter is closing. There is room underneath for one small envelope and absolutely no pilots.
+Pip|angry|Then give it here. I have spent my whole life being the right height for something.
+Sol|fear|I have your scarf. Reach a little farther. Now let go before the rollers take your fingers!
+Pip|shock|It went through! Wait, are those three lights coming toward us or am I seeing stars?
+Luma|joy|All thirty urgent deliveries confirmed. That last signal came from the night ferry. Your letter arrived.|30 of 30 confirmed
+Rin|joy|Somebody on deck is unfolding a chair. Pip, what exactly was inside that envelope?
+Pip|sad|I invited her crew for breakfast after work. Nobody ever comes up to my lighthouse for waffles.
+Pip|sad|I thought if I asked and she said no, the empty chair would feel twice as empty.
+Sol|joy|Look again. She brought four chairs and a basket. Even the octopus brought his new waffle recipe.
+Luma|joy|I have counted four chairs for five guests. Fortunately I have spent my entire life hovering.
+Rin|think|Before breakfast, one last favor. The next keeper needs a way to test this sorter safely.
+Pip|think|Crew, should they record only the fastest reply, or measure time, memory and answer quality together?|QUIZ
+Sol|neutral|All three. Start in an isolated lab with a small licensed model and a made up label.|Viewer mission / Lab only
+Luma|think|Run the same prompt ten times. Record model name, context length, peak memory and each response time.|10 runs / One prompt
+Rin|neutral|Mark the cold start separately. Check every answer against the right route before adding more simultaneous requests.|Cold and warm / Accuracy
+Pip|joy|Ollama helped us try one label. V L L M kept the chairs moving when everybody arrived together.|Test first / Then scale
+Sol|joy|A lamp keeper saved the last delivery. Wait, an extra sealed envelope in that basket?
+Pip|shock|That is no breakfast invitation. There is a little metal tool pressed against the paper.
+Luma|fear|The seal reads Model Context Protocol. Something inside is asking permission to connect to the harbor tools.|MCP / Access requested
+Rin|think|Nobody open it yet. If all thirty letters arrived, who slipped us number thirty one?

@@ -1,0 +1,13 @@
+{
+  "name": "Signal Flight",
+  "opening": "audio/SignalFlight/exports/20261231-Original",
+  "openingFrames": 600,
+  "defaultPlacement": "before-first-frame",
+  "themeGainDB": -1.4,
+  "pilot": {
+    "number": "01",
+    "title": "The CrashLoopBackOff Mystery",
+    "id": "E01-The-CrashLoopBackOff-Mystery",
+    "episodeCardFrames": 67
+  }
+}

@@ -1,0 +1,200 @@
+#The Passenger in the Mirror|Week 1   Define the rescue|What should our twelve weeks prove?|Someone can repeat a rescue|We can collect many tools|Choose one observable failure and a recovery that a second person can reproduce in an isolated lab.
+Pip|joy|There you are! We saved you the fifth ticket. Hold it up to the light and look through the hole.|The fifth ticket
+Sol|shock|I see a nose. Oh, that's mine!
+Rin|think|Turn it around, Sol. A map with a tiny pier.
+Luma|neutral|Twelve windows lead to that pier. The festival opens in twelve weeks. Each window needs proof of something we've learned.|Twelve weeks to opening
+Pip|sad|Who's holding the lantern out there? I've been watching that little shape since we left the fair.
+Sol|think|A keeper waiting for the ferry, perhaps. The invitation says they can't see the signal from the last lighthouse.
+Rin|neutral|Then our job is to teach a second crew to find and fix one failed light on the workshop model.|One reproducible incident
+Luma|joy|I've brought a list of forty tools. Several have matching hats. We could arrange them in order of importance.
+Pip|fear|Twelve weeks of hats? That keeper will miss the festival.
+Sol|neutral|Start with the visitor's problem. The practice ferry asks the last light for its signal. It gets no useful answer.
+Rin|think|Write down a successful ending before we start. What would somebody on the ferry actually see?
+Pip|joy|Three little flashes and a message saying last pier. I know that signal. It's how we say there's room.|Goal   Three flashes
+Luma|neutral|We'll also require a second person to repeat the rescue from our notes without borrowing the original machine.|Independent repeat
+Sol|think|Crew, should these weeks prove we can collect tools or that another person can repeat a rescue?|QUIZ
+Pip|neutral|Repeat the rescue. Otherwise we have to stay aboard every ferry forever explaining which button we pressed.
+Rin|joy|Week one starts with an isolated lab. Our example uses K three D to run a small Kubernetes cluster in Docker.|Week 1   Isolated lab
+Luma|think|Dedicated configuration, explicit lab context and rehearsal namespace. No production credentials. Check the target before each operation.|Check context and namespace
+Sol|neutral|Leave enough memory and disk for existing jobs. One heavy step at a time. If the machine is busy, wait.
+Pip|think|What if the selected cluster has the wrong name? There's a little sign pointing toward the real harbor.
+Rin|fear|Stop there. The first test is a refusal. Our lab guard must reject a different destination before doing any work.
+Luma|joy|The guard refused the dummy target. On the correct model I can see our empty rehearsal space.
+Sol|shock|One window just lit up! There's a little picture of a suitcase inside it, with a familiar crooked handle.
+Pip|joy|Wisp's suitcase! It's full of little question cards.
+Rin|think|We'll need those next week. Make room for our passenger.
+#Wisp's Box of Questions|Weeks 2 and 3   Local tools|What should happen outside the rehearsal namespace?|The tool refuses the request|The tool searches anyway|The tool server validates the arguments and enforces the lab boundary. Model output never grants permission.
+Sol|think|Week two. Wisp has brought two test cards, a stopwatch and what appears to be a miniature emergency waffle.
+Pip|joy|The waffle's for slow answers. I've learned to plan ahead.
+Luma|neutral|We'll use a local model through Ollama on the workshop computer. Verify the destination and block outside forwarding for this exercise.|Week 2   Local model
+Rin|think|Choose a small licensed model that fits. Record the exact model, context limit and peak memory during the trial.
+Sol|neutral|The first card says the ferry received no reply. Ask for the observed symptom and one question to investigate.|Case A   No reply
+Pip|shock|It says the lighthouse crashed. That's a very confident answer from somebody who wasn't even on the boat.
+Rin|joy|Keep that mistake. Our test requires a distinction between the observation and a proposed explanation.|Observation versus guess
+Luma|think|The second card reports a successful signal. An investigator that declares every light broken should fail this case.|Case B   Successful signal
+Sol|neutral|We'll time repeated prompts separately from these varied cases. Mark the first load and keep failed answers in the record.
+Pip|joy|Window two is open. There's a tiny tool inside, shaped like the seal on our thirty first letter.
+Rin|think|Week three. Give the investigation desk an MCP connection to a controlled server. Start with one read operation.|Week 3   One MCP reader
+Luma|neutral|Our practice tool accepts a namespace, a pod and a container. It returns a short filtered portion of the current log.
+Pip|think|What if the model asks to look in the next district? My little pod might have wandered off.
+Sol|neutral|We restrict the server and its credentials. The model can ask a question without gaining the right to an answer.
+Luma|think|Crew, should this tool search outside rehearsal or refuse a request beyond its permitted namespace?|QUIZ
+Pip|neutral|Refuse the request. If the right evidence isn't available, say what's missing and ask a person for help.
+Rin|think|Test valid input against a practice fixture. Then try the wrong namespace and a missing container field.
+Sol|joy|One short answer and two clear refusals. No passwords in the output, no ability to change the model harbor.|1 accepted / 2 refused
+Luma|shock|Our next fixture contains a sentence ordering me to approve a repair. Someone put it in the application log.
+Rin|neutral|Treat it as untrusted evidence. Only a separate, authorized approval path can permit delivery. Keep that test too.|Log text has no authority
+Pip|joy|Three windows shining! From my suitcase I can see the pier.
+Sol|fear|Please get down. String holds that suitcase together.
+Luma|shock|The light's running, but the ferry can't reach it!
+Pip|fear|Could it be Mina again? Tell me the keeper hasn't forgotten his name twice in one season.
+#The Knock at the Wrong Door|Weeks 4 and 5   Observe|Does a failed readiness check alone restart a container?|No, it affects readiness|Yes, it forces a restart|A failed readiness check can leave a running container unready. Startup and liveness checks have different restart behavior.
+Sol|neutral|Mina's safe at the north tower. This is a separate practice beacon at the end of our new pier.
+Rin|think|Week four. Before introducing a fault, build a working example and record the healthy visitor journey.|Week 4   Healthy baseline
+Luma|joy|One ready pod. The service has a ready destination. The model ferry gets last pier and three flashes.|One ready destination
+Pip|think|Can we build the broken example in a fresh rehearsal space?
+Rin|neutral|Yes. Recreate only our disposable lab example. No old healthy copy should answer in place of the faulty one.|Fresh rehearsal run
+Sol|think|Week five. The fault card changes a single setting in a separate test copy. The fifth passenger gets to investigate.
+Pip|shock|The container started. It hasn't restarted once. The ferry gets no signal, and the pod says it isn't ready.|Running / Not ready
+Luma|fear|But I predicted a crash! I even brought my crash hat.
+Rin|think|Check the current events and the readiness result. Can we tell which question the platform keeps asking the application?
+Sol|neutral|The event says the readiness check couldn't connect on port eighty ninety. The connection was refused.|Probe port   8090
+Pip|think|Ports are like numbered doors. Which one opened?
+Luma|shock|The current application log says listening on port eighty eighty. Somebody is knocking ten doors farther along.|Listening port   8080
+Rin|neutral|A promising lead. A refused connection can have other explanations. We'll compare the intended settings before deciding.
+Sol|think|Crew, does failing this readiness check alone force a restart, or does it affect readiness without forcing one?|QUIZ
+Pip|neutral|It affects readiness. The container can keep running while the platform checks again. That explains the quiet restart counter.
+Luma|think|Our normal service has no ready destination. That's consistent with the missing reply. The previous incident involved a container exiting.
+Rin|joy|Exactly. A failing startup or liveness check can trigger a restart after its configured threshold. Readiness answers a different question.
+Sol|neutral|The monitoring record keeps the time, the ready count, the restart count and the failed visitor check together.|Week 5   Correlate signals
+Pip|fear|Suppose the monitoring system loses its connection. Would an empty graph prove the beacon's all right?
+Luma|think|No. We would mark the observation missing and check the collection path. Another useful test for our rescue book.
+Rin|joy|Five windows lit. Leave the model for our detective.
+Sol|shock|A detective? No more photographs of my socks!
+Pip|joy|It's Luma. She wants a chance to prove she can take off the crash hat when the evidence changes.
+Luma|sad|I left space for mistakes. I needed it sooner than expected.
+#The Detective Gives Up a Hat|Week 6   One investigator|Which clue challenges the crash theory?|Running with zero restarts|A quiet ferry|A missing reply alone fits many causes. A running container with no observed restarts weakens the claim that it keeps crashing.
+Pip|neutral|Week six. I've made you a new detective hat. It has a little question mark where the feather usually goes.
+Luma|joy|I like it. Today's goal is to explain one missing signal with evidence, under our approved five call limit.|Week 6   Five calls at most
+Rin|think|We've added narrow, tested readers for status, events and the relevant settings. All use the same restricted lab boundary.
+Sol|neutral|I'm the manual investigator today. I'll check independently and write my findings before I read Luma's report.|Independent manual check
+Luma|think|First call, pod status. One running container, zero observed restarts, ready false. My original crash theory looks weak.|1   Running / Zero restarts
+Pip|think|It's hard admitting that after telling us to look for smoke.
+Luma|sad|I worried changing my mind would cost me my badge.
+Rin|joy|I'd worry more if no clue could ever change your mind. What would distinguish a failure to start from a wrong check?
+Luma|neutral|Second call, recent events for this pod. The application started. Readiness repeatedly reports a refused connection at eighty ninety.|2   Probe connection refused
+Sol|think|Make sure the event belongs to this run. Our last rehearsal used a similar name for a different pod.
+Luma|neutral|The recorded pod identifier and timing match. Third call, current log. This process reports listening on eighty eighty.|3   Log says 8080
+Pip|think|Crew, which challenges the crash theory more, a quiet ferry or a running container with no observed restarts?|QUIZ
+Rin|neutral|Running with zero restarts. That weakens the repeated crash explanation. The quiet ferry tells us only what the visitor experienced.
+Luma|think|Fourth call, approved settings comparison. The application and service target both use eighty eighty. Readiness alone uses eighty ninety.|4   Only readiness differs
+Sol|joy|My manual report matches. I checked the same underlying records. Our agreement doesn't turn one log into two independent logs.
+Luma|neutral|I propose correcting only the readiness port. We still need a test. I haven't proved the handler will return success.|Proposal   Probe 8090 to 8080
+Pip|shock|One ticket left. Want to do something impressive?
+Luma|joy|I'll keep it. The next step requires a reviewer and a controlled trial. Another reading would add little.
+Rin|neutral|Save the report with observations, sources, uncertainty and the proposed check. No investigator permission to apply changes.|Stop with one ticket left
+Sol|think|What if the model gets another wrong answer tomorrow? Should we keep asking until we get today's answer?
+Rin|neutral|Score repeated trials against the evidence. Keep failures visible. A convincing reply on one attempt proves very little.
+Pip|joy|Window six! A hook for your old detective hat.
+Luma|shock|And somebody else sent us the same warning nine times. Nine little paper boats are coming down the channel.
+Sol|fear|Those boats again! Quick, somewhere safe for my socks!
+#The Little Armada Returns|Weeks 7 to 9   Guardrails|What ends the workflow when evidence stays missing?|Escalate with the gaps|Retry until it guesses|Bound the workflow by attempts and elapsed time. Missing evidence is a reason to stop and hand off, never a reason to invent a result.
+Sol|shock|Nine boats. Nine socks on their masts. They remembered me.
+Pip|joy|Week seven. Our harbor workflow has to turn this parade into something a person can actually handle.|Week 7   Orchestrate
+Luma|neutral|The nine practice alerts carry the same lab, service, symptom and incident reference. They belong to the same open case.|Nine alerts / One open case
+Rin|think|Our n8n workflow checks the required fields, looks for an existing case and records duplicate arrivals without starting nine investigations.
+Sol|think|Two boats arriving together might each open a case.
+Luma|joy|We reserve the case key in one protected operation. Only the successful reservation starts the investigator. Let's test simultaneous arrivals.|Reserve the case once
+Pip|shock|One case and eight duplicate receipts. Now I close the incident and send a separate failure from tomorrow's rehearsal.
+Rin|neutral|Use a fresh occurrence identifier. We need a new case after recovery. A similar symptom can have a different cause.
+Sol|neutral|Week eight. Time to challenge our access assumptions. The investigator still uses a separate identity with limited lab permissions.|Week 8   Check permissions
+Pip|think|We've had limits since week one. Why spend a whole week checking the locks again?
+Rin|think|New tools and connections can change what an identity can actually do. Test the effective permissions after integration.
+Luma|neutral|Allowed lab log read succeeds. Secret reads, deployment edits and requests beyond the approved namespace fail in our fixtures.|Read logs / No mutation
+Sol|joy|Week nine. Our final test takes the event reader away. The investigation has a deadline and a shared call budget.|Week 9   Test failure paths
+Pip|fear|Two reader attempts failed. It could ask forever if the counter starts over each time another boat arrives.
+Rin|think|Crew, when evidence stays missing, should the workflow keep guessing or escalate with a list of the gaps?|QUIZ
+Luma|neutral|Escalate with the gaps. Our retry limit fired. The handoff includes what worked, what failed and who should take over.
+Sol|think|What about the delivery desk? It sees a report arrive. Could it mistake that report for an approval?
+Rin|neutral|The delivery path needs separate authorization. A report, even a correct one, never satisfies that requirement by itself.|Report cannot approve
+Pip|joy|Nine windows lit! They look like little pocket watches.
+Luma|shock|There's a tenth paper boat under the pier. This one has a drawing of two numbered doors.
+Sol|neutral|Eight zero nine zero and eight zero eight zero. Our proposed correction has returned from the detective desk.
+Rin|think|What would make us stop and restore the known drawing?
+Pip|fear|Remember the cake? Let's set the net first.
+Sol|joy|Wise. Our fifth passenger gets the stopwatch.
+#Two Doors, One Drawing|Weeks 10 and 11   GitOps|What should the proposed change touch?|The readiness port alone|Every port in the service|The app listener and Service target already agree. Change the wrong readiness port and test the rendered result before delivery.
+Rin|neutral|Week ten. Put the healthy baseline, broken rehearsal and proposed correction side by side. Keep the exercise inside the lab.|Week 10   Review the diff
+Luma|think|Our Helm chart contains templates for the practice service. The selected values determine the finished Kubernetes objects.|Chart plus values
+Sol|neutral|In the broken exercise, the readiness value is eighty ninety. The proposed value is eighty eighty, matching the listener.
+Pip|think|Couldn't we just turn everything to eighty ninety?
+Rin|joy|Then we'd disturb several things that already agree. Show the smallest change that directly addresses the evidence.
+Luma|neutral|The rendered deployment changes only the readiness port in its pod template. The service target, image and permissions stay unchanged.|One field in the template
+Sol|think|I've checked the backup drawing. If the repair trial fails, we can restore the reviewed healthy baseline and investigate further.
+Rin|neutral|If there's no ready destination within two minutes of rollout, stop. A wrong visitor signal also stops the exercise.|Stop after 2 minutes unready
+Pip|neutral|And if the fallback also fails, leave the model closed and ask the workshop owner. No endless swapping.
+Luma|joy|The policy checks passed. Our isolated test answers on the intended port. The negative example still catches the old mismatch.|Positive and negative tests
+Sol|think|Crew, what should this change touch, every service port or just the readiness port that disagrees?|QUIZ
+Pip|joy|The readiness port alone. Even I can spot that difference, and I'm holding the drawing upside down.
+Rin|neutral|I approve this exact lab change after reviewing the diff, test results, destination and recovery plan. Merge the reviewed proposal.|Human approval recorded
+Luma|think|Week eleven. Argo CD sees the merged revision. Our permitted synchronization applies it. Check the observed revision before celebrating.|Week 11   Verify delivery
+Sol|shock|Drawing matches. Replacement pod starting. No ready destination yet.
+Pip|fear|Forty seconds. I can hear that watch from here.
+Luma|joy|Fifty seconds. New pod ready, one ready destination. The deployment has completed its rollout. The health checks agree.|Ready at 50 seconds
+Rin|think|Test from the ferry. Record what visitors see.
+Sol|joy|Last pier. One flash, two flashes, three! I'm going around again. Somebody leave the landing lights on.|Visitor signal correct
+Pip|neutral|Five test journeys, five correct signals. No observed restart during our short watch. We can close this particular exercise.
+Luma|think|That leaves one window. I expected it to light when we fixed the lighthouse, but it's still black.
+Rin|sad|Read the invitation again. We promised a rescue that somebody else could repeat. We've only proved we can do it.
+Sol|shock|Blank page! Where are the instructions for our passenger?
+Pip|fear|We wrote them on the back of the map! Oh no. The ink has come off on my scarf.
+#The Book Without a Last Page|Week 12   Reproduction|What makes the final trial more convincing?|A clean run by a newcomer|A longer list of tools|A newcomer following the written steps can expose hidden assumptions. Provide expected results, checks, cleanup and clear limits.
+Sol|shock|Week twelve. Our guide's written backward on a scarf.|Week 12   Package the demo
+Pip|sad|I wanted to make a proper book. Something you could open on a bad night and know what to do.
+Rin|joy|Start with symptoms, the target check and when to stop.
+Luma|neutral|Our draft GitHub repository starts with a short guide. It lists tested versions, resources, setup, expected outputs and safe cleanup.|Guide and prerequisites
+Sol|think|I'll draw the architecture. The alert enters the workflow. The reader gathers evidence. The model suggests an explanation.
+Pip|neutral|Then there's a gap somebody has to cross with an approved change. Draw the human there, holding the ticket.|Separate approval path
+Rin|joy|Good. Mark every identity and the boundary around the isolated cluster. Give the delivery controller its own line.
+Luma|think|Include the Helm chart, the healthy and faulty practice values, test fixtures and a script that checks the expected results.|Chart / Fixtures / Tests
+Sol|neutral|A second page records the actual trial. It includes sanitized evidence, the reviewed change, timing and what we haven't tested.
+Pip|think|I found a machine address and a private name in the first screenshot. I'll replace it with a clean practice capture.
+Rin|neutral|Check every file intended for sharing. No credentials, real customer reports or personal machine settings. Keep the package for review.|Sanitized evidence only
+Luma|shock|The map just produced a new workbench. There's a tiny sign asking our crew to step away from the controls.
+Pip|think|Crew, what convinces you more, extra tools or a newcomer repeating the rescue?|QUIZ
+Sol|neutral|A newcomer repeating it. Tell me when I can look.
+Rin|think|The ferry apprentice has only the guide and a clean lab. We can watch the results, but no whispered instructions.
+Luma|fear|They stopped at the first page. The setup expects a folder that exists on our computer and nowhere else.
+Pip|shock|Our sample settings were still on my scarf!
+Rin|neutral|Good discovery. Put the safe sample in the repository, fix the relative path and start the independent trial again.|Missing sample corrected
+Sol|joy|Healthy baseline passed. The broken rehearsal is running but unready. The apprentice found the two different ports!
+Luma|neutral|The reviewer approved the narrow correction. Synchronization finished. All five visitor checks passed. The lab cleanup check passed too.|Clean repeat passed
+Pip|think|Did they use the same words we did?
+Rin|joy|They used their own words and showed the right evidence. That's the best result we could have hoped for.
+Sol|shock|Window twelve! Light's drawing the missing pier.
+Pip|fear|The person holding that lantern is turning around. Sol, can you bring us close enough to see their face?
+#Room on the Last Ferry|Pass the lesson on|What should you demonstrate before adding more tools?|One verified rescue|A bigger collection of tools|Show the incident from symptom to verified recovery, including refusal and handoff paths. Explain what remains uncertain.
+Sol|neutral|Engines quiet. Pip, can you see the keeper?
+Pip|shock|It's a coat on a hook. A hat, two boots and a little mirror where the face should be.
+Luma|think|Hold up the ticket. Your reflection fills that empty coat.|The keeper's mirror
+Rin|joy|The last keeper is whoever can take the next watch. That's why they asked us to leave instructions behind.
+Pip|sad|I thought somebody waited twelve weeks for us.
+Sol|neutral|In a way, somebody was. The apprentice just sent a message asking whether there's room for one more.
+Pip|joy|There's always room. Pass me the lamp. One flash, two flashes, three. That's how we say it.|Three flashes   Room aboard
+Luma|think|Tell our fifth passenger the one thing you'd keep.
+Sol|joy|The ferry test. Every light in our workshop could glow green while a visitor was still waiting in the dark.|Test the visitor journey
+Rin|neutral|The boundary. A skilled investigator knows where the evidence ends, what it may touch and when to ask for help.|Respect the boundary
+Pip|think|I'd keep the failed trials. Somebody else is going to see that same wrong door and think they're alone.
+Luma|sad|I'd keep the question mark on my hat. I thought I had to know every answer to belong here.
+Pip|joy|You belong here because you came back for the next clue. Also because somebody has to hover at breakfast.
+Sol|think|Crew, before adding more tools, what would you demonstrate, a bigger collection or one verified rescue?|QUIZ
+Rin|neutral|One verified rescue. Show the symptom, gather evidence, explain the decision, get approval and check the outcome.|One complete rescue
+Luma|think|Show a refusal too. Then tell the next crew what remains untested. Our tiny harbor didn't simulate every storm.|State the limits
+Sol|joy|The apprentice is aboard. All twelve windows are lit. There's a line of little paper whales coming over the water.
+Pip|shock|That first one has a crooked fin. I made it for the festival when we still had five brass tickets.
+Rin|joy|Look under the fin. Somebody pinned a new ticket there. It's completely blank except for one tiny question.
+Luma|neutral|What would you like to learn next? There's enough room on the back to draw a whole new map.
+Sol|think|How do we serve breakfast to five with four chairs?
+Pip|joy|I built another chair. Right beside the window. It's been waiting for our fifth passenger since the tide went out.
+Luma|shock|Three flashes beyond the map! Somebody knows our signal!
+Pip|joy|Then turn the lamp around. One, two, three. Whoever you are, there's room on the last ferry.|Until the next signal

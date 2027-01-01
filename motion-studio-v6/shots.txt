@@ -1,0 +1,66 @@
+0|station|wake|P 475 695 1.65 reach fear|1.14|Pip coaxes the dying lens back to life.
+4|station|fail|P 770 532 2.64 shrug shock|1.07|The beacon dies. The keeper flinches.
+8.65|harbor|hazard||0.92|The night ferry drifts toward the rocks.
+14|station|call|P 986 546 2.77 reach sad|1.13|Pip sends three desperate pulses.
+19|city|fly||1.06|Kestrel streaks across the floating districts.
+21.1|city|title||1.08|The series title rises above Cluster City.
+26.9|bridge|ping|S 562 417 2.04 point joy,R 1487 478 -1.65 hold think|1.06|Sol mistakes the signal for a breakfast alarm.
+31.35|bridge|pulse|R 1355 453 -2.29 point think|1.1|Rin recognizes the three flashes.
+36|bridge|alert|L 478 490 2.21 reach fear|1.08|Luma locates a rising restart count.
+41.55|bridge|worry|S 1002 466 2.72 idle shock|1.14|Sol recognizes the ferry.
+45.3|bridge|launch|S 376 477 1.47 hold fear,R 1391 401 -1.99 point angry,L 845 321 1.1 idle think|0.92|Rin calls for a route inside the cluster.
+51.6|bridge|route|L 1376 467 -2.25 point joy|1.07|Luma plots a tight gap in Node Nine.
+57.15|bridge|go|S 752 438 2.32 hold joy|1.11|Sol pushes the throttle.
+59.45|city|lift||1.09|Kestrel dives toward the conduit.
+63.6|tunnel|flight||1.02|The turbine trails squeeze between ring segments.
+67|bridge|bank|R 1344 431 -2.23 hold think,S 455 527 1.7 hold shock|1.06|The cockpit banks as Rin watches the gap.
+69.55|tunnel|dodge||0.95|A near collision rattles the skiff.
+71.85|bridge|wing|S 495 407 2.01 shrug shock,L 1324 488 -1.97 wave joy|1.09|Luma counts the wings, generously.
+77|station|arrive|S 355 470 1.32 run think,R 652 513 1.18 run think,P 1444 745 -1.29 wave fear|1.13|Pip waves down the two arriving engineers.
+83.15|station|retry|P 1458 567 -2.14 point sad|1.09|Another attempt to light the beacon fails.
+88.4|station|heat|L 481 482 2.16 point think|1.08|A suspicious thermal trace catches Luma’s eye.
+93.55|station|question|R 1305 431 -2.29 point think,L 466 620 1.42 idle fear|0.93|Rin asks where the heat is.
+96.8|bridge|pop|L 1494 467 -1.68 idle shock|1.12|A charred sandwich launches from the toaster.
+101.65|station|caught|S 878 456 2.51 shrug fear|1.09|Sol remembers breakfast.
+106.05|station|bread|R 456 449 1.84 point joy,S 1425 455 -1.82 hold sad|1.055|The two engineers contemplate the fossil.
+113.7|station|apology|L 958 490 2.74 idle sad|0.92|Luma retracts the diagnosis.
+118.85|harbor|wave|P 1390 737 -1.49 wave sad|1.085|Pip waves into the empty channel.
+123.22|harbor|memory|P 1542 761 -1.24 wave sad|1.035|A memory of the ferry answering.
+128.2|station|lonely|P 971 559 2.86 idle sad|1.11|Pip fears the ferry crew feels abandoned.
+132.43|station|promise|S 548 393 1.74 reach sad,P 1350 651 -1.79 idle sad|1.065|Sol makes a promise to Pip.
+136.5|station|together|S 656 404 1.66 reach joy,P 1253 609 -1.67 reach joy|1.095|They reach toward each other.
+140.5|station|ask|R 474 428 1.91 point think,L 1398 445 -1.95 idle think|1.08|Rin limits the search to the beacon Pod.
+145|station|event|L 420 476 1.82 point think|1.05|A BackOff warning surfaces in Events.
+149|station|back|P 1234 534 -2.48 shrug shock|1.115|Pip takes the warning personally.
+152|station|wait|S 1470 438 -1.75 point think|1.055|Sol spreads out the retries on a time rail.
+157.56|station|why|R 855 440 2.36 idle think|1.065|Rin asks why the container exited.
+162|station|logs|L 439 478 1.84 reach think|1.065|Luma reads the previous instance’s last log.
+166.2|station|bad|L 432 470 1.64 idle shock|1.08|The parser rejected the port value.
+170.83|station|guess|P 1474 584 -1.94 point think|1.04|Pip repeats the number as four digits.
+174|station|letter|R 448 425 1.69 point shock|1.06|Rin isolates the capital letter.
+178.8|station|diff|S 1484 421 -1.68 point think|1.035|Sol compares the last good revision.
+183.74|station|wrong|L 907 510 2.57 idle sad|0.91|Luma accepts the correction.
+189.68|station|rush|P 526 601 2.01 reach fear,L 1399 395 -1.94 idle sad|1.05|Pip asks for an immediate fix.
+192.7|station|lock|L 1454 465 -2.05 idle think|1.06|Luma’s access stops at reading evidence.
+198.18|station|joke|R 637 445 2.09 shrug joy,L 1451 559 -1.58 idle sad|1.04|Rin reminds Luma about the sandwich.
+203.24|harbor|danger||1.085|The ferry passes the last buoy.
+207.32|station|patch|L 466 479 1.9 point think|1.04|A one-character proposal changes PORT.
+212.72|station|test|R 1460 442 -1.79 point angry|1.06|Rin orders an isolated test of the same image.
+218.23|station|pass|S 436 429 1.76 wave joy|1.035|The corrected copy starts and passes its health check.
+223.18|station|review|R 1465 439 -1.76 hold think|1.05|Rin inspects the exact diff.
+227|station|approve|R 1366 433 -1.93 reach joy|1.06|Rin approves the merge.
+230.3|station|sync|L 461 442 1.68 point think|1.04|The GitOps controller reconciles the Deployment.
+234.65|station|roll|S 385 476 1.34 hold fear,P 1486 710 -1.36 idle fear|1.12|The replacement Pod starts.
+239.5|station|wish|P 995 551 2.83 idle fear|1.1|Pip waits in the dark.
+243.1|station|light||0.86|The lens fills with light.
+247|station|ready|L 480 397 1.76 wave joy,P 1460 675 -1.59 wave joy|1.08|Readiness and a real beacon check agree.
+251.55|station|monitor|R 1452 447 -1.78 wave joy|1.04|Five minutes later the restart count is still flat.
+257.55|harbor|answer|P 1455 711 -1.51 wave joy|1.065|The ferry clears the rocks and flashes back.
+262.05|harbor|sister|S 1471 439 -1.83 wave joy|1.07|Sol recognizes his sister’s greeting.
+266.72|harbor|friends|S 1446 421 -1.56 reach joy,P 629 680 1.77 wave joy|1.05|Pip has waved for them both.
+270.6|harbor|relic|L 470 415 1.67 hold joy,S 1449 441 -1.71 shrug sad|0.94|Luma returns the sandwich. Sol lets it go.
+277.5|harbor|echo|P 1473 654 -1.87 idle shock|1.11|An extra set of flashes rises from below.
+284.02|bridge|deep|R 470 435 1.83 point think|1.09|Rin traces a signal under the city.
+288.97|bridge|zero|L 1431 479 -1.89 idle fear|1.06|An impossible address resolves.
+293.7|station|who|P 963 556 2.75 idle fear|1.13|Pip asks who could be down there.
+295.83|city|end||1.04|The buried signal answers. Cut to the creator credit.

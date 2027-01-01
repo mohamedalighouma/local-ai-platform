@@ -1,0 +1,18 @@
+Text input and worker simulation only. Media status is recorded separately during a Windows run.
+
+01 3298 4a305cd955
+02 3333 453ac20b7a
+04 3322 34f13fb529
+05 3285 c7db8e5df2
+06 3329 b24dce5806
+07 3279 0250b1f3c3
+08 3285 d167b71bfa
+09 3202 9ac5add9fb
+10 3262 f8189dd783
+11 3192 55e0e81078
+12 3272 2c39d05633
+13 3205 5b80d65742
+14 3200 431fb0232b
+15 3162 8f527e4d7a
+Catalog checked 14 modules, 112 different decision prompts
+Queue simulation passed. One success path and eight failure paths. No media generated.

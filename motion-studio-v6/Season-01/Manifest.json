@@ -1,0 +1,263 @@
+{
+  "modules": 14,
+  "dialogueWords": 45626,
+  "dialogueCues": 2688,
+  "distinctLines": 2688,
+  "longestLine": 146,
+  "quizCount": 112,
+  "practiceDecisions": 42,
+  "details": [
+    {
+      "id": "01",
+      "title": "The Fifth Move",
+      "subject": "Traditional vs. agentic DevOps",
+      "dialogueWords": 3298,
+      "chapters": [
+        "The Bell That Cried Six",
+        "The Ticket With Four Stamps",
+        "Five Brass Tickets",
+        "A Footprint in the Fog",
+        "The Sticky Fingerprint",
+        "The Fifth Move",
+        "The Crab at the Gate",
+        "A Light in Every Window"
+      ],
+      "sourceHash": "4a305cd95515176ae624339f0afc6be06a85bf390f6546d40e68433c2bd033b9",
+      "lab": "Six bells, five calls"
+    },
+    {
+      "id": "02",
+      "title": "A District Too Small",
+      "subject": "Kubernetes for AI",
+      "dialogueWords": 3333,
+      "chapters": [
+        "The Smallest Guest",
+        "The Roof With No Stairs",
+        "The Arithmetic of Pancakes",
+        "The Drum Test",
+        "The Telephone in the Case",
+        "Crossing the Glass",
+        "A Fan Club for Wisp",
+        "A Map Drawn in Steam"
+      ],
+      "sourceHash": "453ac20b7a9458bd2ffd2c78a955d88b30eb9073a9212d1aa718e67d2cde8a80",
+      "lab": "Find a berth for the model"
+    },
+    {
+      "id": "04",
+      "title": "The Thirty-First Letter",
+      "subject": "Model Context Protocol (MCP)",
+      "dialogueWords": 3322,
+      "chapters": [
+        "A Seat for Nobody",
+        "The Theater of Little Doors",
+        "Three Boxes and a Biscuit",
+        "The Badge and the Gate",
+        "The Paper Mouth",
+        "The Queue of Bad Hats",
+        "The Guest With Two Handles",
+        "Two Seals on One Story"
+      ],
+      "sourceHash": "34f13fb529c259a294ff5c8f0648b6dc33c464a73f760a3003e970e3019f983d",
+      "lab": "The unmarked key"
+    },
+    {
+      "id": "05",
+      "title": "Two Detectives, One Footprint",
+      "subject": "kagent and HolmesGPT",
+      "dialogueWords": 3285,
+      "chapters": [
+        "The Suspect in Socks",
+        "A Desk and a Detective",
+        "A Case With Edges",
+        "An Inspection by Hand",
+        "The Sleeping Seagull",
+        "The Missing Piece of Scale",
+        "The Laundry Peg Trial",
+        "A Hundred Tiny Horns"
+      ],
+      "sourceHash": "c7db8e5df27c4bc9ca7bc35c6653b8cd555a37b051d8a23018bf8e53e999afc1",
+      "lab": "Two detectives, one trail"
+    },
+    {
+      "id": "06",
+      "title": "The Echo Parade",
+      "subject": "n8n and orchestration",
+      "dialogueWords": 3329,
+      "chapters": [
+        "The Laundry Armada",
+        "The Bell in the Parcel",
+        "A Book That Remembers",
+        "Two Pencils at Noon",
+        "The Stopwatch Runs Out",
+        "The Sideways Door",
+        "One Hat, Two Receipts",
+        "The Captain's Paper Boat"
+      ],
+      "sourceHash": "b24dce58060367ca51b60a1ddffa40784125d7d1870a0c6c7a64e051e73ced51",
+      "lab": "A hundred tiny lifeboats"
+    },
+    {
+      "id": "07",
+      "title": "The Relay at Pier Seven",
+      "subject": "Multi-agent systems and A2A",
+      "dialogueWords": 3279,
+      "chapters": [
+        "The Ink That Swam Away",
+        "A Business Card That Floats",
+        "Marbles in a Bottle",
+        "Two Ropes, Two Bells",
+        "The Blank Corner",
+        "Accepted by Accident",
+        "The Hundredth Marble",
+        "The Ticket for Tomorrow"
+      ],
+      "sourceHash": "0250b1f3c352910fa75868919d3143fd65563463eb532c18e6df0f4814d3c702",
+      "lab": "The wet envelope"
+    },
+    {
+      "id": "08",
+      "title": "The Staircase That Eats Tuesdays",
+      "subject": "LangGraph and agent control",
+      "dialogueWords": 3285,
+      "chapters": [
+        "The Wednesday Ticket",
+        "Draw the Missing Door",
+        "Three Silver Buttons",
+        "Sand in the Keyhole",
+        "The Evidence Weighed Nothing",
+        "A Pocket Outside Time",
+        "The Double Pie Disaster",
+        "Flight School at Sunrise"
+      ],
+      "sourceHash": "d167b71bfa9da842cf8b3f1bf3eae5ee2b05499fe8913d7337a3e3f59b3cbd39",
+      "lab": "Break the Tuesday loop"
+    },
+    {
+      "id": "09",
+      "title": "A Bell Without a Sound",
+      "subject": "Observability and incident detection",
+      "dialogueWords": 3202,
+      "chapters": [
+        "The Sound of Nothing",
+        "Seven Little Keepers",
+        "Two Minutes of Doubt",
+        "The Woolly Hat Department",
+        "One Hat Too Many",
+        "The Traveling Test Message",
+        "Boots Before Breakfast",
+        "One Bell for a Pilot"
+      ],
+      "sourceHash": "9ac5add9fb933ae5795138f703bc6e493b7e91bd8345877c0b4def28915204b6",
+      "lab": "The bell that stopped ringing"
+    },
+    {
+      "id": "10",
+      "title": "The Lighthouse That Forgot Its Name",
+      "subject": "CrashLoopBackOff lab",
+      "dialogueWords": 3262,
+      "chapters": [
+        "The First Minute",
+        "Which Keeper Is Ours?",
+        "The Carbon Copy",
+        "A Perfectly Good Name",
+        "Two Tiny Lighthouses",
+        "A Change the Size of a Word",
+        "Past the First Minute",
+        "The Third Ring"
+      ],
+      "sourceHash": "f8189dd7836f7d7aa8f3c33184e76feabde9884975c20afb5a759888ff2be72b",
+      "lab": "The keeper’s missing name"
+    },
+    {
+      "id": "11",
+      "title": "The Key That Opened Too Much",
+      "subject": "Security, RBAC and policy",
+      "dialogueWords": 3192,
+      "chapters": [
+        "The Silver Key",
+        "The Door Inside the Door",
+        "A Ribbon With Two Ends",
+        "The Chain Under the Floor",
+        "Ask as the Right Robot",
+        "A Crown in the Log",
+        "Mustard Island",
+        "The Weight of a Key"
+      ],
+      "sourceHash": "55e0e81078529c0103bb6d10b15377cf130e28508c6a236dc04aa44917135572",
+      "lab": "Test the keeper’s key"
+    },
+    {
+      "id": "12",
+      "title": "The Bridge That Built Itself",
+      "subject": "Controlled self-healing and GitOps",
+      "dialogueWords": 3272,
+      "chapters": [
+        "The Traveling Bridge",
+        "The Persistent Little Arm",
+        "The Six-Foot Correction",
+        "A Net Before the Jump",
+        "The Green Light Trap",
+        "The Drawer of Late Arrivals",
+        "The Most Expensive Crumb",
+        "The Little Silver Box"
+      ],
+      "sourceHash": "2c39d05633c9a7536cca94bb5ff9f6f586cb54cb2348d3e00dcd6b0829d93a15",
+      "lab": "A bridge in the wrong place"
+    },
+    {
+      "id": "13",
+      "title": "The Pearl Tax",
+      "subject": "Private AI and FinOps",
+      "dialogueWords": 3205,
+      "chapters": [
+        "A Pearl Too Few",
+        "One Pocket Too Many",
+        "The Two-Jawed Oyster",
+        "The Sleeping Furnace",
+        "Two Buckets and a Tide",
+        "A Race With No Names",
+        "The Vanishing Bargain",
+        "A Lamp for the Night Ferry"
+      ],
+      "sourceHash": "5b80d65742ba0ce7874b54052405c9241eeddf09963eeff2fc3865c4eff840e4",
+      "lab": "Count the pearls"
+    },
+    {
+      "id": "14",
+      "title": "The Build-a-District Fair",
+      "subject": "Platform engineering and Backstage",
+      "dialogueWords": 3200,
+      "chapters": [
+        "The Empty Caretaker Booth",
+        "The Second Day Contest",
+        "A Form With a Trapdoor",
+        "Five Sheets of Trouble",
+        "The Four Little Key Rings",
+        "The Lamp That Looked Fine",
+        "The Permanent Saturday",
+        "The Last Empty Card"
+      ],
+      "sourceHash": "431fb0232bf99450cc1110fd4ecb88f8e876872520e07bd114d3392d62691def",
+      "lab": "Open the district fair"
+    },
+    {
+      "id": "15",
+      "title": "The Last Light on the Map",
+      "subject": "Your 12-week roadmap",
+      "dialogueWords": 3162,
+      "chapters": [
+        "The Passenger in the Mirror",
+        "Wisp's Box of Questions",
+        "The Knock at the Wrong Door",
+        "The Detective Gives Up a Hat",
+        "The Little Armada Returns",
+        "Two Doors, One Drawing",
+        "The Book Without a Last Page",
+        "Room on the Last Ferry"
+      ],
+      "sourceHash": "8f527e4d7a991b8735124e8955850f52bdb90331b1179f9a28c1738849f9a801",
+      "lab": "Twelve weeks to relight the bay"
+    }
+  ]
+}

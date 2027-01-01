@@ -1,0 +1,200 @@
+#The First Minute|Reading the waiting reason|What does CrashLoopBackOff explain here?|The delay between attempts|The exact application fault|The container repeatedly exits and its next restart is delayed. Finding the underlying fault requires more evidence.
+Pip|fear|Tell me your name before the minute ends. That's all the card says. How much time do we have?|A minute on the card
+Sol|shock|Fifty seconds. Knock again! The little keeper's putting his boots on and he's got them on the wrong feet.
+Luma|think|Watch the room through the window. Every time he wakes, he pours tea and reaches for a blank badge.
+Rin|neutral|The practice harbor plays this one minute animation whenever the application starts.|Startup animation
+Pip|shock|His cup just tipped over. He vanished before the tea even touched the floor. When does he come back?
+Luma|sad|The gaps keep changing. We barely had time to knock before. Now we've waited through two cups of tea.
+Sol|think|There's a long word blinking beside the keeper container. CrashLoopBackOff. He needs a shorter job title.|CrashLoopBackOff
+Rin|neutral|The keeper program starts, exits and starts again. Repeated failures can make the kubelet wait longer between attempts.
+Pip|think|The kubelet is the worker on this node that looks after our containers, right? Why would it wait?
+Luma|neutral|Imagine pouring new tea every second into a broken cup. Pausing limits the flood while the problem continues.|Failures   Longer waits
+Sol|shock|Judging by this carpet, we could have used that arrangement about twelve cups ago. Is the kettle broken?
+Rin|think|Maybe. The waiting reason alone can't tell us which part failed. Remember the clue from the warning tower.
+Pip|neutral|The previous log said a required setting was missing. We never found out which setting he needed.|Required setting unknown
+Sol|think|Crew, what does CrashLoopBackOff explain here? The exact fault, or the delay between repeated attempts?|QUIZ
+Pip|joy|The delay. The keeper still needs somebody to find out why his program keeps stopping.
+Luma|think|I can make a short incident card. Observed behavior first. Explanation still open. Let's keep the two apart.|Symptom   Repeated exits
+Rin|neutral|Start with the exact training context before asking for any records. Several little harbors share this table.
+Sol|shock|Three identical roofs! What a careless way to design a landmark.
+Pip|joy|The museum one has a weather vane shaped like a fish. Our keeper has a brass spoon.
+Luma|fear|Something just knocked at the window behind me. A second pair of boots is floating outside.
+Rin|think|Look at the stitching on the heel. These boots carry the workshop seal from the southern district.|Check the target first
+Sol|joy|Mystery solved. They belong to the laundry boat. My sister has been looking for those since last winter.
+Pip|sad|I wish finding our keeper's name was as easy as reading the label inside a boot.
+Rin|joy|Maybe it is. Follow that wire from his badge to the observation desk.|Trace the missing badge
+#Which Keeper Is Ours?|Choosing the right scope|What identifies the record we need from this pod?|The keeper container|Any nearby container|Select the intended lab, namespace, pod and container. A healthy neighbor can produce convincing but unrelated logs.
+Sol|joy|Welcome to the observation desk. Three levers, two windows and a biscuit tin marked absolutely essential equipment.
+Pip|think|That tin holds nameplates, Sol. Put your teeth away. There's a note about the lab controls underneath it.
+Rin|neutral|Every read in this exercise uses the isolated rehearsal cluster. Check its context before choosing the rehearsal namespace.|Context   Rehearsal lab
+Luma|neutral|Confirmed. The reader points at our practice copy. It can inspect only the permitted namespace and has no repair tools.|Read-only investigation
+Sol|think|What would happen if I picked a pod with the right name in another namespace? Would the machine notice?
+Rin|neutral|Names can repeat across namespaces. Our reader rejects other namespaces. We still confirm the intended target ourselves.
+Pip|shock|Here's the north light pod. Two rooms on the card. Keeper and painter.|Two containers   One pod
+Luma|think|The painter draws the lighthouse scene. The keeper program announces its identity and switches on the beam.
+Sol|joy|Painter log, blue sky complete, seagulls added, dramatic waves approved. Everything seems to be going wonderfully.
+Pip|angry|Those seagulls have lovely feathers, but none of them will tell me why the lamp stays dark.
+Rin|think|Look at the individual container statuses. The painter remains ready while the keeper waits between restarts.|Painter ready   Keeper waits
+Luma|shock|The pod phase reads Running. I nearly closed the case. How can it be running with an empty lighthouse?
+Rin|neutral|The phase summarizes the pod. A running container can share it with another one that's starting or restarting.|Running can hide a failure
+Sol|think|Crew, for the identity problem, should we read any nearby container or select the keeper container specifically?|QUIZ
+Pip|joy|Select the keeper. The painter can tell us all about the weather and still miss the whole mystery.
+Luma|neutral|I matched the pod identifier from our earlier report. Same workload, same keeper container. I'll record those details.|Match the pod identifier
+Rin|think|Now list the last termination details for that container. We want its reason, exit code and finish time.
+Sol|shock|A red card fell out of the desk. There's a number in the corner.
+Pip|fear|It says error, exit code two. Does that tell us his missing name?
+Rin|neutral|That number comes from the program in this case. Different applications can use the same number for different failures.|Last exit   Code 2
+Luma|think|The application handbook should tell us what it means here. I'll put the finish time beside the earlier log.
+Sol|fear|He's looking straight at us. What can we say in ten seconds?
+Pip|joy|Tell him we're still here. If he has to meet us again, at least he'll know we're friendly.
+Luma|sad|He waved before disappearing. Something fell from his sleeve and landed below the desk.
+#The Carbon Copy|Previous container output|Which option requests the earlier container instance?|Previous|Follow|Previous selects the prior instance of a container in the same pod if its logs remain available. Follow streams output.
+Pip|think|It's a little roll of carbon paper. I see faint letters beneath the top sheet.
+Sol|neutral|Hold it toward the window. I learned this trick opening birthday cards early.
+Luma|shock|That's the painter's shopping list. One hundred gulls, two sunsets and a very convincing picture of a potato.
+Rin|joy|Try the next roll. Our reader can show the difference between the latest output and the previous instance.
+Pip|neutral|Here are the controls. The rehearsal context and namespace are locked. The north light pod is selected.|Lab target confirmed
+Sol|think|I recognize the words kubectl logs. Which control selects the container inside that pod?
+Rin|neutral|The container option. Its short form is a dash followed by the letter C, written in lowercase.|-c keeper
+Luma|think|Now we can request output from that specific container. I see one switch marked follow and another marked previous.
+Sol|joy|Follow sounds promising. I'd follow the keeper anywhere, especially if he remembered to leave the kettle on.
+Rin|neutral|Follow streams output. We're trying to read the instance that already stopped, before its available record disappears.|Follow streams output
+Pip|think|Crew, which option asks for the earlier instance of our keeper container? Follow, or previous?|QUIZ
+Luma|joy|Previous. The double dash goes before that word. Our lab reader can show the saved output from the last attempt.|--previous
+Sol|think|And if the record is gone? Could we ask the replacement pod to remember what its predecessor said?
+Rin|neutral|A replacement has its own history. Check an authorized log archive if available, or record the gap honestly.|Previous within this pod
+Pip|shock|The paper's moving. Loading lamp, checking identity, required setting missing. There's another line folded under the edge.
+Luma|neutral|Beacon name. Two capitalized words joined by an underscore. The program says that variable must be present at startup.|BEACON_NAME missing
+Sol|joy|So two always means missing beacon name? My universal error code book is nearly finished.
+Rin|think|Here, code two means a configuration check failed. The log names this particular check.|Application-specific exit
+Pip|sad|He knows how to light the lamp. He just can't find the little card that says whose light it is.
+Luma|think|The timestamp matches the last exit. Events show the kubelet delaying the next restart.
+Sol|neutral|Should we go straight to the cupboard with the printed names?
+Rin|neutral|First trace how the application expects to receive that name. Several different routes can deliver a setting.
+Pip|shock|There's a little delivery tube through the wall. It runs from the badge to a wooden cabinet.
+Luma|fear|That cabinet has a nameplate too. Someone scratched out the last word and wrote a different one above it.
+#A Perfectly Good Name|Environment variables|A value arrived under the wrong variable. What must match?|The name the app reads|The cabinet color|An application can receive the right value under a variable it never checks. Compare its startup requirement with the container environment.
+Sol|think|The lighthouse cabinet holds colors and public display names. May we open it?
+Rin|neutral|Our evidence packet includes an approved copy of the public settings. Keep the cabinet shut and inspect the copy.|Public lab settings only
+Luma|joy|It's a ConfigMap. Our exercise keeps ordinary settings there so the same image can run at different practice lighthouses.|ConfigMap   Public settings
+Pip|shock|The northern entry says Mina. That's his name! He built my first paper ferry!
+Sol|joy|Mina! We found you! Why isn't he answering? He's looking at that nameplate as if it belongs to somebody else.
+Rin|think|The cabinet contains a value. How does the keeper program get it when the container starts?
+Luma|neutral|Through an environment variable. The pod template describes which key to read and what to call the variable inside.|Source key and destination
+Pip|think|The public key in the cabinet is called north. The card next to it says Mina, just as we hoped.
+Sol|neutral|The tube carries that value into a pocket marked beacon title. There's even a tiny picture of a crown.|BEACON_TITLE = Mina
+Luma|shock|Beacon title? The message from the application asked for beacon name. Those are different pockets.
+Rin|think|Check the approved startup instructions. Does this version accept either spelling, or does it require one exact name?
+Pip|neutral|One exact name. Beacon name, with the underscore. The pocket labeled beacon title isn't mentioned anywhere.|App reads BEACON_NAME
+Sol|think|Crew, if the right value turns up in the wrong pocket, what must match? The cabinet color or the variable the app reads?|QUIZ
+Luma|joy|The variable the app reads. The cabinet can stay blue. Mina belongs in the pocket marked beacon name.
+Rin|neutral|Now compare the intended deployment template with the affected pod. Someone might already have corrected the next version.
+Pip|think|The intended template and affected pod both show beacon title. There's no second entry supplying beacon name.|Same mismatch in both
+Sol|joy|All right, I'll sew another label onto the keeper's coat. Nobody will notice if I use a little glue.
+Rin|neutral|A replacement could lose that local edit. Correct the approved source.
+Luma|think|What would happen if the cabinet itself had been missing?
+Pip|fear|Then where did the name Mina come from? Please don't tell me we're going to lose him again.
+Sol|neutral|We won't touch this cabinet. We can use model drawers on the simulator table and compare the results.
+Rin|joy|Good idea. A missing source and a missing application variable can produce very different clues.|Compare two failure modes
+Luma|shock|The table just unfolded into two tiny lighthouses. One has a doorbell. The other doesn't even have a door.
+Pip|joy|I'm taking the one with the doorbell. I've had more than enough quiet bells for one Wednesday.
+#Two Tiny Lighthouses|Different failure modes|Which rehearsal actually produces an application error log?|The program starts and exits|The program never starts|An unsatisfied required ConfigMap reference can prevent container startup. Here the reference works, but the application exits after checking its environment.
+Rin|neutral|Both model towers use the same keeper image. We'll change one part of their setup and compare what happens.
+Sol|think|First tower. The template requires a key from a ConfigMap. The key is missing and the reference is mandatory.|Test A   Required key absent
+Luma|shock|The keeper container never starts. The event describes the missing key. There's no fresh application output for that attempt.|A   Startup blocked
+Pip|think|Of course there's no note from the keeper. He never made it through the front door.
+Rin|neutral|Exactly. A mandatory reference to an unavailable key can stop the container before the application runs.
+Sol|neutral|Second tower. The key exists and supplies Mina. The destination variable is called beacon title, just like our broken copy.|Test B   Wrong destination
+Luma|think|The container starts. The application looks for beacon name, reports the missing setting and exits with code two.|B   Application exits
+Pip|shock|There go the boots! The second little tower looks exactly like the one outside Kestrel.
+Rin|think|Both have missing configuration. Where the failure begins tells us where to look.
+Sol|joy|My universal code book is becoming a collection of specific questions. I'll need smaller print.
+Pip|think|Crew, which rehearsal produced an application error log, the blocked program or the one that started and exited?|QUIZ
+Luma|neutral|The one that started and exited. That matches our previous log, termination details and the actual template.
+Rin|joy|Now let's try a control. Keep the same image and the same public source key. Change only the destination name.|Control   Change one field
+Sol|neutral|The model tower receives Mina under beacon name. The program stays up and the little lamp turns green.
+Pip|joy|He just stepped outside with two cups of tea. He's never got past the first cup before!
+Luma|think|That test strengthens our explanation. The wrong environment variable caused the failure in the isolated reproduction.|Reproduction supports cause
+Rin|neutral|Record confidence as high for this mismatch. The affected deployment still needs a reviewed correction and its own verification.
+Sol|think|Could a failing readiness check have caused all those restarts? I saw a red readiness mark on the old card.
+Rin|neutral|A failed readiness check alone doesn't restart a container. Here we saw the program exit after its own startup check.|Readiness   No restart
+Luma|neutral|A startup or liveness probe can trigger a restart under the right conditions. Our evidence points elsewhere.
+Pip|shock|Look at the two towers. Somebody has swapped their flags while we were watching the lamps.
+Sol|fear|Those are my socks! The laundry boat arrived. I can explain.
+Rin|joy|Explain it after you write the incident summary. I'm going to find the authorized reviewer for this exercise.
+Luma|think|Bring the old template too. Even a gull should be able to spot this difference.
+#A Change the Size of a Word|Reviewing a proposed fix|Which change directly tests our explanation?|Correct the variable name|Double every memory limit|Keep the working source key and image unchanged. Correcting the destination variable targets the observed mismatch and makes verification easier.
+Sol|neutral|Incident report. A highly respected keeper lost his name, two socks were recovered and the weather remains unusually dramatic.
+Pip|joy|That's the newspaper version. Try starting with the symptom and telling us which container was affected.|1   Symptom
+Sol|think|The keeper container in our north light pod repeatedly exited. The next restart was delayed. The painter stayed up.
+Luma|neutral|Evidence includes the previous error, the recorded exit and the mismatched variable in the template.|2   Evidence
+Rin|think|What do you think caused it? Tell me how confident you are and what could change your mind.
+Pip|neutral|The program needs beacon name but received beacon title. The isolated test worked when we corrected that one field.|3   Hypothesis
+Luma|think|Confidence high. If the deployed fix fails, reopen the case and inspect fresh evidence.|4   Confidence
+Sol|joy|Verification plan. Check the new keeper's name and lamp, watch readiness and restart counts, then try the pilot ceremony.|5   Verification
+Rin|joy|Good report. Here's the proposed difference in the rehearsal repository. The public source key stays north. The image stays identical.
+Pip|shock|The destination line used to end with title. Now it ends with name. That's the whole change?|BEACON_TITLE to BEACON_NAME
+Luma|neutral|That's all. Another proposal doubles everyone's memory limit. We found no evidence for that.
+Sol|think|Crew, which change tests our explanation directly? Correct one variable name or double every memory limit?|QUIZ
+Pip|joy|Correct the name. If we changed everything together we'd never know which part helped Mina.
+Rin|neutral|The lab owner checked the intended identity, approved the narrow proposal and confirmed a fallback to the last working revision.|Approved for rehearsal only
+Luma|think|The authorized delivery process will update the Deployment's pod template. My reader still has no permission to change it.
+Sol|shock|Won't the current pod discover its new name when the template changes?
+Rin|neutral|The Deployment rolls out replacement pods for a template change. An existing process keeps the environment it started with.|Template change   New pod
+Pip|sad|A replacement? I spent the whole afternoon getting to know this keeper. What happens to his cup of tea?
+Luma|neutral|The cup belongs to the practice animation. His name lives in the public settings outside that container.
+Sol|joy|And his story lives in a pilot who refused to leave him behind.
+Pip|think|Then write down the old pod identifier before it goes. I don't want to lose the trail this time.
+Rin|neutral|Recorded. The lab delivery has begun. Stand back from the cabinet and let the controller do its work.
+Luma|fear|A new roof is rising behind the old one. I can see two lights, and neither one is green yet.
+Pip|fear|Somebody take my hand. I don't think I can watch that minute start over again.
+#Past the First Minute|Verifying recovery|A new pod shows zero restarts. What else should we check?|Behavior and stability|Only its fresh counter|A new pod begins its own history. Verify the expected revision, readiness, service behavior and stability over a meaningful interval.
+Sol|neutral|Here, take my hand. Gently. I use those fingers for landing and occasionally for opening difficult jars.
+Pip|think|The new room has the same chair, the same boots and the same dreadful picture of a potato.
+Rin|neutral|Read the new pod identifier and confirm the expected template revision. We need to check the replacement directly.|Check the new revision
+Luma|joy|The replacement belongs to the intended rollout. Its keeper environment maps the public north key to beacon name.|Expected variable present
+Sol|shock|Zero restarts! Shall I close the report and order the largest cake in the practice harbor?
+Pip|think|Wait. That pod is only a few seconds old. It hasn't had much time to get anything wrong.|A new counter starts fresh
+Rin|neutral|Exactly. We can't compare its zero with the older pod's history and pretend those failures vanished.
+Luma|neutral|Both containers are ready now. The training Deployment reports a completed rollout. I'll check that the old replica retired.|Both containers ready
+Sol|fear|The minute hand is almost at the top. Mina is picking up the first cup. Everybody hold your breath.
+Pip|shock|He put it down again. He's filling the second cup! The clock just moved past the mark.
+Rin|joy|Our rehearsal requires five stable minutes and a successful identity check from a visitor. Let's test both.
+Luma|think|Crew, is a brand new counter at zero enough, or should we check behavior and stability too?|QUIZ
+Sol|joy|Behavior and stability. I'll fly the practice ferry across the beam while you check the name it receives.
+Pip|neutral|The ferry display says north light, keeper Mina. The neighboring museum beacon still reports its own name.|Visitor check   Mina
+Rin|think|Good. A working lamp with the wrong identity could direct a boat to the wrong lighthouse.
+Luma|neutral|Advancing the exercise clock through five minutes. Readiness stayed true. The replacement's restart count didn't increase.|5 stable minutes
+Sol|joy|The practice ferry found its berth. The warning receiver works, and the old lighthouse replica has retired.
+Pip|shock|Somebody just left two steaming cups outside the door. There's a folded card underneath the saucer.
+Rin|think|Does it still ask us to tell him his name? Read the first sentence slowly.
+Pip|sad|It says, dear Pip, I was so busy trying to remember my name that I nearly forgot yours.
+Sol|neutral|Take your time. The door's staying open now. We've got more than a minute to listen.
+Pip|joy|The rest says, congratulations on your first flight. Would you please help me finish a very important job?
+Luma|shock|He's pointing at the bell rope. There's a little brass tag on the end with the number three.|One final ring
+Rin|joy|I believe a certain new pilot reserved that last ring for someone who couldn't be there.
+#The Third Ring|Closing the incident|Which test would help catch this mistake before release?|Start with the real mapping|Check only the image build|A rehearsal using the intended variable mapping can expose a startup contract mismatch that a successful image build alone might miss.
+Pip|joy|Ready, Mina? On three. One, two, three! That's the nicest sound I've heard in this entire harbor.|Third ring delivered
+Sol|shock|It just shook every hat off the laundry boat. I hope the captain enjoys collecting damp hats.
+Luma|joy|The visitor test passed again. The keeper's name remains correct. Shall I record the recovery and close the rehearsal incident?
+Rin|neutral|Yes. Keep the old evidence and the new verification together. Someone else should be able to follow the reasoning.|Preserve both revisions
+Pip|think|What about next month? Somebody might decide beacon nickname sounds friendlier.
+Sol|neutral|The image build passed. Should we paint a bigger green check on the build room?
+Luma|think|The image knew which variable to read. The template gave it a different one. We need to exercise that connection.
+Rin|joy|Design a startup test with the intended template and safe rehearsal settings. Ask the running service for its expected identity.|Test the startup contract
+Pip|think|And give the test a deliberately wrong label once. If it still passes, our check might be looking at the painter.
+Sol|shock|A test for the test. I like it. Can I make the painter report that everyone is named Potato?
+Luma|joy|Only if you also prove the correct version passes. A check that always fails isn't much help either.|Known good and known bad
+Rin|think|Crew, which catches this mistake earlier? Checking only the image build or starting the app with its intended mapping?|QUIZ
+Pip|joy|Start it with the intended mapping. Ask for the right name while the lamp is actually running.
+Sol|neutral|I've added the proposal to our follow-up list with a named owner. Now, about that first flight ceremony.
+Pip|shock|There's a parcel inside the second cup. It's too heavy to be cake unless you've tried baking again.
+Sol|sad|My cakes are perfectly respectable. That last one held the workshop door open for an entire winter.
+Rin|think|It's a little silver key. Mina wants the next keeper to read practice logs without waiting for us.|A key for investigation
+Luma|neutral|Before trying any doors, ask the rehearsal permission checker what this key allows.
+Pip|joy|Reading the keeper log says yes. Reading the painter log says yes too. That's useful for this little lighthouse.
+Sol|shock|Scroll down. The private cabinet says yes. Nobody asked for that.
+Rin|fear|Freeze the handoff. Permission checks only. Don't open anything with that key.|Unexpected permission
+Luma|think|The workshop across the water also says yes. It's outside our rehearsal namespace.
+Pip|sad|Mina thought he was giving me a way to help. Why would one little key open so many doors?
+Sol|fear|Look behind the silver ring, Pip. Somebody has tied an entire second key chain to the first one.|Two key chains

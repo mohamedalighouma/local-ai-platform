@@ -1,0 +1,100 @@
+{
+  "01": {
+    "module": "01",
+    "subject": "Traditional vs. agentic DevOps",
+    "episode": "The Fifth Move",
+    "mission": "The same repair bell rings six times. Give Luma five tool calls, then decide when a human should take over.",
+    "next": "Can a district run out of room?"
+  },
+  "02": {
+    "module": "02",
+    "subject": "Kubernetes for AI",
+    "episode": "A District Too Small",
+    "mission": "A tiny robot books a whole district. Draw the line between the agent pod and the model server, then find the capacity bottleneck.",
+    "next": "Who is under the waves?"
+  },
+  "04": {
+    "module": "04",
+    "subject": "Model Context Protocol (MCP)",
+    "episode": "The Thirty-First Letter",
+    "mission": "A sealed tool asks to read every mailbox. Design a log request that names a pod and container and stays in the lab namespace.",
+    "next": "Can two detectives both be wrong?"
+  },
+  "05": {
+    "module": "05",
+    "subject": "kagent and HolmesGPT",
+    "episode": "Two Detectives, One Footprint",
+    "mission": "Both detectives tell the same story. Compare their read-only evidence with a manual check and find the missing clue.",
+    "next": "Who ordered a hundred boats?"
+  },
+  "06": {
+    "module": "06",
+    "subject": "n8n and orchestration",
+    "episode": "The Echo Parade",
+    "mission": "An alarm orders a hundred rescue boats. Route one alert through a workflow that handles duplicates, timeouts and failures.",
+    "next": "Who dropped the evidence?"
+  },
+  "07": {
+    "module": "07",
+    "subject": "Multi-agent systems and A2A",
+    "episode": "The Relay at Pier Seven",
+    "mission": "Three agents pass a wet note down the pier. Design a handoff that keeps the evidence, the owner and the uncertainty intact.",
+    "next": "Why is it Tuesday again?"
+  },
+  "08": {
+    "module": "08",
+    "subject": "LangGraph and agent control",
+    "episode": "The Staircase That Eats Tuesdays",
+    "mission": "Every wrong turn resets Tuesday. Draw a path with an evidence check, a retry limit and an exit to a human reviewer.",
+    "next": "What silenced the bell?"
+  },
+  "09": {
+    "module": "09",
+    "subject": "Observability and incident detection",
+    "episode": "A Bell Without a Sound",
+    "mission": "The warning tower goes quiet. Use the restart count, events and previous logs to piece together the order of the failures.",
+    "next": "Can a lighthouse lose its name?"
+  },
+  "10": {
+    "module": "10",
+    "subject": "CrashLoopBackOff lab",
+    "episode": "The Lighthouse That Forgot Its Name",
+    "mission": "A keeper wakes up in the same minute over and over. Read the previous container log to discover the missing setting.",
+    "next": "Why does one key open every door?"
+  },
+  "11": {
+    "module": "11",
+    "subject": "Security, RBAC and policy",
+    "episode": "The Key That Opened Too Much",
+    "mission": "Pip gets a key to every door. Test whether an investigator can read lab logs while access to Secrets stays blocked.",
+    "next": "Who rebuilt the wrong bridge?"
+  },
+  "12": {
+    "module": "12",
+    "subject": "Controlled self-healing and GitOps",
+    "episode": "The Bridge That Built Itself",
+    "mission": "A bridge repairs the wrong span. Review the proposed Git change, watch the sync and agree on a rollback trigger.",
+    "next": "What is a secret worth?"
+  },
+  "13": {
+    "module": "13",
+    "subject": "Private AI and FinOps",
+    "episode": "The Pearl Tax",
+    "mission": "A bargain route charges by the word. Compare token bills, time and successful outcomes while keeping private cargo inside.",
+    "next": "Where did the caretaker go?"
+  },
+  "14": {
+    "module": "14",
+    "subject": "Platform engineering and Backstage",
+    "episode": "The Build-a-District Fair",
+    "mission": "A new district opens without a caretaker. Create a service template with an owner, health signals and limited permissions.",
+    "next": "Can you bring the last light home?"
+  },
+  "15": {
+    "module": "15",
+    "subject": "Your 12-week roadmap",
+    "episode": "The Last Light on the Map",
+    "mission": "The city asks you to lead the next rescue. Turn twelve weeks of experiments into a reproducible demo with tests and limits.",
+    "next": "Until the next signal"
+  }
+}
