@@ -1,0 +1,277 @@
+{
+  "changes": {
+    "leak": [
+      "P17",
+      "P28",
+      "P34",
+      "P45"
+    ],
+    "projected": []
+  },
+  "counts": {
+    "leak": {
+      "assigned": 4,
+      "correct": 4,
+      "review": 0,
+      "unreadable": 1
+    },
+    "leak_shift": {
+      "assigned": 4,
+      "correct": 0,
+      "review": 0,
+      "unreadable": 1
+    },
+    "projected": {
+      "assigned": 3,
+      "correct": 3,
+      "review": 1,
+      "unreadable": 1
+    },
+    "projected_shift": {
+      "assigned": 3,
+      "correct": 3,
+      "review": 1,
+      "unreadable": 1
+    }
+  },
+  "denials": {
+    "big": "SIZE",
+    "changed_signal": "SIGNAL",
+    "duplicate": "UNREADABLE",
+    "new_field": "SHAPE",
+    "wrong_type": "TYPE"
+  },
+  "names": [
+    "report.log",
+    "report.log",
+    "report.log",
+    "report.log",
+    "report.log"
+  ],
+  "results": {
+    "leak": {
+      "P17": {
+        "fields": [
+          "meta",
+          "signal"
+        ],
+        "input": {
+          "meta": {
+            "owner": "payments"
+          },
+          "signal": "card timeout"
+        },
+        "prediction": "payments",
+        "state": "OK"
+      },
+      "P28": {
+        "fields": [
+          "meta",
+          "signal"
+        ],
+        "input": {
+          "meta": {
+            "owner": "search"
+          },
+          "signal": "index behind"
+        },
+        "prediction": "search",
+        "state": "OK"
+      },
+      "P34": {
+        "fields": [
+          "meta",
+          "signal"
+        ],
+        "input": {
+          "meta": {
+            "owner": "storage"
+          },
+          "signal": "quota reached"
+        },
+        "prediction": "storage",
+        "state": "OK"
+      },
+      "P45": {
+        "fields": [
+          "meta",
+          "signal"
+        ],
+        "input": {
+          "meta": {
+            "owner": "identity"
+          },
+          "signal": "page slow"
+        },
+        "prediction": "identity",
+        "state": "OK"
+      },
+      "P51": {
+        "fields": [],
+        "input": null,
+        "prediction": null,
+        "state": "UNREADABLE"
+      }
+    },
+    "leak_shift": {
+      "P17": {
+        "fields": [
+          "meta",
+          "signal"
+        ],
+        "input": {
+          "meta": {
+            "owner": "search"
+          },
+          "signal": "card timeout"
+        },
+        "prediction": "search",
+        "state": "OK"
+      },
+      "P28": {
+        "fields": [
+          "meta",
+          "signal"
+        ],
+        "input": {
+          "meta": {
+            "owner": "storage"
+          },
+          "signal": "index behind"
+        },
+        "prediction": "storage",
+        "state": "OK"
+      },
+      "P34": {
+        "fields": [
+          "meta",
+          "signal"
+        ],
+        "input": {
+          "meta": {
+            "owner": "identity"
+          },
+          "signal": "quota reached"
+        },
+        "prediction": "identity",
+        "state": "OK"
+      },
+      "P45": {
+        "fields": [
+          "meta",
+          "signal"
+        ],
+        "input": {
+          "meta": {
+            "owner": "payments"
+          },
+          "signal": "page slow"
+        },
+        "prediction": "payments",
+        "state": "OK"
+      },
+      "P51": {
+        "fields": [],
+        "input": null,
+        "prediction": null,
+        "state": "UNREADABLE"
+      }
+    },
+    "projected": {
+      "P17": {
+        "fields": [
+          "signal"
+        ],
+        "input": {
+          "signal": "card timeout"
+        },
+        "prediction": "payments",
+        "state": "OK"
+      },
+      "P28": {
+        "fields": [
+          "signal"
+        ],
+        "input": {
+          "signal": "index behind"
+        },
+        "prediction": "search",
+        "state": "OK"
+      },
+      "P34": {
+        "fields": [
+          "signal"
+        ],
+        "input": {
+          "signal": "quota reached"
+        },
+        "prediction": "storage",
+        "state": "OK"
+      },
+      "P45": {
+        "fields": [
+          "signal"
+        ],
+        "input": {
+          "signal": "page slow"
+        },
+        "prediction": "REVIEW",
+        "state": "OK"
+      },
+      "P51": {
+        "fields": [],
+        "input": null,
+        "prediction": null,
+        "state": "UNREADABLE"
+      }
+    },
+    "projected_shift": {
+      "P17": {
+        "fields": [
+          "signal"
+        ],
+        "input": {
+          "signal": "card timeout"
+        },
+        "prediction": "payments",
+        "state": "OK"
+      },
+      "P28": {
+        "fields": [
+          "signal"
+        ],
+        "input": {
+          "signal": "index behind"
+        },
+        "prediction": "search",
+        "state": "OK"
+      },
+      "P34": {
+        "fields": [
+          "signal"
+        ],
+        "input": {
+          "signal": "quota reached"
+        },
+        "prediction": "storage",
+        "state": "OK"
+      },
+      "P45": {
+        "fields": [
+          "signal"
+        ],
+        "input": {
+          "signal": "page slow"
+        },
+        "prediction": "REVIEW",
+        "state": "OK"
+      },
+      "P51": {
+        "fields": [],
+        "input": null,
+        "prediction": null,
+        "state": "UNREADABLE"
+      }
+    }
+  }
+}

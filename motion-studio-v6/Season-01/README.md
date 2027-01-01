@@ -5,7 +5,7 @@ Motion Studio V6.0 · Windows production package · English
 
 ## Run the season
 
-This archive contains the production engine, scripts, artwork, episode-specific challenges and reusable sound assets. It is designed for the existing Motion Studio V6 setup on DESKTOP-593UI27. It does not contain fourteen finished videos. The separate Module 01 preview uses temporary voices and belongs outside this production folder.
+This archive contains the production engine, scripts, artwork, episode-specific challenges and reusable sound assets. It is designed for the existing Motion Studio V6 setup on the original workstation. It does not contain fourteen finished videos. The separate Module 01 preview uses temporary voices and belongs outside this production folder.
 
 1. Extract the entire archive to an ordinary folder such as Downloads. Keep Docker Desktop running. Leave the PC awake. No cluster or internet connection is needed to render with the existing dependencies.
 2. Double-click **Start-Season.cmd**. A Node worker installs only missing files in the new Season-01 folder under V6. It launches once and continues when the launcher closes. A second launch checks for an active worker. The existing five-minute pilot, Module 03, other exports, LinkedIn and V5 stay in their original locations.

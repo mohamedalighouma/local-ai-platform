@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "scope": "Service ports, target ports, selectors and endpoint representation."
+  },
+  {
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "scope": "Debugging a Service through separate endpoint, port, name and application checks."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "scope": "Namespace context in Kubernetes DNS lookup."
+  },
+  {
+    "url": "https://docs.python.org/3/library/http.client.html",
+    "scope": "Local HTTP requests and response inspection."
+  }
+]

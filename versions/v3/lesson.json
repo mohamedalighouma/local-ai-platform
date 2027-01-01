@@ -1,0 +1,1106 @@
+[
+ {
+  "kind": "detective",
+  "title": "The mystery of the blue checkout",
+  "items": [
+   "We shipped coral."
+  ],
+  "take": "Why is the store still blue?",
+  "en": "Your designer sends a screenshot. The checkout button is blue, even though you just changed it to coral in Kubernetes. Your search assistant finds a genuine quotation suggesting you should wait. How much time would you give it?",
+  "fr": "Votre graphiste vous envoie une capture. Le bouton de paiement reste bleu après votre passage au corail dans Kubernetes. Votre assistant trouve un extrait authentique qui suggère de patienter. Combien de temps lui accordez-vous ?"
+ },
+ {
+  "kind": "compare",
+  "title": "One symptom, two possible stories",
+  "items": [
+   "File | A new value may arrive later",
+   "Environment | A running process keeps its value"
+  ],
+  "take": "Find out how the value reaches the app",
+  "en": "Before you start a timer, ask how that button gets its color. A mounted file and an environment variable can start with exactly the same blue. After an edit, they follow different rules. Today we'll teach Python that distinction.",
+  "fr": "Avant de lancer le chronomètre, cherchez comment le bouton reçoit sa couleur. Un fichier monté et une variable d’environnement peuvent démarrer avec le même bleu. Après modification, leurs comportements divergent. Apprenons cette distinction à Python."
+ },
+ {
+  "kind": "steps",
+  "title": "Build a runbook assistant",
+  "items": [
+   "Read a fictional incident",
+   "Trace the web container’s input",
+   "Return a page or ask for evidence"
+  ],
+  "take": "12 tickets · 8 local pages · zero model calls",
+  "en": "We'll give our assistant twelve fictional incidents and an eight page troubleshooting manual. Its job is to pick a page or ask for more evidence. Everything runs locally. That lets us inspect each decision before introducing a language model.",
+  "fr": "Nous avons douze incidents fictifs et huit pages de dépannage. L’assistant doit choisir une page ou réclamer des preuves complémentaires. Tout fonctionne en local. Nous pouvons donc examiner chaque décision avant d’introduire un modèle de langage."
+ },
+ {
+  "kind": "code",
+  "title": "Open your first case",
+  "items": [
+   "cd extended",
+   "python -B clinic.py list",
+   "python -B clinic.py show 01"
+  ],
+  "take": "Python 3.10+ · keep lab beside extended",
+  "en": "Extract the practice kit and keep the two folders together. Open a terminal in the extended folder. List the tickets, then run the last command to inspect ticket one. Python reads sample files, so your Kubernetes cluster stays untouched.",
+  "fr": "Décompressez le kit en conservant les deux dossiers côte à côte. Ouvrez un terminal dans le dossier extended. Affichez les tickets puis examinez le premier avec la dernière commande. Python lit uniquement les fichiers d’exercice."
+ },
+ {
+  "kind": "trace",
+  "title": "01   Reconstruct the scene",
+  "items": [
+   "At startup | blue",
+   "Source now | coral",
+   "Web process | still running"
+  ],
+  "take": "Separate the startup value from the new setting",
+  "en": "Here's what the ticket actually tells us. The web process started while the color was blue. The configuration object named theme now says coral. We have two observations at different times, and we're missing the connection between them.",
+  "fr": "Relisons les faits du ticket. Au démarrage du processus web, la couleur était bleue. L’objet de configuration nommé thème indique maintenant corail. Ces deux observations datent de moments différents. Il nous manque encore le lien entre elles."
+ },
+ {
+  "kind": "code",
+  "title": "Follow the reference in web",
+  "items": [
+   "\"name\": \"COLOR\",",
+   "\"valueFrom\": {",
+   "  \"configMapKeyRef\": {",
+   "    \"name\": \"theme\",",
+   "    \"key\": \"COLOR\""
+  ],
+  "take": "Excerpt from the env list in ticket 01",
+  "en": "Find the container named web and open its environment list. Read this excerpt from the outside in. The first name labels the variable the application sees. The inner name and key identify the source Kubernetes uses to supply that variable.",
+  "fr": "Dans le conteneur web, ouvrez la liste des variables d’environnement. Lisez cet extrait de l’extérieur vers l’intérieur. Le premier nom désigne la variable reçue par l’application. Plus bas, le nom et la clé identifient la source."
+ },
+ {
+  "kind": "quiz",
+  "title": "Which passage would you trust?",
+  "items": [
+   "A   Directory updates",
+   "B   Process environment",
+   "C   Single file mount"
+  ],
+  "take": "B   The value arrives through the environment",
+  "en": "You've traced the reference. Which passage would you send the engineer on call? Choose the one about a directory, the one about a process environment, or the one about a single file mount. Keep your choice for the next test.",
+  "fr": "Vous avez suivi la référence. Quel passage enverriez-vous à la personne d’astreinte ? Choisissez entre le répertoire, l’environnement du processus et le montage d’un fichier unique. Gardez bien votre réponse pour la prochaine expérience."
+ },
+ {
+  "kind": "bars",
+  "title": "01   The wrong page wins",
+  "items": [
+   "Page 1 · volume | 7",
+   "Page 2 · env | 4",
+   "Page 8 · process | 3"
+  ],
+  "take": "Distinct shared terms in the top three matches",
+  "en": "Our basic search counts distinct words shared with each page. It includes the input type and the question topic. The volume page scores seven. The environment page scores four, because the decisive clue earns just one point like any other word.",
+  "fr": "La recherche compte les mots distincts en commun, en incluant le mode de lecture et le sujet. La page du volume marque sept points. Celle de l’environnement en marque quatre. L’indice décisif ne vaut qu’un point."
+ },
+ {
+  "kind": "code",
+  "title": "01   Compare the two decisions",
+  "items": [
+   "python -B clinic.py solve 01",
+   "SCOPE    env    TOPIC    update",
+   "Ranking only    p.1",
+   "Scope required  p.2"
+  ],
+  "take": "The manual page must fit both conditions",
+  "en": "Run the solve command and compare the last two decisions. Ranking alone picks page one. Requiring both the environment route and the update topic picks page two. Page eight also mentions the environment, but answers a different troubleshooting question.",
+  "fr": "Lancez la commande de résolution et comparez les décisions. Le classement seul choisit la première page. En imposant le mode de lecture et le sujet, on obtient la deuxième. La huitième traite une autre question d’environnement."
+ },
+ {
+  "kind": "trace",
+  "title": "Why waiting will not fix this case",
+  "items": [
+   "Source edited | coral",
+   "Existing web | blue",
+   "Replacement | can get coral"
+  ],
+  "take": "An edit leaves the existing environment alone",
+  "en": "Changing the source leaves the running process environment alone. A replacement Pod can start with coral, provided it reads the updated setting. Now imagine a second store with the very same complaint. This time the engineer hands us a file.",
+  "fr": "Modifier la source laisse intact l’environnement du processus en cours. Un nouveau pod peut démarrer en corail si la valeur a bien changé. Une deuxième boutique signale le même problème. Cette fois, on nous montre un fichier."
+ },
+ {
+  "kind": "code",
+  "title": "02   Look inside the container",
+  "items": [
+   "python -B clinic.py show 02",
+   "  - theme.COLOR = coral",
+   "  - web file = coral",
+   "  - web screen = blue"
+  ],
+  "take": "What changed between the file and the screen?",
+  "en": "Ticket two gives us a beautifully awkward result. The source says coral, and someone has looked inside the web container. Its file says coral too. So how could the checkout still be blue if the change already arrived?",
+  "fr": "Le deuxième ticket nous réserve une surprise. La source indique corail et quelqu’un a vérifié le fichier du conteneur web. Lui aussi indique corail. Comment le bouton peut-il rester bleu si la modification est déjà arrivée ?"
+ },
+ {
+  "kind": "trace",
+  "title": "Match the two different names",
+  "items": [
+   "Web mount | /etc/palette",
+   "Pod volume | paint",
+   "ConfigMap | theme"
+  ],
+  "take": "paint links the mount to the volume definition",
+  "en": "Follow the directory mount back to its source. Its name is paint, which sounds like the setting we changed. Keep reading. Paint identifies a volume in this Pod, and that volume points to the configuration object named theme.",
+  "fr": "Remontez du répertoire monté vers la source. Le nom du montage évoque la peinture et ressemble au paramètre modifié. Regardez plus loin. Ce nom identifie un volume du pod, qui renvoie à la configuration du thème."
+ },
+ {
+  "kind": "compare",
+  "title": "Two apps, one updated file",
+  "items": [
+   "Read once | Blue stays in process memory",
+   "Read again | A fresh read can return coral"
+  ],
+  "take": "Look for a read after the file changed",
+  "en": "Picture two programs using that directory. The first loads its settings once and keeps them in memory. The second opens the file again before drawing each button. They can draw different colors even when they share exactly the same file.",
+  "fr": "Imaginez deux programmes qui consultent ce répertoire. Le premier charge ses paramètres une fois en mémoire. Le second rouvre le fichier avant de dessiner chaque bouton. Avec le même fichier, ils peuvent afficher deux couleurs différentes."
+ },
+ {
+  "kind": "steps",
+  "title": "How to test a suspected stale read",
+  "items": [
+   "Identify the responding Pod",
+   "Compare file and read timestamps",
+   "Observe the next successful reload"
+  ],
+  "take": "Case 02 · page 4 gives a next check",
+  "en": "Page four gives us an investigation to run. Match the response to a Pod, then compare the file change with the last successful read. If you see a reload attempt, check whether it succeeded before treating that timestamp as proof.",
+  "fr": "La quatrième page propose une enquête. Identifiez le pod qui répond, puis comparez la modification du fichier à sa dernière lecture réussie. Si le journal mentionne un rechargement, vérifiez son résultat avant de vous fier à l’heure."
+ },
+ {
+  "kind": "quiz",
+  "title": "03   A blue file just after the edit",
+  "items": [
+   "A   Permanent failure",
+   "B   A single sample",
+   "C   Confirmed reload"
+  ],
+  "take": "B   One reading cannot establish a lasting failure",
+  "en": "Change one observation for ticket three. The file itself still says blue, and the engineer checked it just once after editing the source. What have we established? A permanent failure, a single sample, or confirmation that the program reloaded?",
+  "fr": "Modifions une observation pour le troisième ticket. Le fichier indique encore bleu, avec une seule vérification juste après la modification. Que peut-on affirmer ? Une panne permanente, une observation ponctuelle ou un rechargement confirmé par le programme ?"
+ },
+ {
+  "kind": "bars",
+  "title": "03   A tie with a hidden cost",
+  "items": [
+   "Page 4 · fresh | 3",
+   "Page 5 · stale | 3"
+  ],
+  "take": "Our tie breaker picks the lower page number",
+  "en": "Here's a detail you'll miss if you only read the winning passage. Pages four and five each share three terms with the query. Our search code breaks ties by page number. Suddenly the order of the manual decides the diagnosis.",
+  "fr": "Voici un détail invisible si vous lisez seulement le premier résultat. Les pages quatre et cinq partagent chacune trois termes avec la recherche. Notre code privilégie le plus petit numéro. L’ordre du manuel détermine alors le diagnostic."
+ },
+ {
+  "kind": "code",
+  "title": "03   Ask the right question",
+  "items": [
+   "python -B clinic.py solve 03",
+   "SCOPE    volume    TOPIC    stale-file",
+   "Ranking only    p.4",
+   "Scope required  p.5"
+  ],
+  "take": "Check the Pod, the source, the key and the time",
+  "en": "Specify that we're investigating an old file in a directory mount. Page five now wins. Check the exact Pod, configuration source, key and observation time. An updated directory projection can take time, so record another observation before drawing conclusions.",
+  "fr": "Précisons que le fichier du répertoire contient encore l’ancienne valeur. La cinquième page convient. Vérifiez le pod, la source, la clé et l’heure du relevé. La mise à jour peut prendre du temps. Refaites une mesure."
+ },
+ {
+  "kind": "code",
+  "title": "04   Spot the extra field",
+  "items": [
+   "python -B clinic.py show 04",
+   "\"name\": \"paint\",",
+   "\"mountPath\": \"/etc/palette/COLOR\",",
+   "\"subPath\": \"COLOR\""
+  ],
+  "take": "The last line changes the update rule",
+  "en": "The fourth ticket looks almost identical. This time inspect the mount in the web container, and notice the extra field on the last line. The application sees a single file through a subpath mount. Does our earlier waiting strategy still apply?",
+  "fr": "Le quatrième ticket semble presque identique. Examinez le montage du conteneur web et repérez le champ supplémentaire en dernière ligne. L’application voit un fichier monté par un sous-chemin. Faut-il encore attendre comme dans le cas précédent ?"
+ },
+ {
+  "kind": "compare",
+  "title": "Why another read may change nothing",
+  "items": [
+   "Directory | Projected files can refresh later",
+   "subPath | This mount receives no ConfigMap updates"
+  ],
+  "take": "Case 04 · page 7 explains a stale file",
+  "en": "The subpath mount won't receive changes from that configuration object. Reading the same mount again can simply return blue again. Page seven gives you a useful explanation for this ticket. Always confirm the actual mount before applying that explanation elsewhere.",
+  "fr": "Ce montage par sous-chemin ne reçoit pas les modifications de la configuration. Relire le fichier peut donc redonner du bleu. La septième page explique ce cas. Vérifiez toujours le montage réel avant d’appliquer cette explication ailleurs."
+ },
+ {
+  "kind": "trace",
+  "title": "11   Same mount, different question",
+  "items": [
+   "Route | subPath",
+   "Question | update rule",
+   "Manual | page 3"
+  ],
+  "take": "Compare questions as well as configurations",
+  "en": "Jump to ticket eleven while the mount is fresh in your mind. The operator asks for the general update rule. That leads to page three, while the stale file investigation used page seven. The same setup supports two different questions.",
+  "fr": "Passons au ticket onze avec ce montage en tête. On demande cette fois la règle générale de mise à jour. La réponse figure page trois, alors que le fichier périmé relevait de la septième. Même montage, deux questions."
+ },
+ {
+  "kind": "detective",
+  "title": "05   The checkout changes its mind",
+  "items": [
+   "Blue. Coral. Blue?"
+  ],
+  "take": "Check who answered each request",
+  "en": "Now the support engineer sends two screenshots taken seconds apart. One checkout button is blue, the other coral. Someone suggests the configuration must be changing back and forth. Can you explain both pictures with a single edit to the source?",
+  "fr": "Le support vous envoie deux captures prises à quelques secondes d’intervalle. Le bouton apparaît bleu puis corail. Quelqu’un soupçonne des modifications incessantes de la configuration. Pouvez-vous expliquer les deux images avec un seul changement à la source ?"
+ },
+ {
+  "kind": "trace",
+  "title": "05   Rebuild the timeline",
+  "items": [
+   "09:00 | Pod A · blue",
+   "09:05 | Source · coral",
+   "09:10 | Pod B · coral"
+  ],
+  "take": "The two Pods started on either side of one edit",
+  "en": "Line up the three events from ticket five. The first Pod started with blue at nine. Five minutes later the configuration switched to coral. At ten past nine a second Pod started with coral already in its environment.",
+  "fr": "Replaçons les trois événements du ticket cinq. Le premier pod démarre en bleu à neuf heures. Cinq minutes plus tard, la configuration passe au corail. À neuf heures dix, le second démarre avec cette couleur dans son environnement."
+ },
+ {
+  "kind": "quiz",
+  "title": "What could happen at 09:15?",
+  "items": [
+   "A   Always coral",
+   "B   Always blue",
+   "C   Either color"
+  ],
+  "take": "C   Both colors are possible across replicas",
+  "en": "Suppose both replicas still serve traffic at a quarter past nine. Each one uses its original environment to choose the button color. What could two customers see? Think about which process handles each request before you pick an answer.",
+  "fr": "Supposons que les deux répliques répondent encore à neuf heures et quart. Chaque processus utilise la couleur de son environnement initial. Que pourraient voir deux clients ? Avant de répondre, demandez-vous quelle réplique traite chaque requête."
+ },
+ {
+  "kind": "compare",
+  "title": "Test the replica hypothesis",
+  "items": [
+   "Request 1 | Identify Pod and effective color",
+   "Request 2 | Repeat with another request ID"
+  ],
+  "take": "Two screenshots alone cannot identify the replicas",
+  "en": "Either color is possible. To test that explanation, match each request identifier to a responding Pod and check the setting it actually used. Two different screenshots make the hypothesis interesting. They can't tell us which replica answered either request.",
+  "fr": "Les deux couleurs sont possibles. Reliez chaque identifiant de requête au pod qui a répondu et vérifiez la couleur réellement utilisée. Les captures rendent cette hypothèse intéressante. À elles seules, elles ne permettent pas d’identifier les répliques."
+ },
+ {
+  "kind": "code",
+  "title": "05   Read the scope before acting",
+  "items": [
+   "python -B clinic.py solve 05",
+   "SCOPE    env    TOPIC    replicas",
+   "Ranking only    p.6",
+   "Scope required  p.6"
+  ],
+  "take": "Page 6 points to a testable explanation",
+  "en": "Run ticket five and you'll see both methods select page six. Notice the limits of that success. Python found advice about comparing replica lifetimes and values. It hasn't contacted either process, traced a customer request, or proved the cause.",
+  "fr": "Exécutez le ticket cinq. Les deux méthodes choisissent la page six. Python a trouvé un conseil pour comparer les répliques et leurs valeurs. Il n’a interrogé aucun processus, suivi aucune requête réelle ni prouvé la cause."
+ },
+ {
+  "kind": "steps",
+  "title": "12   Before requesting a rollout",
+  "items": [
+   "Source says coral",
+   "Screen shows blue",
+   "Process value still unknown"
+  ],
+  "take": "Which observation would change your decision?",
+  "en": "Now a colleague asks for a rollout. In ticket twelve, the current source says coral and the screen shows blue. We know the web container uses an environment variable. Which missing piece of evidence would tell you whether replacing Pods makes sense?",
+  "fr": "Un collègue propose de renouveler les pods. Dans le ticket douze, la source indique corail et l’écran reste bleu. Le conteneur web utilise une variable d’environnement. Quelle vérification vous aiderait à décider si ce remplacement est pertinent ?"
+ },
+ {
+  "kind": "bars",
+  "title": "12   Language can lead you astray",
+  "items": [
+   "Page 7 · file | 4",
+   "Page 8 · process | 3"
+  ],
+  "take": "Words like “before” and “check” can win points",
+  "en": "Our keyword search favors page seven, the passage about a mounted file. Ordinary words like before and check help it earn four points. Page eight has three. Only that second passage covers a stale process value supplied through the environment.",
+  "fr": "La recherche privilégie la page sept sur le fichier monté. Des mots courants comme avant et vérifier lui donnent quatre points au total. La huitième obtient trois points. Elle seule traite la valeur périmée dans l’environnement du processus."
+ },
+ {
+  "kind": "compare",
+  "title": "12   Inspect only the color setting",
+  "items": [
+   "Process sees blue | Compare startup and source edit times",
+   "Process sees coral | Investigate how the app draws the button"
+  ],
+  "take": "Page 8 · compare the specific key with the process",
+  "en": "Check only the color setting through an authorized diagnostic. If the process sees blue, compare its startup time with the edit. If it sees coral, investigate how the app renders the button. Keep unrelated environment values private throughout the investigation.",
+  "fr": "Avec un diagnostic autorisé, vérifiez uniquement la couleur. Si le processus voit du bleu, comparez son démarrage à la modification. S’il voit du corail, examinez le rendu du bouton. Gardez les autres variables d’environnement confidentielles."
+ },
+ {
+  "kind": "quiz",
+  "title": "06   Would you promise 30 seconds?",
+  "items": [
+   "A   Promise it",
+   "B   Quote page 1",
+   "C   Ask for evidence"
+  ],
+  "take": "C   Eventual refresh gives no exact deadline",
+  "en": "One final challenge. The store uses a full directory mount, and your manager asks whether every customer will see coral within thirty seconds. Do you promise it, send page one, or ask for stronger evidence? Pay close attention to the word every.",
+  "fr": "Dernier défi. La boutique utilise un montage complet du répertoire. Votre responsable demande si tous les clients verront du corail sous trente secondes. Vous confirmez, vous citez la première page ou vous demandez des preuves ?"
+ },
+ {
+  "kind": "code",
+  "title": "06   Make uncertainty explicit",
+  "items": [
+   "python -B clinic.py solve 06",
+   "SCOPE    volume    TOPIC    deadline",
+   "Ranking only    p.1",
+   "Scope required  HOLD"
+  ],
+  "take": "Next, turn the evidence trail into Python",
+  "en": "Page one describes eventual updates. It gives no deadline for file delivery or application behavior. Our assistant returns a hold because the manual lacks that specific combination. Let's build the Python selector that makes this decision from the evidence trail.",
+  "fr": "La première page décrit une mise à jour à terme. Elle ne garantit aucun délai pour le fichier ou l’application. Faute de passage adapté, l’assistant suspend sa réponse. Construisons maintenant en Python ce mécanisme de sélection."
+ },
+ {
+  "kind": "detective",
+  "title": "Teach Byte to ask for proof",
+  "items": [
+   "Show me the wiring"
+  ],
+  "take": "Build the input trace before searching",
+  "en": "You can tell a directory mount from an environment variable. Can our little assistant do the same? Let’s make Byte earn the right to open the manual. First, it must trace the color back to its source.",
+  "fr": "Vous distinguez un répertoire monté d’une variable d’environnement. Notre assistant en est-il capable ? Avant de consulter le guide, Byte devra suivre le chemin de la couleur jusqu’à sa source. Passons ensemble au code."
+ },
+ {
+  "kind": "code",
+  "title": "Start with a failing exercise",
+  "items": [
+   "python -B drills.py starter 1",
+   "  TODO    one route",
+   "  TODO    unknown",
+   "  TODO    two routes",
+   "  TODO    the selected container",
+   "0/4 checks passed."
+  ],
+  "take": "Run this from the extended folder",
+  "en": "Open the extended folder and run the first starter drill. Four unfinished checks appear. Good. You’re testing your own copy of the function now, so the answers you saw earlier in the reference program won’t carry you through.",
+  "fr": "Dans le dossier extended, lancez le premier exercice sur le fichier de départ. Quatre tests attendent votre solution. Parfait. Cette commande évalue votre propre fonction, indépendamment du programme de référence utilisé tout à l’heure."
+ },
+ {
+  "kind": "trace",
+  "title": "Follow one piece of evidence",
+  "items": [
+   "Ticket | store-env",
+   "Workload | web",
+   "Setting | theme.COLOR"
+  ],
+  "take": "The question and the wiring come separately",
+  "en": "Open ticket one beside the workload file. The ticket gives us a workload name. Use that name to find the specification, then follow the web container. We’re interested in exactly one setting, the color from the theme configuration.",
+  "fr": "Ouvrez le premier ticket à côté des configurations. Le nom indiqué dans le ticket permet de retrouver la bonne fiche. Repérez le conteneur web. On cherche la couleur fournie par la configuration du thème."
+ },
+ {
+  "kind": "code",
+  "title": "Pick the intended container",
+  "items": [
+   "def evidence(spec):",
+   "    apps = [c for c in spec.get(",
+   "        \"containers\", [])",
+   "        if c[\"name\"] == \"web\"]",
+   "    if len(apps) != 1:",
+   "        return []"
+  ],
+  "take": "A missing target leaves an empty trace",
+  "en": "Read the evidence function in the clinic script. It collects containers named web. The list must have exactly one member. If we can’t identify our target, returning an empty list keeps a neighboring container from answering on its behalf.",
+  "fr": "Dans le script de référence, la fonction de collecte cherche les conteneurs nommés web. Elle doit en trouver exactement un. Sinon, elle renvoie une liste vide. Un conteneur voisin pourrait donner une réponse trompeuse."
+ },
+ {
+  "kind": "code",
+  "title": "Inspect the variable reference",
+  "items": [
+   "app = apps[0]",
+   "routes = []",
+   "for item in app.get(\"env\", []):",
+   "    key = item.get(\"valueFrom\", {}).get(",
+   "        \"configMapKeyRef\", {})"
+  ],
+  "take": "A variable name alone proves very little",
+  "en": "Now scan the environment entries. The nested lookups pull out the configuration reference. Why bother looking inside? A developer could set the very same variable to a literal color, which would give us no link to our edited object.",
+  "fr": "Parcourez maintenant les variables d’environnement. Ces deux recherches imbriquées extraient la référence à la configuration. Pourquoi regarder aussi loin ? Une couleur inscrite directement dans la variable ne prouverait aucun lien avec l’objet modifié."
+ },
+ {
+  "kind": "steps",
+  "title": "Three names must agree",
+  "items": [
+   "Variable on web    COLOR",
+   "Referenced object    theme",
+   "Referenced key    COLOR"
+  ],
+  "take": "Save both the route and the reason",
+  "en": "Three names have to agree. Check the variable that the process receives, the referenced object and the key inside that object. The clinic saves a pair. One field identifies the route and the other explains the match to an operator.",
+  "fr": "Vérifiez trois noms. Celui de la variable reçue par le processus, celui de l’objet et celui de la clé dans cet objet. Le programme conserve le chemin et une explication destinée à la personne de garde."
+ },
+ {
+  "kind": "code",
+  "title": "Connect a mount to a volume",
+  "items": [
+   "for mount in app.get(\"volumeMounts\", []):",
+   "    volumes = [v for v in spec.get(",
+   "        \"volumes\", [])",
+   "        if v[\"name\"] == mount[\"name\"]]",
+   "    if len(volumes) != 1:",
+   "        continue"
+  ],
+  "take": "Join by volume name inside this Pod",
+  "en": "The file route takes an extra hop. For each mount, search the volumes in the same specification for a matching name. If that lookup fails or returns several results, skip this mount. We still have other mounts to inspect.",
+  "fr": "Pour un fichier, il faut une étape supplémentaire. Cherchez le volume qui porte le nom indiqué dans le montage. Si vous obtenez plusieurs résultats ou aucun, passez au montage suivant. D’autres chemins restent possibles."
+ },
+ {
+  "kind": "quiz",
+  "title": "Which name identifies the source?",
+  "items": [
+   "paint",
+   "theme",
+   "web"
+  ],
+  "take": "theme names the source ConfigMap",
+  "en": "In the folder example, paint, theme and web all appear in the same specification. Which name identifies the configuration object we edited? Pick one. Paint connects the mount to a volume, web names the container, and theme identifies our source.",
+  "fr": "Dans cet exemple, trois noms apparaissent ensemble. Lequel désigne l’objet de configuration modifié ? Faites votre choix. Paint relie le montage au volume, web désigne le conteneur et le nom de notre source est theme."
+ },
+ {
+  "kind": "compare",
+  "title": "Use the mount fields together",
+  "items": [
+   "Directory | /etc/palette without subPath",
+   "Single file | /etc/palette/COLOR with subPath COLOR"
+  ],
+  "take": "These patterns belong to our sample files",
+  "en": "Examine the path and the mount option together. Here the directory has no subpath setting. The single file uses the color key as its subpath. Our helper recognizes those particular combinations and leaves other layouts for a separate review.",
+  "fr": "Examinez ensemble le chemin et les options du montage. Ici, le répertoire est monté sans sous-chemin. Pour le fichier seul, le sous-chemin correspond à la clé de couleur. Notre exercice reconnaît précisément ces deux combinaisons."
+ },
+ {
+  "kind": "code",
+  "title": "Print the trace yourself",
+  "items": [
+   "import clinic",
+   "specs = clinic.read(\"workloads.json\")",
+   "for name in (\"store-env\", \"store-folder\"):",
+   "    print(clinic.evidence(specs[name]))"
+  ],
+  "take": "Try both examples in a Python shell",
+  "en": "In a Python shell, load the workloads once and print the evidence for these two examples. Each list contains one pair. Read its explanation aloud. Next, we’ll give this same function a ticket with almost nothing to work with.",
+  "fr": "Dans une console Python, chargez les configurations puis affichez les résultats pour ces deux exemples. Chaque liste contient une paire. Lisez son explication. Voyons maintenant comment la fonction réagit devant un ticket presque vide."
+ },
+ {
+  "kind": "code",
+  "title": "Ticket 07   A fragment arrives",
+  "items": [
+   "python -B clinic.py show 07",
+   "  - screen = blue",
+   "  - partial manifest only",
+   "Target    web / theme.COLOR"
+  ],
+  "take": "A screenshot cannot identify a source",
+  "en": "Ticket seven comes with a blue screen and a fragment of a specification. We can see the web container. We can even see an image name. Which line actually tells us how this program receives its color?",
+  "fr": "Le septième ticket contient une capture bleue et un extrait de configuration. On voit le conteneur web. On distingue même le nom de son image. Quelle ligne indique comment le programme reçoit la couleur ?"
+ },
+ {
+  "kind": "compare",
+  "title": "Missing proof changes the reply",
+  "items": [
+   "Keyword match | Page 1 covers a directory mount",
+   "Checked result | HOLD until the source is identified"
+  ],
+  "take": "Ask for the relevant web configuration",
+  "en": "There’s no such line in the fragment. Word matching still suggests page one, but the checked result is a hold. Ask for the web container’s variable references, its mounts and the associated volume definitions. Leave unrelated settings out of your request.",
+  "fr": "Aucune ligne ne le précise. Les mots communs suggèrent la première page, mais notre assistant suspend sa réponse. Demandez uniquement les références des variables du conteneur web, ses montages et les définitions des volumes associés."
+ },
+ {
+  "kind": "compare",
+  "title": "Ticket 08   Two clues collide",
+  "items": [
+   "web.env | COLOR points to theme.COLOR",
+   "web mount | /etc/palette uses the theme volume"
+  ],
+  "take": "Two independent inputs feed the same app",
+  "en": "Now open ticket eight. This time we found the environment reference and a directory mount pointing to the same source. Imagine the file changes while the variable stays blue. Which value will the application actually display to the customer?",
+  "fr": "Ouvrez le huitième ticket. Cette fois, une variable et un répertoire monté renvoient à la même source. Imaginez que le fichier change tandis que la variable reste bleue. Quelle couleur le client verra-t-il ?"
+ },
+ {
+  "kind": "quiz",
+  "title": "Which input wins?",
+  "items": [
+   "The first entry",
+   "The newest value",
+   "Ask how the app reads"
+  ],
+  "take": "Ask how the app reads and prioritizes settings",
+  "en": "Would you take the first entry in the list, trust the freshest value or ask how the application reads its settings? Think about who chose that order. Our own Python loop checks variables first. The application might do the opposite.",
+  "fr": "Faut-il choisir la première entrée, la valeur la plus récente ou vérifier le comportement du programme ? Qui a choisi cet ordre ? Notre boucle Python examine les variables en premier. L’application pourrait faire l’inverse."
+ },
+ {
+  "kind": "code",
+  "title": "Make the ambiguity visible",
+  "items": [
+   "paths = clinic.evidence(specs[\"store-double\"])",
+   "print([p[0] for p in paths])",
+   "# ['env', 'volume']",
+   "print(clinic.mode(paths))",
+   "# None"
+  ],
+  "take": "Keep both paths for the next investigator",
+  "en": "Print the first field of each pair. The list shows both routes, but asking for one mode returns nothing. That distinction matters. Someone reading the ticket can still see both leads and investigate which input takes priority.",
+  "fr": "Affichez le premier élément de chaque paire. Les deux chemins apparaissent, mais la fonction de sélection ne tranche pas. Cette distinction permet de garder les deux pistes pour déterminer ensuite quelle source est prioritaire."
+ },
+ {
+  "kind": "detective",
+  "title": "Ticket 09   A witness next door",
+  "items": [
+   "Who said blue?"
+  ],
+  "take": "Read the container name beside each clue",
+  "en": "A colleague reports that the color is definitely blue. You look closer and discover the measurement came from the metrics helper. The customer is looking at the web application. What would happen if we trusted the first container listed?",
+  "fr": "Un collègue affirme que la couleur est bleue. En regardant mieux, vous découvrez que la mesure vient du conteneur de métriques. Le client consulte le site. Que risquerait-on en choisissant le premier conteneur ?"
+ },
+ {
+  "kind": "compare",
+  "title": "One Pod, two different readers",
+  "items": [
+   "metrics | Environment variable from theme",
+   "web | Directory mounted at /etc/palette"
+  ],
+  "take": "Trace the container serving the request",
+  "en": "The helper reads a variable. The web container uses a directory. Scanning every container together would make this look like ticket eight, with two competing inputs. Filtering by the target name leaves just one relevant route for this question.",
+  "fr": "Le premier conteneur utilise une variable. Le serveur lit un répertoire. En mélangeant les deux, on retrouverait le dilemme du ticket huit. En ciblant le serveur par son nom, un seul chemin reste pertinent."
+ },
+ {
+  "kind": "code",
+  "title": "Follow the reference output",
+  "items": [
+   "python -B clinic.py solve 09",
+   "   web directory -> paint -> theme",
+   "SCOPE    volume    TOPIC    update",
+   "Ranking only   p.1",
+   "Scope required  p.1"
+  ],
+  "take": "Agreement can hide a weak method",
+  "en": "Run the solver for ticket nine. Both methods return page one. Would that convince you to keep the simpler method? Compare this with ticket seven, where the same page appeared too, even though the supporting configuration was missing.",
+  "fr": "Lancez la résolution du ticket neuf. Les deux méthodes choisissent la première page. Est-ce suffisant pour conserver la plus simple ? Rappelez-vous le ticket sept, où elle proposait cette même page sans disposer de la configuration nécessaire."
+ },
+ {
+  "kind": "code",
+  "title": "Ticket 10   Check the object",
+  "items": [
+   "spec = specs[\"store-other\"]",
+   "src = spec[\"volumes\"][0][\"configMap\"]",
+   "print(src[\"name\"])",
+   "# other-theme",
+   "print(clinic.evidence(spec))",
+   "# []"
+  ],
+  "take": "A familiar directory can hide a different source",
+  "en": "For ticket ten, inspect the only volume in this sample. Its source is called other theme, but the operator edited theme. Although the directory looks familiar, the trace comes back empty. We’ve been looking at two different configuration objects.",
+  "fr": "Pour le dixième ticket, inspectez le seul volume de cet exemple. Sa source porte un nom différent de celui de l’objet modifié. Malgré le chemin familier, la recherche ne donne rien. Comparez les deux noms."
+ },
+ {
+  "kind": "steps",
+  "title": "Three holds, three useful questions",
+  "items": [
+   "07    Which setting feeds web?",
+   "08    Which input takes priority?",
+   "10    Which object was edited?"
+  ],
+  "take": "A useful hold names the missing observation",
+  "en": "Write a reply for each hold. Seven needs the missing connection. Eight needs the application’s priority rule, and ten needs confirmation of the object that changed. The selector can return the same empty answer while the operator asks three different questions.",
+  "fr": "Préparez votre première réponse en cherchant le lien manquant du ticket sept. Pour le huit, vérifiez la règle de priorité. Pour le dix, confirmez quel objet a changé. Une même décision conduit à trois questions différentes."
+ },
+ {
+  "kind": "code",
+  "title": "Build 1   Require a single route",
+  "items": [
+   "def mode(routes):",
+   "    if len(routes) != 1:",
+   "        return None",
+   "    return routes[0][0]"
+  ],
+  "take": "Replace the first unfinished function in starter.py",
+  "en": "Switch to your starter file and write the first function. Return early unless the list has exactly one route. The first index selects that pair. The second pulls out its mode, leaving the explanation available in the original list.",
+  "fr": "Dans le fichier de départ, écrivez cette fonction. Si la liste ne contient pas exactement un chemin, arrêtez la sélection. Le premier indice désigne la paire. Le second récupère le mode sans effacer l’explication."
+ },
+ {
+  "kind": "code",
+  "title": "Run the first four checks again",
+  "items": [
+   "python -B drills.py starter 1",
+   "  OK      one route",
+   "  OK      unknown",
+   "  OK      two routes",
+   "  OK      the selected container",
+   "4/4 checks passed."
+  ],
+  "take": "Save your edits before running the drill",
+  "en": "Save your changes and repeat the first drill. You should now see four successful checks. If the two routes test fails, look for a shortcut that returns the first pair whenever the list contains anything at all.",
+  "fr": "Enregistrez puis relancez le premier exercice. Les quatre tests devraient réussir. Si celui des deux chemins échoue, vérifiez que votre fonction ne renvoie pas la première paire dès que la liste contient un élément."
+ },
+ {
+  "kind": "trace",
+  "title": "Build 2   Narrow the manual",
+  "items": [
+   "Scope | env",
+   "Topic | update",
+   "Page | 2"
+  ],
+  "take": "Use both operator context and technical evidence",
+  "en": "A route gets us halfway. The environment pages answer different questions about updates, replicas and running processes. We need the topic too. In this exercise a person supplied that label on each ticket, so Python doesn’t have to guess it.",
+  "fr": "Connaître le chemin ne suffit pas. Plusieurs pages traitent des variables, mais les questions diffèrent. On utilise donc aussi le sujet. Dans cet exercice, une personne a déjà renseigné cette information sur chaque ticket."
+ },
+ {
+  "kind": "code",
+  "title": "Collect every matching page",
+  "items": [
+   "def eligible(pages, scope, topic):",
+   "    if scope not in MODES:",
+   "        return None",
+   "    hits = [p for p in pages",
+   "            if p[\"mode\"] == scope",
+   "            and p[\"topic\"] == topic]"
+  ],
+  "take": "Continue this function on the next screen",
+  "en": "Start the second function with the allowed modes from your starter file and reject an unknown mode immediately. Then collect every page where both labels match. Resist the urge to stop at the first page. There’s a reason we want the list.",
+  "fr": "Commencez par vérifier les modes autorisés et écartez tout mode inconnu. Ensuite, rassemblez toutes les pages qui correspondent aux deux critères. Résistez à la tentation de vous arrêter au premier résultat. La suite va expliquer pourquoi."
+ },
+ {
+  "kind": "code",
+  "title": "What if two pages qualify?",
+  "items": [
+   "    if len(hits) != 1:",
+   "        return None",
+   "    return hits[0]",
+   "# Save starter.py before testing",
+   "# python -B drills.py starter 2"
+  ],
+  "take": "One matching page or a request for review",
+  "en": "Finish the function with another length check. The drill adds a second page with the same labels. Our tiny manual has no rule for deciding between them. Returning neither forces the editor to resolve the conflict instead of trusting file order.",
+  "fr": "Terminez la fonction en vérifiant le nombre de résultats. Le test ajoute une seconde page avec les mêmes étiquettes. Aucune règle ne permet de les départager. On laisse donc la personne responsable du guide trancher."
+ },
+ {
+  "kind": "code",
+  "title": "Package the passage",
+  "items": [
+   "def make(page):",
+   "    if not page:",
+   "        return None",
+   "    return {\"page\": page[\"page\"],",
+   "            \"quote\": page[\"passage\"]}"
+  ],
+  "take": "The supplied helper builds a two-field reply",
+  "en": "Look at what the supplied helper does, written here in expanded form. With no page it returns nothing. Otherwise it copies the page number and the complete passage. That gives the next function a very precise contract to enforce.",
+  "fr": "Voici une version détaillée de la fonction fournie. Sans page, elle renvoie une valeur vide. Sinon, elle copie le numéro de page et le passage complet. La prochaine fonction pourra vérifier précisément ces deux éléments."
+ },
+ {
+  "kind": "code",
+  "title": "Build 3   Check the reply shape",
+  "items": [
+   "def accept(c, pages, scope, topic):",
+   "    if not isinstance(c, dict):",
+   "        return False",
+   "    if set(c) != {\"page\", \"quote\"}:",
+   "        return False",
+   "    return verify(c, pages, scope, topic)"
+  ],
+  "take": "Define the verification helper next",
+  "en": "In your starter file, begin the acceptance check. Require a dictionary, then compare its keys with the two allowed names. A response carrying an extra conclusion fails here. Send the remaining checks to a small helper we’ll write next.",
+  "fr": "Dans votre fichier, commencez par exiger un dictionnaire. Comparez ensuite ses clés aux deux noms autorisés. Une conclusion supplémentaire suffit pour rejeter la réponse. Confions les autres vérifications à une petite fonction que nous allons écrire."
+ },
+ {
+  "kind": "quiz",
+  "title": "A Python trap in the page number",
+  "items": [
+   "True equals one",
+   "type(True) is int",
+   "The comparison fails"
+  ],
+  "take": "True equals one, but its exact type is bool",
+  "en": "What happens in Python when you compare the Boolean value true with the number one for equality? Make your prediction. The comparison succeeds. A sloppy page check could let a yes or no answer impersonate the first page of our manual.",
+  "fr": "En Python, que donne un test d’égalité entre le booléen vrai et le nombre un ? Faites votre pari. Les valeurs sont égales. Un simple contrôle d’égalité pourrait donc confondre un booléen avec la première page."
+ },
+ {
+  "kind": "code",
+  "title": "Check types and exact content",
+  "items": [
+   "def verify(c, pages, s, t):",
+   "    if type(c[\"page\"]) is not int:",
+   "        return False",
+   "    if type(c[\"quote\"]) is not str:",
+   "        return False",
+   "    return c == make(eligible(pages, s, t))"
+  ],
+  "take": "Use the exact type and the full passage",
+  "en": "Require an actual integer for the page and a string for the quotation. Then reconstruct the expected reply from the eligible page. Compare the entire dictionary. If no page qualifies, our dictionary cannot equal the empty result from the helper.",
+  "fr": "Exigez un entier pour la page et une chaîne de caractères pour la citation. Reconstruisez ensuite la réponse attendue à partir de la page retenue. Sans page valable, aucun dictionnaire ne pourra satisfaire cette comparaison."
+ },
+ {
+  "kind": "code",
+  "title": "Run the reference checks",
+  "items": [
+   "python -B drills.py starter 3",
+   "# Expect 7/7 checks passed.",
+   "python -B drills.py reference",
+   "# Includes the summary exercise",
+   "18/18 checks passed."
+  ],
+  "take": "Next, try to fool the assistant",
+  "en": "Run the third starter drill, then test the full reference implementation. The reference passes eighteen checks, including two for the scoring function we still have to examine. Before we trust that green result, let’s try to fool the assistant.",
+  "fr": "Testez votre troisième fonction, puis la solution de référence. Elle réussit dix-huit tests, dont deux sur le calcul des résultats que nous allons examiner. Avant de nous réjouir, essayons ensemble de tromper notre assistant."
+ },
+ {
+  "kind": "detective",
+  "title": "Would you sign this answer?",
+  "items": [
+   "Six envelopes"
+  ],
+  "take": "One ticket. Six possible replies.",
+  "en": "Imagine a colleague hands you six replies to our first ticket. Each envelope has a page number and a quotation, or at least it should. You're the last reviewer before the operator sees an answer. How many would you sign?",
+  "fr": "Imaginez six réponses au premier ticket. Chaque enveloppe devrait contenir un numéro de page et une citation. Vous faites la dernière vérification avant de transmettre une réponse à votre collègue. Combien allez-vous en valider ?"
+ },
+ {
+  "kind": "code",
+  "title": "Make the test repeatable",
+  "items": [
+   "python -B clinic.py solve 01",
+   "python -B clinic.py faults 01",
+   "faithful                  ACCEPT"
+  ],
+  "take": "Start with a known good answer",
+  "en": "Open the workshop folder named extended. Run the first command to recover the expected page, then the second to test six possible replies. Keep your eyes on the first row. The original quotation gets through, exactly as intended.",
+  "fr": "Ouvrez le dossier des exercices nommé extended. La première commande retrouve la page attendue, la seconde teste six réponses possibles. Regardez la première ligne du résultat. La citation originale passe le contrôle comme prévu."
+ },
+ {
+  "kind": "trace",
+  "title": "Follow the accepted evidence",
+  "items": [
+   "Web | COLOR",
+   "Input | Environment",
+   "Update | Page 2"
+  ],
+  "take": "Faithful reply accepted",
+  "en": "Trace the accepted reply backwards. Page two describes an existing process whose environment stays unchanged after a configuration edit. That's our question and our route. With the full passage and its own page number, the reply passes every check.",
+  "fr": "Remontons la piste. La deuxième page décrit un processus dont l’environnement reste inchangé après une modification de configuration. Cela correspond à notre question et au mode de lecture. Le passage complet et son numéro sont validés."
+ },
+ {
+  "kind": "compare",
+  "title": "A tiny change in the margin",
+  "items": [
+   "Original | Page 2 with the passage from page 2",
+   "Altered | Page 1 with the passage from page 2"
+  ],
+  "take": "Wrong page. Hold the reply.",
+  "en": "In the second envelope, every word is still correct. Someone changed the page number to one. Follow that reference and you'll find advice about files instead. Our checker catches the mismatch before the operator wastes time chasing a volume.",
+  "fr": "Dans la deuxième enveloppe, chaque mot reste exact. Quelqu’un a remplacé le numéro par un. En suivant la référence, vous trouverez des conseils sur les fichiers. Le contrôle repère cette erreur avant une recherche inutile."
+ },
+ {
+  "kind": "code",
+  "title": "What did the editor remove?",
+  "items": [
+   "# From the fault generator",
+   "q[\"quote\"][:-10]",
+   "trim condition            HOLD"
+  ],
+  "take": "The last ten characters are missing",
+  "en": "Look closely at this Python slice. The minus ten removes the final ten characters, even if the remaining text looks convincing at a glance. Our contract requires the entire passage. A shortened ending sends envelope three back for review.",
+  "fr": "Observez cette expression en Python. Ici, moins dix retire les dix derniers caractères, même si le texte semble encore convaincant au premier regard. Notre règle exige le passage entier. La troisième réponse doit être revue."
+ },
+ {
+  "kind": "quiz",
+  "title": "The citation is genuine. Now what?",
+  "items": [
+   "Accept page one",
+   "Hold for review",
+   "Blend both pages"
+  ],
+  "take": "Hold. The valid quote covers another route.",
+  "en": "Envelope four gives you page one with its own complete passage. You can verify every single word against the manual. Would you approve it for the running process? Hold it, because the passage explains a directory mount.",
+  "fr": "La quatrième réponse cite fidèlement la première page. Vous pouvez vérifier chaque mot dans le manuel. Accepteriez-vous cette réponse pour notre processus en cours ? Mettez-la en attente, car elle décrit un montage de répertoire."
+ },
+ {
+  "kind": "code",
+  "title": "The most expensive extra sentence",
+  "items": [
+   "# Additional field in the test",
+   "conclusion=\"It will refresh in 30 seconds.\"",
+   "invented time             HOLD"
+  ],
+  "take": "An extra claim breaks the two-field contract",
+  "en": "The fifth reply starts with a valid citation and quietly adds a promise of thirty seconds. Our checker refuses the extra field. It doesn't understand time. It simply allows two fields, so a separate unsupported conclusion has nowhere to hide.",
+  "fr": "La cinquième réponse cite correctement le texte puis promet un délai de trente secondes. Le contrôle refuse ce champ supplémentaire. Il ignore la notion de délai. Seuls deux champs sont autorisés dans la réponse."
+ },
+ {
+  "kind": "compare",
+  "title": "Silence has two meanings",
+  "items": [
+   "Missing reply | An expected extract never arrived",
+   "Deliberate hold | The manual cannot answer this request"
+  ],
+  "take": "Log why a response was withheld",
+  "en": "The last envelope is empty. Here we expected a useful passage, so a missing response needs investigation. A different ticket might deserve a deliberate pause because the manual lacks evidence. Record the reason when designing a real service.",
+  "fr": "La dernière enveloppe est vide. Ici, une réponse valable existe, donc cette absence mérite une enquête. Ailleurs, le manuel peut manquer de preuves. Dans un vrai service, consignez toujours la raison de cette attente."
+ },
+ {
+  "kind": "bars",
+  "title": "What passed the fault exercise?",
+  "items": [
+   "Accepted | 1",
+   "Held | 5"
+  ],
+  "take": "Six variations of ticket 01",
+  "en": "One accepted answer and five holds. These are six versions of a single response. A chart like this tells us whether our checks worked on these examples. It tells us nothing about how often operators encounter each problem.",
+  "fr": "Une réponse acceptée et cinq mises en attente. Voilà six variantes pour un seul ticket. Ce graphique montre le comportement de nos contrôles sur ces exemples. La fréquence réelle de chaque problème reste inconnue."
+ },
+ {
+  "kind": "code",
+  "title": "Try another ticket on your own",
+  "items": [
+   "python -B clinic.py solve 04",
+   "python -B clinic.py faults 04",
+   "python -B clinic.py show 06"
+  ],
+  "take": "Why does the fault test need an answer?",
+  "en": "Try ticket four using the same two commands. Then inspect ticket six, which asks for a deadline. Can you see why the exercise needs an answerable ticket? Without an original passage, there's no valid baseline to alter.",
+  "fr": "Essayez les deux premières commandes sur le ticket quatre. Examinez ensuite le sixième, qui demande un délai. Pourquoi faut-il une question avec une réponse connue ? Sans passage de référence, rien de fiable à modifier."
+ },
+ {
+  "kind": "code",
+  "title": "Read the scorecard",
+  "items": [
+   "python -B clinic.py score",
+   "CASE    WORDS    SCOPE    KEY",
+   "01      p.1      p.2      p.2",
+   "02      p.4      p.4      p.4",
+   "03      p.4      p.5      p.5"
+  ],
+  "take": "Read one row from left to right",
+  "en": "Now score all twelve tickets in one run. Cover the rightmost column with your hand. Read the page suggested by keywords and the page selected by context. Uncover the answer key and check where those two methods agree.",
+  "fr": "Évaluons maintenant les douze tickets ensemble. Cachez la dernière colonne avec votre main. Comparez la page proposée par les mots clés et celle choisie selon le contexte. Découvrez le corrigé et vérifiez les résultats."
+ },
+ {
+  "kind": "compare",
+  "title": "A fairer comparison",
+  "items": [
+   "Word ranking | Treat labels like extra query words",
+   "Scope check | Require the route and topic to match"
+  ],
+  "take": "Both methods receive the same labels",
+  "en": "Here's a detail that changes how you read this experiment. Both approaches receive the same topic and input mode. The first adds them to the search terms. The second requires both labels to match before returning a page.",
+  "fr": "Un détail change la lecture de cette expérience. Les deux méthodes reçoivent le même sujet et le même mode de lecture. La première ajoute ces mots à la recherche. La seconde exige les deux correspondances."
+ },
+ {
+  "kind": "trace",
+  "title": "Two blue screens, two answers",
+  "items": [
+   "Ticket 02 | File is coral",
+   "Page 4 | Check reread",
+   "Next check | App behavior"
+  ],
+  "take": "The file already contains the new value",
+  "en": "Take ticket two. Both methods pick page four. The ticket says the file is coral while the screen remains blue. We can now ask when the application last opened the file on the replica serving this request.",
+  "fr": "Prenons le deuxième ticket. Les deux méthodes choisissent la page quatre. Le fichier indique déjà corail et l’écran reste bleu. Quand l’application a-t-elle lu ce fichier pour la dernière fois sur la réplique concernée ?"
+ },
+ {
+  "kind": "compare",
+  "title": "Change just one observation",
+  "items": [
+   "Ticket 02 | File already coral. Inspect the reader.",
+   "Ticket 03 | File still blue. Verify Pod and timing."
+  ],
+  "take": "Page 5 fits the single early sample",
+  "en": "Move down one row. The file itself was blue at the first observation after the edit. Keywords still pick page four. Page five asks a better question for this evidence. Which Pod and key did we inspect, and when?",
+  "fr": "Descendez d’une ligne. Dès la première observation après la modification, le fichier était encore bleu. Les mots clés proposent toujours la page quatre. La page cinq invite à vérifier le pod, la clé et l’heure."
+ },
+ {
+  "kind": "quiz",
+  "title": "How should ticket seven score?",
+  "items": [
+   "Right page",
+   "Correct hold",
+   "Missed answer"
+  ],
+  "take": "Correct hold. The source route is missing.",
+  "en": "Try scoring ticket seven without looking at the key. We have a partial specification and no supported path to the setting. Should the assistant lose a point for returning nothing? Here a hold is exactly the expected decision.",
+  "fr": "Évaluez le septième ticket sans consulter le corrigé. La description est partielle et le chemin vers la valeur reste inconnu. Faut-il retirer un point pour une réponse vide ? Ici, la mise en attente est justifiée."
+ },
+ {
+  "kind": "code",
+  "title": "Count a useful pause in Python",
+  "items": [
+   "if got is None:",
+   "    label = (\"correct_hold\"",
+   "             if wanted is None",
+   "             else \"missed\")",
+   "counts[label] += 1"
+  ],
+  "take": "Scoring excerpt for an empty answer",
+  "en": "Here's the empty answer branch from our scoring exercise, spread across a few lines. Compare the returned value with the expected decision. When both are empty, count a correct hold. When a page was expected, count a missed answer.",
+  "fr": "Voici le cas d’une réponse vide dans notre exercice de calcul. Comparez le résultat avec la décision attendue. Deux valeurs absentes indiquent une attente justifiée. Si une page était attendue, comptez une réponse manquée."
+ },
+ {
+  "kind": "bars",
+  "title": "What did keywords get right?",
+  "items": [
+   "Right pages | 5",
+   "Wrong pages | 7",
+   "Correct holds | 0"
+  ],
+  "take": "Word ranking on 12 designed cases",
+  "en": "Read the keyword totals. Five correct pages, seven wrong pages, and no holds. Four of those seven errors came from giving advice when the key required a pause. The other three came from selecting the wrong passage on answerable tickets.",
+  "fr": "Regardez les résultats des mots clés. Cinq bonnes pages et sept erreurs, sans aucune attente. Quatre erreurs correspondent à des réponses données malgré des preuves insuffisantes. Les trois autres concernent un mauvais choix de page."
+ },
+ {
+  "kind": "steps",
+  "title": "Turn four holds into four questions",
+  "items": [
+   "06  Can we measure the delay?",
+   "07  Where does the value come from?",
+   "08  Which input takes priority?"
+  ],
+  "take": "10   Which ConfigMap did the app mount?",
+  "en": "Give each hold a follow-up question. For six, ask for a timing measurement. For seven and eight, ask about the missing source and which input takes priority. For ten, check whether the application mounts the object someone actually changed.",
+  "fr": "Transformons chaque attente en question. Pour le sixième ticket, demandez une mesure du délai. Pour les deux suivants, cherchez la source et sa priorité. Pour le dixième, vérifiez le nom de la configuration montée."
+ },
+ {
+  "kind": "bars",
+  "title": "Count answers and holds separately",
+  "items": [
+   "Right pages | 8",
+   "Correct holds | 4",
+   "Wrong pages | 0"
+  ],
+  "take": "Twelve decisions agree with the answer key",
+  "en": "The checked approach selected eight correct pages and made four appropriate holds. That's twelve agreements with our key. If someone describes this result as twelve solved incidents, ask them to point to a single application that changed during our exercise.",
+  "fr": "La méthode contrôlée donne huit bonnes pages et quatre attentes justifiées. Les douze décisions correspondent au corrigé. Si quelqu’un annonce douze incidents résolus, demandez quelle application a réellement changé pendant notre exercice en Python."
+ },
+ {
+  "kind": "detective",
+  "title": "A perfect score hides a blind spot",
+  "items": [
+   "Who chose the topic?"
+  ],
+  "take": "The operator supplied the topic label",
+  "en": "Before we celebrate, remember who wrote the examples. We designed the manual and practiced on these same tickets. There's one assumption we can break without touching the application. What if the operator chooses the wrong topic on the form?",
+  "fr": "Avant de célébrer ce score, rappelons que nous avons conçu le manuel et travaillé sur ces mêmes tickets. Une hypothèse reste fragile. Que se passe-t-il si la personne qui remplit le formulaire choisit le mauvais sujet ?"
+ },
+ {
+  "kind": "code",
+  "title": "Make one label wrong",
+  "items": [
+   "# In test_clinic.py",
+   "wrong = dict(self.t[1], topic=\"stale-file\")",
+   "# In your terminal",
+   "python -B -m unittest -v test_clinic"
+  ],
+  "take": "Run the last line in your terminal",
+  "en": "Find the operator label test in the supplied test file. It copies ticket two and changes just the topic to stale file. The observation still says coral. Run the test suite from your terminal and look for the word exposed.",
+  "fr": "Dans les tests fournis, cherchez celui qui copie le deuxième ticket. Il modifie uniquement le sujet pour signaler un fichier dépassé. La couleur observée reste corail. Lancez les tests et cherchez le mot anglais exposed."
+ },
+ {
+  "kind": "compare",
+  "title": "A green test for a wrong answer",
+  "items": [
+   "Observation | File is coral. Page 4 still fits.",
+   "Changed label | Stale file. The rule picks page 5."
+  ],
+  "take": "The test reproduced a known failure",
+  "en": "The test passes because it successfully reproduces the mistake. Our selector returns page five, even though the evidence still calls for page four. That's a useful regression example. Now we have a specific failure to measure against the next design.",
+  "fr": "Le test réussit car il reproduit bien l’erreur. Le programme renvoie la page cinq alors que les observations justifient toujours la page quatre. Gardez cet exemple pour vérifier le comportement de la prochaine version."
+ },
+ {
+  "kind": "trace",
+  "title": "Where does the mistake enter?",
+  "items": [
+   "Form | Stale file",
+   "Selector | Page 5",
+   "Quote | Exact match"
+  ],
+  "take": "The claim inherits a bad assumption",
+  "en": "Follow that error downstream. A mistaken form label picks the wrong page, then the quote checker correctly recognizes the passage on that page. Every local comparison looks fine. Which earlier input should we verify before trusting the final answer?",
+  "fr": "Suivons cette erreur. Un mauvais choix sur le formulaire sélectionne la mauvaise page, puis la citation correspond exactement au passage choisi. Chaque contrôle local semble correct. Quelle donnée faudrait-il vérifier avant de croire la réponse ?"
+ },
+ {
+  "kind": "steps",
+  "title": "Design a check before retrieval",
+  "items": [
+   "Record Pod, key and source version",
+   "Capture file value and sample time",
+   "Compare the topic with the observation"
+  ],
+  "take": "Proposed safeguard for a future version",
+  "en": "I'd add structured observations before retrieval. Record which Pod and key were inspected, the source version, the file value and the sampling time. If the observations contradict the chosen topic, let the operator review the discrepancy before selecting a page.",
+  "fr": "Je proposerais une vérification avant la recherche. Notez le pod, la clé, la version de configuration, la valeur du fichier et l’heure du relevé. En cas de contradiction avec le sujet, demandez une vérification humaine."
+ },
+ {
+  "kind": "quiz",
+  "title": "Can you compare these observations?",
+  "items": [
+   "Trust the label",
+   "Ask for matched samples",
+   "Restart both Pods"
+  ],
+  "take": "Ask for samples from the same replica",
+  "en": "One more twist. The file was read on replica A, but the blue screen came from replica B. Should we accuse the application of caching the old value? First collect the file and response from the same replica.",
+  "fr": "Dernier piège. Le fichier vient de la réplique A et l’écran bleu de la réplique B. Peut-on accuser le cache de l’application ? Vérifiez d’abord le fichier et la réponse sur la même réplique."
+ },
+ {
+  "kind": "code",
+  "title": "Give the assistant ticket thirteen",
+  "items": [
+   "# New file beside clinic.py",
+   "import clinic",
+   "ticket = {\"id\": \"13\",",
+   "          \"workload\": \"store-single\",",
+   "          \"topic\": \"deadline\","
+  ],
+  "take": "Use the full sample in Solutions.md",
+  "en": "Open the worked solutions and copy the thirteenth ticket into a fresh Python file beside the workshop code. Our store uses a single file mount. The manager wants a promise before the lunch rush. Write your expected decision before running it.",
+  "fr": "Ouvrez le corrigé et copiez le treizième ticket dans un nouveau fichier Python à côté du programme. La boutique utilise un montage de fichier unique. Le responsable veut une garantie avant midi. Notez votre prédiction."
+ },
+ {
+  "kind": "code",
+  "title": "Inspect both returned values",
+  "items": [
+   "specs = clinic.read(\"workloads.json\")",
+   "a = clinic.analyze(ticket, specs,",
+   "                   clinic.manual())",
+   "print(a[\"scope\"], a[\"result\"])",
+   "# Output    subPath None"
+  ],
+  "take": "The mount is known. The deadline is open.",
+  "en": "Run your copied example. The first value identifies the single-file mount, while the second says no page fits the deadline request. That distinction matters. The assistant can establish how this file was mounted and still decline a delivery promise.",
+  "fr": "Lancez votre exemple. La première valeur identifie le montage de fichier unique, la seconde indique qu’aucune page ne couvre ce délai. Le programme reconnaît le montage et laisse la question du délai en suspens."
+ },
+ {
+  "kind": "compare",
+  "title": "Give the operator a useful reply",
+  "items": [
+   "What we know | The mount misses automatic updates.",
+   "What we need | A tested delivery plan and timing."
+  ],
+  "take": "A person can explain more than this selector",
+  "en": "Here's how I'd reply to the manager. This mount won't automatically receive the edited value, so waiting until lunch won't solve it. We need a tested way to deliver the change and a timing measurement before we can promise anything.",
+  "fr": "Voilà ma réponse au responsable. Ce montage ne recevra pas automatiquement la nouvelle valeur, donc attendre midi ne suffira pas. Avant de garantir un délai, il faut tester une méthode de déploiement et mesurer sa durée."
+ },
+ {
+  "kind": "trace",
+  "title": "Where would an AI agent fit?",
+  "items": [
+   "Evidence | Trace input",
+   "Runbook | Check passage",
+   "Agent | Draft only"
+  ],
+  "take": "Keep action permissions separate",
+  "en": "If you connect this tool to an agent, keep its first job small. Let it draft an explanation from checked evidence and ask for missing details when the answer is withheld. Review any new claim separately before anyone acts on it.",
+  "fr": "Si vous reliez cet outil à un agent, commencez simplement. Confiez-lui un brouillon fondé sur les preuves vérifiées et la collecte des informations manquantes. Contrôlez séparément toute nouvelle affirmation avant de passer à l’action."
+ },
+ {
+  "kind": "detective",
+  "title": "Can you break your own rule?",
+  "items": [
+   "Your fourteenth ticket"
+  ],
+  "take": "Write the expected decision before running it",
+  "en": "Back at our blue storefront, the clue was how the process received its color. Now write ticket fourteen. Change one source name, predict the result, and run it. If the assistant surprises you, save that ticket as your next test.",
+  "fr": "Dans notre boutique bleue, l’indice décisif était le chemin suivi par la couleur. Inventez le quatorzième ticket. Modifiez un nom de source, prédisez le résultat et lancez le programme. Une surprise mérite un nouveau test."
+ }
+]

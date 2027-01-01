@@ -1,0 +1,77 @@
+{
+  "calls": 4,
+  "hits": [
+    "/cart",
+    "/cart",
+    "/cash"
+  ],
+  "records": [
+    {
+      "body": "cart-v7",
+      "calls": 1,
+      "case": "baseline",
+      "client_port": 80,
+      "namespace": "shop",
+      "path": "/cart",
+      "status": 200,
+      "target": 8080,
+      "verdict": "PASS"
+    },
+    {
+      "calls": 1,
+      "case": "wrong-port",
+      "client_port": 80,
+      "namespace": "shop",
+      "path": "/cart",
+      "target": 8081,
+      "verdict": "REFUSED"
+    },
+    {
+      "body": "cart-v7",
+      "calls": 1,
+      "case": "repair",
+      "client_port": 80,
+      "namespace": "shop",
+      "path": "/cart",
+      "status": 200,
+      "target": 8080,
+      "verdict": "PASS"
+    },
+    {
+      "calls": 0,
+      "case": "wrong-namespace",
+      "client_port": 80,
+      "namespace": "shops",
+      "path": "/cart",
+      "target": 8080,
+      "verdict": "UNKNOWN_NAMESPACE"
+    },
+    {
+      "calls": 0,
+      "case": "no-listener",
+      "client_port": 80,
+      "namespace": "shop",
+      "path": "/cart",
+      "target": 8080,
+      "verdict": "HOLD"
+    },
+    {
+      "body": "unknown",
+      "calls": 1,
+      "case": "wrong-path",
+      "client_port": 80,
+      "namespace": "shop",
+      "path": "/cash",
+      "status": 404,
+      "target": 8080,
+      "verdict": "WRONG_PATH"
+    }
+  ],
+  "scoped": [
+    "shop / cart / listener 8080"
+  ],
+  "text_search": [
+    "shop / cart / listener 8080",
+    "stage / cart / listener 8081"
+  ]
+}

@@ -1,0 +1,5 @@
+[
+{"url":"https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.name","scope":"PurePosixPath extracts the final component of the fictional POSIX paths. The lab tests the final name separately."},
+{"url":"https://docs.python.org/3/library/time.html#time.perf_counter_ns","scope":"Elapsed time between two counter readings, including user response intervals in optional practice mode."},
+{"url":"https://docs.python.org/3/library/dataclasses.html#dataclasses.replace","scope":"Create test variants without changing the original six cases. The frozen fixtures and approval map are local teaching examples."}
+]

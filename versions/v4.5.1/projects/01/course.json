@@ -1,0 +1,112 @@
+{
+  "name": "Checkout Is Down. Would You Restart the App?",
+  "subtitle": "Kubernetes Service ports and a two-hop Python lab",
+  "tagline": "CASE 01 / CHECKOUT",
+  "creator": "Mohamed Ali Ghouma",
+  "duration": 1800,
+  "story": "lesson.json",
+  "chapters": [
+    [
+      1,
+      "The sixty-second decision",
+      "Décider en une minute"
+    ],
+    [
+      9,
+      "Build a small twin",
+      "Construire un modèle réduit"
+    ],
+    [
+      17,
+      "Two numbers, two jobs",
+      "Deux nombres pour deux rôles"
+    ],
+    [
+      25,
+      "The first control",
+      "Le premier témoin"
+    ],
+    [
+      33,
+      "One digit under test",
+      "Un seul chiffre à tester"
+    ],
+    [
+      41,
+      "Test the repair",
+      "Mettre la correction à l’épreuve"
+    ],
+    [
+      49,
+      "A letter in the wrong place",
+      "Une lettre de trop"
+    ],
+    [
+      57,
+      "Teach an assistant to pause",
+      "Apprendre à suspendre une décision"
+    ],
+    [
+      65,
+      "A failure that answers",
+      "Un échec qui répond"
+    ],
+    [
+      73,
+      "Put the gateway on trial",
+      "Tester la passerelle"
+    ]
+  ],
+  "quiz": {
+    "7": [
+      1,
+      3,
+      3
+    ],
+    "15": [
+      2,
+      3,
+      3
+    ],
+    "23": [
+      0,
+      4,
+      4
+    ],
+    "31": [
+      2,
+      3,
+      3
+    ],
+    "39": [
+      1,
+      3,
+      3
+    ],
+    "47": [
+      0,
+      3,
+      3
+    ],
+    "55": [
+      2,
+      3,
+      3
+    ],
+    "63": [
+      1,
+      3,
+      3
+    ],
+    "71": [
+      0,
+      3,
+      3
+    ],
+    "79": [
+      2,
+      3,
+      3
+    ]
+  }
+}

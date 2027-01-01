@@ -1,0 +1,957 @@
+[
+  {
+    "kind": "detective",
+    "title": "The counter went backwards",
+    "items": [
+      "Three restarts. Then zero."
+    ],
+    "take": "Does the same name mean the same Pod?",
+    "en": "The museum opens in ten minutes. A ticket desk cannot issue a single pass. Your colleague sends two screenshots showing the same Pod name. The restart count dropped from three to zero. Did the original Pod recover, or did something else happen?",
+    "fr": "Le musée ouvre dans dix minutes. Le guichet ne délivre plus aucun billet. Un collègue envoie deux captures avec le même nom de pod. Le compteur de redémarrages est passé de trois à zéro. Le pod initial a-t-il récupéré ou s’est-il passé autre chose ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Put the two screenshots side by side",
+    "items": [
+      "First capture | admission-0 with three restarts",
+      "Second capture | admission-0 with zero restarts"
+    ],
+    "take": "The missing column is the most important one",
+    "en": "On the left, the ticket desk shows three restarts. On the right, the same name appears beside a zero. The screenshots omit an important column. Before you explain the falling number, decide which piece of information would establish whether the two records describe one object.",
+    "fr": "À gauche, le guichet affiche trois redémarrages. À droite, le même nom accompagne un zéro. Les deux captures omettent une colonne essentielle. Avant d’expliquer cette baisse, cherchez quelle information permettrait de savoir si les deux relevés décrivent le même objet."
+  },
+  {
+    "kind": "trace",
+    "title": "A ticket needs three things",
+    "items": [
+      "Input | A valid capacity",
+      "Application | A working desk",
+      "Visitor | A confirmed pass"
+    ],
+    "take": "Trace the ticket from data to customer",
+    "en": "Our fictional museum admits visitors to the Reef gallery. A small input document specifies how many people may enter. A startup check validates that document before the application opens. Finally a visitor requests a pass. Each stage can produce a different kind of evidence.",
+    "fr": "Notre musée fictif accueille les visiteurs dans la galerie du récif. Un petit document précise le nombre de personnes autorisées. Un contrôle vérifie ce document avant le démarrage de l’application. Enfin, un visiteur demande son billet. Chaque étape fournit des indices différents."
+  },
+  {
+    "kind": "terminal",
+    "title": "Replay the incident locally",
+    "items": [
+      "python -B demo.py",
+      "rows            5 observations",
+      "input_matrix    8 validation cases",
+      "identity        5 comparisons"
+    ],
+    "take": "Run the code without a cluster or customer data",
+    "en": "The local exercise combines real Python validation with simulated Pod histories. No live Kubernetes object is created. The program emits five observations, eight input checks and five identity comparisons. You can replay every decision without accessing museum systems or collecting visitor information.",
+    "fr": "L’exercice associe une validation réelle en Python à des historiques de pods simulés. Aucun objet Kubernetes réel n’est créé. Le programme produit cinq relevés, huit contrôles et cinq comparaisons d’identité. Vous pouvez tout reproduire sans accéder au musée ni recueillir de données personnelles."
+  },
+  {
+    "kind": "steps",
+    "title": "Give each observation an evidence card",
+    "items": [
+      "Record time, cluster and namespace",
+      "Keep the Pod name and unique identifier",
+      "Add the container name and counter"
+    ],
+    "take": "Two counters are comparable only in a defined context",
+    "en": "Prepare one small evidence card for each observation. Start with time, cluster and namespace. Add the Pod name, its unique identifier and the exact container whose counter you are reading. Leave space for the result of the visitor request. We will need it later.",
+    "fr": "Préparez une fiche par observation. Inscrivez d’abord l’heure, le cluster et l’espace de noms. Ajoutez le nom du pod, son identifiant unique et le conteneur dont vous lisez le compteur. Gardez une place pour le résultat de la demande du visiteur."
+  },
+  {
+    "kind": "timeline",
+    "title": "Which two samples formed the screenshots?",
+    "items": [
+      "Second 1 | First recorded failure",
+      "Second 9 | Counter shows three",
+      "Second 12 | Counter shows zero"
+    ],
+    "take": "All five sample times are fictional",
+    "en": "The demonstration uses virtual seconds to keep the events in order. The first failure appears at second one. The screenshots come from seconds nine and twelve. Their difference tells us how far apart the samples are, without explaining anything about actual restart delays.",
+    "fr": "La démonstration utilise des secondes virtuelles pour ordonner les événements. Le premier échec apparaît à la première seconde. Les captures viennent des secondes neuf et douze. Leur écart mesure la distance entre deux relevés. Il n’explique aucun délai réel de redémarrage."
+  },
+  {
+    "kind": "quiz",
+    "title": "What should you request before explaining zero?",
+    "items": [
+      "A new screenshot of the color",
+      "The museum opening hours",
+      "The Pod UID in each capture"
+    ],
+    "take": "Recover both object identifiers first",
+    "en": "The two screenshots show one name and two different counts. You can request one additional field from each original record. Which one best tests whether the object stayed the same? Ask for the unique Pod identifier in both records. A name can be reused.",
+    "fr": "Les deux captures montrent un nom et deux nombres différents. Vous pouvez demander un champ supplémentaire dans chaque relevé original. Lequel permet de vérifier si l’objet est resté le même ? Demandez les deux identifiants uniques des pods. Un nom peut être réutilisé."
+  },
+  {
+    "kind": "detective",
+    "title": "Hold that answer while we find the fault",
+    "items": [
+      "Which container failed first?"
+    ],
+    "take": "Object identity and startup failure are separate questions",
+    "en": "Keep the identity question open for a moment. We still need to explain why the desk could not issue a ticket. The application log is empty. That might sound like missing evidence, but the startup sequence gives us a much better place to look.",
+    "fr": "Laissons la question d’identité ouverte un instant. Il faut encore expliquer pourquoi le guichet ne délivrait aucun billet. Le journal de l’application est vide. Cela peut sembler inquiétant, mais l’ordre de démarrage nous indique un endroit bien plus utile où chercher."
+  },
+  {
+    "kind": "route",
+    "title": "What must happen before the desk opens?",
+    "items": [
+      "Input | Capacity document",
+      "check-input | Validate document",
+      "admit | Issue a ticket"
+    ],
+    "take": "The application depends on a successful regular init step",
+    "en": "Our Pod has one regular init container named check input and one application container named admit. The first must finish successfully before the second starts. If validation keeps failing, asking the application why it failed may get you no useful logs at all.",
+    "fr": "Notre pod possède un conteneur d’initialisation classique et un conteneur applicatif. Le premier vérifie les données et doit réussir avant le démarrage du second. Si cette vérification échoue continuellement, le journal de l’application risque de ne fournir aucun indice utile."
+  },
+  {
+    "kind": "code",
+    "title": "Find the right status list",
+    "items": [
+      "status:",
+      "  initContainerStatuses:",
+      "    - name: check-input",
+      "  containerStatuses:",
+      "    - name: admit"
+    ],
+    "take": "Two similar arrays describe different containers",
+    "en": "The Pod status separates regular application entries from init entries. Find the validator in the init container list. Then locate the application in the other list. Write both names on your worksheet before reading any counter, because the two containers have independent histories.",
+    "fr": "L’état du pod distingue les conteneurs applicatifs de ceux d’initialisation. Retrouvez le validateur dans la liste des préparatifs, puis l’application dans l’autre liste. Copiez les deux noms avant de lire les compteurs. Chaque conteneur possède son propre historique."
+  },
+  {
+    "kind": "terminal",
+    "title": "The first failure leaves a precise clue",
+    "items": [
+      "t = 1",
+      "check-input    CAPACITY_TYPE",
+      "exitCode       1",
+      "admit          Waiting",
+      "app log        null"
+    ],
+    "take": "Our local validator rejects the input",
+    "en": "At the first sample, the validator returns an error about the capacity type. The simulated exit code is one. The application remains waiting and has no log entry in this exercise. We now have a clear reason to inspect the input document.",
+    "fr": "Au premier relevé, le validateur signale une erreur sur le type de la capacité. Le code de sortie simulé vaut un. L’application attend encore et ne produit aucun journal dans cet exercice. Nous avons une raison précise d’examiner le document d’entrée."
+  },
+  {
+    "kind": "compare",
+    "title": "A failure and its consequence",
+    "items": [
+      "Validator | Rejected the capacity field",
+      "Application | Has not started yet"
+    ],
+    "take": "The waiting application is downstream of the error",
+    "en": "A waiting application is a consequence of the failed prerequisite in this fixture. A colleague might spend time debugging the ticket printer itself. Point instead to the earlier error and ask what kind of value the validator expects in the capacity field.",
+    "fr": "Dans notre scénario, l’attente de l’application résulte de l’échec du préalable. Un collègue pourrait perdre du temps à examiner l’imprimante du guichet. Montrez plutôt l’erreur précédente et demandez quel type de valeur le validateur attend dans le champ de capacité."
+  },
+  {
+    "kind": "terminal",
+    "title": "A read-only example for the incident",
+    "items": [
+      "kubectl logs -n tickets admission-0 -c check-input",
+      "Container selected   check-input",
+      "Fixture log          input CAPACITY_TYPE"
+    ],
+    "take": "The command is illustrative and targets a named container",
+    "en": "For a real authorized investigation, select the namespace, Pod and container explicitly. This example asks for the validator log. The line underneath comes from our recorded fixture. Before using a live command, make sure the current Pod still corresponds to the object you intend to examine.",
+    "fr": "Pour une enquête autorisée, précisez l’espace de noms, le pod et le conteneur. Cette commande demande le journal du validateur. La ligne affichée provient de notre scénario enregistré. Avant toute lecture réelle, vérifiez que le pod actuel correspond bien à l’objet recherché."
+  },
+  {
+    "kind": "steps",
+    "title": "When a prior instance matters",
+    "items": [
+      "Identify the exact container",
+      "Check whether a previous instance exists",
+      "Use previous logs only when available"
+    ],
+    "take": "The previous flag refers to a container instance in that Pod",
+    "en": "If the same container has restarted within a Pod, previous logs may help when they are retained. The previous option targets an earlier container instance. It cannot reach back through the name of a replacement Pod to recover the original object’s entire history.",
+    "fr": "Si le même conteneur a redémarré dans un pod, ses journaux précédents peuvent aider lorsqu’ils sont conservés. L’option correspondante vise une ancienne instance du conteneur. Elle ne permet pas de retrouver tout l’historique d’un pod remplacé en réutilisant son nom."
+  },
+  {
+    "kind": "quiz",
+    "title": "Whose log should explain the rejected input?",
+    "items": [
+      "The check-input container",
+      "The waiting admit container",
+      "The visitor display"
+    ],
+    "take": "Select the validator by its exact name",
+    "en": "The application has never started in this failed record. A setup step rejected the capacity field. Where should the operator look for the specific validation message? Choose the check input container. It ran the relevant check and recorded the reason for the failure.",
+    "fr": "L’application n’a jamais démarré dans ce relevé d’échec. Une étape préalable a rejeté le champ de capacité. Où faut-il chercher le message de validation précis ? Sélectionnez le conteneur de vérification des données. C’est lui qui a réalisé le contrôle et enregistré le motif."
+  },
+  {
+    "kind": "timeline",
+    "title": "Read the next failure on its own terms",
+    "items": [
+      "Second 1 | Validation failed",
+      "Second 9 | Validation still fails",
+      "Next step | Inspect the supplied field"
+    ],
+    "take": "A repeated failure can point to unchanged input",
+    "en": "At second nine, the validator reports exactly the same problem. This time its restart counter is three. The repeated observation gives us a better question than how often it restarted. Did the data supplied to the validator change between the two recorded attempts?",
+    "fr": "À neuf secondes, le validateur signale exactement le même problème. Cette fois, son compteur de redémarrages vaut trois. Cette répétition soulève une question plus utile que la fréquence des essais. Les données fournies au validateur ont-elles changé entre les deux tentatives enregistrées ?"
+  },
+  {
+    "kind": "detective",
+    "title": "The operator insists the number is right",
+    "items": [
+      "Twelve is written twice"
+    ],
+    "take": "Look at the representation as well as the value",
+    "en": "A museum operator reads the form over the phone. The capacity is twelve, exactly as requested. The developer agrees that twelve is permitted. Both are right about the number. Now look at how the document represents it, character by character.",
+    "fr": "Une personne du musée lit le formulaire au téléphone. La capacité vaut douze, exactement comme demandé. Le développeur confirme que douze est autorisé. Les deux ont raison sur le nombre. Regardez maintenant comment le document le représente, caractère par caractère."
+  },
+  {
+    "kind": "code",
+    "title": "Inspect the rejected document",
+    "items": [
+      "{",
+      "  \"gallery\": \"Reef\",",
+      "  \"capacity\": \"12\"",
+      "}"
+    ],
+    "take": "The quotes make the capacity a string",
+    "en": "Read the capacity line carefully. The digits sit between quotation marks. In this JSON document that makes the field a string. The gallery is supposed to be text, so its quotation marks are correct. Two fields on adjacent lines have different contracts.",
+    "fr": "Examinez la ligne de capacité. Les chiffres sont placés entre guillemets. Dans ce document JSON, le champ devient une chaîne de caractères. Le nom de la galerie doit être du texte, ses guillemets sont donc corrects. Deux lignes voisines suivent des règles différentes."
+  },
+  {
+    "kind": "compare",
+    "title": "Compare the two documents",
+    "items": [
+      "Rejected | \"capacity\" holds the string \"12\"",
+      "Corrected | \"capacity\" holds the number 12"
+    ],
+    "take": "Preserve the field name and the gallery",
+    "en": "On the left, the application receives text that looks like twelve. On the right, the decoder supplies an integer. The number of visitors has not changed. Only the representation of the capacity value differs. Keep the gallery and the field names unchanged.",
+    "fr": "À gauche, l’application reçoit un texte qui ressemble à douze. À droite, le décodeur fournit un entier. Le nombre de visiteurs ne change pas. Seule la représentation de la valeur diffère. Gardez le nom de la galerie et les noms des champs identiques."
+  },
+  {
+    "kind": "code",
+    "title": "Parsing answers a different question",
+    "items": [
+      "try:",
+      "    row = json.loads(raw)",
+      "except json.JSONDecodeError:",
+      "    return 'BAD_JSON'"
+    ],
+    "take": "Both complete documents pass this syntax check",
+    "en": "A JSON decoder checks whether it can read the document. Both versions are valid JSON. Our capacity rule belongs to the application, and the decoder has no reason to enforce it. That is why a successful parse is only the first step of validation.",
+    "fr": "Un décodeur JSON vérifie s’il peut lire le document. Les deux versions sont valides. La règle de capacité appartient à l’application et le décodeur ne la connaît pas. Une lecture réussie constitue donc seulement la première étape de la validation."
+  },
+  {
+    "kind": "trace",
+    "title": "Follow the value through the validator",
+    "items": [
+      "Decode | A string appears",
+      "Type check | Integer required",
+      "Return | CAPACITY_TYPE"
+    ],
+    "take": "The first failing rule determines the error",
+    "en": "After decoding, the validator confirms that the document contains both expected fields. It recognizes the Reef gallery. Then it checks the capacity type and stops. That ordering explains why the response mentions a type instead of complaining about the numerical limit.",
+    "fr": "Après lecture, le validateur confirme la présence des deux champs attendus. Il reconnaît la galerie du récif. Il examine ensuite le type de la capacité et s’arrête. Cet ordre explique pourquoi la réponse signale le type plutôt qu’une limite numérique dépassée."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which edit preserves the intended capacity?",
+    "items": [
+      "Change the gallery name",
+      "Remove quotes around the value",
+      "Delete the capacity field"
+    ],
+    "take": "Keep 12 as an integer",
+    "en": "Our rule requires the integer twelve and the original gallery. Which edit preserves the intended visitor count while meeting that contract? Remove only the quotation marks around the capacity value. The field name and the text identifying the gallery must retain their quotes.",
+    "fr": "La règle exige le nombre entier douze et la galerie initiale. Quelle modification respecte ce contrat sans changer le nombre de visiteurs ? Retirez seulement les guillemets autour de la valeur de capacité. Gardez ceux du nom du champ et du texte désignant la galerie."
+  },
+  {
+    "kind": "terminal",
+    "title": "Run both saved inputs through the same function",
+    "items": [
+      "validate(INVALID)    CAPACITY_TYPE",
+      "validate(VALID)      OK",
+      "gallery              Reef",
+      "capacity             12"
+    ],
+    "take": "The correction passes the same check that rejected the input",
+    "en": "Run both constants through the same Python function. The original produces the capacity type error, while the corrected version returns success. This is a controlled comparison of two inputs. We have fixed the local data problem, but we have yet to explain the disappearing counter.",
+    "fr": "Soumettez les deux constantes à la même fonction Python. L’original provoque l’erreur de type et la version corrigée réussit. Nous comparons deux entrées dans les mêmes conditions. Le problème local de données est corrigé, mais la disparition du compteur reste à expliquer."
+  },
+  {
+    "kind": "steps",
+    "title": "Save the smallest useful regression example",
+    "items": [
+      "Keep the failing document",
+      "Store the corrected document separately",
+      "Assert both expected outcomes"
+    ],
+    "take": "A future edit should preserve both sides of the test",
+    "en": "Save the failed example beside its corrected counterpart. Require the validator to reject the first and accept the second on every test run. If someone later removes the type check, the successful example alone would continue to pass and conceal the regression.",
+    "fr": "Conservez l’exemple en échec à côté de sa correction. À chaque essai, exigez que le validateur rejette le premier et accepte le second. Si une personne supprime ensuite le contrôle du type, le seul exemple valide resterait vert et masquerait la régression."
+  },
+  {
+    "kind": "timeline",
+    "title": "Three levels of validation",
+    "items": [
+      "Syntax | Can Python decode the document?",
+      "Structure | Are the required fields present?",
+      "Meaning | Can this gallery accept the value?"
+    ],
+    "take": "The museum defines the business rules",
+    "en": "Now turn the validator into a small practical exercise. Test whether a document can be decoded, whether it has the required structure and whether its values are meaningful. The museum defines the last part. Another application could legitimately accept a different range or another gallery.",
+    "fr": "Transformons ce validateur en exercice pratique. Vérifiez la lecture du document, sa structure puis le sens de ses valeurs. Le musée fixe cette dernière règle. Une autre application pourrait parfaitement accepter une plage de nombres différente ou une autre galerie."
+  },
+  {
+    "kind": "code",
+    "title": "Why check for a dictionary first?",
+    "items": [
+      "if type(row) is not dict or set(row)!={",
+      "    'gallery', 'capacity'",
+      "}:",
+      "    return 'BAD_FIELDS'"
+    ],
+    "take": "This exercise expects exactly two fields",
+    "en": "The museum fixture requires a dictionary with exactly two keys. Checking the outer type first protects the next operation from unexpected input shapes. Our rule also rejects extra fields. That is an intentional choice in this exercise, so document it for anyone providing the data.",
+    "fr": "Le scénario impose un dictionnaire avec exactement deux clés. Vérifier d’abord le type extérieur protège l’opération suivante contre les structures inattendues. La règle refuse également les champs supplémentaires. Ce choix volontaire doit être expliqué aux personnes qui fournissent les données."
+  },
+  {
+    "kind": "terminal",
+    "title": "Name the rule each sample breaks",
+    "items": [
+      "truncated    BAD_JSON",
+      "missing      BAD_FIELDS",
+      "wrong_room   BAD_GALLERY"
+    ],
+    "take": "Use one changed feature per negative example",
+    "en": "The truncated input contains only an opening brace, so decoding fails. The missing example omits capacity, so the field check fails. The third names a different gallery and reaches a later rule. These three inputs teach us exactly where each check takes effect.",
+    "fr": "Le premier exemple contient uniquement une accolade ouvrante, donc la lecture échoue. Le suivant omet la capacité et échoue au contrôle des champs. Le troisième indique une autre galerie et atteint une règle ultérieure. Ces trois cas montrent où intervient chaque contrôle."
+  },
+  {
+    "kind": "compare",
+    "title": "A surprising Python relationship",
+    "items": [
+      "isinstance(True, int) | True",
+      "type(True) is int | False"
+    ],
+    "take": "Boolean values need explicit treatment in this contract",
+    "en": "A boolean value creates a subtle trap. In Python, the boolean type is a subclass of the integer type. An ordinary instance check can therefore accept true as an integer. Our museum requires an exact integer type, and the validator checks for that explicitly.",
+    "fr": "Un booléen crée un piège discret. En Python, le type booléen est une sous-classe du type entier. Une vérification habituelle d’instance peut donc accepter la valeur vraie comme entier. Le musée exige précisément le type entier, ce que le validateur contrôle explicitement."
+  },
+  {
+    "kind": "code",
+    "title": "Keep the allowed range visible",
+    "items": [
+      "if type(row['capacity']) is not int:",
+      "    return 'CAPACITY_TYPE'",
+      "if not 1 <= row['capacity'] <= 30:",
+      "    return 'CAPACITY_RANGE'"
+    ],
+    "take": "The fictional gallery accepts one through thirty",
+    "en": "Once we know the value is an integer, compare it against the museum limits. The lower bound is one and the upper bound is thirty. Both are included. An integer outside that interval produces a different error from a value of the wrong type.",
+    "fr": "Une fois le type entier confirmé, comparez la valeur aux limites du musée. La borne inférieure vaut un et la borne supérieure trente. Les deux sont incluses. Un entier hors de cet intervalle produit une erreur différente de celle d’un mauvais type."
+  },
+  {
+    "kind": "quiz",
+    "title": "What happens when capacity is true?",
+    "items": [
+      "Accept one visitor",
+      "Reject the whole JSON syntax",
+      "Reject the capacity type"
+    ],
+    "take": "The boolean parses, then fails the exact type check",
+    "en": "Replace the capacity value with the JSON boolean true. The document still has both required fields and names the correct gallery. Which rule will stop it? The exact type check rejects the boolean. The decoder already accepted the document as valid JSON.",
+    "fr": "Remplacez la capacité par le booléen vrai en JSON. Le document garde ses deux champs et désigne toujours la bonne galerie. Quelle règle l’arrête ? Le contrôle du type exact rejette le booléen. Le décodeur avait déjà accepté la syntaxe du document JSON."
+  },
+  {
+    "kind": "bars",
+    "title": "Count the eight input outcomes",
+    "items": [
+      "Early failures | 3",
+      "Type or range failures | 4",
+      "Accepted documents | 1"
+    ],
+    "take": "Seven intentionally bad examples and one working control",
+    "en": "The matrix includes three early failures, two type errors, two range errors and one success. The low and high examples use zero and thirty one. We chose these inputs to exercise specific rules. Seven failures here say nothing about how often museum staff make mistakes.",
+    "fr": "Le tableau comporte trois échecs initiaux, deux erreurs de type, deux erreurs de plage et une réussite. Les extrêmes utilisent zéro et trente et un. Ces entrées exercent des règles précises. Les sept échecs ne mesurent aucunement la fréquence des erreurs du personnel."
+  },
+  {
+    "kind": "steps",
+    "title": "Extend the range exercise on paper",
+    "items": [
+      "Predict the result for 1 and 30",
+      "Try one extra field",
+      "Record the first rule that fails"
+    ],
+    "take": "Both bounds should pass with the correct gallery",
+    "en": "Try three additional predictions before returning to the screenshots. Capacities of one and thirty should pass with the correct gallery and structure. An extra field should fail our strict key check. These are suggested extensions, separate from the eight cases already in the output.",
+    "fr": "Faites trois prévisions supplémentaires avant de revenir aux captures. Les capacités un et trente devraient réussir avec la bonne galerie et la structure attendue. Un champ supplémentaire devrait échouer au contrôle des clés. Ces extensions sont distinctes des huit exemples déjà fournis."
+  },
+  {
+    "kind": "detective",
+    "title": "Return to the two cropped screenshots",
+    "items": [
+      "One label. Two histories?"
+    ],
+    "take": "Bring back the identity column",
+    "en": "The corrected input explains why the validator can now succeed. It cannot explain the identity of the Pod running that validator. Return to the screenshots and recover the original metadata. We are about to discover why the operator’s first explanation was too confident.",
+    "fr": "Le document corrigé explique pourquoi la validation peut réussir. Il ne révèle pas l’identité du pod qui exécute ce contrôle. Revenez aux captures et retrouvez les métadonnées initiales. Nous allons découvrir pourquoi la première explication de notre collègue était trop catégorique."
+  },
+  {
+    "kind": "code",
+    "title": "Locate the two identifiers",
+    "items": [
+      "metadata:",
+      "  name: admission-0",
+      "  namespace: tickets",
+      "  uid: amber-41"
+    ],
+    "take": "This short UID is a teaching stand-in",
+    "en": "The metadata contains a familiar name, the namespace and an object identifier. Our exercise uses the short label Amber for readability. Real identifiers are longer. Keep the complete value in a real evidence record so two similar prefixes never become a mistaken match.",
+    "fr": "Les métadonnées contiennent le nom familier, l’espace de noms et l’identifiant de l’objet. Pour faciliter la lecture, notre exercice utilise un identifiant court. Les valeurs réelles sont plus longues. Conservez-les intégralement pour éviter de confondre deux préfixes similaires."
+  },
+  {
+    "kind": "compare",
+    "title": "A name can return after deletion",
+    "items": [
+      "Name | Useful for locating a current object",
+      "UID | Identifies one object over its lifetime"
+    ],
+    "take": "Check the cluster and namespace as well",
+    "en": "Within the same namespace, two Pods cannot occupy the same name at the same time. Once the old object is gone, a new Pod can use that name again. The unique identifier distinguishes those separate lifetimes when you compare historical records.",
+    "fr": "Dans un même espace de noms, deux pods ne peuvent pas porter simultanément le même nom. Après la disparition de l’ancien objet, un nouveau pod peut reprendre ce nom. L’identifiant unique distingue ces deux existences lorsque vous comparez les relevés historiques."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the original failed object",
+    "items": [
+      "t = 1     admission-0   amber-41   count 0",
+      "t = 9     admission-0   amber-41   count 3",
+      "earlier   SAME"
+    ],
+    "take": "The same validator is recorded under the same Pod identity",
+    "en": "At seconds one and nine, the cluster, namespace, name and unique identifier all agree. Both counts refer to the same named validator. In this part of the exercise we can discuss changes within a single Pod. Its application still has no startup log.",
+    "fr": "À une seconde puis à neuf secondes, le cluster, l’espace, le nom et l’identifiant unique concordent. Les deux compteurs concernent le même validateur. Nous pouvons donc étudier les changements dans un seul pod. Son application n’a toujours produit aucun journal de démarrage."
+  },
+  {
+    "kind": "trace",
+    "title": "Restore the hidden field at second twelve",
+    "items": [
+      "Name | admission-0",
+      "UID | ivory-82",
+      "Counter | Zero"
+    ],
+    "take": "The name survived while the identity changed",
+    "en": "Read the second screenshot again with its metadata restored. The name still ends in zero. The identifier now begins with Ivory. The validator shows zero restarts. Two different identifiers appear under one familiar name, which changes how we interpret the number.",
+    "fr": "Relisez la seconde capture avec ses métadonnées complètes. Le nom finit toujours par zéro. L’identifiant commence maintenant par un autre mot. Le validateur affiche zéro redémarrage. Deux identifiants distincts apparaissent sous un même nom, ce qui change notre interprétation du nombre."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which observation establishes replacement?",
+    "items": [
+      "The smaller restart count",
+      "Different UIDs in the same scope",
+      "The corrected capacity"
+    ],
+    "take": "Compare full identifiers with matching names and scope",
+    "en": "The gallery is unchanged, the capacity is corrected and the restart counter is smaller. Which additional fact establishes that we are looking at a different Pod? The unique identifiers differ under the same cluster, namespace and Pod name. That establishes replacement in our exercise.",
+    "fr": "La galerie reste identique, la capacité est corrigée et le compteur diminue. Quel fait supplémentaire établit que nous observons un autre pod ? Les identifiants uniques diffèrent pour le même cluster, le même espace et le même nom. Cela établit le remplacement dans notre exercice."
+  },
+  {
+    "kind": "timeline",
+    "title": "Draw a boundary between the records",
+    "items": [
+      "Second 9 | Last sampled Amber failure",
+      "Between | Object identity changes",
+      "Second 12 | First sampled Ivory success"
+    ],
+    "take": "We cannot timestamp the exact replacement from two samples",
+    "en": "Draw a vertical line between the two recorded identities. We know the old object at second nine and observe the replacement at second twelve. We cannot place the exact replacement instant from these two samples alone. Avoid inventing a more precise timestamp in your report.",
+    "fr": "Tracez une ligne entre les deux identités relevées. Nous observons l’ancien objet à neuf secondes et son remplacement à douze secondes. Ces seuls relevés ne donnent pas l’instant exact du changement. Évitez d’inventer un horaire plus précis dans votre compte rendu."
+  },
+  {
+    "kind": "steps",
+    "title": "Rewrite the original support message",
+    "items": [
+      "Amber recorded three validator restarts",
+      "Ivory recorded zero validator restarts",
+      "The two counters belong to different Pods"
+    ],
+    "take": "Do not describe a replacement as a reset",
+    "en": "Replace the claim that the counter went backwards with two separate observations. The original validator recorded three restarts. The replacement validator recorded zero. Once you attach each number to the correct object, the mystery disappears without requiring an explanation for a reset.",
+    "fr": "Remplacez l’affirmation que le compteur a reculé par deux observations distinctes. Le validateur initial a enregistré trois redémarrages. Celui du nouveau pod en a enregistré zéro. Rattachez chaque nombre au bon objet et le mystère disparaît sans supposer de remise à zéro."
+  },
+  {
+    "kind": "detective",
+    "title": "A second operator receives a cropped report",
+    "items": [
+      "One identifier is missing"
+    ],
+    "take": "Can a familiar name rescue the comparison?",
+    "en": "Send a copy of the second record to another operator and hide its unique identifier. Leave the Pod name, timestamp and validator result visible. That operator has less evidence than you. What should the identification function return when it receives this cropped record?",
+    "fr": "Envoyez une copie du second relevé à un collègue et masquez son identifiant unique. Laissez visibles le nom, l’heure et le résultat de validation. Votre collègue dispose de moins d’indices. Quelle réponse la fonction d’identification doit-elle fournir pour cette copie incomplète ?"
+  },
+  {
+    "kind": "code",
+    "title": "Create the masked copy",
+    "items": [
+      "unknown = dict(repaired, uid=None)",
+      "decision = identify(failure, unknown)",
+      "assert decision == 'UNKNOWN'"
+    ],
+    "take": "The original repaired record remains available",
+    "en": "The exercise creates a copy and replaces only the identifier with a missing value. Nothing changes in the original repaired observation. That gives us a clean test. We can now compare what the helper concludes with and without that single piece of evidence.",
+    "fr": "L’exercice crée une copie et masque seulement son identifiant. Le relevé corrigé d’origine reste intact. Nous obtenons ainsi un essai contrôlé. Nous pouvons comparer les conclusions de la fonction avec puis sans ce seul élément de preuve sur le second objet."
+  },
+  {
+    "kind": "trace",
+    "title": "Read the checks in the right order",
+    "items": [
+      "Required fields | Complete?",
+      "Scope | Comparable?",
+      "UIDs | Same or different?"
+    ],
+    "take": "Reject missing identity before comparing values",
+    "en": "The helper first requires the cluster, namespace, Pod name and identifier on both sides. Then it checks whether the records belong to the same comparison scope. Only after these steps does it compare identifiers. That order protects the function from several misleading shortcuts.",
+    "fr": "La fonction exige le cluster, l’espace, le nom du pod et l’identifiant des deux côtés. Elle vérifie ensuite si les relevés correspondent au même périmètre de comparaison. Enfin, elle compare les identifiants. Cet ordre protège contre plusieurs raccourcis trompeurs."
+  },
+  {
+    "kind": "compare",
+    "title": "Why two empty fields are dangerous",
+    "items": [
+      "Blind equality | Two missing values can compare equal",
+      "Guarded check | Missing identity returns UNKNOWN"
+    ],
+    "take": "Equality alone cannot establish identity",
+    "en": "If you compare two missing values directly in Python, they can appear equal. An assistant might then claim the same Pod existed in both captures. Our helper checks that identifiers are present before comparing them. This is a small rule with a large diagnostic consequence.",
+    "fr": "En comparant directement deux valeurs absentes en Python, vous pouvez obtenir une égalité. Un assistant risquerait alors d’affirmer que les captures montrent le même pod. Notre fonction vérifie d’abord la présence des identifiants. Cette petite règle change profondément le diagnostic."
+  },
+  {
+    "kind": "terminal",
+    "title": "Change the namespace instead",
+    "items": [
+      "First namespace     tickets",
+      "Second namespace    exhibit",
+      "Result              OTHER_SCOPE"
+    ],
+    "take": "The pair no longer represents one named Pod history",
+    "en": "Another control changes the second namespace to exhibit. Both identifiers are present, yet the helper returns a separate scope result. Two Pods with matching names can coexist in different namespaces. Our comparison cannot use this pair to tell the replacement story of one named object.",
+    "fr": "Un autre essai change le deuxième espace de noms. Les deux identifiants existent, mais le périmètre diffère. Deux pods de même nom peuvent coexister dans des espaces distincts. Cette paire ne permet pas de raconter le remplacement d’un objet sous le même nom."
+  },
+  {
+    "kind": "quiz",
+    "title": "Choose the verdict for a missing second UID",
+    "items": [
+      "Definitely the same object",
+      "Definitely a replacement",
+      "Identity remains unknown"
+    ],
+    "take": "Request the complete second record",
+    "en": "Your colleague sees a familiar name, a successful validation and a zero counter. The second identifier is absent. Can the colleague confirm a replacement using just this copy? Identity remains unknown. Ask for the complete original record before linking the two histories.",
+    "fr": "Votre collègue retrouve le nom connu, une validation réussie et un compteur à zéro. Le second identifiant manque. Cette copie suffit-elle pour confirmer un remplacement ? L’identité reste inconnue. Demandez le document original complet avant de relier les deux historiques."
+  },
+  {
+    "kind": "bars",
+    "title": "Check the five comparison results",
+    "items": [
+      "Same identity | 2",
+      "Replacement | 1",
+      "Unknown or other scope | 2"
+    ],
+    "take": "Two comparisons cannot support a continuity claim",
+    "en": "Count the five outputs from the identity helper. Two compare samples within the same object. One establishes replacement. Two cannot support that comparison, for different reasons. Keep their individual labels in the detailed report even if a chart combines them for space.",
+    "fr": "Comptez les cinq résultats de la fonction. Deux comparent des relevés d’un même objet. Un établit le remplacement. Deux ne permettent pas cette comparaison pour des raisons différentes. Gardez leurs libellés distincts dans le rapport détaillé même si un graphique les regroupe."
+  },
+  {
+    "kind": "steps",
+    "title": "Ask for the smallest missing piece",
+    "items": [
+      "Request the complete original Pod metadata",
+      "Include the capture time and cluster context",
+      "Keep the validator name with its counter"
+    ],
+    "take": "A fresh lookup cannot recreate missing historical metadata",
+    "en": "Phrase the follow-up carefully. Request the original Pod metadata captured with the screenshot, including the cluster context and observation time. A fresh lookup can identify today’s Pod. It cannot tell you which object held that name when an older screenshot was taken.",
+    "fr": "Formulez votre demande avec précision. Réclamez les métadonnées originales associées à la capture, avec le contexte du cluster et l’heure du relevé. Une nouvelle consultation identifie le pod actuel. Elle ne permet pas de retrouver avec certitude l’identité de l’ancien objet."
+  },
+  {
+    "kind": "timeline",
+    "title": "Three observations on the replacement",
+    "items": [
+      "Second 12 | The input passes validation",
+      "Second 15 | The application reports readiness",
+      "Second 18 | A test visitor receives a pass"
+    ],
+    "take": "The replacement keeps its identifier throughout this sequence",
+    "en": "The mystery of the counter is solved. We still owe the museum an answer about its visitors. Follow the replacement through three later samples. Validation succeeds, readiness changes and the visitor test finally returns a pass. These are three separate observations with one identifier.",
+    "fr": "Le mystère du compteur est résolu. Le musée attend encore une réponse concernant ses visiteurs. Suivons le nouveau pod pendant trois relevés. La validation réussit, la disponibilité change puis le test renvoie un billet. Trois observations distinctes concernent ici le même identifiant."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the repaired sample at second twelve",
+    "items": [
+      "validator    OK",
+      "exitCode     0",
+      "app state    Running",
+      "podReady     false",
+      "request      NO_TICKET"
+    ],
+    "take": "A valid document allows the application to start",
+    "en": "At second twelve, the corrected integer passes every input rule. The validator exits successfully and the application starts in our model. A visitor still has no pass. Look at the readiness field. The desk has opened its process while it prepares to serve visitors.",
+    "fr": "À douze secondes, l’entier corrigé satisfait toutes les règles. Le validateur termine avec succès et l’application démarre dans le modèle. Le visiteur n’a toujours aucun billet. Regardez la disponibilité. Le processus du guichet fonctionne pendant sa préparation à l’accueil du public."
+  },
+  {
+    "kind": "compare",
+    "title": "A log message and a visitor receipt",
+    "items": [
+      "Application log | desk ready",
+      "Visitor test | NO_TICKET at second 15"
+    ],
+    "take": "Readiness describes the app, while the receipt tests a journey",
+    "en": "At fifteen seconds, the application reports that the desk is ready. Our test still has no confirmed pass because the connected flag remains false. That flag is a simplified input in the exercise. It does not identify a particular networking failure in a real cluster.",
+    "fr": "À quinze secondes, l’application annonce que le guichet est prêt. Le test ne confirme aucun billet car l’indicateur de connexion reste faux. Cet indicateur simplifie notre scénario. Il ne permet pas de désigner une cause réseau précise dans un véritable cluster."
+  },
+  {
+    "kind": "code",
+    "title": "Inspect the local decision rule",
+    "items": [
+      "ready = started and warmed",
+      "if ready and connected:",
+      "    response = 'PASS_01'",
+      "else:",
+      "    response = 'NO_TICKET'"
+    ],
+    "take": "Both conditions must hold for a successful simulated request",
+    "en": "Read the response rule from left to right. We require successful startup and warmup for readiness. To issue the simulated pass, we require readiness and connectivity together. This compact rule makes the assumptions visible. A real ticketing application would need a more complete business test.",
+    "fr": "Lisez la règle de gauche à droite. Démarrage et préparation doivent réussir pour obtenir la disponibilité. L’émission du billet simulé demande ensuite disponibilité et connexion ensemble. Cette règle expose clairement les hypothèses. Une application réelle demanderait un test métier plus complet."
+  },
+  {
+    "kind": "trace",
+    "title": "The final sample returns a pass",
+    "items": [
+      "Validator | OK",
+      "Pod Ready | True",
+      "Visitor | PASS_01"
+    ],
+    "take": "The successful sample uses the corrected input",
+    "en": "At eighteen seconds, the test supplies a connected path while the application remains ready. The simulated visitor receives the expected pass marker. Check the identifier again. It still belongs to Ivory, so the final result fits the history of the replacement object.",
+    "fr": "À dix-huit secondes, le test fournit un trajet connecté pendant que l’application reste prête. Le visiteur simulé reçoit le marqueur de billet prévu. Vérifiez encore l’identifiant. Il correspond toujours à la seconde identité. Cette réussite appartient donc au nouveau pod."
+  },
+  {
+    "kind": "quiz",
+    "title": "When is a pass first confirmed?",
+    "items": [
+      "Second 18",
+      "Second 12",
+      "Second 15"
+    ],
+    "take": "Use the visitor marker as the acceptance condition",
+    "en": "The input is valid at twelve seconds. The application reports readiness at fifteen. Which sample first proves that the visitor receives the expected marker in our model? Second eighteen. Choose the observation that answers the visitor’s question directly.",
+    "fr": "Les données sont valides à douze secondes. L’application se déclare prête à quinze. Quel relevé confirme pour la première fois que le visiteur reçoit le marqueur prévu dans notre modèle ? Celui de dix-huit secondes. Choisissez l’observation qui répond directement à la question du visiteur."
+  },
+  {
+    "kind": "bars",
+    "title": "How much of the journey did we actually test?",
+    "items": [
+      "Samples on Ivory | 3",
+      "Ready samples on Ivory | 2",
+      "Confirmed pass markers | 1"
+    ],
+    "take": "Three observations support three different levels of confidence",
+    "en": "Across three observations of the replacement, two show readiness and just one confirms a pass. That small sample cannot establish reliability under a crowded opening. Use it as evidence of one successful path in the exercise. Further capacity testing would address a different question.",
+    "fr": "Sur trois observations du nouveau pod, deux indiquent la disponibilité et une seule confirme un billet. Cet échantillon ne démontre aucune fiabilité en période d’affluence. Il prouve une réussite dans l’exercice. Un éventuel test de capacité répondrait à une autre question."
+  },
+  {
+    "kind": "steps",
+    "title": "A real acceptance test needs a safe boundary",
+    "items": [
+      "Use an isolated ticketing fixture",
+      "Verify the expected response content",
+      "Avoid issuing real admission records"
+    ],
+    "take": "Verify behavior without affecting customer inventory",
+    "en": "For a real museum team, propose an isolated acceptance test with clearly labeled sample visitors and inventory. Verify the expected result without issuing live tickets or consuming actual places. Our program produces only a string. That is why the exercise can be repeated safely.",
+    "fr": "Pour une équipe réelle, proposez un essai isolé avec des visiteurs et des places fictifs clairement identifiés. Vérifiez la réponse sans émettre de vrais billets ni consommer de places réelles. Notre programme produit seulement du texte. Il peut donc être rejoué sans risque pour le public."
+  },
+  {
+    "kind": "detective",
+    "title": "The next engineer inherits your notes",
+    "items": [
+      "Can they reconstruct both lives?"
+    ],
+    "take": "Write the history so another person can challenge it",
+    "en": "Imagine another engineer taking the evening shift. She never saw the original dashboard and has only your notes. Can she distinguish the failed validator from the successful replacement? Give her a table that preserves each object’s history instead of one counter chart under a reused name.",
+    "fr": "Imaginez une collègue chargée de la permanence du soir. Elle n’a jamais vu le tableau original et ne dispose que de vos notes. Peut-elle distinguer les deux validateurs ? Donnez-lui un tableau qui préserve chaque historique au lieu de fusionner les compteurs sous un nom réutilisé."
+  },
+  {
+    "kind": "code",
+    "title": "Collect a row with an explicit identity",
+    "items": [
+      "record = {",
+      "    't': row['t'], 'uid': row['uid'],",
+      "    'name': row['name'],",
+      "    'validator': row['validator']",
+      "}"
+    ],
+    "take": "Include cluster and namespace in a complete export",
+    "en": "Start with the observation time, identifier, name and validator details shown in this short extract. Add the cluster and namespace when exporting a complete record. Store the application state alongside the validation result. This lets a reviewer test whether startup followed validation as expected.",
+    "fr": "Commencez par l’heure, l’identifiant, le nom et les détails du validateur présentés ici. Ajoutez le cluster et l’espace de noms lors d’un export complet. Conservez l’état de l’application avec le résultat de validation. Un collègue pourra ainsi vérifier l’ordre de démarrage."
+  },
+  {
+    "kind": "terminal",
+    "title": "Copy the five observations in order",
+    "items": [
+      " 1   amber-41   0   CAPACITY_TYPE",
+      " 9   amber-41   3   CAPACITY_TYPE",
+      "12   ivory-82   0   OK",
+      "15   ivory-82   0   OK",
+      "18   ivory-82   0   OK"
+    ],
+    "take": "Keep the identifier beside the restart count",
+    "en": "Copy the five observations onto your worksheet. The first two share one identifier, and the final three share another. Circle the boundary before you draw any trend line. If you connect all five counts as one continuous process, your graph creates a misleading story.",
+    "fr": "Recopiez les cinq relevés sur votre feuille. Les deux premiers partagent un identifiant et les trois derniers en partagent un autre. Entourez la séparation avant de tracer une courbe. Si vous reliez les cinq valeurs comme un processus continu, votre graphique devient trompeur."
+  },
+  {
+    "kind": "compare",
+    "title": "How a group key changes the chart",
+    "items": [
+      "Group by name | One line falls from three to zero",
+      "Group by Pod UID | Two distinct series appear"
+    ],
+    "take": "Separate the validator from other containers in each series",
+    "en": "Grouping by Pod name alone creates a line that drops sharply. Group by object identity and container name within the correct cluster instead. The old series ends at three and a new one begins at zero. No negative restart event is needed to explain these records.",
+    "fr": "Regrouper uniquement par nom crée une chute brutale. Regroupez plutôt par identité d’objet et nom de conteneur dans le bon cluster. La première série se termine à trois. La seconde commence à zéro. Aucun redémarrage négatif n’est nécessaire pour expliquer les données."
+  },
+  {
+    "kind": "steps",
+    "title": "Which details belong in a handoff?",
+    "items": [
+      "Include the validation rule and rejected type",
+      "Mark the boundary between the two Pod UIDs",
+      "Record the first confirmed visitor pass"
+    ],
+    "take": "Keep the data correction and the object change distinct",
+    "en": "The corrected document and the object replacement occur together in our fixture. That coincidence cannot tell us what triggered the replacement. State the validation finding and the identity change separately. To explain the trigger, you would need additional records from the responsible system.",
+    "fr": "Dans notre scénario, la correction du document et le remplacement apparaissent ensemble. Cette coïncidence ne révèle pas ce qui a déclenché le remplacement. Séparez le résultat de validation du changement d’identité. Pour connaître le déclencheur, il faudrait des relevés supplémentaires du système responsable."
+  },
+  {
+    "kind": "quiz",
+    "title": "Can the timeline identify who replaced the Pod?",
+    "items": [
+      "Yes, the last visitor",
+      "No actor evidence is supplied",
+      "Yes, the application log proves it"
+    ],
+    "take": "The identity change leaves the actor unknown",
+    "en": "The chart shows two unique identifiers and a corrected input document. Can you name the person or controller that caused the replacement? No actor evidence is supplied. The observed change establishes a boundary, while the explanation for that change remains open.",
+    "fr": "Le graphique montre deux identifiants uniques et un document corrigé. Pouvez-vous nommer la personne ou le contrôleur à l’origine du remplacement ? Aucune preuve ne désigne un acteur. Le changement observé établit une séparation, mais son explication reste encore à déterminer."
+  },
+  {
+    "kind": "timeline",
+    "title": "Counter data can have other limitations",
+    "items": [
+      "First | Validate the scope and identity",
+      "Then | Compare the same named container",
+      "Finally | Investigate discontinuities in the source"
+    ],
+    "take": "A lower count alone is insufficient evidence of replacement",
+    "en": "Even when identifiers agree, treat unexpected counter changes carefully. A data source can lose historical state or omit an observation. Verify how the counter was collected before claiming anything about process recovery. Here we rely on the two different identifiers to establish replacement.",
+    "fr": "Même si les identifiants concordent, restez prudent devant une variation inattendue. Une source peut perdre un historique ou omettre une observation. Vérifiez la collecte avant de conclure à une reprise du processus. Ici, les deux identifiants différents établissent le remplacement."
+  },
+  {
+    "kind": "trace",
+    "title": "The minimum useful identity record",
+    "items": [
+      "Scope | Cluster and namespace",
+      "Object | Name and UID",
+      "Container | Name and count"
+    ],
+    "take": "Add sample time to every record",
+    "en": "You now have a compact collection contract. Record the scope, capture the object identity and identify the container that produced the counter. Add the sample time to each record. If one required field is missing, preserve the gap and request the original evidence.",
+    "fr": "Vous disposez maintenant d’une règle de collecte concise. Relevez le périmètre, identifiez l’objet puis le conteneur qui produit le compteur. Ajoutez l’heure à chaque relevé. Si un champ nécessaire manque, conservez cette incertitude et demandez la preuve originale."
+  },
+  {
+    "kind": "detective",
+    "title": "Your turn at the ticket desk",
+    "items": [
+      "Four claims need a verdict"
+    ],
+    "take": "Mark each claim supported, contradicted or unknown",
+    "en": "Close the answer page and take a fresh sheet. I will give you four claims about the admission desk. For each one, write supported, contradicted or unknown. Then write the single observation that most strongly justifies your choice. A guessed label earns no credit.",
+    "fr": "Fermez la page des réponses et prenez une feuille. Je vais proposer quatre affirmations sur le guichet. Pour chacune, indiquez si elle est confirmée, contredite ou indéterminée. Ajoutez ensuite l’observation qui justifie le mieux votre choix. Une réponse au hasard ne suffit pas."
+  },
+  {
+    "kind": "compare",
+    "title": "Claim one says the document was unreadable",
+    "items": [
+      "Claim | The JSON decoder rejected the document",
+      "Evidence | The capacity type rule ran"
+    ],
+    "take": "The quoted number remained valid JSON",
+    "en": "The first claim blames invalid JSON syntax for the original failure. Look for the actual error returned by the validator. It reached the capacity type check, which follows successful decoding. The claim is contradicted. A document can be readable while violating an application contract.",
+    "fr": "La première affirmation accuse une erreur de syntaxe JSON. Retrouvez le motif renvoyé par le validateur. Le contrôle du type intervient après une lecture réussie. L’affirmation est donc contredite. Un document peut être lisible tout en violant les règles de l’application."
+  },
+  {
+    "kind": "terminal",
+    "title": "Claim two says the application printed the error",
+    "items": [
+      "check-input log     input CAPACITY_TYPE",
+      "admit log           null",
+      "admit state         Waiting"
+    ],
+    "take": "The validator owned the failure message",
+    "en": "The second claim says the application printed the original diagnostic message. Compare the container names and log fields. The validator recorded the type error, while the application was still waiting. This claim is also contradicted. Selecting the right container changed our interpretation.",
+    "fr": "La deuxième affirmation attribue le message initial à l’application. Comparez les noms des conteneurs et leurs journaux. Le validateur a enregistré l’erreur de type pendant que l’application attendait. Cette affirmation est également contredite. Le choix du bon conteneur change notre interprétation."
+  },
+  {
+    "kind": "timeline",
+    "title": "Claim three says an object was replaced",
+    "items": [
+      "Earlier | Same named Pod with the Amber UID",
+      "Later | Same named Pod with the Ivory UID",
+      "Scope | Same cluster and namespace"
+    ],
+    "take": "The complete pair supports the replacement claim",
+    "en": "The third claim describes a replacement under the original Pod name. Check all scope fields before comparing identifiers. The complete pair supports that claim. If a partner received only the masked copy, the correct answer for that partner would still be unknown.",
+    "fr": "La troisième affirmation indique un remplacement sous le nom initial. Vérifiez le périmètre avant de comparer les identifiants. La paire complète confirme cette affirmation. Si un partenaire a seulement reçu la copie masquée, sa bonne réponse reste indéterminée compte tenu des preuves disponibles."
+  },
+  {
+    "kind": "steps",
+    "title": "Claim four says everyone entered on time",
+    "items": [
+      "One synthetic pass is recorded",
+      "No visitor queue is measured",
+      "No opening deadline is tested"
+    ],
+    "take": "The exercise supplies no population outcome",
+    "en": "The final claim says every waiting visitor entered on time. We have one synthetic pass and no complete visitor history. The claim remains unknown. Even an entirely successful technical test would not tell us how fast the actual queue moved at the museum entrance.",
+    "fr": "La dernière affirmation assure que tous les visiteurs sont entrés à temps. Nous avons un billet simulé et aucun historique complet des visiteurs. La réponse reste indéterminée. Même un essai technique entièrement réussi ne mesure pas la vitesse de la file réelle au musée."
+  },
+  {
+    "kind": "quiz",
+    "title": "Choose the strongest supported claim",
+    "items": [
+      "The named Pod was replaced",
+      "The museum had no waiting visitors",
+      "The decoder rejected both inputs"
+    ],
+    "take": "The complete object records support replacement",
+    "en": "You are allowed one sentence in the incident summary. Should it promise that no visitor waited, blame the decoder for both inputs, or report a replacement? Report the replacement. The matching scope and different identifiers directly support that observation.",
+    "fr": "Vous pouvez inscrire une seule phrase dans le résumé. Faut-il assurer que personne n’a attendu, accuser le décodeur dans les deux cas ou signaler un remplacement ? Signalez le remplacement. Le périmètre commun et les identifiants différents établissent directement cette observation."
+  },
+  {
+    "kind": "bars",
+    "title": "Score the four complete-record claims",
+    "items": [
+      "Supported | 1",
+      "Contradicted | 2",
+      "Unknown | 1"
+    ],
+    "take": "Score the reasoning as well as the verdict",
+    "en": "For the complete records, one claim is supported, two are contradicted and one remains unknown. Check your reasoning against the exact fields we used. If your score differs because you reviewed a masked record, annotate the missing field before comparing answers with your partner.",
+    "fr": "Avec les relevés complets, une affirmation est confirmée, deux sont contredites et une reste indéterminée. Vérifiez votre raisonnement avec les champs utilisés. Si votre résultat diffère à cause d’une copie masquée, précisez le champ manquant avant de comparer vos réponses à celles du partenaire."
+  },
+  {
+    "kind": "trace",
+    "title": "Transfer the exercise to a different workload",
+    "items": [
+      "Rename | A reporting worker",
+      "Validate | A required date field",
+      "Compare | Old and new UIDs"
+    ],
+    "take": "The same reasoning applies beyond the museum",
+    "en": "Try transferring the exercise to a reporting worker that validates a date before startup. A new input can solve the validation problem. Only the identity records can establish whether the same worker object continued. Keep those two lines of reasoning separate in the new scenario.",
+    "fr": "Transposons l’exercice à un programme de rapports qui vérifie une date avant de démarrer. Une nouvelle entrée peut corriger la validation. Seuls les relevés d’identité permettent de vérifier la continuité de l’objet. Gardez ces deux raisonnements séparés dans ce nouveau scénario."
+  },
+  {
+    "kind": "code",
+    "title": "Test the old and new inputs on every run",
+    "items": [
+      "assert validate(INVALID) == 'CAPACITY_TYPE'",
+      "assert validate(VALID) == 'OK'",
+      "assert identify(failure, repaired) == 'REPLACED'"
+    ],
+    "take": "The first two checks concern input and the third concerns identity",
+    "en": "Open the assertions for this demonstration. Compare the two validation results, then the identity verdict. The first pair protects the input contract. The third check protects the history comparison. A future change can break one without breaking the other.",
+    "fr": "Ouvrez les assertions vers la fin de la démonstration. Comparez les deux résultats de validation puis le verdict d’identité. Les deux premiers protègent le contrat des données. Le troisième protège la comparaison historique. Une future modification peut casser l’un sans toucher à l’autre."
+  },
+  {
+    "kind": "terminal",
+    "title": "Check the five expected decisions",
+    "items": [
+      "earlier                SAME",
+      "transition             REPLACED",
+      "later                  SAME",
+      "masked                 UNKNOWN",
+      "different_namespace    OTHER_SCOPE"
+    ],
+    "take": "The masked and namespace controls should stay distinct",
+    "en": "Read the identity results by their labels. The earlier and later comparisons each stay within one object. The middle comparison crosses the replacement boundary. The masked record lacks evidence, while the changed namespace belongs outside our comparison. Keep these final two decisions distinct.",
+    "fr": "Lisez chaque résultat d’identité avec son libellé. Les comparaisons initiale et finale restent dans un même objet. Celle du milieu franchit le remplacement. La copie masquée manque de preuves, tandis que le changement d’espace sort du périmètre. Distinguez bien ces deux dernières décisions."
+  },
+  {
+    "kind": "compare",
+    "title": "Separate what changed from what you proved",
+    "items": [
+      "Changed input | Quoted digits became an integer",
+      "Changed object | The recorded UID also changed"
+    ],
+    "take": "The trigger for replacement remains unverified",
+    "en": "The input changed and the object changed. Our validation test directly explains why the corrected document passes. The object comparison directly establishes replacement. Neither test identifies the event that caused someone or something to replace the Pod. That remains an open investigation item.",
+    "fr": "Le document change et l’objet aussi. La validation explique directement pourquoi la correction réussit. La comparaison des identités établit le remplacement. Aucun des deux essais ne révèle quel événement a conduit au remplacement du pod. Cette question reste ouverte dans notre enquête."
+  },
+  {
+    "kind": "steps",
+    "title": "A compact operator handoff",
+    "items": [
+      "The validator rejected a quoted capacity",
+      "The replacement accepted an integer",
+      "The final simulated request returned PASS_01"
+    ],
+    "take": "Each sentence should point to a saved observation",
+    "en": "Here is a concise handoff. The original validator rejected a capacity encoded as text. A replacement with the same name accepted the corrected integer. The final simulated visitor received the expected pass. Each sentence can be checked against one of our saved records.",
+    "fr": "Voici une transmission concise. Le validateur initial a rejeté une capacité encodée en texte. Un nouveau pod portant le même nom a accepté l’entier corrigé. Le dernier visiteur simulé a reçu le billet attendu. Chaque phrase peut être vérifiée dans nos relevés enregistrés."
+  },
+  {
+    "kind": "quiz",
+    "title": "What if the final receipt disappears?",
+    "items": [
+      "Assume success from the name",
+      "Assume failure from the old log",
+      "Request a new acceptance result"
+    ],
+    "take": "A ready application cannot replace the missing receipt",
+    "en": "Imagine the final visitor response is missing from your evidence bundle. The application still reports readiness. Can you certify that the pass reached the visitor? Request a new acceptance result. The ready signal alone cannot prove the missing visitor transaction.",
+    "fr": "Imaginez que la dernière réponse au visiteur manque dans votre dossier. L’application indique toujours sa disponibilité. Pouvez-vous certifier que le billet a bien été remis ? Demandez un nouveau résultat d’acceptation. Le signal de disponibilité ne suffit pas à prouver la transaction manquante."
+  },
+  {
+    "kind": "timeline",
+    "title": "Replay a final negative control",
+    "items": [
+      "Copy | Keep the name and successful result",
+      "Mask | Remove the second UID",
+      "Observe | The helper returns UNKNOWN"
+    ],
+    "take": "The safer answer survives even a convincing success",
+    "en": "For your final practical task, cover the second identifier again while leaving its successful result visible. Read the verdict from the masked comparison. It still says unknown. A convincing outcome cannot supply a missing identity. This is the behavior to demand from an automated reviewer.",
+    "fr": "Pour terminer la pratique, masquez encore le deuxième identifiant en laissant sa réussite visible. Consultez le verdict de la comparaison masquée. Il reste indéterminé. Un résultat convaincant ne fournit pas une identité absente. Exigez ce comportement de tout assistant chargé de la revue."
+  },
+  {
+    "kind": "trace",
+    "title": "Keep these three tests in your toolkit",
+    "items": [
+      "Input | Check exact types",
+      "History | Compare full UIDs",
+      "Service | Test a visitor result"
+    ],
+    "take": "Preserve the negative examples for future regressions",
+    "en": "Take three tests back to your own practice environment. Check an input that looks correct but has the wrong type. Compare two records that share a name and differ in identity. Verify one customer result independently. Together they catch three very different mistakes.",
+    "fr": "Retenez trois essais pour votre environnement de pratique. Vérifiez une entrée apparemment correcte mais de mauvais type. Comparez deux relevés de même nom et d’identités différentes. Contrôlez séparément un résultat côté client. Ensemble, ces essais détectent trois erreurs très différentes."
+  },
+  {
+    "kind": "detective",
+    "title": "The counter never needed to run backwards",
+    "items": [
+      "Two objects. Two counters."
+    ],
+    "take": "Follow identity before interpreting a trend",
+    "en": "The operator saw a three turn into a zero. You found two different objects, one rejected document and a successful visitor test. Next time a dashboard tells a surprising story, uncover the identity column first. It may change the question before you even open a log.",
+    "fr": "Notre collègue a vu un trois devenir zéro. Vous avez retrouvé deux objets distincts, un document rejeté et un billet confirmé. Devant un graphique surprenant, retrouvez d’abord la colonne d’identité. Elle pourrait changer la question avant même l’ouverture du premier journal."
+  }
+]

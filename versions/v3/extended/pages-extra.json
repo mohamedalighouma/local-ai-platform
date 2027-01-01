@@ -1,0 +1,7 @@
+[
+  {"page":4,"mode":"volume","topic":"fresh-file","passage":"When the file contains the new color but the application reports the old one, trace the application's read or reload behavior before blaming file projection."},
+  {"page":5,"mode":"volume","topic":"stale-file","passage":"If the directory mount still shows the earlier value, check the exact Pod, configuration source, key and observation time. One sample cannot establish a permanent failure."},
+  {"page":6,"mode":"env","topic":"replicas","passage":"Two existing processes can report different environment values if their Pods started on different sides of a configuration change. Compare creation times and effective values for each replica."},
+  {"page":7,"mode":"subPath","topic":"stale-file","passage":"A single file mounted with subPath can retain the original value after a source edit. Check the mount specification before assuming another read will change the file."},
+  {"page":8,"mode":"env","topic":"stale-process","passage":"Compare the running process environment with the referenced key. Editing the ConfigMap alone does not refresh the existing process environment."}
+]

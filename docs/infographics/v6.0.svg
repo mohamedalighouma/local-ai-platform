@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 370" role="img" aria-labelledby="name">
+<title id="name">Coordinate two language queues — 15 English and 15 Arabic versions. Each runs 30 minutes.</title>
+<rect width="1060" height="370" rx="20" fill="#101d32"/><g fill="#f3f7ff" font-family="Segoe UI,Arial,sans-serif">
+<text x="40" y="46" font-size="17" fill="#68e0ce" letter-spacing="3">MOTION STUDIO  /  V6.0</text>
+<text x="40" y="102" font-size="34" font-weight="700">Coordinate two language queues</text>
+<text x="1020" y="100" text-anchor="end" font-size="30" fill="#ffd089">15 h</text>
+<g transform="translate(40 140)"><rect width="300" height="120" rx="14" fill="#1c324e"/><text x="22" y="38" font-size="18" fill="#68e0ce">01   /   INPUT</text><text x="22" y="85" font-size="23" font-weight="600">Canvas scenes</text></g>
+<path d="M346 200h26l-8 -8m8 8-8 8" stroke="#90b5d3" stroke-width="2" fill="none"/>
+<g transform="translate(380 140)"><rect width="300" height="120" rx="14" fill="#1c324e"/><text x="22" y="38" font-size="18" fill="#a7bcff">02   /   PROCESS</text><text x="22" y="85" font-size="23" font-weight="600">Voice + captions</text></g>
+<path d="M686 200h26l-8 -8m8 8-8 8" stroke="#90b5d3" stroke-width="2" fill="none"/>
+<g transform="translate(720 140)"><rect width="300" height="120" rx="14" fill="#1c324e"/><text x="22" y="38" font-size="18" fill="#ffd089">03   /   OUTPUT</text><text x="22" y="85" font-size="23" font-weight="600">Interactive QA</text></g>
+<text x="40" y="321" font-size="20" fill="#cbdef2">15 English and 15 Arabic versions. Each runs 30 minutes.</text></g></svg>

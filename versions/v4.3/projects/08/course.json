@@ -1,0 +1,112 @@
+{
+  "name": "Two Tickets Before Lunch",
+  "subtitle": "A blind handoff test for a checkout route and five reports",
+  "tagline": "BLIND REVIEW / 08",
+  "creator": "Mohamed Ali Ghouma",
+  "duration": 1800,
+  "story": "lesson.json",
+  "chapters": [
+    [
+      1,
+      "A dangerous shortcut",
+      "Une décision trop rapide"
+    ],
+    [
+      9,
+      "Draw the missing hop",
+      "Retrouver l’étape manquante"
+    ],
+    [
+      17,
+      "The upstream test",
+      "Le test de la destination"
+    ],
+    [
+      25,
+      "Two convincing mistakes",
+      "Deux erreurs convaincantes"
+    ],
+    [
+      33,
+      "The evidence handoff",
+      "Transmettre les preuves"
+    ],
+    [
+      41,
+      "The five attachments",
+      "Les cinq pièces jointes"
+    ],
+    [
+      49,
+      "One match is only the start",
+      "Une seule correspondance"
+    ],
+    [
+      57,
+      "Four chances to overshare",
+      "Quatre risques de divulgation"
+    ],
+    [
+      65,
+      "Challenge the assistant",
+      "Contredire l’assistant"
+    ],
+    [
+      73,
+      "The final handoff",
+      "La relève finale"
+    ]
+  ],
+  "quiz": {
+    "8": [
+      1,
+      3,
+      3
+    ],
+    "16": [
+      2,
+      3,
+      3
+    ],
+    "24": [
+      0,
+      3,
+      3
+    ],
+    "32": [
+      1,
+      3,
+      3
+    ],
+    "40": [
+      2,
+      2,
+      2
+    ],
+    "48": [
+      0,
+      3,
+      3
+    ],
+    "56": [
+      1,
+      3,
+      3
+    ],
+    "64": [
+      2,
+      2,
+      2
+    ],
+    "72": [
+      0,
+      3,
+      3
+    ],
+    "80": [
+      1,
+      3,
+      3
+    ]
+  }
+}

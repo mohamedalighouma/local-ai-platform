@@ -1,0 +1,112 @@
+{
+  "name": "Three Identical Timeouts",
+  "subtitle": "Which test separates the failures?",
+  "creator": "Mohamed Ali Ghouma",
+  "story": "lesson.json",
+  "duration": 1800,
+  "tagline": "CATALOG   /   TRACE",
+  "chapters": [
+    [
+      1,
+      "Three tickets, one message",
+      "Trois tickets, un message"
+    ],
+    [
+      9,
+      "A trustworthy control",
+      "Une référence fiable"
+    ],
+    [
+      17,
+      "Atlas and the missing letter",
+      "Atlas et la lettre manquante"
+    ],
+    [
+      25,
+      "Birch and the empty selection",
+      "Birch et la sélection vide"
+    ],
+    [
+      33,
+      "Cedar and the wrong port",
+      "Cedar et le mauvais port"
+    ],
+    [
+      41,
+      "Design a decision tree",
+      "Construire un arbre de décision"
+    ],
+    [
+      49,
+      "When the answer is unknown",
+      "Quand la réponse manque"
+    ],
+    [
+      57,
+      "The kiosk challenge",
+      "Le défi de la borne"
+    ],
+    [
+      65,
+      "Build a repeatable smoke test",
+      "Rendre le test reproductible"
+    ],
+    [
+      73,
+      "The final incident review",
+      "La revue finale"
+    ]
+  ],
+  "quiz": {
+    "7": [
+      1,
+      4,
+      4
+    ],
+    "15": [
+      2,
+      3,
+      3
+    ],
+    "22": [
+      0,
+      4,
+      4
+    ],
+    "31": [
+      2,
+      3,
+      3
+    ],
+    "38": [
+      1,
+      3,
+      3
+    ],
+    "46": [
+      0,
+      3,
+      3
+    ],
+    "54": [
+      2,
+      4,
+      4
+    ],
+    "62": [
+      1,
+      3,
+      3
+    ],
+    "70": [
+      0,
+      3,
+      3
+    ],
+    "77": [
+      1,
+      3,
+      3
+    ]
+  }
+}

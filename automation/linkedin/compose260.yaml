@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: motion
+      POSTGRES_PASSWORD: ${PG}
+    volumes: [pg17:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready","-U","motion"]
+      interval: 5s
+      retries: 12
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:stable
+    ports: ["127.0.0.1:5678:5678"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: db
+      DB_POSTGRESDB_DATABASE: motion
+      DB_POSTGRESDB_USER: motion
+      DB_POSTGRESDB_PASSWORD: ${PG}
+      N8N_ENCRYPTION_KEY: ${KEY}
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PRODUCTION_CONCURRENCY_LIMIT: "1"
+      N8N_RUNNERS_MAX_CONCURRENCY: "1"
+    restart: unless-stopped
+    volumes: ["data:/home/node/.n8n","./flows:/flows:ro"]
+  audit:
+    build: .
+    env_file: ../Kubernetes-Motion-2027/.env
+    environment:
+      MODE: preview
+      PGPASSWORD: ${PG}
+      PGHOST: db
+      PGUSER: motion
+    volumes:
+      - ../Kubernetes-Motion-2027/state:/state:ro
+      - ../Kubernetes-Motion-2027/motion:/app/motion:ro
+      - ../Kubernetes-Motion-2027/app.py:/app/app.py:ro
+      - ../Kubernetes-Motion-2027/calendar_plan.py:/app/calendar_plan.py:ro
+      - ./control.py:/app/control.py:ro
+      - ./backup:/backup
+    ports: ["127.0.0.1:5679:8080"]
+    restart: unless-stopped
+    cpus: 0.6
+volumes:
+  pg17:
+  data:
+
+

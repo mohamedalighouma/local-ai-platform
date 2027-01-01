@@ -1,0 +1,16 @@
+# Changelog
+
+## Recovered engineering archive · 1 January 2027
+
+- Imported surviving V3–V5.0 source and fixtures, including French localization, the template, both historical batch ranges and the revised credited batch. Preserved the original V6 and Kubernetes Motion paths.
+- Added inactive n8n workflows, planning labs, adapters for historical YouTube releases and playlist organization. Replaced destination identifiers with configuration.
+- Added per-version guides, nine SVGs, a multilingual catalog, a French CV entry and an offline historical test image.
+- Extended existing CI with historical regressions, original engine seals, catalog invariants, link and SVG checks, workflow safety and Compose variant validation.
+
+## Existing Git history
+
+- 74e8750 documented the original portfolio and the isolated deployment.
+- e2fdc7b introduced the planner and initial CI.
+- e7ac047 captured the initial campaign and V6 portfolio source.
+
+The recovery tag marks a consolidated source snapshot. It does not imply a historical Git commit for each numbered release.

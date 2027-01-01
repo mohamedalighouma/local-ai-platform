@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>Motion Studio 5.0 • On-Call Lab</title>
+<style>
+*{box-sizing:border-box}html{background:#0b1524;color:#edf4fd;font:16px/1.45 'Segoe UI',system-ui,sans-serif;color-scheme:dark}body{margin:0;background:radial-gradient(ellipse at 82% 0,#173648,transparent 58%) no-repeat;background-size:100% 590px}main{width:min(1200px,93%);margin:auto;padding:21px 0 42px}header,.row,nav,.tools,.pages{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,.pages{justify-content:space-between}header{font-weight:750;padding-bottom:19px;border-bottom:1px solid #33495e}strong,a,.tag{color:#69f0cd}small,.tag,.mono,td:first-child,td:nth-child(3){font:13px/1.45 Consolas,ui-monospace,monospace}.tag{letter-spacing:.07em;margin-top:27px}h1{font-size:clamp(28px,4.2vw,56px);letter-spacing:-.043em;font-weight:690;margin:3px 0 7px;line-height:1.13}p{color:#b4cadb;font-size:15px;margin:6px 0 18px;max-width:96ch}article{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}button,input,select{font:inherit;font-weight:550;font-size:14px;color:inherit;padding:10px 14px;border:1px solid #3c526a;background:#13243a;border-radius:9px;min-width:0}button,select{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:enabled:hover,button:focus-visible,select:hover{border-color:#6bf2ce}button[aria-pressed=true]{color:#102031;background:#76efd0;border-color:transparent}a{text-decoration:none}a:hover{text-decoration:underline}article button{padding:18px;text-align:left;background:#11243a;min-width:0}article b{display:block;color:#ffcb86;font-size:29px;letter-spacing:-.02em}article span{font-size:14px;display:block;margin:4px 0}article small{color:#b9d1e8;font-size:12px}nav{gap:6px;margin-bottom:12px}nav button{font-size:13px;padding:8px 11px}.tools{align-items:flex-end}.tools label{display:grid;gap:5px;font-size:12px;font-weight:620;color:#bcd8ec}.tools label:first-child{flex:1;min-width:190px}input,select{width:100%;height:43px;background:#0a1525;color:#edf4fd}.note{font-size:13px;margin:2px 0 12px}.row{margin-top:19px}.pages{margin:18px 0}.pages button,.row button{font-size:13px}.row strong{font-size:17px}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #263a50}th{font-size:12px;background:#142941;color:#c5d8e6;font-weight:600}td:first-child{color:#b5cbe1;white-space:nowrap}td:nth-child(2){font-weight:645;width:52%}td:nth-child(3){color:#ffd093;font-weight:600;white-space:nowrap}td small{color:#a6bfd4;display:block;margin-top:5px;font-size:12px;font-weight:430}td a{display:inline-block;margin:3px 13px 3px 0;font-weight:600}footer{margin-top:26px;padding-top:16px;border-top:1px solid #31465c;font-size:13px;color:#bed1e2}
+@media(max-width:850px){article{grid-template-columns:repeat(2,1fr)}article button{padding:12px}article b{font-size:22px}.tools>*{flex:1 1 36%}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr max-content;border-bottom:1px solid #395068;padding:10px 0}td{padding:5px 0;border:none}td:first-child{grid-area:1/1}td:nth-child(2){grid-area:2/1/3/-1;width:100%}td:nth-child(3){grid-area:1/2;text-align:right}td:nth-child(4){grid-area:3/1}td:nth-child(5){grid-area:3/2}header{font-size:14px}header button{padding:7px 10px}.pages{gap:6px}}
+</style></head>
+<body><main><header><span><strong>▶︎ &nbsp; ON-CALL LAB</strong> &nbsp; / &nbsp; Motion Studio 5.0</span><div><a id="home"></a> &nbsp; <button id="en">EN</button> <button id="fr">FR</button></div></header>
+<div id="tag" class="tag"></div><h1 id="h"></h1><p id="subtitle"></p>
+<article id="stats"></article><nav id="groups"></nav>
+<div class="tools">
+<label><span id="lq"></span><input id="query" type="search" autocomplete="off"></label>
+<label><span id="ld"></span><select id="duration"></select></label>
+<label><span id="ll"></span><select id="lang"></select></label>
+<label><span id="ls"></span><select id="sort"></select></label>
+</div>
+<div class="row"><strong id="count" aria-live="polite"></strong><button id="clear"></button></div>
+<p class="note" id="note"></p>
+<table><thead><tr id="cols"></tr></thead><tbody id="list"></tbody></table>
+<div class="pages"><button id="back"></button><span id="page" class="mono"></span><button id="more"></button></div>
+<footer>Mohamed Ali Ghouma · DevOps Engineer &nbsp; / &nbsp; 29.12.2026<p id="foot"></p></footer>
+</main><script id="catalogue" type="application/json">@@ROWS@@</script>
+<script>
+const $=s=>document.getElementById(s),data=JSON.parse($('catalogue').textContent),win=!!data[0].links;
+let fr=location.hash==='#fr',group='all',page=0;const limit=18;
+const T=(a,b)=>fr?b:a,txt=(k,s)=>$(k).textContent=s;
+const el=(tag,s)=>{let a=document.createElement(tag);a.textContent=s;return a};
+const pad=x=>String(x).padStart(2,'0'),ms=t=>Math.floor(t/60000)+':'+pad(Math.floor(t/1000)%60)+(t%1000?T('.',',')+String(t%1000).padStart(3,'0').replace(/0+$/,''):'');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function groups(){return {all:T('All','Tout'),social:'LinkedIn',short:'Shorts',tutorial:T('Sunday tutorials','Tutoriels du dimanche'),episode:T('30 min series','Série 30 min'),pilot:T('Pilots','Pilotes'),cut:T('New cuts','Extraits récents'),exceptions:T('Two long Sundays','Deux dimanches hors limite')}}
+function options(key,items){const v=$(key).value||'0';$(key).replaceChildren(...items.map((s,i)=>new Option(s,i)));$(key).value=v}
+function choose(k){group=k;page=0;$('query').value='';$('duration').value='0';$('lang').value='0';$('sort').value='0';display()}
+function language(toggle){
+ fr=toggle;document.documentElement.lang=fr?'fr':'en';
+ $('en').setAttribute('aria-pressed',!fr);$('fr').setAttribute('aria-pressed',fr);
+ if(win){$('home').href='Studio.html'+(fr?'#fr':'');txt('home',T('Studio home','Accueil'))}
+ txt('tag',T('2027    /    PRODUCTION CATALOGUE','2027    /    CATALOGUE DE PRODUCTION'));
+ txt('h',T('Find a video by running time','Trouver une vidéo par durée'));
+ txt('subtitle',T('677 campaign selections, 12 numbered lessons, 10 pilots and 4 shorter edits. Each English–French pair counts once. A calendar date identifies a slot. Publication status is separate.','677 sélections de campagne, 12 cours numérotés, 10 pilotes et 4 montages courts. Les deux langues comptent pour une entrée. Les dates correspondent aux créneaux. La publication se suit séparément.'));
+ const cards=[['social','260',T('Silent animations','Animations sans son'),'9–12 s · 4:5'],['short','365',T('Vertical Shorts','Shorts verticaux'),'16–82 s · 9:16'],['tutorial','50 / 52',T('Sundays under 5 min','Dimanches sous 5 min'),T('51 local edits < 5 min','51 montages < 5 min')],['episode','12',T('Full tutorials','Cours complets'),'6 h · EN + FR']];
+ $('stats').replaceChildren(...cards.map(([k,a,b,c])=>{let q=el('button','');q.append(el('b',a),el('span',b),el('small',c));q.onclick=()=>choose(k);return q}));
+ $('groups').replaceChildren(...Object.entries(groups()).map(([k,s])=>{let b=el('button',s);b.dataset.grp=k;b.onclick=()=>choose(k);return b}));
+ for(let [k,x,y] of [['lq','Title, date or episode','Titre, date ou épisode'],['ld','Running time','Durée'],['ll','Language','Langue'],['ls','Order','Tri'],['clear','Reset filters','Réinitialiser'],['back','Previous','Précédent'],['more','Next','Suivant']])txt(k,T(x,y));
+ $('query').placeholder=T('Try “checkout”, 013 or 2027-01','Essayez « checkout », 013 ou 2027-01');
+ options('duration',[T('All lengths','Toutes les durées'),'< 1 min','< 5 min','1 min – < 5 min','5 min – < 30 min','30 min']);
+ options('lang',[T('All languages','Toutes les langues'),T('English only','Anglais seul'),'EN + FR']);
+ options('sort',[T('Studio order','Ordre du studio'),T('Shortest first','Durée croissante'),T('Longest first','Durée décroissante'),T('By date','Par date')]);
+ const heads=[T('Slot','Créneau'),T('Title & studio','Titre et studio'),T('Time','Durée'),T('Language','Langue')];if(win)heads.push(T('Play','Lecture'));
+ $('cols').replaceChildren(...heads.map(s=>el('th',s)));
+ txt('note',T('Filters use the selected edit. Eight original YouTube selections also list the alternative running time.','Le filtre utilise la durée retenue. Pour huit originaux YouTube, la durée de l’autre montage est aussi indiquée.'));
+ txt('foot',T('The 365-lesson plan covers Kubernetes, DevOps and SRE, AI agents, and crossover projects. V4.5–V4.7 revisit episode 001. The January pilot goes from 011 to 013. Byte previews are for private playback.','Le programme de 365 cours couvre Kubernetes, DevOps et SRE, les agents IA et les projets transversaux. Les versions 4.5 à 4.7 reprennent le cours 001. Le pilote de janvier passe du 011 au 013. Les aperçus Byte sont réservés au visionnage privé.')+' '+(win?T('Some pilot files are only in the saved collection.','Certains pilotes sont uniquement dans les fichiers enregistrés.'):T('This portable index contains metadata. The Windows catalogue has local playback links.','Cet index portable contient les métadonnées. Le catalogue Windows permet la lecture locale.')));
+ display()
+}
+const ep=r=>r.ep?'EP '+String(r.ep).padStart(3,'0'):r.date||'—';
+function display(){
+ const term=norm($('query').value.trim()),lang=+$('lang').value,d=+$('duration').value,order=+$('sort').value;
+ const n=groups();
+ for(const b of $('groups').children)b.setAttribute('aria-pressed',b.dataset.grp===group);
+ const rows=data.filter(r=>(group==='all'||group===r.group||(group==='exceptions'&&r.group==='tutorial'&&r.ms>=300000))&&(!lang||r.lang===(lang===1?'EN':'EN + FR'))&&[true,r.ms<60000,r.ms<300000,r.ms>=60000&&r.ms<300000,r.ms>=300000&&r.ms<1800000,r.ms===1800000][d]&&(/^\d{3}$/.test(term)?r.ep===Number(term):norm([r.title,ep(r),r.slot,r.source,n[r.group]].join(' ')).includes(term)));
+ const weight={episode:0,cut:1,pilot:2,tutorial:3,short:4,social:5};
+ rows.sort((a,b)=>order===3?(a.date||'z').localeCompare(b.date||'z'):order?(a.ms-b.ms)*(order===1?1:-1):weight[a.group]-weight[b.group]||(a.ep?b.ep-a.ep:0));
+ let last=Math.max(0,Math.ceil(rows.length/limit)-1);page=Math.min(last,Math.max(page,0));txt('count',rows.length+T(' results',' résultats'));txt('page',(page+1)+' / '+(last+1));$('back').disabled=page===0;$('more').disabled=page===last;
+ $('list').replaceChildren(...rows.slice(page*limit,(page+1)*limit).map(r=>{
+  let tr=el('tr',''),td=el('td',r.title),t=el('td',ms(r.ms));
+  td.append(el('small',r.source+'  /  '+n[r.group]+(r.private?T(' · Private',' · Privé'):'')));
+  if(r.alt)t.append(el('small',T('Alt. ','Autre ')+ms(r.alt)));
+  tr.append(el('td',ep(r)),td,t,el('td',r.lang));
+  if(win){const actions=el('td','');for(const [k,p] of r.links){const a=el('a',({open:T('Play','Lire'),alt:T('Other edit','Autre montage')})[k]||k);a.href=p;a.target='_blank';a.rel='noopener';actions.append(a)}if(!r.links.length)actions.textContent=T('Saved files','Fichiers');tr.append(actions)}
+  return tr
+ }));
+}
+$('en').onclick=()=>language(false);$('fr').onclick=()=>language(true);$('clear').onclick=()=>choose('all');
+for(const k of ['query','duration','lang','sort'])$(k).oninput=()=>{page=0;display()};
+for(const [key,delta] of [['back',-1],['more',1]])$(key).onclick=()=>{page+=delta;display();$('count').scrollIntoView({block:'start'})};
+language(fr)
+</script></body></html>

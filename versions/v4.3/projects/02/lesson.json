@@ -1,0 +1,939 @@
+[
+  {
+    "kind": "detective",
+    "title": "Can you find the missing atlas?",
+    "items": [
+      "The clerk can. The kiosk cannot."
+    ],
+    "take": "Follow one book through two entrances",
+    "en": "A child asks for an atlas at a bookstore. The clerk looks it up in a second. At the kiosk, the same book seems to have disappeared. Before you blame the catalog, draw the journey that only the child had to make.",
+    "fr": "Une enfant demande un atlas dans une librairie. Un vendeur le trouve en une seconde. Sur la borne, le même livre semble avoir disparu. Avant d’accuser le catalogue, dessinez le trajet que seule la jeune cliente a dû parcourir."
+  },
+  {
+    "kind": "compare",
+    "title": "Compare what the two readers know",
+    "items": [
+      "Staff | The catalog returned Atlas",
+      "Kiosk | The requested page was missing"
+    ],
+    "take": "A shared intention can produce different requests",
+    "en": "Each reader wants book seven. That shared intention is the first trap. Two interfaces can translate exactly the same intention into different requests. Today you will collect the evidence needed to tell a missing page from a missing book.",
+    "fr": "Les deux lecteurs cherchent le livre numéro sept. Cette intention commune constitue le premier piège. Deux interfaces peuvent traduire la même intention en requêtes différentes. Aujourd’hui vous allez recueillir les indices qui distinguent une page introuvable d’un livre absent."
+  },
+  {
+    "kind": "route",
+    "title": "Sketch the staff route first",
+    "items": [
+      "Desk | Internal tool",
+      "Service model | Select one copy",
+      "Catalog | Book lookup"
+    ],
+    "take": "Three boxes describe the shorter path",
+    "en": "On the left of your worksheet, draw the staff tool at the top. Below it draw a selection step and then a catalog server. The staff tool enters our model directly at the selection step. Leave some room for another entrance.",
+    "fr": "À gauche de votre feuille, placez l’outil du vendeur en haut. Dessinez ensuite une étape de sélection puis un serveur de catalogue. L’outil du vendeur entre directement au niveau de la sélection. Gardez de la place pour une seconde entrée."
+  },
+  {
+    "kind": "trace",
+    "title": "Add the kiosk entrance",
+    "items": [
+      "Kiosk | Public interface",
+      "Reverse proxy | Check the route",
+      "Service model | Select one copy"
+    ],
+    "take": "The longer path introduces a separate decision",
+    "en": "On the right, draw the kiosk with a reverse proxy below it. The proxy receives the request and decides whether to forward it. Join the drawing to the selection step only after that decision. The staff tool skips this entire exchange.",
+    "fr": "À droite, dessinez la borne et placez un proxy inverse juste en dessous. Il reçoit la requête et décide de la transmettre ou non. Rejoignez le schéma commun après cette décision seulement. L’outil interne évite entièrement cet échange."
+  },
+  {
+    "kind": "compare",
+    "title": "Two copies sit behind the selection step",
+    "items": [
+      "Catalog A | Book 7 contains Atlas",
+      "Catalog B | Book 7 contains Atlas"
+    ],
+    "take": "A single lookup chooses one copy",
+    "en": "Split the bottom box into two copies called A and B. Our selection function sends each accepted lookup to exactly one copy. A successful response from one copy cannot prove the other is working. We will collect separate observations for each.",
+    "fr": "Divisez la dernière case en deux copies nommées A et B. Notre fonction dirige chaque recherche acceptée vers une seule copie. Une réponse correcte de la première ne prouve rien sur la seconde. Nous allons recueillir des observations distinctes pour chacune."
+  },
+  {
+    "kind": "steps",
+    "title": "Mark the three decisions",
+    "items": [
+      "Did the proxy accept the path?",
+      "Which catalog copy was selected?",
+      "What did the selected copy return?"
+    ],
+    "take": "Ask a separate question at each decision point",
+    "en": "Put a small diamond at every decision. The proxy checks the path. The selector chooses a destination. The catalog searches for a book. Each decision can change the outcome, so a single green badge labeled healthy would hide useful information.",
+    "fr": "Marquez chaque décision par un petit losange. Le proxy contrôle le chemin. Le sélecteur choisit une destination. Le catalogue cherche un livre. Chaque décision peut changer le résultat. Un voyant vert unique indiquant que tout va bien masquerait des informations utiles."
+  },
+  {
+    "kind": "quiz",
+    "title": "What does the staff lookup skip?",
+    "items": [
+      "The kiosk proxy decision",
+      "Every catalog server",
+      "The search for a title"
+    ],
+    "take": "A bypassed decision needs its own observation",
+    "en": "The clerk shows you the atlas on the staff screen. Which part of the customer journey did that successful lookup skip completely? Follow your pencil along the shorter path. It skipped the proxy decision. That becomes our first place to collect new evidence.",
+    "fr": "Le vendeur vous montre l’atlas sur son écran. Quelle partie du trajet de la cliente sa recherche a-t-elle entièrement évitée ? Suivez le chemin court avec votre crayon. Elle évite la décision du proxy. C’est le premier endroit où recueillir de nouveaux indices."
+  },
+  {
+    "kind": "detective",
+    "title": "Five requests will tell the story",
+    "items": [
+      "Give each request a label"
+    ],
+    "take": "The last request will challenge your first theory",
+    "en": "Keep the drawing nearby. Five little requests will turn it into a map of observed events. Two of those requests will return exactly the same error number for completely different reasons. Your final task is to explain both without seeing the book titles.",
+    "fr": "Gardez le dessin à portée de main. Cinq requêtes vont le transformer en carte des événements observés. Deux donneront le même code d’erreur pour des raisons différentes. Votre dernière mission sera de les expliquer sans regarder le titre des livres."
+  },
+  {
+    "kind": "timeline",
+    "title": "How two fast requests fool an investigator",
+    "items": [
+      "First | A staff lookup begins",
+      "Next | A kiosk lookup begins",
+      "Later | One response appears"
+    ],
+    "take": "Sequence alone may leave the owner unclear",
+    "en": "Imagine two people ask for a book almost together. You find one successful response in a busy log. Which person received it? The closest line in time might belong to someone else. We need a better way to join the clues.",
+    "fr": "Imaginez deux personnes qui demandent un livre presque en même temps. Une réponse réussie apparaît dans un journal chargé. Qui l’a reçue ? La ligne la plus proche peut concerner un autre lecteur. Il faut un meilleur moyen de relier les indices."
+  },
+  {
+    "kind": "compare",
+    "title": "Name the requests without naming customers",
+    "items": [
+      "Staff | S1 and S2",
+      "Kiosk | K1, K2 and K3"
+    ],
+    "take": "These labels are unique within one lab run",
+    "en": "We give each attempt a short reference. Staff requests begin with the letter S. Kiosk requests begin with the letter K. These labels describe our invented trials and reveal nothing about the readers. They are unique only inside this particular run.",
+    "fr": "Chaque tentative reçoit une référence courte. Les demandes du personnel commencent par la lettre S. Celles de la borne par la lettre K. Ces étiquettes décrivent nos essais fictifs sans identifier les lecteurs. Elles sont uniques seulement dans cette exécution."
+  },
+  {
+    "kind": "code",
+    "title": "Carry the label with the request",
+    "items": [
+      "headers = {'X-Request-ID': rid}",
+      "client.request('GET', path, headers=headers)",
+      "# The next server reads the same label"
+    ],
+    "take": "Use a shared header by agreement",
+    "en": "Here is the small addition to our client. It puts the reference in a request header. Every server in our exercise agrees to read that header. The agreement matters. A header can disappear if an intermediate component never passes it along.",
+    "fr": "Voici le petit ajout dans notre client. Il place la référence dans un en-tête de requête. Chaque serveur de l’exercice sait lire cet en-tête. Cette convention est essentielle. Une référence peut disparaître si un intermédiaire ne la transmet pas."
+  },
+  {
+    "kind": "trace",
+    "title": "Each entry gets three fields",
+    "items": [
+      "Reference | Which request?",
+      "Hop | Which component?",
+      "Detail | What did it see?"
+    ],
+    "take": "Keep the event structure small and consistent",
+    "en": "Imagine cutting a sheet of paper into little tickets. Each ticket has space for a reference, a component name and one observation. The proxy records a path. The selection function records a destination. Different components contribute different pieces of the same story.",
+    "fr": "Imaginez une feuille découpée en petits tickets. Chacun porte une référence, le nom du composant et une observation. Le proxy enregistre un chemin. La fonction de sélection enregistre une destination. Chaque composant apporte un élément différent à la même histoire."
+  },
+  {
+    "kind": "code",
+    "title": "Store the observations in a list",
+    "items": [
+      "events = []",
+      "def note(rid, hop, detail):",
+      "    events.append([rid, hop, detail])"
+    ],
+    "take": "The exercise uses in-memory events",
+    "en": "Our servers run in one Python process and share a list of observations. We send one client request at a time. This makes the exercise reproducible and saves you from installing a logging platform. Real distributed logs need additional context and timing.",
+    "fr": "Nos serveurs tournent dans un même processus Python et partagent une liste d’observations. Nous envoyons une seule demande à la fois. Cette organisation rend l’exercice reproductible sans installer de plateforme de journaux. Des traces distribuées réelles demandent davantage de contexte et de repères temporels."
+  },
+  {
+    "kind": "steps",
+    "title": "Make the labels safe to share",
+    "items": [
+      "Use fictional request references",
+      "Keep only the fields needed for the test",
+      "Never treat the label as proof of identity"
+    ],
+    "take": "Correlation helps connect events without proving who sent them",
+    "en": "Anyone able to choose a label might reuse one. That makes a reference useful for investigation but unsuitable as a permission check. In a real system, follow the approved tracing policy at the trusted boundary. Our lab uses only fixed fictional inputs.",
+    "fr": "Une personne qui choisit une référence pourrait la réutiliser. Ce repère aide à enquêter mais ne constitue pas un contrôle d’autorisation. Dans un système réel, suivez les règles de traçage prévues à la frontière de confiance. Ici, toutes les entrées sont fictives."
+  },
+  {
+    "kind": "quiz",
+    "title": "What connects a proxy entry to a catalog entry?",
+    "items": [
+      "A similar time alone",
+      "The reader's first name",
+      "The same unique trial reference"
+    ],
+    "take": "Keep the reference through every selected hop",
+    "en": "Two log entries mention the same path and book. Which additional field joins them within this controlled experiment? Choose the smallest sufficient clue. The shared trial reference joins them. It works because we assigned a different label to every attempt in this run.",
+    "fr": "Deux lignes évoquent le même chemin et le même livre. Quel autre champ permet de les relier dans cette expérience contrôlée ? Choisissez l’indice suffisant. La référence commune les relie. Cela fonctionne parce que chaque tentative reçoit une étiquette différente dans cette exécution."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the smallest possible trace",
+    "items": [
+      "S1    client     /catalog/7",
+      "S1    service    A",
+      "S1    A          /catalog/7"
+    ],
+    "take": "The middle row reports selection, not another book lookup",
+    "en": "Read the first column downward. Every row belongs to the same staff attempt. Now read the middle column as a journey. The client asked, the selection function chose a copy, and that copy observed the path. We can inspect the response separately.",
+    "fr": "Lisez la première colonne de haut en bas. Chaque ligne concerne le même essai interne. Lisez maintenant la colonne centrale comme un trajet. Le client demande, la fonction choisit une copie et cette copie observe le chemin. Nous examinerons la réponse séparément."
+  },
+  {
+    "kind": "detective",
+    "title": "A bookstore inside a private container",
+    "items": [
+      "Three local servers and a selector"
+    ],
+    "take": "Use a controlled model to learn what each trace means",
+    "en": "We need three real web servers for this exercise. Two serve the catalog and one acts as a reverse proxy. They communicate on the local loopback interface. The Kubernetes Service and its choice of backend are represented by a simple selection function.",
+    "fr": "Il nous faut trois vrais serveurs web. Deux hébergent le catalogue et le troisième sert de proxy inverse. Ils communiquent par la boucle locale. Une fonction de sélection représente le Service Kubernetes et son choix de destination dans cette expérience isolée."
+  },
+  {
+    "kind": "code",
+    "title": "Let the system find a free port",
+    "items": [
+      "server = HTTPServer((IP, 0), cls)",
+      "server.label = label",
+      "port = server.server_port"
+    ],
+    "take": "Port zero requests an available local port",
+    "en": "The zero in this address asks the operating system to pick an available port. We then read the assigned number and keep it for the client. The number can change between runs. Our saved trace uses stable labels so that comparisons still work.",
+    "fr": "Le zéro dans cette adresse demande au système de choisir un port disponible. Nous relevons ensuite le numéro attribué pour le client. Il peut changer entre deux essais. La trace conserve des étiquettes stables pour permettre malgré tout une comparaison."
+  },
+  {
+    "kind": "compare",
+    "title": "Give both shelves the same catalog",
+    "items": [
+      "Known path | /catalog/7 returns Atlas",
+      "Other paths | Missing book response"
+    ],
+    "take": "Both catalog copies use the same handler",
+    "en": "Every catalog copy recognizes one path. A request for book seven returns the word Atlas. Any other path that reaches this handler receives a missing book response. By keeping the catalog identical on both sides, we remove one possible source of confusion.",
+    "fr": "Chaque copie reconnaît un chemin. La demande du livre numéro sept renvoie le mot Atlas. Tout autre chemin reçu par ce gestionnaire donne une réponse de livre absent. En gardant des catalogues identiques, nous supprimons une source possible de confusion."
+  },
+  {
+    "kind": "code",
+    "title": "Choose a copy in a predictable order",
+    "items": [
+      "picks = []",
+      "who = 'AB'[len(picks) % 2]",
+      "picks.append(who)"
+    ],
+    "take": "The selection model alternates only when called",
+    "en": "Count the choices already made. With an even count, take the first letter. With an odd count, take the second. This little rule makes our demonstration predictable. A real Kubernetes installation does not promise that two consecutive requests will alternate like this.",
+    "fr": "Comptez les choix déjà effectués. Avec un nombre pair, prenez la première lettre. Avec un nombre impair, prenez la seconde. Cette règle rend la démonstration prévisible. Une véritable installation Kubernetes ne garantit pas cette alternance entre deux requêtes successives."
+  },
+  {
+    "kind": "route",
+    "title": "Read the gateway decision",
+    "items": [
+      "Incoming path | At the proxy",
+      "Prefix test | Starts with /catalog/",
+      "If matched | Call selector"
+    ],
+    "take": "This proxy uses a simple string prefix",
+    "en": "The gateway looks for the catalog prefix, including the final slash. A matching request moves to the selection step. A different prefix gets an immediate error. This rule belongs to our Python gateway. The exact matching rules of real routing systems can differ.",
+    "fr": "La passerelle cherche le préfixe du catalogue avec sa barre finale. Une correspondance mène à la sélection. Un autre préfixe produit une erreur immédiate. Cette règle appartient à notre passerelle Python. Les règles exactes des systèmes de routage réels peuvent varier."
+  },
+  {
+    "kind": "terminal",
+    "title": "Create the five observations",
+    "items": [
+      "python -B demo.py",
+      "events    ordered observations",
+      "results   status and body for each attempt",
+      "choices   catalog selection history",
+      "smoke     two independent outcomes"
+    ],
+    "take": "The script starts and closes all three servers",
+    "en": "Run the included demonstration inside the isolated environment. The report has four sections. Start with events to see the paths. Use results for the replies, choices for backend selection, and the final section for a compact pair of operational checks.",
+    "fr": "Lancez la démonstration fournie dans l’environnement isolé. Le rapport contient quatre sections. Commencez par les événements pour suivre les trajets. Consultez ensuite les réponses, les choix de serveur et enfin la synthèse de deux contrôles opérationnels indépendants."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which behavior belongs only to our model?",
+    "items": [
+      "Servers can handle requests",
+      "A then B on successive choices",
+      "A proxy can forward a request"
+    ],
+    "take": "The teaching selector has a deliberate pattern",
+    "en": "Someone copies the exercise into a test plan for a real cluster. Which expectation would you remove first because it belongs to our teaching code? Remove the guaranteed alternation. Observe the actual selected destinations when testing a real deployment.",
+    "fr": "Un collègue reprend cet exercice pour tester un vrai cluster. Quelle attente faut-il retirer en premier parce qu’elle appartient à notre code pédagogique ? Retirez l’alternance garantie. Observez les destinations réellement sélectionnées lorsque vous testez un déploiement dans son environnement."
+  },
+  {
+    "kind": "timeline",
+    "title": "Know what the lab leaves out",
+    "items": [
+      "Modeled | Service selection and backend identity",
+      "Measured | Local HTTP paths, replies and headers",
+      "Outside scope | Real cluster routing, DNS and certificates"
+    ],
+    "take": "Keep measured facts and modeled steps distinct",
+    "en": "Draw a solid line for each local web exchange. Use a dotted line for the selection function. We can measure what the local servers received and returned. Questions about real cluster networking, public names or certificates require separate tests outside this laboratory.",
+    "fr": "Tracez un trait plein pour chaque échange web local et des pointillés pour la fonction de sélection. Nous mesurons ce que les serveurs locaux reçoivent et renvoient. Les questions sur le réseau réel, les noms publics ou les certificats exigent des tests distincts."
+  },
+  {
+    "kind": "detective",
+    "title": "Start at the clerk's desk",
+    "items": [
+      "The first label is S1"
+    ],
+    "take": "Decide what counts as a successful lookup",
+    "en": "The clerk selects book seven using the internal tool. Before you follow the trace, predict the two things that must be true for success. We need an acceptable response status and the requested title. One without the other could mislead us.",
+    "fr": "Le vendeur choisit le livre numéro sept avec son outil interne. Avant de suivre la trace, prévoyez les deux conditions de réussite. Il faut un code de réponse satisfaisant et le titre demandé. Une condition seule pourrait nous induire en erreur."
+  },
+  {
+    "kind": "code",
+    "title": "Filter events by the complete label",
+    "items": [
+      "def trace(key):",
+      "    return [e for e in events",
+      "            if e[0] == key]"
+    ],
+    "take": "An exact reference avoids partial matches",
+    "en": "To reconstruct one request, keep events whose first field exactly equals its reference. Searching for part of a reference could mix the first request with the tenth. An exact comparison is a small precaution that pays off when the list grows.",
+    "fr": "Pour retrouver une demande, gardez les événements dont le premier champ correspond exactement à sa référence. Une recherche partielle pourrait confondre la première requête avec la dixième. Cette comparaison exacte devient particulièrement utile lorsque la liste commence à grandir."
+  },
+  {
+    "kind": "trace",
+    "title": "Read the three rows in order",
+    "items": [
+      "S1 client | /catalog/7",
+      "S1 service | A",
+      "S1 catalog A | /catalog/7"
+    ],
+    "take": "The application received the requested path",
+    "en": "The first event describes what the staff tool asked for. The middle event contains a single letter identifying the chosen catalog. The last event repeats the path at the application boundary. Match those two paths before you even look at the result.",
+    "fr": "Le premier événement indique la demande de l’outil interne. Celui du milieu contient la lettre de la copie choisie. Le dernier répète le chemin à l’entrée de l’application. Comparez les deux chemins avant même de consulter la réponse obtenue."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the staff result separately",
+    "items": [
+      "S1    200    Atlas    true",
+      "status matches      yes",
+      "title matches       yes"
+    ],
+    "take": "The staff contract passes both checks",
+    "en": "Here is the separate result line. The final value is true because both parts of the contract matched. Notice that the events showed a request arriving, while this line tells us what returned to the caller. Those are two different observations.",
+    "fr": "Voici la ligne de résultat séparée. La valeur finale est vraie car les deux critères correspondent. Les événements précédents montraient l’arrivée de la demande. Cette ligne indique ce qui revient à l’appelant. Nous possédons maintenant deux observations différentes pour le même trajet."
+  },
+  {
+    "kind": "bars",
+    "title": "Count only the staff events",
+    "items": [
+      "Client observation | 1",
+      "Selection event | 1",
+      "Proxy event | 0"
+    ],
+    "take": "A missing proxy entry is expected on this direct route",
+    "en": "You might worry about a missing proxy event. Check the drawing first. The staff request never entered the gateway, so this absence is exactly what our code predicts. On a path that should include the gateway, the same absence would need investigation.",
+    "fr": "L’absence de trace du proxy pourrait vous inquiéter. Regardez d’abord le dessin. La requête interne ne traverse jamais la passerelle. Cette absence correspond donc à notre prévision. Sur un trajet censé inclure la passerelle, elle demanderait en revanche une enquête."
+  },
+  {
+    "kind": "compare",
+    "title": "Report the success without overclaiming",
+    "items": [
+      "Supported | The staff path reached copy A and read Atlas",
+      "Still unknown | The kiosk path and copy B"
+    ],
+    "take": "State which destination actually answered",
+    "en": "Try reporting the result in one breath. The staff path reached copy A and received Atlas. That sentence leaves room for a broken kiosk and a broken second copy. A broad claim that the bookstore is available would conceal both possibilities.",
+    "fr": "Essayez de résumer le résultat en une phrase. Le trajet interne atteint la copie A et reçoit Atlas. Cette phrase laisse ouverte la possibilité d’une borne en panne ou d’une seconde copie défaillante. Déclarer toute la librairie disponible masquerait ces deux risques."
+  },
+  {
+    "kind": "quiz",
+    "title": "What could still be broken?",
+    "items": [
+      "The recorded staff reply",
+      "The recorded selection of A",
+      "The route used by the kiosk"
+    ],
+    "take": "Test the route the customer actually uses",
+    "en": "Imagine the staff test repeats successfully ten times using the same direct entrance. Which important uncertainty survives every repetition? Look at the unvisited side of your drawing. The kiosk route could remain broken. Repeating a bypass never tests the skipped connection.",
+    "fr": "Imaginez dix réussites successives du test interne avec la même entrée directe. Quelle incertitude persiste à chaque répétition ? Regardez le côté inexploré du dessin. La route de la borne peut rester défaillante. Répéter un détour ne teste jamais la connexion évitée."
+  },
+  {
+    "kind": "steps",
+    "title": "Prepare the first public comparison",
+    "items": [
+      "Keep the same intended book",
+      "Switch to the kiosk entrance",
+      "Capture the actual requested path"
+    ],
+    "take": "Intent stays fixed even when the path differs",
+    "en": "Ask the child to choose the same book at the kiosk. We will record what the interface actually requests instead of assuming it uses the staff address. Leave a blank line for the first place the two journeys visibly differ.",
+    "fr": "Demandez à la jeune cliente de choisir le même livre sur la borne. Nous relèverons la demande réelle de l’interface sans supposer qu’elle utilise l’adresse interne. Réservez une ligne pour le premier endroit où les deux trajets diffèrent visiblement."
+  },
+  {
+    "kind": "terminal",
+    "title": "The kiosk supplies a different path",
+    "items": [
+      "K1    client    /books/7",
+      "K1    proxy     /books/7",
+      "K1    404       route-missing"
+    ],
+    "take": "The kiosk reached the proxy",
+    "en": "The first kiosk trial arrives with the word books in the path. Its reference appears at the client and the proxy. The result says the route is missing. Point to the final component we actually observed before offering any repair.",
+    "fr": "Le premier essai sur la borne utilise le mot anglais books dans le chemin. Sa référence apparaît chez le client puis au proxy. Le résultat indique une route absente. Montrez le dernier composant réellement observé avant de proposer une correction."
+  },
+  {
+    "kind": "compare",
+    "title": "Put the two paths under each other",
+    "items": [
+      "S1 | /catalog/7",
+      "K1 | /books/7"
+    ],
+    "take": "The same number appears under different prefixes",
+    "en": "Both strings end with the same book number. Their first words differ. The staff tool asks for a resource under catalog. The kiosk asks under books. A person might treat these as synonyms. Our proxy checks a literal sequence of characters.",
+    "fr": "Les deux textes finissent par le même numéro de livre. Le premier mot change. L’outil interne utilise le chemin du catalogue et la borne celui des livres. Une personne peut rapprocher ces deux mots. Le proxy compare une suite exacte de caractères."
+  },
+  {
+    "kind": "code",
+    "title": "Locate the decision in the proxy",
+    "items": [
+      "if self.path.startswith('/catalog/'):",
+      "    self.reply(*service(rid, self.path))",
+      "else:",
+      "    self.reply(404, 'route-missing')"
+    ],
+    "take": "The rejecting branch creates the response locally",
+    "en": "Follow the branch for the path sent by the kiosk. Its first word fails the prefix check. The proxy constructs an error immediately and returns it to the caller. We have an explanation for why there is no selection event in this trial.",
+    "fr": "Suivez la branche correspondant au chemin envoyé par la borne. Son premier mot échoue au contrôle du préfixe. Le proxy construit immédiatement une erreur et la renvoie au client. Cela explique l’absence d’événement de sélection dans cet essai précis."
+  },
+  {
+    "kind": "bars",
+    "title": "Where did the first kiosk attempt stop?",
+    "items": [
+      "K1 proxy events | 1",
+      "K1 selections | 0",
+      "K1 catalog events | 0"
+    ],
+    "take": "No catalog copy was asked for the book",
+    "en": "Count the matching references in each part of the list. One appears at the proxy, none at the selector and none at either catalog copy. That combination fits the branch we just read. The book could still be sitting on both shelves.",
+    "fr": "Comptez les références correspondantes dans chaque partie de la liste. Une apparaît au proxy, aucune au sélecteur ni dans les catalogues. Cette combinaison correspond à la branche que nous venons de lire. Le livre pourrait toujours se trouver sur les deux étagères."
+  },
+  {
+    "kind": "timeline",
+    "title": "Challenge the tempting explanation",
+    "items": [
+      "Symptom | Kiosk shows a missing page",
+      "Guess | The catalog lost book seven",
+      "Evidence | No catalog lookup happened for K1"
+    ],
+    "take": "A missing page need not mean missing data",
+    "en": "Imagine the store manager asks you to rebuild the catalog. Show the manager the reference that stopped at the proxy. Editing catalog contents cannot make this particular prefix pass the check. We have a cheaper and much more informative experiment available.",
+    "fr": "Imaginez que la direction vous demande de reconstruire le catalogue. Montrez la référence arrêtée au proxy. Modifier les livres ne permettra pas à ce préfixe de passer le contrôle. Nous avons une expérience plus simple et bien plus instructive à réaliser."
+  },
+  {
+    "kind": "steps",
+    "title": "Decide which side owns the address",
+    "items": [
+      "Find the agreed public path",
+      "Compare it with the kiosk link",
+      "Check the proxy rule against the agreement"
+    ],
+    "take": "A mismatch alone does not choose the owner of the fix",
+    "en": "Should we change the kiosk or teach the proxy another path? A mismatch alone cannot answer that. Our exercise defines the catalog path as the agreed entrance. In a real bookstore, consult the published contract before changing links that customers might have saved.",
+    "fr": "Faut-il corriger la borne ou accepter un autre chemin au proxy ? L’écart seul ne tranche pas. Notre exercice retient le chemin du catalogue comme entrée convenue. Dans une vraie librairie, consultez le contrat publié avant de changer des liens enregistrés par les clients."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which retry would teach us the most?",
+    "items": [
+      "Rebuild both catalog copies",
+      "Send the agreed path via the kiosk",
+      "Repeat the successful staff test"
+    ],
+    "take": "Change the kiosk path and keep the entrance fixed",
+    "en": "You have time for one more request before the queue gets longer. Which choice tests the suspected mismatch while preserving the customer entrance? Send the agreed path through the kiosk. Record a fresh reference so the new evidence stays separate.",
+    "fr": "Vous avez droit à une demande supplémentaire avant que la file s’allonge. Quel choix teste l’écart suspect tout en gardant l’entrée de la cliente ? Envoyez le chemin convenu depuis la borne. Une nouvelle référence permettra de séparer les observations des deux essais."
+  },
+  {
+    "kind": "detective",
+    "title": "Predict which catalog will answer",
+    "items": [
+      "Did the rejection consume a turn?"
+    ],
+    "take": "Count selections rather than incoming requests",
+    "en": "The next request is the third attempt overall. Would you expect the first catalog copy or the second? Before answering, count how many times the selection function actually ran. The rejected kiosk request is about to make that distinction matter.",
+    "fr": "La prochaine requête est la troisième tentative au total. Prévoyez-vous la première ou la seconde copie ? Avant de répondre, comptez les véritables appels de la fonction de sélection. Le rejet de la demande précédente donne tout son sens à cette distinction."
+  },
+  {
+    "kind": "route",
+    "title": "Take the kiosk through the agreed entrance",
+    "items": [
+      "K2 client | /catalog/7",
+      "K2 proxy | Prefix accepted",
+      "K2 selector | B"
+    ],
+    "take": "The corrected request reaches the next decision",
+    "en": "The second kiosk attempt carries the catalog prefix. This time the proxy accepts the path and invokes the selector. The next letter is B because there has been exactly one earlier selection. The rejected request never advanced the position.",
+    "fr": "La deuxième tentative depuis la borne porte le préfixe du catalogue. Le proxy accepte le chemin et appelle le sélecteur. La prochaine lettre est B car une seule sélection a déjà eu lieu. La requête rejetée n’avait pas fait avancer la position."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read all four events together",
+    "items": [
+      "K2    client     /catalog/7",
+      "K2    proxy      /catalog/7",
+      "K2    service    B",
+      "K2    B          /catalog/7"
+    ],
+    "take": "One reference joins all four observations",
+    "en": "Slide your finger down the first column and check that every reference agrees. Then compare the path at the client, the proxy and the destination. Our gateway forwarded it unchanged. The selection event between those rows tells us exactly which server received it.",
+    "fr": "Suivez la première colonne avec le doigt et vérifiez chaque référence. Comparez ensuite le chemin chez le client, le proxy et la destination. Notre passerelle le transmet sans changement. La ligne de sélection indique précisément quel serveur le reçoit."
+  },
+  {
+    "kind": "compare",
+    "title": "Check what came back",
+    "items": [
+      "First kiosk attempt | 404 and route-missing",
+      "Corrected attempt | 200 and Atlas"
+    ],
+    "take": "A reply with the expected title confirms this test",
+    "en": "Look at the answer near the bottom of the report. The corrected trial returned the expected title with a successful status. The child can now open the book in this model. Underline the word corrected beside the new reference on your map.",
+    "fr": "Regardez la réponse vers le bas du rapport. L’essai corrigé renvoie le titre prévu avec un code de réussite. Dans ce modèle, la cliente peut maintenant ouvrir le livre. Soulignez le mot corrigé à côté de la nouvelle référence sur votre carte."
+  },
+  {
+    "kind": "trace",
+    "title": "The response travels back too",
+    "items": [
+      "Catalog B | Returns Atlas",
+      "Proxy | Relays response",
+      "Kiosk | Receives Atlas"
+    ],
+    "take": "Code and end results support the return journey",
+    "en": "The event list mainly describes the forward journey. The handler returns the title to the proxy, which passes it back to the kiosk. We know the final result and can inspect the code. We have no separate timestamps for the return hops.",
+    "fr": "La liste décrit surtout le trajet aller. Le gestionnaire renvoie le titre au proxy qui le transmet à la borne. Nous connaissons le résultat final et pouvons examiner le code. Aucun horaire séparé ne mesure pourtant chaque étape du trajet retour."
+  },
+  {
+    "kind": "code",
+    "title": "Require a successful status and the right title",
+    "items": [
+      "def passed(status, book):",
+      "    return (status, book) == (200, 'Atlas')",
+      "assert passed(200, 'Atlas')",
+      "assert not passed(200, 'Welcome')"
+    ],
+    "take": "A generic welcome page should fail this check",
+    "en": "Try replacing the returned title with a welcome message while keeping the successful status. The comparison should fail. This little exercise catches a familiar monitoring mistake. A gateway landing page can be available while the book search behind it remains broken.",
+    "fr": "Essayez de remplacer le titre par un message de bienvenue en gardant le code de réussite. La comparaison doit échouer. Cet exercice révèle un piège de surveillance courant. La page d’accueil peut fonctionner alors que la recherche de livres reste en panne."
+  },
+  {
+    "kind": "timeline",
+    "title": "Write the smallest useful incident story",
+    "items": [
+      "Before | Kiosk path missed the configured prefix",
+      "Change | Use the agreed catalog link",
+      "After | Proxy forwards and B returns Atlas"
+    ],
+    "take": "Tie the explanation to before and after evidence",
+    "en": "Tell the story to a colleague who missed the beginning. Include the old path, the relevant proxy decision and the new result. Notice how little you need to say about the inner workings of either catalog to explain this particular repair.",
+    "fr": "Racontez l’histoire à un collègue arrivé en retard. Mentionnez l’ancien chemin, la décision du proxy et le nouveau résultat. Vous remarquerez que très peu de détails sur le fonctionnement interne des catalogues sont nécessaires pour expliquer cette correction précise."
+  },
+  {
+    "kind": "quiz",
+    "title": "Why did B receive K2?",
+    "items": [
+      "Only one earlier selection ran",
+      "Every kiosk always chooses B",
+      "B is the only healthy copy"
+    ],
+    "take": "Selection history matters in this exercise",
+    "en": "A viewer suggests that kiosk requests must always go to the second server. What actually explains the destination we observed? Reconstruct the selection history. Only one selection ran before this request. The next accepted lookup would choose the first copy again.",
+    "fr": "Une personne suggère que la borne utilise toujours le second serveur. Quelle explication donne vraiment la destination observée ? Reconstituez l’historique des choix. Une seule sélection avait précédé cette requête. La prochaine demande admise choisirait de nouveau la première copie."
+  },
+  {
+    "kind": "detective",
+    "title": "Test the entrance we did not change",
+    "items": [
+      "Did the clerk lose access?"
+    ],
+    "take": "A repair needs a check on the unaffected path",
+    "en": "A happy kiosk is one part of the story. The clerk still needs to serve the next customer. Run another staff request after the kiosk repair. We want a report that would also notice if the original working entrance stopped responding.",
+    "fr": "Une borne satisfaite ne raconte qu’une partie de l’histoire. Le vendeur doit encore servir la personne suivante. Relancez une demande interne après la correction. Nous voulons un rapport capable de détecter aussi une éventuelle panne de l’entrée qui fonctionnait auparavant."
+  },
+  {
+    "kind": "terminal",
+    "title": "The second staff request arrives",
+    "items": [
+      "S2   client    /catalog/7",
+      "S2   service   A",
+      "S2   A         /catalog/7",
+      "S2   result    200 Atlas"
+    ],
+    "take": "The shorter route still succeeds",
+    "en": "Look at the second staff request. It follows the original short route and reaches the first catalog copy again. The clerk receives the atlas. Our latest two successes now cover two different entrances and two different servers under the conditions of this run.",
+    "fr": "Observez la seconde demande du personnel. Elle suit encore le trajet court et atteint la première copie du catalogue. Le vendeur reçoit l’atlas. Nos deux dernières réussites couvrent donc deux entrées et deux serveurs différents dans les conditions de cet essai."
+  },
+  {
+    "kind": "compare",
+    "title": "Build a two-column smoke test",
+    "items": [
+      "Staff check | Read book seven through the internal tool",
+      "Kiosk check | Read book seven through the proxy"
+    ],
+    "take": "Give each entrance an independent verdict",
+    "en": "A smoke test is a small check of an essential behavior. Here we want a reader to retrieve the expected book. Keep the two entrances in separate columns. A combined result can be useful, provided you can still see which column failed.",
+    "fr": "Un test rapide vérifie un comportement essentiel. Ici, un lecteur doit obtenir le livre attendu. Conservez les deux entrées dans des colonnes distinctes. Un résultat global peut être utile si vous pouvez encore découvrir quelle colonne correspond à la panne."
+  },
+  {
+    "kind": "code",
+    "title": "Keep both outcomes in the report",
+    "items": [
+      "initial = dict(staff=True, kiosk=False)",
+      "corrected = dict(staff=True, kiosk=True)",
+      "usable = all(corrected.values())"
+    ],
+    "take": "Require both paths for the combined decision",
+    "en": "These are the values our program recorded before and after the correction. A combined decision can require both results to be true. If the combined decision fails, keep the original pair available. That pair points you toward the first useful investigation.",
+    "fr": "Voici les valeurs enregistrées avant et après la correction. La décision globale peut exiger deux réussites. Si elle échoue, conservez les deux résultats de départ. Cette paire indique quelle investigation sera la plus utile pour comprendre le problème rencontré."
+  },
+  {
+    "kind": "bars",
+    "title": "How much did a single badge hide?",
+    "items": [
+      "Initial successful paths | 1",
+      "Corrected successful paths | 2"
+    ],
+    "take": "Two tested paths define this small denominator",
+    "en": "Before the change, one of the two tested paths worked. Afterward, both did. Do those counts mean that half of all customers were affected? We have no traffic distribution here. We counted two designed checks, not a population of shoppers.",
+    "fr": "Avant le changement, un seul des deux trajets testés fonctionnait. Ensuite, les deux fonctionnent. Cela signifie-t-il que la moitié des clients étaient touchés ? Nous ignorons la répartition du trafic. Nous avons compté deux contrôles choisis et non une population de lecteurs."
+  },
+  {
+    "kind": "steps",
+    "title": "Prevent one failure from hiding another",
+    "items": [
+      "Run the internal check",
+      "Record its own result",
+      "Still run the independent external check"
+    ],
+    "take": "Keep independent observations even when one fails",
+    "en": "Consider a script that immediately exits when the internal test fails. The external test never runs. Now a dashboard might accidentally display yesterday’s external success beside today’s failure. Design independent observations and clearly mark any check that could not run.",
+    "fr": "Imaginez un programme qui s’arrête immédiatement si le test interne échoue. Le test extérieur ne démarre jamais. Un tableau risque alors de juxtaposer la réussite extérieure d’hier et la panne actuelle. Séparez les observations et signalez tout contrôle impossible à exécuter."
+  },
+  {
+    "kind": "timeline",
+    "title": "Ask when each result was collected",
+    "items": [
+      "Initial pair | S1 followed by K1",
+      "New pair | K2 followed by S2",
+      "Timing limit | These calls ran one at a time"
+    ],
+    "take": "Sequential tests are not simultaneous measurements",
+    "en": "Read the order of the four requests. The second pair starts with the kiosk and ends at the desk. The two results are close neighbors in our sequence, but they are separate events. In a changing system, record the time of each observation.",
+    "fr": "Relisez l’ordre des quatre demandes. La seconde paire commence à la borne et finit au bureau. Les deux résultats se suivent de près dans notre séquence, mais restent des événements distincts. Dans un système évolutif, conservez l’heure de chaque observation."
+  },
+  {
+    "kind": "quiz",
+    "title": "How should an untested entrance appear?",
+    "items": [
+      "Healthy by default",
+      "Broken by default",
+      "Explicitly unmeasured"
+    ],
+    "take": "A skipped check needs a separate state",
+    "en": "The staff lookup passes, but the kiosk test process never starts. Your dashboard has room for a third state. Which label belongs beside the kiosk? Mark it unmeasured. Choosing either success or failure would invent a result that nobody collected.",
+    "fr": "La recherche interne fonctionne mais le programme de test de la borne ne démarre jamais. Le tableau accepte un troisième état. Quelle étiquette convient à la borne ? Indiquez une absence de mesure. Une réussite ou un échec serait un résultat inventé."
+  },
+  {
+    "kind": "detective",
+    "title": "The same number appears a second time",
+    "items": [
+      "Another 404 is coming"
+    ],
+    "take": "Predict the author of the next error",
+    "en": "The two entrances can now find the atlas. For the fifth request, keep the corrected kiosk entrance and ask for a different book. I will tell you the error number in advance. Can you tell which component will produce it?",
+    "fr": "Les deux entrées trouvent maintenant l’atlas. Pour la cinquième requête, gardez la borne corrigée et demandez un autre livre. Je vous annonce le code d’erreur à l’avance. Pouvez-vous identifier le composant qui va le produire cette fois ?"
+  },
+  {
+    "kind": "route",
+    "title": "Follow the request for book eight",
+    "items": [
+      "K3 kiosk | /catalog/8",
+      "Proxy | Prefix accepted",
+      "Selection | B"
+    ],
+    "take": "The changed book number does not break the prefix",
+    "en": "Book eight lives under the same prefix as book seven in our request. The gateway therefore forwards the request. Count the previous selections again. Three choices have already happened, so our alternating function sends this lookup to the second catalog.",
+    "fr": "Le livre numéro huit garde le même préfixe que le précédent dans la requête. La passerelle transmet donc la demande. Recomptez les sélections antérieures. Trois choix ont déjà eu lieu. Notre fonction envoie donc cette recherche au second catalogue."
+  },
+  {
+    "kind": "terminal",
+    "title": "Look past the status number",
+    "items": [
+      "K3    client    /catalog/8",
+      "K3    proxy     /catalog/8",
+      "K3    service   B",
+      "K3    B         /catalog/8",
+      "K3    404       book-missing"
+    ],
+    "take": "The selected catalog saw this request",
+    "en": "This time the reference reaches the application. The book handler receives the new path and produces its own error because its entire inventory contains only the atlas. Compare the detail in the final row with the earlier kiosk error.",
+    "fr": "Cette fois, la référence arrive jusqu’à l’application. Le gestionnaire reçoit le nouveau chemin et produit sa propre erreur puisque tout son inventaire se limite à l’atlas. Comparez le détail de la dernière ligne avec le premier échec de la borne."
+  },
+  {
+    "kind": "compare",
+    "title": "Two missing pages, two different authors",
+    "items": [
+      "K1 | Proxy rejected the route before selection",
+      "K3 | Catalog B lacked the requested resource"
+    ],
+    "take": "The final observed component separates the cases",
+    "en": "Put the two error records side by side and cover the result text with your hand. Both show the same number. Now reveal the event sequences above them. Only the second sequence includes a selection and an application observation.",
+    "fr": "Placez les deux erreurs côte à côte et cachez le texte des réponses avec la main. Le numéro affiché est identique. Découvrez maintenant les séquences correspondantes. Seule la deuxième comprend une sélection et une observation au niveau de l’application."
+  },
+  {
+    "kind": "code",
+    "title": "Inspect the catalog's tiny inventory",
+    "items": [
+      "if self.path == '/catalog/7':",
+      "    self.reply(200, 'Atlas')",
+      "else:",
+      "    self.reply(404, 'book-missing')"
+    ],
+    "take": "This application defines one known book",
+    "en": "This equivalent version of the handler spells out both possibilities. Only the exact path for the atlas succeeds. The eighth book takes the second branch. Editing the proxy to accept the catalog prefix again would have no effect on that decision.",
+    "fr": "Cette version équivalente du gestionnaire présente les deux possibilités. Seul le chemin exact de l’atlas réussit. Le huitième livre suit la seconde branche. Demander encore au proxy d’accepter le préfixe du catalogue ne changerait rien à cette décision."
+  },
+  {
+    "kind": "bars",
+    "title": "Count the hops before each error",
+    "items": [
+      "K1 recorded events | 2",
+      "K3 recorded events | 4"
+    ],
+    "take": "More events describe a longer observed path",
+    "en": "The first failed kiosk lookup produced two events. The last produced four. Those counts describe how far the reference traveled through our instrumented example. They cannot tell us which attempt was slower. Measuring elapsed time would require a clock.",
+    "fr": "Le premier échec de la borne produit deux événements. Le dernier en produit quatre. Ces nombres décrivent le trajet observé de la référence dans notre exemple instrumenté. Ils ne permettent pas de connaître la tentative la plus lente. Il faudrait mesurer le temps."
+  },
+  {
+    "kind": "steps",
+    "title": "Choose a different owner for each investigation",
+    "items": [
+      "Check the kiosk link for K1",
+      "Confirm the requested inventory for K3",
+      "Keep the report for the working K2 control"
+    ],
+    "take": "A known success helps compare failures",
+    "en": "For the first error, compare the kiosk link with the routing agreement. For the second, check whether book eight should exist in the catalog. Keep the successful request for book seven nearby. It shows the same gateway can reach that second server.",
+    "fr": "Pour la première erreur, comparez le lien à la route convenue. Pour la seconde, vérifiez si le livre huit doit réellement figurer au catalogue. Gardez aussi le succès du livre sept. Cette même passerelle a pu joindre le second serveur."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which observation rules out an early rejection?",
+    "items": [
+      "Both calls returned 404",
+      "B recorded the K3 request",
+      "Both came from a kiosk"
+    ],
+    "take": "A matching application event contradicts an early stop",
+    "en": "Someone claims the final request stopped before the proxy could forward it. Which piece of evidence most directly contradicts that claim? Focus on the final reference. Catalog B recorded that request. In this experiment, it had already crossed the gateway.",
+    "fr": "On affirme que la dernière requête s’est arrêtée avant toute transmission par le proxy. Quel indice contredit le plus directement cette affirmation ? Concentrez-vous sur la dernière référence. Le catalogue B a enregistré cette requête. Elle avait donc déjà franchi la passerelle dans cette expérience."
+  },
+  {
+    "kind": "detective",
+    "title": "A title can be missing on purpose",
+    "items": [
+      "What should the test expect?"
+    ],
+    "take": "Separate a failed lookup from unexpected behavior",
+    "en": "Our small availability check marks the final lookup false because it specifically expects the atlas. A test designed to verify missing book behavior would expect that error and could pass. Always name the contract before interpreting the color of a test result.",
+    "fr": "Notre contrôle marque la dernière recherche comme fausse puisqu’il attend précisément l’atlas. Un test conçu pour vérifier la gestion d’un livre absent attendrait cette erreur et pourrait réussir. Nommez toujours le contrat avant d’interpréter la couleur du résultat."
+  },
+  {
+    "kind": "detective",
+    "title": "Can you map a library you have never seen?",
+    "items": [
+      "The public catalog times out"
+    ],
+    "take": "Start again with an unfamiliar symptom",
+    "en": "A campus library calls with a similar report. Librarians can find a textbook in their internal tool. Students say the public terminal waits until it gives up. Put the bookstore answer aside. This new symptom deserves a fresh map and a fresh measurement.",
+    "fr": "Une bibliothèque universitaire signale un cas proche. Le personnel trouve un manuel dans son outil interne. Les étudiants attendent devant le terminal public jusqu’à l’expiration du délai. Mettez la réponse précédente de côté. Ce nouveau symptôme mérite une carte et des mesures propres."
+  },
+  {
+    "kind": "route",
+    "title": "Draw a possible Kubernetes entrance",
+    "items": [
+      "Public client | HTTP request",
+      "Ingress controller | Host and path",
+      "Service backend | Catalog"
+    ],
+    "take": "Confirm how this particular deployment routes traffic",
+    "en": "One possible design uses an Ingress controller to route a web request according to its host and path. A rule identifies a Service backend. Confirm how the installed controller actually reaches its destinations before turning this conceptual drawing into a traffic diagram.",
+    "fr": "Une architecture possible utilise un contrôleur Ingress pour diriger les requêtes selon le nom d’hôte et le chemin. Une règle désigne un Service. Vérifiez comment le contrôleur installé atteint ses destinations avant de transformer ce dessin conceptuel en carte du trafic."
+  },
+  {
+    "kind": "compare",
+    "title": "Write down the two starting points",
+    "items": [
+      "Librarian | Internal tool calls the catalog Service",
+      "Student | Terminal uses the public web address"
+    ],
+    "take": "Verify these assumptions with the operators",
+    "en": "Ask the librarian to show the address used by the internal tool without exposing personal data. Then ask which public address the terminal uses. You may discover that a familiar looking screen relies on an entirely different entry point behind the scenes.",
+    "fr": "Demandez au personnel de montrer l’adresse utilisée en interne sans divulguer de données personnelles. Relevez ensuite l’adresse publique appelée par le terminal. Vous pourriez découvrir que deux écrans presque identiques s’appuient en réalité sur des points d’entrée très différents."
+  },
+  {
+    "kind": "steps",
+    "title": "Pick a harmless known resource",
+    "items": [
+      "Use a public test title",
+      "Record the same task on both entrances",
+      "Keep the exact paths as separate fields"
+    ],
+    "take": "The task can match while the request syntax differs",
+    "en": "Choose a harmless title that the library expects both interfaces to display. Perform the same task through each entrance with permission. Record the paths individually. Interfaces may intentionally use different addresses, and a difference becomes meaningful only when compared with the agreed design.",
+    "fr": "Choisissez un titre public que les deux interfaces doivent afficher. Effectuez la même tâche avec autorisation depuis chaque entrée. Relevez les chemins séparément. Des adresses différentes peuvent être prévues. Seule la comparaison avec la conception convenue permet d’interpréter cette différence."
+  },
+  {
+    "kind": "timeline",
+    "title": "What if the gateway log is empty?",
+    "items": [
+      "Observed | The terminal reports a timeout",
+      "Missing | No corresponding proxy record yet",
+      "Next | Confirm coverage with a known test"
+    ],
+    "take": "A logging gap and a routing gap can look alike",
+    "en": "Suppose you cannot find the terminal reference at the gateway. Verify the time window, the correct controller instance and whether that reference is recorded. Use a known test to check visibility. An empty search alone cannot locate a network failure.",
+    "fr": "Supposons que la référence du terminal reste introuvable à la passerelle. Vérifiez la période, l’instance du contrôleur et la collecte de cette référence. Utilisez un test connu pour confirmer la visibilité. Une recherche vide ne localise pas une panne réseau."
+  },
+  {
+    "kind": "trace",
+    "title": "What if the gateway saw the request?",
+    "items": [
+      "Gateway | Observed reference",
+      "Destination | Check selected copy",
+      "Application | Find matching event"
+    ],
+    "take": "The next question moves downstream",
+    "en": "Now suppose the controller did record the request. Look for its routing decision, selected destination and corresponding application event. Ask whether the controller sent a request onward and received a response. Observing an arrival alone cannot answer either question.",
+    "fr": "Supposons maintenant que le contrôleur ait enregistré la demande. Cherchez sa décision de routage, la destination choisie et la trace correspondante côté application. A-t-il transmis une requête et reçu une réponse ? Une simple arrivée ne répond à aucune de ces deux questions."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which journey tests the student entrance?",
+    "items": [
+      "An authorized terminal lookup",
+      "An internal staff lookup",
+      "A direct request to a copy"
+    ],
+    "take": "Choose the same starting boundary as the affected reader",
+    "en": "The library asks for the most relevant confirmation after changing its public routing rule. Which check should be included before declaring the student experience restored? Run the approved lookup from the terminal. Keep the internal check as a separate comparison.",
+    "fr": "La bibliothèque veut une confirmation après modification de la route publique. Quel contrôle faut-il inclure avant d’annoncer le retour du service aux étudiants ? Effectuez la recherche autorisée sur le terminal. Gardez le test interne comme point de comparaison distinct."
+  },
+  {
+    "kind": "compare",
+    "title": "Keep the bookstore and library cases separate",
+    "items": [
+      "Bookstore | A measured route rejection in our lab",
+      "Campus | A reported timeout awaiting investigation"
+    ],
+    "take": "Transfer the method without copying the verdict",
+    "en": "The two stories share a split between an internal tool and a public entrance. Only the bookstore experiment established a prefix mismatch. Carry the tracing method to the library while leaving its final diagnosis open. That is how an example becomes a useful tool.",
+    "fr": "Les deux histoires séparent outil interne et entrée publique. Seule la librairie démontre une erreur de préfixe. Transportez la méthode de traçage vers la bibliothèque tout en gardant son diagnostic ouvert. Voilà comment un exemple devient un outil réellement utile."
+  },
+  {
+    "kind": "detective",
+    "title": "Rebuild the map from memory",
+    "items": [
+      "Cover your original drawing"
+    ],
+    "take": "Use five references and two catalog copies",
+    "en": "Turn your drawing face down. Write five references across a clean sheet in the order you remember them. Give each a starting point, a proxy decision if applicable, a selected destination and a final outcome. Leave room for missing observations.",
+    "fr": "Retournez votre dessin. Écrivez les cinq références sur une feuille propre dans l’ordre dont vous vous souvenez. Pour chacune, indiquez le départ, la décision éventuelle du proxy, la destination choisie et le résultat. Gardez de la place pour les observations absentes."
+  },
+  {
+    "kind": "terminal",
+    "title": "Compare your reconstruction",
+    "items": [
+      "S1    direct     A    200 Atlas",
+      "K1    rejected   -    404 route-missing",
+      "K2    accepted   B    200 Atlas",
+      "S2    direct     A    200 Atlas",
+      "K3    accepted   B    404 book-missing"
+    ],
+    "take": "The dash means that no selection occurred",
+    "en": "Check the sequence against your sheet. The first and fourth rows are the desk requests. The second row ends at the gateway. The third and fifth both reach the second catalog copy. Mark any line where you assigned a destination to a rejected request.",
+    "fr": "Comparez cette séquence à votre feuille. La première et la quatrième ligne correspondent au personnel. La deuxième finit à la passerelle. La troisième et la cinquième atteignent la seconde copie. Repérez toute ligne où vous avez associé une destination à une demande rejetée."
+  },
+  {
+    "kind": "bars",
+    "title": "Reconcile requests and selections",
+    "items": [
+      "Client requests | 5",
+      "Catalog selections | 4",
+      "Proxy visits | 3"
+    ],
+    "take": "The three totals count different boundaries",
+    "en": "Five requests entered the experiment. Four reached the selector. Three visited the proxy. The numbers may seem strange until you remember that two requests bypassed the proxy and one stopped there. Draw the three groups on top of your reconstructed map.",
+    "fr": "Cinq requêtes entrent dans le laboratoire. Quatre atteignent le sélecteur. Trois passent au proxy. Ces nombres surprennent si on oublie que deux requêtes évitent la passerelle et qu’une autre s’y arrête. Marquez ces trois groupes sur la carte reconstituée."
+  },
+  {
+    "kind": "code",
+    "title": "Test the route as well as the reply",
+    "items": [
+      "hops = [e[1] for e in trace('K2')]",
+      "expected = ['client', 'proxy', 'service', 'B']",
+      "assert hops == expected"
+    ],
+    "take": "A direct shortcut should fail this route assertion",
+    "en": "Imagine the kiosk test accidentally starts calling the catalog directly. It could still receive the atlas. This additional assertion would catch the missing proxy step in our controlled trial. If your real routing design changes, review the expected path before updating its test.",
+    "fr": "Imaginez que le test de la borne appelle soudain le catalogue directement. Il pourrait encore recevoir l’atlas. Cette vérification supplémentaire détecterait le proxy manquant dans notre essai contrôlé. Si l’architecture change, revoyez le trajet attendu avant d’adapter le test."
+  },
+  {
+    "kind": "steps",
+    "title": "Prepare the handoff for another engineer",
+    "items": [
+      "Share the two entrance diagrams",
+      "Attach one trace for each failure type",
+      "Include the paired smoke results"
+    ],
+    "take": "Make the investigation reproducible from safe examples",
+    "en": "Your handoff should let another engineer reproduce the difference without asking for access to a customer account. Include the two diagrams, the two distinct failure traces and the paired results. Point them to the deterministic demonstration so they can challenge your explanation.",
+    "fr": "Votre transmission doit permettre de reproduire la différence sans demander accès au compte d’un client. Incluez les deux schémas, les traces des deux échecs et les résultats comparés. Indiquez la démonstration reproductible pour permettre à un collègue de contester votre explication."
+  },
+  {
+    "kind": "compare",
+    "title": "One last counterexample",
+    "items": [
+      "A working proxy route | The catalog can still lack the book",
+      "A working catalog | The proxy can reject a different path"
+    ],
+    "take": "Each successful component leaves another question open",
+    "en": "Return to the child and the clerk. An accessible catalog can coexist with a rejected public link. An accessible public route can lead to a missing book. These two counterexamples are useful whenever someone tries to reduce a complex journey to a single status.",
+    "fr": "Revenez à la cliente et au vendeur. Un catalogue accessible peut coexister avec un lien public rejeté. Une route accessible peut mener à un livre absent. Gardez ces deux contre-exemples quand une personne résume un trajet complexe par un seul voyant."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which trace would you show the store manager?",
+    "items": [
+      "Only S1 and its successful reply",
+      "K1 and K2 with the proxy decisions",
+      "Only the total number of calls"
+    ],
+    "take": "Compare the affected journey before and after the change",
+    "en": "The manager asks whether changing the kiosk link made a difference. Which evidence tells that story most directly? Choose the pair that uses the same entrance. Show the first two kiosk traces. The rejection becomes a forwarded request with the requested book.",
+    "fr": "La direction demande si le changement du lien de la borne a servi. Quels indices décrivent le mieux cette évolution ? Choisissez deux essais depuis la même entrée. Montrez les deux premières traces de la borne. Le rejet devient une requête transmise qui retrouve le livre."
+  },
+  {
+    "kind": "route",
+    "title": "The proxy accepts the path. Now what?",
+    "items": [
+      "Customer | Valid request",
+      "Proxy | Chooses a port",
+      "Upstream | Will it answer?"
+    ],
+    "take": "The next investigation begins after route selection",
+    "en": "Take one final look at the arrow leaving the proxy. We have checked which requests it accepts. Next we will give it a perfectly valid path and a destination that refuses to answer. Bring your two independent checks to that investigation.",
+    "fr": "Regardez une dernière fois la flèche qui quitte le proxy. Nous savons quelles requêtes il accepte. Ensuite nous lui donnerons un chemin parfaitement valide et une destination qui refuse la connexion. Gardez vos deux contrôles indépendants pour cette nouvelle enquête."
+  }
+]

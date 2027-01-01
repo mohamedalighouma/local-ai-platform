@@ -1,0 +1,357 @@
+[
+  {
+    "name": "Motion preview verification",
+    "active": false,
+    "nodes": [
+      {
+        "name": "Start",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {}
+      },
+      {
+        "id": "ff2bc47f-6ece-4534-8210-7b7253b11d38",
+        "name": "inventory",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          220,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/inventory",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "49229241-5c44-42a2-a209-59c81b0504f5",
+        "name": "calendar",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          440,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/calendar",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "4a824ad5-9832-4a1b-8a5f-9981949a6099",
+        "name": "auth",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          660,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/auth",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "9e85896b-be98-48c1-ad8f-ab341964c36a",
+        "name": "upload",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          880,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/upload",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "e520308d-0c86-41b3-b266-9d7a2578dcaa",
+        "name": "publish",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1100,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/publish",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "c485ecd3-fc7f-46f8-b15e-3427c4a0c760",
+        "name": "token",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1320,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/token",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "0c78457b-5eec-4f99-8d23-ea6854403e57",
+        "name": "duplicates",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1540,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/duplicates",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "e83e8333-52c4-4cdd-a498-6d2e085cdc80",
+        "name": "recovery",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1760,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/recovery",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "63172789-1dd9-4350-b6b5-6bdc36bae490",
+        "name": "analytics",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1980,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/analytics",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "bc73e415-3138-4187-9bcf-13db72006767",
+        "name": "weekly",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2200,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/weekly",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "20508bf0-9734-4ce2-951f-a4c80b5e4bef",
+        "name": "monthly",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2420,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/monthly",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "edc0ce1f-a6d9-4c71-9312-e7b22412aeb9",
+        "name": "health",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2640,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/health",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Start": {
+        "main": [
+          [
+            {
+              "node": "inventory",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "inventory": {
+        "main": [
+          [
+            {
+              "node": "calendar",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "calendar": {
+        "main": [
+          [
+            {
+              "node": "auth",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "auth": {
+        "main": [
+          [
+            {
+              "node": "upload",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "upload": {
+        "main": [
+          [
+            {
+              "node": "publish",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "publish": {
+        "main": [
+          [
+            {
+              "node": "token",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "token": {
+        "main": [
+          [
+            {
+              "node": "duplicates",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "duplicates": {
+        "main": [
+          [
+            {
+              "node": "recovery",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "recovery": {
+        "main": [
+          [
+            {
+              "node": "analytics",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "analytics": {
+        "main": [
+          [
+            {
+              "node": "weekly",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "weekly": {
+        "main": [
+          [
+            {
+              "node": "monthly",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "monthly": {
+        "main": [
+          [
+            {
+              "node": "health",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "id": "Motion2027Test01"
+  }
+]

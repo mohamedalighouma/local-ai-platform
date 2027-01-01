@@ -1,0 +1,14 @@
+[
+  {"id":"01","workload":"store-env","topic":"update","ask":"Will the running application pick up the changed ConfigMap value?","observations":["theme.COLOR = coral","web process started while COLOR was blue"]},
+  {"id":"02","workload":"store-folder","topic":"fresh-file","ask":"The store is blue. Where would you check next?","observations":["theme.COLOR = coral","web file = coral","web screen = blue"]},
+  {"id":"03","workload":"store-folder","topic":"stale-file","ask":"Did file projection fail permanently?","observations":["theme.COLOR = coral","web file = blue","one sample just after the edit"]},
+  {"id":"04","workload":"store-single","topic":"stale-file","ask":"Could the mount explain why the file stayed blue?","observations":["theme.COLOR = coral","web file = blue","same old Pod"]},
+  {"id":"05","workload":"store-env","topic":"replicas","ask":"How could the store alternate between two colors?","observations":["09:00 Pod A started with blue","09:05 theme.COLOR changed to coral","09:10 Pod B started with coral","09:15 two requests returned different colors"]},
+  {"id":"06","workload":"store-folder","topic":"deadline","ask":"Can you promise all users the changed value within 30 seconds?","observations":["theme.COLOR = coral","one source edit at 09:05"]},
+  {"id":"07","workload":"store-unknown","topic":"update","ask":"Will the running application pick up the changed ConfigMap value?","observations":["screen = blue","partial manifest only"]},
+  {"id":"08","workload":"store-double","topic":"update","ask":"Which update rule controls the color on screen?","observations":["the file and the environment are configured","program precedence unknown"]},
+  {"id":"09","workload":"store-helper","topic":"update","ask":"Which update rule applies to the web container?","observations":["metrics reports blue","web reads /etc/palette/COLOR"]},
+  {"id":"10","workload":"store-other","topic":"update","ask":"Will editing theme update the running application?","observations":["the operator changed theme","the application reads a mounted file"]},
+  {"id":"11","workload":"store-single","topic":"update","ask":"Is this the usual whole-directory update path?","observations":["web reads /etc/palette/COLOR from a single-file mount"]},
+  {"id":"12","workload":"store-env","topic":"stale-process","ask":"Which value would you check before requesting a rollout?","observations":["theme.COLOR = coral","screen = blue","process environment not inspected yet"]}
+]

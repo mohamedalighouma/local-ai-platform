@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Wrong Port · Mohamed Ali Ghouma</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#0d1524;color:#eef6ff;font:16px/1.5 system-ui,sans-serif;max-width:1390px;padding:clamp(14px,3vw,42px)}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}small,strong{color:#65dfce}small{font:600 13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em}
+h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;margin:4px 0 15px}h2{font-size:23px;margin:6px 0 12px;line-height:1.2}
+main{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(264px,1fr);gap:clamp(14px,2.8vw,40px);margin-top:16px}
+aside{background:#19283e;border-radius:20px;padding:22px;align-self:start}aside button{display:block;width:100%;margin:7px 0;text-align:left;background:#101b2c}
+video{width:100%;aspect-ratio:16/9;display:block;background:#111;border-radius:14px}
+button,select{cursor:pointer;background:#1a293e;color:white;font:600 15px system-ui;border-radius:10px;padding:11px 14px;border:1px solid #456080}
+button[aria-pressed=true],button:hover,button:focus-visible{background:#67e7ca;color:#101b2c}button:disabled{opacity:.6}
+#cue{display:flex;justify-content:center;align-items:center;min-height:77px;font-size:clamp(17px,2vw,22px);text-align:center;padding:8px 20px;line-height:1.3}
+#note,#why{color:#c6d6ef;font-size:.95rem;margin-bottom:12px;overflow-wrap:anywhere}#note.error{color:#ffc795}
+[hidden]{display:none!important}details{margin-top:22px}summary{cursor:pointer;color:#ffc795}hr{border:none;border-top:1px solid #3c526e;margin:22px 0}footer{margin-top:20px}
+a{color:#a7d8ff;text-underline-offset:4px} #chapter button{border:0;background:transparent;color:#a7d8ff;padding:7px 0}#chapter button:hover{text-decoration:underline}
+@media(max-width:850px){main{grid-template-columns:1fr}#cue{min-height:85px}nav{gap:7px}aside{padding:18px}}
+</style>
+<body><header><small>Mohamed Ali Ghouma &nbsp; / &nbsp; DevOps Engineer</small><span>03:30 &nbsp; · &nbsp; 1080p &nbsp; · &nbsp; EN + FR</span></header>
+<h1 id="title">One Wrong Port</h1>
+<nav><button id="en" aria-pressed="true">English</button><button id="fr" aria-pressed="false">Français</button>
+<button id="pick">Choose MP4</button><input id="file" type="file" accept="video/mp4" hidden>
+<label><span id="label">Captions</span> <select id="cc"><option value="auto">Auto</option><option value="en">English</option><option value="fr">Français</option><option value="off">Off</option></select></label></nav>
+<div id="note" role="status">To switch audio, choose One-Wrong-Port-EN-FR.mp4 from exports → One-Wrong-Port. The file stays on this device.</div>
+<main><section><video id="film" controls playsinline preload="metadata" poster="poster.webp" src="exports/One-Wrong-Port/One-Wrong-Port-EN-FR.mp4"></video>
+<div id="cue"></div>
+<nav id="extras"><label><input id="hold" type="checkbox"> <span id="pause">Pause for the prediction at 01:58</span></label></nav></section>
+<aside><small id="case">Local lab · 01</small><h2 id="prompt">Which one change fixes checkout?</h2>
+<div id="options"><button data-i="0"></button><button data-i="1"></button><button data-i="2"></button></div><div id="why" role="status"></div>
+<button id="replay">↺ Replay the clue</button><hr><small id="sections">Chapters</small><div id="chapter"></div>
+</aside></main>
+<footer><a href="briefs/First-ten.html" id="next">Next ten cases</a> · <a href="exports/One-Wrong-Port/Insights.html" id="insights">Production results</a> · <a href="LAB.md">Lab</a></footer>
+<script>
+'use strict';
+const data=/*RELEASE_DATA*/null;
+const q=id=>document.getElementById(id), v=q('film');
+const copy={
+en:{title:'One Wrong Port',pick:'Choose MP4',label:'Captions',prompt:'Which one change fixes checkout?',pause:'Pause for the prediction at 01:58',replay:'↺ Replay the clue',sections:'Chapters',next:'Next ten cases',insights:'Production results',case:'Local lab · 01',
+options:['Change the client port','Point targetPort at 8080','Restart the application'],why:['Customers still need port 80. Check the last hop.','Correct. The app listens on 8080. Keep client port 80 and test the new target.','A restart leaves the incorrect destination in place. Look at the listener.'],
+chapters:['One wrong digit','Predict the result','Run the experiment','Check a cluster'],ok:'Verified local file. You can now switch audio without changing the playback position.'},
+fr:{title:'Un port mal configuré',pick:'Choisir le MP4',label:'Sous-titres',prompt:'Une seule correction. Laquelle ?',pause:'Faire une pause à 01:58 pour répondre',replay:'↺ Revoir l’indice',sections:'Chapitres',next:'Dix prochains cas',insights:'Résultats de production',case:'Labo local · 01',
+options:['Changer le port client','Pointer targetPort vers 8080','Redémarrer l’application'],why:['Les clients ont besoin du port 80. Vérifiez le dernier saut.','Exact. Le serveur écoute sur 8080. Gardez le port client 80 et testez la nouvelle cible.','Un redémarrage ne corrige pas la destination. Vérifiez le port d’écoute.'],
+chapters:['Un chiffre de trop','À vous de prédire','L’expérience locale','Vérifier sur un cluster'],ok:'Fichier local vérifié. Vous pouvez changer de langue sans perdre votre position.'}};
+let lang='en',wanted='en',urls={},answered=-1,prompted=false,serial=0;
+function note(s,bad=false){q('note').className=bad?'error':'';q('note').textContent=s}
+function jump(t){if(!v.readyState)return;v.currentTime=t;v.play().catch(()=>{})}
+function draw(){
+ const t=copy[lang];document.documentElement.lang=lang;
+ for(const [k,s] of Object.entries(t))if(q(k)&&typeof s==='string')q(k).textContent=s;
+ for(let l of data.audio)q(l).setAttribute('aria-pressed',String(l===lang));
+ for(let b of q('options').children){let i=Number(b.dataset.i);b.textContent=t.options[i];b.setAttribute('aria-pressed',String(i===answered));b.onclick=()=>{answered=i;draw()}}
+ q('why').textContent=t.why[answered]||'';
+ q('chapter').replaceChildren();[0,61.75,127.75,189].forEach((time,i)=>{const b=document.createElement('button');b.textContent=['00:00','01:01','02:07','03:09'][i]+'   '+t.chapters[i];b.onclick=()=>jump(time);q('chapter').appendChild(b)});
+ captions()
+}
+function captions(){const pref=q('cc').value;const arr=data[pref==='auto'?lang:pref]||[];q('cue').textContent=arr.find(([a,b])=>v.currentTime>=a&&v.currentTime<b)?.[2]||''}
+function select(l,force=false){
+ wanted=l;
+ if(!force&&lang===l)return;
+ if(!urls[l]){note('Choisissez One-Wrong-Port-EN-FR.mp4 dans exports → One-Wrong-Port pour activer le français.');q('file').click();return}
+ const pos=v.currentTime,resume=!v.paused,id=++serial;
+ lang=l;v.pause();v.onloadedmetadata=()=>{if(serial!==id)return;v.currentTime=pos;if(resume)v.play().catch(()=>{});captions()};
+ v.src=urls[l];note(copy[lang].ok);draw()
+}
+async function loadFilm(f){
+ if(!f||f.size!==data.size)throw Error('Choose the original bilingual MP4. Sélectionnez le MP4 bilingue original.');
+ const a=await f.arrayBuffer(),digest=await crypto.subtle.digest('SHA-256',a);
+ if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==data.sha)throw Error('File mismatch. Fichier différent.');
+ const prior=urls;urls={};
+ for(let i=0;i<2;i++){
+   // Ignore the unused audio track in a temporary in-memory view. Keep chunk offsets unchanged.
+   const view=new Uint8Array(a.slice(0));view.set([102,114,101,101],data.tracks[2-i]);view[data.tracks[1+i]+15]|=1;
+   urls[data.audio[i]]=URL.createObjectURL(new Blob([view],{type:'video/mp4'}))
+ }
+ select(wanted,true);for(let u of Object.values(prior))URL.revokeObjectURL(u)
+}
+q('pick').onclick=()=>{wanted=lang;q('file').click()};
+q('file').onchange=async e=>{try{await loadFilm(e.target.files[0])}catch(err){note(err.message,true)}finally{e.target.value=''}};
+q('cc').onchange=captions;for(let l of data.audio)q(l).onclick=()=>select(l);
+q('replay').onclick=()=>{prompted=false;jump(61.75)};
+v.ontimeupdate=()=>{captions();if(v.currentTime<117)prompted=false;if(q('hold').checked&&!prompted&&!answeredInSession()&&v.currentTime>=118&&v.currentTime<120){prompted=true;v.pause()}};
+function answeredInSession(){return answered>=0}
+v.onerror=()=>note('Choose One-Wrong-Port-EN-FR.mp4 or open it in VLC. Sélectionnez le fichier ou ouvrez-le dans VLC.',true);
+draw();
+</script></body></html>

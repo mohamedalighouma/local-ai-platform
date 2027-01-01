@@ -1,0 +1,734 @@
+[
+  {
+    "id": "Motion2027Flow01",
+    "name": "Motion 2027 / inventory",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "750045c1-d3a7-4518-8550-4c542226a494",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "5 2 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ff2bc47f-6ece-4534-8210-7b7253b11d38",
+        "name": "inventory",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/inventory",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "inventory",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow02",
+    "name": "Motion 2027 / calendar",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "b1f7d71f-83d1-4a7d-b5c9-9c0a610a8915",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "20 2 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "49229241-5c44-42a2-a209-59c81b0504f5",
+        "name": "calendar",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/calendar",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "calendar",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow03",
+    "name": "Motion 2027 / auth",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "db10e5ec-63ee-4c44-89b6-8dc380bc70a7",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "30 6 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "4a824ad5-9832-4a1b-8a5f-9981949a6099",
+        "name": "auth",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/auth",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "auth",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow04",
+    "name": "Motion 2027 / upload",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "bee66ffe-8ea7-42f1-9a4d-33310b7413d5",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "40 6 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "9e85896b-be98-48c1-ad8f-ab341964c36a",
+        "name": "upload",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/upload",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "upload",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow05",
+    "name": "Motion 2027 / publish",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "9a664af2-bf6f-483e-8a91-9150b972fce6",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "5 * * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e520308d-0c86-41b3-b266-9d7a2578dcaa",
+        "name": "publish",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/publish",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "publish",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow06",
+    "name": "Motion 2027 / token",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "9feda7ee-b108-4883-a2f8-915b2d31726e",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "50 6 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "c485ecd3-fc7f-46f8-b15e-3427c4a0c760",
+        "name": "token",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/token",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "token",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow07",
+    "name": "Motion 2027 / duplicates",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "a78c9fe5-926e-458c-a387-64f02c8041d0",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "15 */6 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "0c78457b-5eec-4f99-8d23-ea6854403e57",
+        "name": "duplicates",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/duplicates",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "duplicates",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow08",
+    "name": "Motion 2027 / recovery",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "ca780686-ac59-44e5-a21d-5a91df6482f3",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "25 * * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "e83e8333-52c4-4cdd-a498-6d2e085cdc80",
+        "name": "recovery",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/recovery",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "recovery",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow09",
+    "name": "Motion 2027 / analytics",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "38d9233d-0f56-47aa-8975-5d57475ff0e3",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "35 * * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "63172789-1dd9-4350-b6b5-6bdc36bae490",
+        "name": "analytics",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/analytics",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "analytics",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow10",
+    "name": "Motion 2027 / weekly",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "d2990c46-919f-430c-84b4-ebd83bf18a20",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "45 7 * * 1"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "bc73e415-3138-4187-9bcf-13db72006767",
+        "name": "weekly",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/weekly",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "weekly",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow11",
+    "name": "Motion 2027 / monthly",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "5056f685-d857-456a-ad7e-b7d39332dc7b",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "50 7 1 * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "20508bf0-9734-4ce2-951f-a4c80b5e4bef",
+        "name": "monthly",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/monthly",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "monthly",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "Motion2027Flow12",
+    "name": "Motion 2027 / health",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "7a76f47c-ed56-4a10-a7bd-dc6e01ac812f",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "*/10 * * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "edc0ce1f-a6d9-4c71-9312-e7b22412aeb9",
+        "name": "health",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          260,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/health",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "health",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
+]

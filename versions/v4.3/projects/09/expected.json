@@ -1,0 +1,1520 @@
+{
+  "clock": "virtual seconds",
+  "early_route": {
+    "body": "WARMING",
+    "status": 503,
+    "uid": "lab-north-01"
+  },
+  "pending": [
+    {
+      "next": "CHECK_SCHEDULING",
+      "sample": {
+        "conditions": {
+          "ContainersReady": false,
+          "Initialized": false,
+          "Ready": false
+        },
+        "container": "Waiting",
+        "data_loaded": false,
+        "endpoint_ready": false,
+        "init": [
+          {
+            "name": "prepare",
+            "state": "Waiting"
+          },
+          {
+            "name": "verify",
+            "state": "Waiting"
+          }
+        ],
+        "installed": false,
+        "name": "weather-north",
+        "node": null,
+        "phase": "Pending",
+        "t": 0,
+        "uid": "lab-north-01"
+      }
+    },
+    {
+      "next": "CHECK_STARTUP",
+      "sample": {
+        "conditions": {
+          "ContainersReady": false,
+          "Initialized": false,
+          "Ready": false
+        },
+        "container": "Waiting",
+        "data_loaded": false,
+        "endpoint_ready": false,
+        "init": [
+          {
+            "name": "prepare",
+            "state": "Running"
+          },
+          {
+            "name": "verify",
+            "state": "Waiting"
+          }
+        ],
+        "installed": false,
+        "name": "weather-east",
+        "node": "ridge",
+        "phase": "Pending",
+        "t": 2,
+        "uid": "lab-east-01"
+      }
+    }
+  ],
+  "template": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "labels": {
+        "app": "weather"
+      },
+      "name": "weather"
+    },
+    "spec": {
+      "containers": [
+        {
+          "image": "example.invalid/fixture:1",
+          "name": "forecast",
+          "readinessProbe": {
+            "httpGet": {
+              "path": "/ready",
+              "port": 8080
+            }
+          }
+        }
+      ],
+      "initContainers": [
+        {
+          "args": [
+            "prepare"
+          ],
+          "image": "example.invalid/fixture:1",
+          "name": "prepare"
+        },
+        {
+          "args": [
+            "verify"
+          ],
+          "image": "example.invalid/fixture:1",
+          "name": "verify"
+        }
+      ]
+    }
+  },
+  "timeline": [
+    {
+      "counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Waiting"
+            },
+            {
+              "name": "verify",
+              "state": "Waiting"
+            }
+          ],
+          "installed": false,
+          "name": "weather-north",
+          "node": null,
+          "phase": "Pending",
+          "t": 0,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Waiting"
+            },
+            {
+              "name": "verify",
+              "state": "Waiting"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": null,
+          "phase": "Pending",
+          "t": 0,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Waiting"
+            },
+            {
+              "name": "verify",
+              "state": "Waiting"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": null,
+          "phase": "Pending",
+          "t": 0,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "NO_BACKEND",
+        "status": 503,
+        "uid": null
+      },
+      "t": 0
+    },
+    {
+      "counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Waiting"
+            },
+            {
+              "name": "verify",
+              "state": "Waiting"
+            }
+          ],
+          "installed": false,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Pending",
+          "t": 1,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Waiting"
+            },
+            {
+              "name": "verify",
+              "state": "Waiting"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Pending",
+          "t": 1,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Waiting"
+            },
+            {
+              "name": "verify",
+              "state": "Waiting"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Pending",
+          "t": 1,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "NO_BACKEND",
+        "status": 503,
+        "uid": null
+      },
+      "t": 1
+    },
+    {
+      "counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Running"
+            },
+            {
+              "name": "verify",
+              "state": "Waiting"
+            }
+          ],
+          "installed": false,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Pending",
+          "t": 2,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Running"
+            },
+            {
+              "name": "verify",
+              "state": "Waiting"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Pending",
+          "t": 2,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Running"
+            },
+            {
+              "name": "verify",
+              "state": "Waiting"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Pending",
+          "t": 2,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "NO_BACKEND",
+        "status": 503,
+        "uid": null
+      },
+      "t": 2
+    },
+    {
+      "counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Running"
+            }
+          ],
+          "installed": false,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Pending",
+          "t": 4,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Running"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Pending",
+          "t": 4,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": false,
+            "Ready": false
+          },
+          "container": "Waiting",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Running"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Pending",
+          "t": 4,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "NO_BACKEND",
+        "status": 503,
+        "uid": null
+      },
+      "t": 4
+    },
+    {
+      "counts": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 6,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 6,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 6,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "NO_BACKEND",
+        "status": 503,
+        "uid": null
+      },
+      "t": 6
+    },
+    {
+      "counts": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 8,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 8,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 8,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "NO_BACKEND",
+        "status": 503,
+        "uid": null
+      },
+      "t": 8
+    },
+    {
+      "counts": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 12,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 12,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 12,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "NO_BACKEND",
+        "status": 503,
+        "uid": null
+      },
+      "t": 12
+    },
+    {
+      "counts": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 14,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 14,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 14,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "NO_BACKEND",
+        "status": 503,
+        "uid": null
+      },
+      "t": 14
+    },
+    {
+      "counts": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 16,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 16,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 16,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "NO_BACKEND",
+        "status": 503,
+        "uid": null
+      },
+      "t": 16
+    },
+    {
+      "counts": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 19,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 19,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 19,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "SUN",
+        "status": 200,
+        "uid": "lab-north-01"
+      },
+      "t": 19
+    },
+    {
+      "counts": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 23,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 23,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": false,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 23,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "SUN",
+        "status": 200,
+        "uid": "lab-north-01"
+      },
+      "t": 23
+    },
+    {
+      "counts": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 27,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 27,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": false,
+            "Initialized": true,
+            "Ready": false
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 27,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "SUN",
+        "status": 200,
+        "uid": "lab-north-01"
+      },
+      "t": 27
+    },
+    {
+      "counts": [
+        3,
+        3,
+        2,
+        2
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 29,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 29,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": false,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 29,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "SUN",
+        "status": 200,
+        "uid": "lab-north-01"
+      },
+      "t": 29
+    },
+    {
+      "counts": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 30,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 30,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": false,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 30,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "SUN",
+        "status": 200,
+        "uid": "lab-north-01"
+      },
+      "t": 30
+    },
+    {
+      "counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "replicas": [
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-north",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 33,
+          "uid": "lab-north-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-east",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 33,
+          "uid": "lab-east-01"
+        },
+        {
+          "conditions": {
+            "ContainersReady": true,
+            "Initialized": true,
+            "Ready": true
+          },
+          "container": "Running",
+          "data_loaded": true,
+          "endpoint_ready": true,
+          "init": [
+            {
+              "name": "prepare",
+              "state": "Succeeded"
+            },
+            {
+              "name": "verify",
+              "state": "Succeeded"
+            }
+          ],
+          "installed": true,
+          "name": "weather-west",
+          "node": "ridge",
+          "phase": "Running",
+          "t": 33,
+          "uid": "lab-west-01"
+        }
+      ],
+      "response": {
+        "body": "SUN",
+        "status": 200,
+        "uid": "lab-north-01"
+      },
+      "t": 33
+    }
+  ]
+}

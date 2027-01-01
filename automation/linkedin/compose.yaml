@@ -1,0 +1,96 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: motion
+      POSTGRES_PASSWORD: ${PG}
+    volumes: [pg17:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready","-U","motion"]
+      interval: 5s
+      retries: 12
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:stable
+    ports: ["127.0.0.1:5678:5678"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: db
+      DB_POSTGRESDB_DATABASE: motion
+      DB_POSTGRESDB_USER: motion
+      DB_POSTGRESDB_PASSWORD: ${PG}
+      N8N_ENCRYPTION_KEY: ${KEY}
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PRODUCTION_CONCURRENCY_LIMIT: "1"
+      N8N_RUNNERS_MAX_CONCURRENCY: "1"
+    restart: unless-stopped
+    volumes: ["data:/home/node/.n8n","./flows:/flows:ro"]
+  audit:
+    build: .
+    env_file: ../Kubernetes-Motion-2027/.env
+    environment:
+      MODE: preview
+      PGPASSWORD: ${PG}
+      PGHOST: db
+      PGUSER: motion
+    volumes:
+      - ../Kubernetes-Motion-2027/state:/state:ro
+      - ../Kubernetes-Motion-2027/motion:/app/motion:ro
+      - ./app.py:/app/app.py:ro
+      - ./calendar_plan.py:/app/calendar_plan.py:ro
+      - ./extension:/extras:ro
+      - ./growth.py:/app/growth.py:ro
+      - ./control.py:/app/control.py:ro
+      - ./backup:/backup
+    ports: ["127.0.0.1:5679:8080"]
+    restart: unless-stopped
+    cpus: 0.6
+  crosspost:
+    image: kubernetes-motion-2027-writer:latest
+    entrypoint: ["python","-u","/cross/service.py"]
+    env_file: ../Kubernetes-Motion-2027/.env
+    environment:
+      MODE: preview
+      PYTHONPATH: /app:/work/youtube
+    volumes:
+      - ./crosspost:/cross:ro
+      - ./cross-data:/data
+      - ../Kubernetes-Motion-2027/motion:/work/motion:ro
+      - ../Kubernetes-Motion-2027/state/ollama-review:/work/state/ollama-review:ro
+      - ../Kubernetes-Motion-2027/youtube/yt_common.py:/work/youtube/yt_common.py:ro
+      - ../Kubernetes-Motion-2027/youtube/state:/ytstate:ro
+    ports: ["127.0.0.1:5681:8080"]
+    restart: unless-stopped
+    cpus: 0.6
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+  insights:
+    build: ./insights
+    environment:
+      PGHOST: db
+      PGUSER: motion_insights
+      PGDATABASE: motion
+      PGPASSWORD: ${INSIGHTSPW}
+      TZ: Europe/Paris
+    restart: unless-stopped
+    cpus: 1
+    mem_limit: 1500m
+    shm_size: 256mb
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    volumes: ["./insights:/service:ro","insights_profile:/profile"]
+volumes:
+  insights_profile:
+  pg17:
+  data:
+
+
+
+
+
+

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://docs.python.org/3/library/json.html",
+    "scope": "Limit JSON input size, decode errors and object_pairs_hook for inspecting duplicate fields. This lab sets its own local size and schema rules."
+  },
+  {
+    "url": "https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.name",
+    "scope": "Five lexical path labels share one final name."
+  },
+  {
+    "url": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+    "scope": "Use case identifiers to compare dictionaries independently of insertion order. Label rotation and example results are specific to the tests in demo.py."
+  }
+]

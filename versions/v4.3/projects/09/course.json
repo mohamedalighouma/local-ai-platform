@@ -1,0 +1,112 @@
+{
+  "name": "Running Yet Unavailable",
+  "subtitle": "Separate a running process from a ready destination",
+  "creator": "Mohamed Ali Ghouma",
+  "story": "lesson.json",
+  "duration": 1800,
+  "tagline": "STARTUP   /   TIME",
+  "chapters": [
+    [
+      1,
+      "A green screen and a blank forecast",
+      "Un écran vert, une météo absente"
+    ],
+    [
+      9,
+      "Two setup jobs in order",
+      "Deux préparatifs dans l’ordre"
+    ],
+    [
+      17,
+      "Read four different signals",
+      "Lire quatre signaux distincts"
+    ],
+    [
+      25,
+      "Design the readiness check",
+      "Concevoir le contrôle de disponibilité"
+    ],
+    [
+      33,
+      "From loaded data to a usable route",
+      "Des données à une route utilisable"
+    ],
+    [
+      41,
+      "Test the dispatcher",
+      "Tester le répartiteur"
+    ],
+    [
+      49,
+      "Count the whole fleet",
+      "Compter toutes les répliques"
+    ],
+    [
+      57,
+      "Write a diagnostic collector",
+      "Écrire un collecteur de diagnostic"
+    ],
+    [
+      65,
+      "Two Pods marked Pending",
+      "Deux pods en attente"
+    ],
+    [
+      73,
+      "Give the station a defensible answer",
+      "Répondre à la gare avec des preuves"
+    ]
+  ],
+  "quiz": {
+    "7": [
+      1,
+      3,
+      3
+    ],
+    "14": [
+      2,
+      4,
+      4
+    ],
+    "23": [
+      0,
+      2,
+      2
+    ],
+    "31": [
+      1,
+      2,
+      2
+    ],
+    "38": [
+      2,
+      4,
+      4
+    ],
+    "46": [
+      0,
+      2,
+      2
+    ],
+    "54": [
+      1,
+      3,
+      3
+    ],
+    "62": [
+      2,
+      3,
+      3
+    ],
+    "70": [
+      0,
+      3,
+      3
+    ],
+    "78": [
+      2,
+      4,
+      4
+    ]
+  }
+}

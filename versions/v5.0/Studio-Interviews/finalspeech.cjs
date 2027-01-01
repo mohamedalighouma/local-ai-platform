@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root=__dirname,base=path.dirname(root),local=process.env.LOCALAPPDATA;
+const docker=(...a)=>cp.execFileSync('docker',a,{encoding:'utf8',timeout:45000,windowsHide:true}).trim();
+const image='sha256:30b342957d879e868024616c5b83e73f947e2c3ba8fef649966558dde0a5cc22';
+fs.mkdirSync(path.join(root,'work'),{recursive:true});
+const st=fs.statfsSync(root);
+assert(st.bavail*st.bsize>16e9&&os.freemem()>4*1024**3,'host pressure');
+assert.equal(docker('image','inspect','--format','{{.Id}}','mag-kubernetes-youtube:2027'),image);
+assert(!docker('ps','--format','{{.Names}}').split(/\s+/).some(n=>/^mag-(class\d-|kubernetes-youtube-(shorts|render|tutorial-retry))/.test(n)),'busy');
+assert.equal(docker('exec','mag-kubernetes-ollama','ollama','ps').split(/\n/).length,1,'inference busy');
+const env=path.join(local,'Kubernetes-Motion-2027/youtube/state/voices'),fr=path.join(local,'AI-Agents-365/week1-detective-fr');
+const args=['run','--name','mag-class5-interview','--rm','--pull=never','--network','none','--read-only','--memory=2300m','--cpus=3','--tmpfs','/tmp:rw,size=192m','-e','OPENBLAS_NUM_THREADS=1','-e','OMP_NUM_THREADS=1','-e','PYTHONPATH=/job:/studio','-v',base+':/studio:ro','-v',root+':/job:ro','-v',path.join(root,'work')+':/work','-v',env+':/en:ro','-v',fr+':/fr:ro','-w','/work','--entrypoint','python',image,'-u','-B','/job/more.py'];
+const log=fs.openSync('more.log','w');
+const res=cp.spawnSync('docker',args,{windowsHide:true,stdio:['ignore',log,log]});fs.closeSync(log);console.log('Exit',res.status);assert.equal(res.status,0);

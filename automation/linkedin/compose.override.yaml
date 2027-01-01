@@ -1,0 +1,6 @@
+services:
+  audit:
+    environment:
+      MODE: preview
+    volumes:
+      - ../Kubernetes-Motion-2027/state:/state:ro

@@ -1,0 +1,6 @@
+[
+{"url":"https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.name","scope":"PurePosixPath and the final filename component. Paths in this lab are lexical keys, not live files."},
+{"url":"https://docs.python.org/3/library/types.html#types.MappingProxyType","scope":"A read-only view over a dictionary, with no promise to freeze the underlying dictionary."},
+{"url":"https://docs.python.org/3/library/dataclasses.html#frozen-instances","scope":"Frozen fields and replace in these simulated records."},
+{"url":"https://docs.python.org/3/library/stdtypes.html#bytes.split","scope":"The first delimiter and byte length of the lab record."}
+]

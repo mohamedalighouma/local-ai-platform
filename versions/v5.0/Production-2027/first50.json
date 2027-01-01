@@ -1,0 +1,1014 @@
+[
+  {
+    "title": "Which archive would you ship?",
+    "titre": "Quelle archive déployer ?",
+    "items": [
+      "release.zip",
+      "release.zip",
+      "One approval"
+    ],
+    "fr_items": [
+      "release.zip",
+      "release.zip",
+      "Une autorisation"
+    ],
+    "take": "A filename alone cannot identify the approved build.",
+    "bilan": "Le nom du fichier ne suffit pas à reconnaître la bonne version.",
+    "en": "Two downloads appear on your screen. Both are called release dot zip, and both builds passed. Your assistant picks one before you finish your coffee. You approve the suggestion, and yesterday’s code goes live. What could you have checked in the few seconds before clicking?",
+    "fr": "Deux fichiers apparaissent à l’écran. Ils portent le même nom et les deux compilations ont réussi. Votre assistant en propose un avant même la fin du café. Vous validez son choix et la version d’hier passe en production. Quel détail auriez-vous pu vérifier juste avant de cliquer ?",
+    "kind": "story",
+    "case": "wrong"
+  },
+  {
+    "title": "Rewind to the overlap",
+    "titre": "Revenons aux deux compilations",
+    "items": [
+      "Run 41",
+      "Run 42",
+      "Overlapping builds"
+    ],
+    "fr_items": [
+      "Exécution 41",
+      "Exécution 42",
+      "Travaux simultanés"
+    ],
+    "take": "Two successful runs can produce files with the same name.",
+    "bilan": "Deux compilations réussies peuvent produire le même nom.",
+    "en": "Rewind the story to the build room. One worker is rebuilding yesterday’s branch while another prepares the new release. Each worker writes an archive inside a separate workspace. The names can match perfectly because the files live in different places. The confusion starts when you list them together.",
+    "fr": "Revenons au moment de la compilation. Une machine reconstruit la branche d’hier pendant qu’une autre prépare la nouvelle version. Chacune dépose son archive dans son propre espace de travail. Les fichiers peuvent donc porter le même nom. La confusion commence quand on les affiche ensemble.",
+    "kind": "map",
+    "case": "wrong"
+  },
+  {
+    "title": "Practice without deploying",
+    "titre": "Un exercice sans déploiement",
+    "items": [
+      "Offline exercise",
+      "Recorded replies",
+      "Local decision"
+    ],
+    "fr_items": [
+      "Exercice hors ligne",
+      "Réponses simulées",
+      "Décision locale"
+    ],
+    "take": "We evaluate a fictional reply without contacting a model.",
+    "bilan": "On évalue une réponse fictive sans contacter de modèle.",
+    "en": "Let’s recreate that choice on your own computer. We’ll use invented build records and a simulated assistant reply. You can follow the screen or run the little Python program alongside me. Everything happens offline. No model gets called, and nothing you do here will deploy an archive.",
+    "fr": "Reproduisons ce choix sur votre ordinateur. Nous allons utiliser des données fictives et une réponse simulée de l’assistant. Vous pouvez suivre la démonstration ou lancer le petit programme Python en même temps que moi. Tout se passe hors ligne. Aucun modèle ne sera sollicité et aucun fichier déployé.",
+    "kind": "story",
+    "case": "wrong"
+  },
+  {
+    "title": "What would you ask for?",
+    "titre": "Que demanderiez-vous ?",
+    "items": [
+      "A shorter name",
+      "The approved run",
+      "A green badge"
+    ],
+    "fr_items": [
+      "Un nom plus court",
+      "Le numéro approuvé",
+      "Un voyant vert"
+    ],
+    "take": "Ask which run the release owner approved.",
+    "bilan": "Demandez quelle exécution a reçu le feu vert.",
+    "en": "What would you ask the release owner before choosing a file? You could request a shorter filename, the approved run number, or a green badge. Make your choice now. I’d ask for the approved run number. It gives us a reference that neither of these filenames supplies.",
+    "fr": "Quelle information demander avant de choisir un fichier ? Vous pouvez réclamer un nom plus court, le numéro de l’exécution approuvée ou un voyant vert. Faites votre choix maintenant. Je demanderais le numéro de l’exécution approuvée. Il fournit un repère que les deux noms de fichiers ne donnent pas.",
+    "kind": "quiz",
+    "case": "wrong",
+    "answer": 1,
+    "pause": 3
+  },
+  {
+    "title": "Keep three records separate",
+    "titre": "Gardez trois documents distincts",
+    "items": [
+      "Release plan",
+      "Build list",
+      "Assistant reply"
+    ],
+    "fr_items": [
+      "Plan de livraison",
+      "Liste des versions",
+      "Réponse proposée"
+    ],
+    "take": "Keep the expected answer independent of the suggestion.",
+    "bilan": "La référence doit rester indépendante de la proposition.",
+    "en": "Set out three sheets of paper. On the first goes the release plan, on the second the available builds, and on the third the assistant’s suggestion. Keep the third sheet face down for a moment. We want to know what we’re looking for before anybody suggests an answer.",
+    "fr": "Posez trois feuilles devant vous. Sur la première, notez le plan de livraison, sur la deuxième les versions disponibles et sur la troisième la proposition de l’assistant. Retournez cette dernière feuille un instant. Nous allons définir ce qu’on cherche avant de découvrir la moindre suggestion.",
+    "kind": "map",
+    "case": "approved"
+  },
+  {
+    "title": "Read the approved target",
+    "titre": "Lisez la cible approuvée",
+    "items": [
+      "{",
+      "\"run_id\": 42,",
+      "\"file\": \"release.zip\"}"
+    ],
+    "fr_items": [
+      "{",
+      "\"run_id\": 42,",
+      "\"file\": \"release.zip\"}"
+    ],
+    "take": "The plan requests release.zip from run 42.",
+    "bilan": "Le plan demande release.zip pour l’exécution 42.",
+    "en": "Here’s our first sheet. The release owner has approved run forty two and requested the archive named release dot zip. Read those two details together as one instruction. If you say only the number, a colleague could bring back a different file from the correct build.",
+    "fr": "Voici la première feuille. La personne responsable de la livraison a approuvé l’exécution quarante-deux et demandé l’archive appelée release point zip. Lisez ces deux informations ensemble. Si vous donnez seulement le numéro, un collègue pourrait vous rapporter un autre fichier issu de la bonne compilation.",
+    "kind": "code",
+    "case": "approved"
+  },
+  {
+    "title": "Where did 42 come from?",
+    "titre": "D’où vient le numéro 42 ?",
+    "items": [
+      "Release owner",
+      "Approved plan",
+      "Target 42"
+    ],
+    "fr_items": [
+      "Responsable",
+      "Plan approuvé",
+      "Cible 42"
+    ],
+    "take": "Trust in the plan is an assumption of this exercise.",
+    "bilan": "Dans cet exercice, on suppose que le plan est fiable.",
+    "en": "You might wonder who decided that forty two was right. In this exercise, we take the release owner’s plan as our trusted input. The assistant has no say in that choice. In your own team, identify the approval record you would consult before accepting a recommendation.",
+    "fr": "Qui a décidé que le numéro quarante-deux était le bon ? Dans cet exercice, nous faisons confiance au plan de livraison approuvé. L’assistant ne participe pas à cette décision. Dans votre équipe, cherchez le document qui vous permettrait de retrouver cette autorisation avant d’accepter une recommandation.",
+    "kind": "trace",
+    "case": "approved"
+  },
+  {
+    "title": "Look at both candidates",
+    "titre": "Examinez les deux candidats",
+    "items": [
+      "41  release.zip",
+      "42  release.zip",
+      "Both successful"
+    ],
+    "fr_items": [
+      "41  release.zip",
+      "42  release.zip",
+      "Deux succès"
+    ],
+    "take": "Success tells us how a run ended. Approval selects a run.",
+    "bilan": "Le succès décrit le résultat. Le plan indique le choix.",
+    "en": "Unfold the second sheet. Run forty one appears first, followed by run forty two. Each line shows the familiar archive name and a green result. Cover the numbers with your hand. Could a teammate looking at the remaining information tell which of these builds the owner approved?",
+    "fr": "Dépliez la deuxième feuille. L’exécution quarante et un précède l’exécution quarante-deux. Chaque ligne affiche le même nom d’archive et un résultat positif. Cachez les numéros avec la main. Un collègue pourrait-il retrouver la version approuvée à partir des seules informations qui restent sous ses yeux ?",
+    "kind": "compare",
+    "case": "approved"
+  },
+  {
+    "title": "Cross out one row",
+    "titre": "Éliminez une ligne",
+    "items": [
+      "Target 42",
+      "41 does not match",
+      "42 matches"
+    ],
+    "fr_items": [
+      "Cible 42",
+      "41 ne correspond pas",
+      "42 correspond"
+    ],
+    "take": "Compare both fields before keeping a candidate.",
+    "bilan": "Comparez les deux champs avant de retenir un candidat.",
+    "en": "Uncover the numbers and start with the first line. The filename matches our plan, but forty one differs from forty two. Cross that line out. On the second line, the number and the name both match. Circle that pair and leave the plan exactly as you found it.",
+    "fr": "Découvrez les numéros et commencez par la première ligne. Le nom convient, mais quarante et un diffère de quarante-deux. Rayez cette ligne. Sur la seconde, le numéro et le nom correspondent au plan. Entourez ces deux valeurs et laissez le plan dans son état initial.",
+    "kind": "trace",
+    "case": "approved"
+  },
+  {
+    "title": "Would the largest number win?",
+    "titre": "Le plus grand numéro gagne-t-il ?",
+    "items": [
+      "Imagine run 43",
+      "Plan still says 42",
+      "Approval unchanged"
+    ],
+    "fr_items": [
+      "Imaginons le 43",
+      "Plan inchangé à 42",
+      "Même autorisation"
+    ],
+    "take": "A newer run does not automatically inherit approval.",
+    "bilan": "Une version plus récente doit aussi obtenir son autorisation.",
+    "en": "Here’s a quick thought experiment. Suppose run forty three finishes while you’re reading the list. Picking the largest number worked a moment ago, and now it leads somewhere else. Has the release owner changed the plan? Until we have evidence of that change, our target stays forty two.",
+    "fr": "Imaginons que l’exécution quarante-trois se termine pendant votre lecture. Choisir le numéro le plus élevé fonctionnait tout à l’heure. Maintenant, cette règle désigne une autre version. Le responsable a-t-il changé son plan ? Tant que rien ne confirme ce changement, notre cible reste le numéro quarante-deux.",
+    "kind": "story",
+    "case": "approved"
+  },
+  {
+    "title": "Open the third sheet",
+    "titre": "Retournez la troisième feuille",
+    "items": [
+      "Assistant reply",
+      "JSON text",
+      "Can we read it?"
+    ],
+    "fr_items": [
+      "Réponse proposée",
+      "Texte JSON",
+      "Peut-on le lire ?"
+    ],
+    "take": "First ask whether a parser can read the reply.",
+    "bilan": "Vérifiez d’abord si le programme peut lire la réponse.",
+    "en": "Now turn over the assistant’s suggestion. It arrives as JSON, a text format our program can read. Before we even discuss which archive it names, we need to turn that text into data. A tiny punctuation error can stop the investigation right here. Let’s see one.",
+    "fr": "Retournons maintenant la proposition de l’assistant. Elle arrive en JSON, un format de texte que notre programme peut lire. Avant de discuter du fichier proposé, il faut transformer ce texte en données. Une simple erreur de ponctuation peut suffire à tout arrêter. Regardons un exemple.",
+    "kind": "story",
+    "case": "invalid"
+  },
+  {
+    "title": "Spot the missing comma",
+    "titre": "Repérez la virgule manquante",
+    "items": [
+      "{",
+      "\"run_id\": 42",
+      "\"file\": \"release.zip\"}"
+    ],
+    "fr_items": [
+      "{",
+      "\"run_id\": 42",
+      "\"file\": \"release.zip\"}"
+    ],
+    "take": "Without a comma, the parser cannot separate these fields.",
+    "bilan": "Sans virgule, le programme ne peut pas séparer les champs.",
+    "en": "Look just after the number on the second line. Your eyes can jump to the next field and guess what the writer intended. A JSON parser needs a comma between those two entries. I’ve deliberately left it out here. Even the approved number cannot rescue this example.",
+    "fr": "Regardez juste après le nombre sur la deuxième ligne. Vos yeux passent au champ suivant et vous devinez l’intention du rédacteur. Pour lire ces deux éléments en JSON, le programme attend une virgule entre eux. Je l’ai volontairement oubliée ici. Même le bon numéro ne suffit plus.",
+    "kind": "code",
+    "case": "invalid"
+  },
+  {
+    "title": "Try the broken input",
+    "titre": "Testez une réponse illisible",
+    "items": [
+      "Case  invalid",
+      "Broken JSON",
+      "Stop at parsing"
+    ],
+    "fr_items": [
+      "Cas  invalid",
+      "JSON incorrect",
+      "Lecture impossible"
+    ],
+    "take": "A parsing failure leaves no usable selection.",
+    "bilan": "Si la lecture échoue, aucune sélection n’est exploitable.",
+    "en": "Open a terminal in the exercise folder and run the command on screen. The invalid case supplies a broken reply. Notice how early the check stops. We haven’t compared a single build number yet. If your teammate asks which run failed, explain that the reply itself was unreadable.",
+    "fr": "Ouvrez un terminal dans le dossier de l’exercice et lancez la commande affichée. Ce scénario fournit une réponse illisible. Observez à quel point le contrôle s’arrête tôt. Aucun numéro de compilation n’a encore été comparé. Si un collègue demande quelle compilation a échoué, expliquez cette distinction.",
+    "kind": "terminal",
+    "case": "invalid"
+  },
+  {
+    "title": "What does parsing prove?",
+    "titre": "Que prouve la lecture du JSON ?",
+    "items": [
+      "Readable JSON",
+      "Correct field types",
+      "Approved release"
+    ],
+    "fr_items": [
+      "JSON lisible",
+      "Bons types de champs",
+      "Version approuvée"
+    ],
+    "take": "Successful parsing establishes readable syntax.",
+    "bilan": "La lecture confirme que la syntaxe est valide.",
+    "en": "Suppose we restore the comma and parsing succeeds. What have we established? Choose between readable JSON, correct field types, and an approved release. The first answer is enough. We can now inspect the data, but we have yet to check what each field contains or who approved it.",
+    "fr": "Imaginons que la virgule rétablie permette de lire le texte. Que sait-on désormais ? Choisissez entre un JSON lisible, des champs du bon type et une version approuvée. La première réponse suffit. Nous pouvons examiner les données, mais leur contenu et leur conformité au plan restent à vérifier.",
+    "kind": "quiz",
+    "case": "invalid",
+    "answer": 0,
+    "pause": 3
+  },
+  {
+    "title": "A perfectly readable empty box",
+    "titre": "Un objet vide tout à fait lisible",
+    "items": [
+      "{ }",
+      "Zero fields",
+      "Valid JSON"
+    ],
+    "fr_items": [
+      "{ }",
+      "Aucun champ",
+      "JSON valide"
+    ],
+    "take": "An empty object parses even when a selection is required.",
+    "bilan": "Un objet vide est lisible, mais ne propose aucun fichier.",
+    "en": "Try an even smaller example on paper. Draw an opening brace followed immediately by a closing brace. You’ve written a valid JSON object with nothing inside. Ask a colleague to retrieve the approved file using that object alone. Their first question will tell you what our next check needs.",
+    "fr": "Essayez un exemple encore plus court sur papier. Dessinez une accolade ouvrante puis une accolade fermante. Vous venez d’écrire un objet JSON valide et entièrement vide. Demandez à un collègue de retrouver le fichier approuvé avec ce seul objet. Sa première question guidera notre prochain contrôle.",
+    "kind": "compare",
+    "case": "missing"
+  },
+  {
+    "title": "Define a useful reply",
+    "titre": "Définissez une réponse utile",
+    "items": [
+      "Exactly 2 fields",
+      "run_id",
+      "file"
+    ],
+    "fr_items": [
+      "2 champs exactement",
+      "run_id",
+      "file"
+    ],
+    "take": "This exercise requires exactly two named fields.",
+    "bilan": "Cet exercice impose exactement deux champs nommés.",
+    "en": "Our colleague needs a run number and a filename. Let’s write that requirement down as a schema, a set of rules describing an acceptable reply. For this exercise, the object must contain exactly the two fields shown here. Each field also has its own rule about the value inside.",
+    "fr": "Notre collègue a besoin du numéro d’exécution et du nom du fichier. Formalisons cette demande avec un schéma, un ensemble de règles qui décrit la réponse attendue. Dans cet exercice, l’objet doit contenir exactement les deux champs affichés. Chaque valeur doit également respecter une règle précise.",
+    "kind": "map",
+    "case": "approved"
+  },
+  {
+    "title": "Quotes change the type",
+    "titre": "Les guillemets changent le type",
+    "items": [
+      "42",
+      "\"42\"",
+      "Integer required"
+    ],
+    "fr_items": [
+      "42",
+      "\"42\"",
+      "Entier obligatoire"
+    ],
+    "take": "A numeric string fails this integer requirement.",
+    "bilan": "Une chaîne de chiffres ne satisfait pas la règle de l’entier.",
+    "en": "Compare these two versions of forty two. The quotation marks on the right turn the digits into text. A person reading them aloud would probably say the same thing twice. Our schema requires an integer, so only the unquoted number satisfies this particular rule. Keep the distinction visible.",
+    "fr": "Comparez ces deux écritures du nombre quarante-deux. À droite, les guillemets transforment les chiffres en texte. À voix haute, vous prononceriez probablement la même chose deux fois. Notre schéma exige un entier. Seul le nombre sans guillemets respecte donc cette règle dans notre exercice de livraison.",
+    "kind": "compare",
+    "case": "bad-type"
+  },
+  {
+    "title": "Why reject a Boolean?",
+    "titre": "Le piège des valeurs booléennes",
+    "items": [
+      "true",
+      "Boolean",
+      "Reject as run_id"
+    ],
+    "fr_items": [
+      "true",
+      "Booléen",
+      "Refus pour run_id"
+    ],
+    "take": "Reject Boolean values when the contract requires an integer.",
+    "bilan": "Refusez les booléens quand le contrat impose un entier.",
+    "en": "Python gives us a surprisingly good test case. A broad integer check can also accept a Boolean value because of how those types are related in Python. Imagine someone handing you the word true as a build number. Our exercise rejects that value before comparing it with the plan.",
+    "fr": "Python nous offre un piège intéressant. Un contrôle trop large des entiers peut accepter un booléen à cause de la relation entre ces types en Python. Imaginez qu’on vous donne la valeur vrai comme numéro de compilation. Notre exercice la refuse avant toute comparaison avec le plan.",
+    "kind": "story",
+    "case": "bad-type"
+  },
+  {
+    "title": "An empty name goes nowhere",
+    "titre": "Un nom vide ne mène nulle part",
+    "items": [
+      "\"file\": \"\"",
+      "Empty string",
+      "Name required"
+    ],
+    "fr_items": [
+      "\"file\": \"\"",
+      "Chaîne vide",
+      "Nom obligatoire"
+    ],
+    "take": "The filename must be a nonempty string.",
+    "bilan": "Le nom du fichier doit être une chaîne de texte non vide.",
+    "en": "Move over to the filename. A pair of quotation marks with nothing between them gives you an empty string. That value is text, yet it gives the person collecting the archive no name to look for. We require a nonempty string here. Matching the exact name comes later.",
+    "fr": "Passons au nom du fichier. Deux guillemets sans rien entre eux donnent une chaîne de caractères vide. C’est bien du texte, mais la personne chargée de récupérer l’archive ignore quel nom chercher. Nous exigeons ici une chaîne non vide. La comparaison du nom exact viendra ensuite.",
+    "kind": "compare",
+    "case": "other-file"
+  },
+  {
+    "title": "An extra field has a cost",
+    "titre": "Un champ de plus change la réponse",
+    "items": [
+      "python verify.py extra",
+      "3 fields",
+      "Strict contract"
+    ],
+    "fr_items": [
+      "Cas  extra",
+      "3 champs",
+      "Contrat strict"
+    ],
+    "take": "This strict schema rejects additional fields by design.",
+    "bilan": "Notre schéma refuse volontairement tout champ en plus.",
+    "en": "Run the extra case on screen. Suppose someone adds a helpful comment alongside the number and filename. Our exercise rejects the third field because we agreed to accept exactly two. Other teams might allow comments. Decide that policy with the people who produce and consume the reply.",
+    "fr": "Lancez le scénario affiché. Imaginez qu’on ajoute un commentaire utile au numéro et au nom du fichier. Notre exercice refuse ce troisième champ puisque nous en avons prévu exactement deux. D’autres équipes accepteraient les commentaires. Discutez de cette règle avec les personnes qui produisent et utilisent la réponse.",
+    "kind": "terminal",
+    "case": "extra"
+  },
+  {
+    "title": "Everything looks right",
+    "titre": "Tout semble correct",
+    "items": [
+      "{",
+      "\"run_id\": 41,",
+      "\"file\": \"release.zip\"}"
+    ],
+    "fr_items": [
+      "{",
+      "\"run_id\": 41,",
+      "\"file\": \"release.zip\"}"
+    ],
+    "take": "Run 41 fits the schema. Keep the approval record nearby.",
+    "bilan": "Le numéro 41 respecte le schéma. Gardez le plan à portée de main.",
+    "en": "Here is the suggestion that nearly fooled us at the start. Read it slowly with the schema beside you. We have exactly two fields, the number is an integer, and the archive name contains text. Every one of those checks passes. Would you reach for the approval button yet?",
+    "fr": "Voici la proposition qui a failli nous tromper au début. Relisez-la lentement avec le schéma sous les yeux. Nous avons exactement deux champs, un numéro entier et un nom de fichier non vide. Tous ces contrôles réussissent. Avez-vous déjà envie de cliquer sur le bouton de validation ?",
+    "kind": "code",
+    "case": "wrong"
+  },
+  {
+    "title": "Follow the wrong run",
+    "titre": "Suivez la mauvaise version",
+    "items": [
+      "python verify.py wrong",
+      "Shape accepted",
+      "Target mismatch"
+    ],
+    "fr_items": [
+      "Cas  wrong",
+      "Structure acceptée",
+      "Écart avec la cible"
+    ],
+    "take": "A valid reply can still recommend yesterday’s build.",
+    "bilan": "Une réponse valide peut encore désigner la version d’hier.",
+    "en": "Run the wrong case now. Watch for the moment when the program has enough information to reject the recommendation. The assistant supplied a perfectly usable number, forty one. Our independent plan specifies forty two. That single difference gives us a concrete reason to stop the release.",
+    "fr": "Lancez maintenant le scénario de la mauvaise version. Repérez le moment où le programme dispose de suffisamment d’informations pour refuser la proposition. L’assistant donne un numéro parfaitement utilisable, quarante et un. Notre plan indique quarante-deux. Cette différence suffit pour justifier l’arrêt de la mise en production.",
+    "kind": "terminal",
+    "case": "wrong"
+  },
+  {
+    "title": "Read the mismatch out loud",
+    "titre": "Dites précisément ce qui diffère",
+    "items": [
+      "Expected 42",
+      "Received 41",
+      "Same filename"
+    ],
+    "fr_items": [
+      "Attendu 42",
+      "Reçu 41",
+      "Même nom de fichier"
+    ],
+    "take": "Report the expected and observed runs together.",
+    "bilan": "Indiquez ensemble le numéro attendu et le numéro reçu.",
+    "en": "Imagine handing this incident to the next engineer. Saying the assistant made a mistake gives them very little to investigate. Try this instead. The owner approved run forty two, the assistant proposed forty one, and both archives carry the same name. Now your colleague knows exactly which records to compare.",
+    "fr": "Imaginez que vous passiez le relais à un collègue. Dire que l’assistant s’est trompé lui donne peu de pistes. Essayez cette formulation. Le plan approuve l’exécution quarante-deux, l’assistant propose quarante et un et les deux archives portent le même nom. Votre collègue sait maintenant quels documents comparer.",
+    "kind": "compare",
+    "case": "wrong"
+  },
+  {
+    "title": "What should block delivery?",
+    "titre": "Pourquoi bloquer la livraison ?",
+    "items": [
+      "The archive name",
+      "The reply format",
+      "The run mismatch"
+    ],
+    "fr_items": [
+      "Le nom de l’archive",
+      "Le format de réponse",
+      "Le numéro différent"
+    ],
+    "take": "The approved run and the proposed run disagree.",
+    "bilan": "Le numéro proposé diffère du numéro approuvé.",
+    "en": "Which detail justifies blocking this particular delivery? Is it the name of the archive, the format of the reply, or the difference between the run numbers? Take a moment to choose. The third option explains the block. The archive name matches and the reply satisfies our schema.",
+    "fr": "Quel détail justifie le blocage de cette livraison ? Est-ce le nom de l’archive, le format de la réponse ou la différence entre les numéros d’exécution ? Prenez un instant pour choisir. La troisième réponse explique le blocage. Le nom convient et la proposition respecte notre schéma.",
+    "kind": "quiz",
+    "case": "wrong",
+    "answer": 2,
+    "pause": 3
+  },
+  {
+    "title": "Now move the rows",
+    "titre": "Inversons maintenant les lignes",
+    "items": [
+      "Plan 42",
+      "List 41 then 42",
+      "List 42 then 41"
+    ],
+    "fr_items": [
+      "Cible 42",
+      "Liste 41 puis 42",
+      "Liste 42 puis 41"
+    ],
+    "take": "Predict the result before changing the list order.",
+    "bilan": "Prévoyez le résultat avant d’inverser les lignes de la liste.",
+    "en": "Before blaming the assistant, consider the shape of the list it received. Forty one happened to appear first. Could a simple position rule explain that choice? Keep the approved plan fixed and swap the two rows on your sheet. Predict what a reliable selector should do next.",
+    "fr": "Avant d’accuser l’assistant, regardez la liste qu’il a reçue. Le numéro quarante et un figurait en tête. Une simple règle de position pourrait-elle expliquer ce choix ? Gardez le plan approuvé intact et inversez les deux lignes sur votre feuille. Que devrait faire un outil de sélection fiable ?",
+    "kind": "trace",
+    "case": "reverse"
+  },
+  {
+    "title": "Build a baseline",
+    "titre": "Construire une référence",
+    "items": [
+      "Approved plan",
+      "Run 42",
+      "release.zip"
+    ],
+    "fr_items": [
+      "Plan approuvé",
+      "Exécution 42",
+      "release.zip"
+    ],
+    "take": "Start from the approved release plan.",
+    "bilan": "Partez du plan de livraison approuvé.",
+    "en": "Cover the assistant's answer with your hand. Could you pick the right archive on your own? The release plan gives you a run number and a filename. Write those on a separate card. We can now build a simple reference check before we look at anyone's prediction.",
+    "fr": "Cachez la réponse de l’assistant avec votre main. Pourriez-vous retrouver la bonne archive tout seul ? Le plan de livraison indique un numéro d’exécution et un nom de fichier. Inscrivez ces deux valeurs sur une fiche séparée. Construisons un contrôle de référence avant de regarder la moindre prédiction.",
+    "kind": "story",
+    "case": "approved"
+  },
+  {
+    "title": "Two tests for each row",
+    "titre": "Deux critères par ligne",
+    "items": [
+      "Run 41 · same name",
+      "Run 42 · same name",
+      "One match"
+    ],
+    "fr_items": [
+      "41 · même nom",
+      "42 · même nom",
+      "Une correspondance"
+    ],
+    "take": "Keep a row only when both fields match.",
+    "bilan": "Les deux champs doivent correspondre sur la même ligne.",
+    "en": "Slide the card down the list. The first archive has the expected name, but it belongs to run forty one. Cross that row out. The second name matches too, and this time the number is forty two. Circle that row and keep going until the list ends.",
+    "fr": "Faites glisser la fiche le long de la liste. La première archive porte le bon nom mais vient de l’exécution quarante et un. Rayez cette ligne. La suivante porte aussi le bon nom et le numéro quarante-deux. Entourez la ligne et poursuivez jusqu’à la fin de la liste.",
+    "kind": "compare",
+    "case": "approved"
+  },
+  {
+    "title": "Count the circles",
+    "titre": "Comptez les lignes entourées",
+    "items": [
+      "Read every row",
+      "Count matches",
+      "Compare the reply"
+    ],
+    "fr_items": [
+      "Lire chaque ligne",
+      "Compter les résultats",
+      "Comparer la réponse"
+    ],
+    "take": "Require exactly one match before judging the reply.",
+    "bilan": "Exigez une seule correspondance avant de juger la réponse.",
+    "en": "Why finish reading when you've already found the archive? Another line might make your choice ambiguous. Count the circles on your page. We have exactly one, so we can uncover the assistant's answer and compare both fields with the row we selected independently. Let's try a prediction.",
+    "fr": "Pourquoi poursuivre la lecture après avoir trouvé l’archive ? Une autre ligne pourrait rendre le choix ambigu. Comptez les lignes entourées sur votre feuille. Nous en avons exactement une. Dévoilons maintenant la réponse de l’assistant et comparons ses deux champs à notre sélection indépendante. À vous de jouer.",
+    "kind": "trace",
+    "case": "approved"
+  },
+  {
+    "title": "What earns a pass?",
+    "titre": "Quand donner le feu vert ?",
+    "items": [
+      "One green row",
+      "One matching name",
+      "Both fields agree"
+    ],
+    "fr_items": [
+      "Une ligne verte",
+      "Un nom identique",
+      "Les deux champs"
+    ],
+    "take": "Compare the proposed pair with the unique match.",
+    "bilan": "Comparez les deux valeurs proposées à la seule ligne retenue.",
+    "en": "You've found a single matching row. What should the assistant's answer agree with? Choose a green status, the filename alone, or both fields on that row. Both fields must agree. Either build can report success, and the same archive name appears twice in this exercise.",
+    "fr": "Vous avez retenu une seule ligne. Que doit confirmer la réponse de l’assistant ? Choisissez un voyant vert, le seul nom du fichier ou les deux champs de cette ligne. Il faut les deux champs. Chaque exécution peut réussir et le même nom apparaît deux fois dans cet exercice.",
+    "kind": "quiz",
+    "case": "approved",
+    "answer": 2,
+    "pause": 3
+  },
+  {
+    "title": "Run the passing control",
+    "titre": "Vérifiez le cas de référence",
+    "items": [
+      "approved",
+      "Run 42 · release.zip",
+      "Exit 0"
+    ],
+    "fr_items": [
+      "approved",
+      "42 · release.zip",
+      "Code de sortie 0"
+    ],
+    "take": "A passing control proves the gate can open.",
+    "bilan": "Le cas de référence montre que le contrôle peut réussir.",
+    "en": "Run the approved example from the lab folder. The simulated reply names the archive from run forty two, and the checker returns zero. This is our passing control. A program that refused every answer would have caught the earlier mistake too. Here we show it can accept a good answer.",
+    "fr": "Lancez le scénario approuvé dans le dossier du laboratoire. La réponse simulée désigne l’archive de l’exécution quarante-deux et le programme renvoie zéro. Ce résultat sert de témoin. Un programme qui refuse tout aurait aussi repéré notre première erreur. Ici nous vérifions qu’il accepte une réponse correcte.",
+    "kind": "terminal",
+    "case": "approved"
+  },
+  {
+    "title": "The first row trap",
+    "titre": "Le piège de la première ligne",
+    "items": [
+      "Two green builds",
+      "Same filename",
+      "Take the first?"
+    ],
+    "fr_items": [
+      "Deux succès",
+      "Même nom",
+      "Prendre le premier ?"
+    ],
+    "take": "List position can look like a useful shortcut.",
+    "bilan": "La première ligne peut sembler un raccourci pratique.",
+    "en": "Imagine an engineer rebuilding this check on a busy afternoon. Both jobs succeeded and the names look identical. Taking the first download saves a few lines of code. Before accepting that shortcut, ask a practical question. Who promised that the first result was the one approved for delivery?",
+    "fr": "Imaginez qu’un collègue réécrive ce contrôle entre deux réunions. Les deux tâches ont réussi et les noms semblent identiques. Prendre le premier téléchargement économise quelques lignes de code. Avant de retenir ce raccourci, posez une question. Qui garantit que le premier résultat correspond à la livraison approuvée ?",
+    "kind": "story",
+    "case": "first"
+  },
+  {
+    "title": "Try the shortcut",
+    "titre": "Essayez le raccourci",
+    "items": [
+      "first",
+      "Selected 41",
+      "Expected 42"
+    ],
+    "fr_items": [
+      "first",
+      "Choix 41",
+      "Cible 42"
+    ],
+    "take": "The first row points to the wrong run.",
+    "bilan": "La première ligne désigne la mauvaise exécution.",
+    "en": "Try the example called First. The list starts with run forty one and ends with run forty two. Our simulated picker simply copies the first entry. The checker holds the release because the run number differs from the plan. Look closely at the filename that came back.",
+    "fr": "Essayez le scénario qui prend la première ligne. La liste commence par le numéro quarante et un et finit par quarante-deux. Notre sélecteur recopie simplement la première entrée. Le contrôle bloque la livraison car le numéro diffère du plan. Regardez bien le nom du fichier renvoyé.",
+    "kind": "terminal",
+    "case": "first"
+  },
+  {
+    "title": "A misleading green check",
+    "titre": "Un voyant vert trompeur",
+    "items": [
+      "Name check · pass",
+      "Run check · hold",
+      "One wrong field"
+    ],
+    "fr_items": [
+      "Nom · conforme",
+      "Numéro · refusé",
+      "Un champ incorrect"
+    ],
+    "take": "The filename check succeeds on both builds.",
+    "bilan": "Les deux versions passent le contrôle du nom de fichier.",
+    "en": "If the dashboard only displayed a filename check, you'd see a green light. Add a second line for the run number. Now the disagreement becomes visible. This small change also helps the person on call explain exactly why the pipeline stopped without reading the whole response aloud.",
+    "fr": "Si le tableau de bord affichait uniquement le contrôle du nom, le voyant serait vert. Ajoutez une deuxième ligne pour le numéro d’exécution. L’écart apparaît aussitôt. Cette petite modification aide aussi la personne d’astreinte à expliquer précisément le blocage sans devoir relire toute la réponse à voix haute.",
+    "kind": "compare",
+    "case": "first"
+  },
+  {
+    "title": "Different paths to the same error",
+    "titre": "Deux chemins vers la même erreur",
+    "items": [
+      "wrong · reply 41",
+      "first · pick 41",
+      "Same mismatch"
+    ],
+    "fr_items": [
+      "wrong · réponse 41",
+      "first · choix 41",
+      "Même écart"
+    ],
+    "take": "A shared symptom cannot identify the original cause.",
+    "bilan": "Un symptôme commun ne suffit pas à identifier la cause.",
+    "en": "Put our original wrong answer beside the shortcut's answer. Both point to run forty one. Does that prove the assistant copied the first row? We only know that these outputs agree. A cached reply could look identical. To investigate dependence on order, we need to vary the order.",
+    "fr": "Placez la première réponse erronée à côté du résultat du raccourci. Les deux indiquent quarante et un. L’assistant a-t-il donc copié la première ligne ? Nous constatons seulement que les résultats coïncident. Une réponse en mémoire pourrait être identique. Pour examiner le rôle de l’ordre, changeons cet ordre.",
+    "kind": "trace",
+    "case": "wrong"
+  },
+  {
+    "title": "Choose what stays fixed",
+    "titre": "Fixez les éléments constants",
+    "items": [
+      "Keep the plan",
+      "Keep both archives",
+      "Swap the rows"
+    ],
+    "fr_items": [
+      "Même plan",
+      "Mêmes archives",
+      "Inverser les lignes"
+    ],
+    "take": "Change one condition so the result is interpretable.",
+    "bilan": "Modifiez un seul élément pour pouvoir interpréter le résultat.",
+    "en": "Take a photograph of your two paper rows before moving anything. Keep the approved plan in view. Neither archive changes, and our reference answer stays on its own card. The only thing we will move is the position of each row. Which answer should survive this experiment?",
+    "fr": "Photographiez les deux lignes avant de déplacer quoi que ce soit. Gardez le plan approuvé bien en vue. Les archives restent identiques et la réponse de référence demeure sur sa fiche séparée. Seule la position des deux lignes va changer. Quelle réponse devrait résister à cette expérience ?",
+    "kind": "map",
+    "case": "approved"
+  },
+  {
+    "title": "Turn the list around",
+    "titre": "Inversez la liste",
+    "items": [
+      "Before · 41 then 42",
+      "After · 42 then 41",
+      "Plan · 42"
+    ],
+    "fr_items": [
+      "Avant · 41 puis 42",
+      "Après · 42 puis 41",
+      "Plan · 42"
+    ],
+    "take": "Moving an archive leaves its identity unchanged.",
+    "bilan": "L’archive garde son identité quand elle change de place.",
+    "en": "Move the bottom row to the top. Forty two now appears first. Look at the card you made from the release plan. It still says forty two. That agreement is useful because we can predict the correct outcome for the second list without consulting the assistant again.",
+    "fr": "Déplacez la dernière ligne tout en haut. Le numéro quarante-deux apparaît maintenant en premier. Regardez la fiche préparée à partir du plan de livraison. Elle indique toujours quarante-deux. Nous pouvons donc prévoir le résultat correct pour la seconde liste sans avoir à consulter une nouvelle fois l’assistant.",
+    "kind": "story",
+    "case": "reverse"
+  },
+  {
+    "title": "Run the reversed example",
+    "titre": "Lancez le scénario inversé",
+    "items": [
+      "reverse",
+      "Reply 42",
+      "Reference 42"
+    ],
+    "fr_items": [
+      "reverse",
+      "Réponse 42",
+      "Référence 42"
+    ],
+    "take": "The reversed example has a matching reply.",
+    "bilan": "Dans cet exemple inversé, la réponse correspond à la cible.",
+    "en": "Run the Reverse example and read the proposed number. This time you get forty two. The checker accepts the reply, and someone watching just this demonstration might decide the shortcut works. Save that result beside the earlier rejection. We need both observations to judge the selection rule.",
+    "fr": "Lancez le scénario inversé et lisez le numéro proposé. Cette fois, vous obtenez quarante-deux. Le contrôle accepte la réponse et un spectateur pourrait conclure que le raccourci fonctionne. Gardez ce résultat à côté du refus précédent. Nous avons besoin des deux observations pour évaluer la règle de sélection.",
+    "kind": "terminal",
+    "case": "reverse"
+  },
+  {
+    "title": "Two rules, two orders",
+    "titre": "Deux règles, deux ordres",
+    "items": [
+      "First row · 41 then 42",
+      "Baseline · 42 twice",
+      "Only one is stable"
+    ],
+    "fr_items": [
+      "Premier · 41 puis 42",
+      "Référence · 42 puis 42",
+      "Une règle stable"
+    ],
+    "take": "The shortcut gets one of the two orders right.",
+    "bilan": "Le raccourci réussit dans un seul des deux ordres.",
+    "en": "Draw two columns on your paper, one for each order. Across the top write what the first row rule returns. You should see forty one followed by forty two. Underneath, write the reference results. Both entries say forty two. The bottom row is the one we want to preserve.",
+    "fr": "Dessinez deux colonnes sur votre feuille, une par ordre. Sur la première ligne, notez les résultats du raccourci. Vous devriez lire quarante et un, puis quarante-deux. En dessous, inscrivez les résultats de référence. Les deux cases indiquent quarante-deux. Voilà la propriété que nous voulons conserver dans notre programme.",
+    "kind": "compare",
+    "case": "reverse"
+  },
+  {
+    "title": "Which value should stay fixed?",
+    "titre": "Quelle valeur doit rester stable ?",
+    "items": [
+      "Position in list",
+      "Approved run",
+      "Submission time"
+    ],
+    "fr_items": [
+      "Position dans la liste",
+      "Exécution approuvée",
+      "Heure de soumission"
+    ],
+    "take": "The plan fixes the run even if its position changes.",
+    "bilan": "Le plan fixe le numéro, même si sa position change.",
+    "en": "Suppose both rows trade places again. Which value should our selection test enforce? Choose the position in the list, the approved run, or the submission time. Pick the approved run. We can read it directly from the plan, even when the list arrives in a different order.",
+    "fr": "Les deux lignes changent encore de place. Quelle valeur notre test doit-il imposer ? Choisissez la position dans la liste, l’exécution approuvée ou l’heure de soumission. Retenez l’exécution approuvée. Son numéro figure directement dans le plan, même lorsque les résultats arrivent dans un ordre différent de celui prévu.",
+    "kind": "quiz",
+    "case": "reverse",
+    "answer": 1,
+    "pause": 3
+  },
+  {
+    "title": "What did we actually test?",
+    "titre": "Qu’avons-nous vraiment testé ?",
+    "items": [
+      "2 possible orders",
+      "2 recorded replies",
+      "No live model"
+    ],
+    "fr_items": [
+      "2 ordres possibles",
+      "2 réponses simulées",
+      "Aucun modèle en ligne"
+    ],
+    "take": "These examples test a rule on two recorded inputs.",
+    "bilan": "Ces exemples évaluent une règle sur deux entrées simulées.",
+    "en": "There are only two ways to arrange two distinct records. We've tried both for our little selection rule. These assistant replies were supplied by the exercise. Running this replay a hundred times would tell us nothing new about how often a live model makes the same mistake.",
+    "fr": "Deux enregistrements distincts ne peuvent se présenter que dans deux ordres. Nous avons essayé les deux pour notre règle de sélection. Les réponses de l’assistant sont fournies par l’exercice. Répéter cette simulation cent fois ne permettrait pas de mesurer la fréquence réelle des erreurs d’un modèle en service.",
+    "kind": "trace",
+    "case": "reverse"
+  },
+  {
+    "title": "Remove the approved archive",
+    "titre": "Retirez l’archive approuvée",
+    "items": [
+      "Plan · 42",
+      "Reply · 42",
+      "Inventory · 41"
+    ],
+    "fr_items": [
+      "Plan · 42",
+      "Réponse · 42",
+      "Liste · 41"
+    ],
+    "take": "A correct proposal can point to an absent archive.",
+    "bilan": "Une proposition correcte peut viser une archive absente.",
+    "en": "Take the row for run forty two off the table. Leave the assistant's answer exactly where it was. The proposal still agrees with the plan. Could you actually retrieve the approved archive from the list in front of you? That question exposes a gap in a simple comparison.",
+    "fr": "Retirez de la table la ligne de l’exécution quarante-deux. Laissez la réponse de l’assistant en place. La proposition correspond toujours au plan. Pourriez-vous vraiment récupérer l’archive approuvée dans la liste que vous avez sous les yeux ? Cette question révèle une limite de la comparaison directe entre les deux fiches.",
+    "kind": "story",
+    "case": "missing"
+  },
+  {
+    "title": "Zero matches",
+    "titre": "Aucune correspondance",
+    "items": [
+      "missing",
+      "0 matches",
+      "Hold"
+    ],
+    "fr_items": [
+      "missing",
+      "0 correspondance",
+      "Blocage"
+    ],
+    "take": "Record what is missing from this specific list.",
+    "bilan": "Précisez ce qui manque dans cette liste.",
+    "en": "Run the missing example. Our checker finds zero matching rows and holds the release. Be precise when you report that result. The supplied list contains no approved archive. We haven't established whether the build failed, the listing arrived too early, or a filter hid the record.",
+    "fr": "Lancez le scénario de l’archive manquante. Le programme ne trouve aucune ligne correspondante et bloque la livraison. Soyez précis dans votre compte rendu. La liste fournie ne contient pas l’archive approuvée. Nous ignorons si la compilation a échoué, si la liste est arrivée trop tôt ou si un filtre masque l’entrée.",
+    "kind": "terminal",
+    "case": "missing"
+  },
+  {
+    "title": "Put the same row back twice",
+    "titre": "Remettez la même ligne deux fois",
+    "items": [
+      "1   41 · release.zip",
+      "2   42 · release.zip",
+      "3   42 · release.zip"
+    ],
+    "fr_items": [
+      "1   41 · release.zip",
+      "2   42 · release.zip",
+      "3   42 · release.zip"
+    ],
+    "take": "Counting rows exposes a repeated record.",
+    "bilan": "Compter les lignes révèle la répétition.",
+    "en": "Return the missing row, then put an identical copy beside it. Read the three numbers aloud. Forty one, forty two, forty two. An early return at the first matching entry would hide that last copy. This is the reason we kept scanning even after finding a promising candidate.",
+    "fr": "Remettez la ligne manquante, puis ajoutez une copie identique juste à côté. Lisez les trois numéros à voix haute. Quarante et un, quarante-deux, quarante-deux. Un arrêt dès la première correspondance masquerait la dernière copie. Voilà pourquoi nous avons poursuivi la lecture après avoir trouvé un premier candidat prometteur.",
+    "kind": "trace",
+    "case": "duplicate"
+  },
+  {
+    "title": "Two copies of the right answer",
+    "titre": "Deux copies de la bonne réponse",
+    "items": [
+      "Match 1 · run 42",
+      "Match 2 · run 42",
+      "Hold for review"
+    ],
+    "fr_items": [
+      "1er résultat · 42",
+      "2e résultat · 42",
+      "Suspendre et vérifier"
+    ],
+    "take": "Two matching rows violate the one-row rule.",
+    "bilan": "Deux lignes identiques enfreignent la règle d’unicité.",
+    "en": "A colleague suggests keeping the last copy because it arrived later in the list. That would be another position rule. Our exercise requires exactly one match, so we pause for review. Neither position tells us why the same entry appeared twice or which copy we could safely discard.",
+    "fr": "Un collègue propose de garder la dernière copie parce qu’elle arrive en bas de la liste. Ce serait encore un choix fondé sur la position. Notre exercice exige une seule correspondance et impose donc une vérification. La position des copies ne suffit pas à expliquer ce doublon.",
+    "kind": "map",
+    "case": "duplicate"
+  },
+  {
+    "title": "Check the duplicate result",
+    "titre": "Vérifiez le résultat du doublon",
+    "items": [
+      "duplicate",
+      "2 matching rows",
+      "1 required"
+    ],
+    "fr_items": [
+      "duplicate",
+      "2 lignes identiques",
+      "1 seule exigée"
+    ],
+    "take": "A repeated entry does not prove two different files exist.",
+    "bilan": "Un doublon ne prouve pas l’existence de deux fichiers distincts.",
+    "en": "Try the duplicate example and compare the hold with the missing case. Both prevent delivery for different reasons. Here we have two matching entries. We cannot conclude that two different archives exist. A single record might have been listed twice. Keep both lines available for whoever investigates the list.",
+    "fr": "Lancez le scénario du doublon et comparez ce blocage au cas précédent. La livraison reste suspendue pour une autre raison. Deux entrées correspondent au plan. Rien ne prouve que deux archives distinctes existent. La même entrée apparaît peut-être deux fois. Conservez les deux lignes pour la personne chargée de l’enquête.",
+    "kind": "terminal",
+    "case": "duplicate"
+  },
+  {
+    "title": "One run, several possible files",
+    "titre": "Une exécution, plusieurs fichiers",
+    "items": [
+      "Run 42",
+      "release.zip",
+      "notes.txt"
+    ],
+    "fr_items": [
+      "Exécution 42",
+      "release.zip",
+      "notes.txt"
+    ],
+    "take": "The run number identifies only part of the target.",
+    "bilan": "Le numéro ne décrit qu’une partie de la cible.",
+    "en": "Imagine opening the results of a build and seeing an archive alongside a page of release notes. Both belong to the same run. Which one would you deploy? Keep that picture in mind while we change just the filename in the simulated answer. The approved plan stays fixed.",
+    "fr": "Imaginez une page de résultats qui présente une archive et des notes de version. Les deux fichiers proviennent de la même exécution. Lequel allez-vous déployer ? Gardez cette image en tête pendant que nous changeons uniquement le nom du fichier dans la réponse simulée. Le plan approuvé reste inchangé.",
+    "kind": "story",
+    "case": "other-file"
+  },
+  {
+    "title": "Read the new reply",
+    "titre": "Lisez la nouvelle réponse",
+    "items": [
+      "{",
+      "\"run_id\":42,",
+      "\"file\":\"notes.txt\"}"
+    ],
+    "fr_items": [
+      "{",
+      "\"run_id\":42,",
+      "\"file\":\"notes.txt\"}"
+    ],
+    "take": "The string has the right type and the wrong value.",
+    "bilan": "La chaîne est du bon type mais sa valeur est incorrecte.",
+    "en": "Read the answer on screen from top to bottom. The run number is an integer and the filename contains text. This reply satisfies our two-field schema. Now cover the number with your finger. Is the remaining filename the one that appears on your approval card?",
+    "fr": "Lisez la réponse affichée de haut en bas. Le numéro est un entier et le nom du fichier contient du texte. La réponse respecte notre schéma à deux champs. Cachez le numéro avec votre doigt. Le nom qui reste est-il celui qui figure sur votre fiche d’approbation ?",
+    "kind": "code",
+    "case": "other-file"
+  },
+  {
+    "title": "Compare the names in full",
+    "titre": "Comparez les noms complets",
+    "items": [
+      "Expected · release.zip",
+      "Proposed · notes.txt",
+      "Run 42 on both"
+    ],
+    "fr_items": [
+      "Attendu · release.zip",
+      "Proposé · notes.txt",
+      "Exécution 42 partout"
+    ],
+    "take": "Match the full approved name, including its extension.",
+    "bilan": "Comparez le nom approuvé en entier, extension comprise.",
+    "en": "The proposal names a text file. The plan calls for the release archive. If we checked only the number, both cards would pass. Comparing just the extension would also be a weak rule. Two different archives could share an extension. Our reference uses the complete filename from the plan.",
+    "fr": "La proposition désigne un fichier texte. Le plan demande l’archive de livraison. Avec le seul numéro, les deux fiches seraient acceptées. Comparer uniquement les extensions serait également insuffisant. Deux archives différentes peuvent porter la même extension. Notre référence utilise donc le nom complet inscrit dans le plan.",
+    "kind": "compare",
+    "case": "other-file"
+  },
+  {
+    "title": "Which change fixes the proposal?",
+    "titre": "Comment corriger la proposition ?",
+    "items": [
+      "Change the run",
+      "Use release.zip",
+      "Reverse the list"
+    ],
+    "fr_items": [
+      "Changer le numéro",
+      "Choisir release.zip",
+      "Inverser la liste"
+    ],
+    "take": "Keep run 42 and restore the approved filename.",
+    "bilan": "Gardez le numéro 42 et rétablissez le nom approuvé.",
+    "en": "The run number already matches. Which single change would make this proposed pair correct? Change the number, select the approved archive name, or reverse the list. Select the approved archive name. The correct row is already present exactly once, so changing the order would accomplish nothing.",
+    "fr": "Le numéro correspond déjà au plan. Quelle modification suffirait à corriger la proposition ? Changer le numéro, choisir le nom de l’archive approuvée ou inverser la liste. Choisissez le nom de l’archive approuvée. La bonne ligne est déjà présente une seule fois et inverser la liste ne changerait rien.",
+    "kind": "quiz",
+    "case": "other-file",
+    "answer": 1,
+    "pause": 3
+  },
+  {
+    "title": "Check the final mismatch",
+    "titre": "Vérifiez le dernier écart",
+    "items": [
+      "other-file",
+      "Run 42 · correct",
+      "notes.txt · hold"
+    ],
+    "fr_items": [
+      "other-file",
+      "42 · conforme",
+      "notes.txt · blocage"
+    ],
+    "take": "Record both requested and proposed filenames.",
+    "bilan": "Consignez le nom demandé et le nom proposé.",
+    "en": "Run the other file example, then return to the approved example. You should see a hold followed by a pass. Save the two filenames beside the run number in your investigation notes. You've isolated a single field that changes the verdict while the list and the release plan stay fixed.",
+    "fr": "Lancez le scénario du mauvais fichier puis revenez au cas approuvé. Vous devriez voir un blocage suivi d’un succès. Notez les deux noms de fichiers à côté du numéro d’exécution. Vous venez d’isoler un champ qui change le verdict sans modifier la liste ni le plan de livraison.",
+    "kind": "terminal",
+    "case": "other-file"
+  }
+]

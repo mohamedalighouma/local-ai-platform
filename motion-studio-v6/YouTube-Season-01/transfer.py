@@ -5,7 +5,7 @@ import yt_direct as d
 d.write=lambda *a:None  # refresh only in memory. Publisher configuration is read-only.
 OUT=Path('/out')
 source=Path('/english')
-expected='UC-qaO2xVa5OF-caqvBsIptg'
+expected=os.environ["YOUTUBE_CHANNEL_ID"]
 episodes={
 '01':('Traditional vs. Agentic DevOps','The Fifth Move',
 'Six bells ring as the lantern show goes dark. Does that mean six releases failed? Luma has just five read-only tool calls to find out before the curtain rises.',

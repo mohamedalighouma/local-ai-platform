@@ -1,0 +1,112 @@
+{
+  "name": "Five Identical Files",
+  "subtitle": "Build a read-only incident desk that can decline a request",
+  "tagline": "INCIDENT DESK",
+  "creator": "Mohamed Ali Ghouma",
+  "duration": 1800,
+  "story": "lesson.json",
+  "chapters": [
+    [
+      1,
+      "The wrong attachment",
+      "La mauvaise pièce jointe"
+    ],
+    [
+      9,
+      "Build the inventory",
+      "Construire l’inventaire"
+    ],
+    [
+      17,
+      "Design the input",
+      "Définir l’entrée"
+    ],
+    [
+      25,
+      "One match or stop",
+      "Une seule correspondance"
+    ],
+    [
+      33,
+      "Read only what was approved",
+      "Contrôler le droit de lecture"
+    ],
+    [
+      41,
+      "Verify the excerpt",
+      "Contrôler l’extrait"
+    ],
+    [
+      49,
+      "Inspect the assistant input",
+      "Examiner l’entrée de l’assistant"
+    ],
+    [
+      57,
+      "Break the assumptions",
+      "Mettre les hypothèses à l’épreuve"
+    ],
+    [
+      65,
+      "Read the test evidence",
+      "Lire les preuves de test"
+    ],
+    [
+      73,
+      "Take the desk home",
+      "Reprendre l’atelier en autonomie"
+    ]
+  ],
+  "quiz": {
+    "8": [
+      1,
+      3,
+      3
+    ],
+    "16": [
+      2,
+      3,
+      3
+    ],
+    "24": [
+      0,
+      3,
+      3
+    ],
+    "32": [
+      2,
+      3,
+      3
+    ],
+    "40": [
+      1,
+      3,
+      3
+    ],
+    "48": [
+      0,
+      3,
+      3
+    ],
+    "56": [
+      1,
+      3,
+      3
+    ],
+    "64": [
+      2,
+      3,
+      3
+    ],
+    "72": [
+      0,
+      3,
+      3
+    ],
+    "80": [
+      1,
+      3,
+      3
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "name": "The Restart That Vanished",
+  "subtitle": "Follow a Pod across two screenshots",
+  "creator": "Mohamed Ali Ghouma",
+  "story": "lesson.json",
+  "duration": 1800,
+  "tagline": "POD   /   IDENTITY",
+  "chapters": [
+    [
+      1,
+      "A disappearing restart count",
+      "Un compteur qui disparaît"
+    ],
+    [
+      9,
+      "Follow the right container",
+      "Suivre le bon conteneur"
+    ],
+    [
+      17,
+      "One pair of quotation marks",
+      "Deux petits guillemets"
+    ],
+    [
+      25,
+      "Break the validator deliberately",
+      "Mettre le validateur à l’épreuve"
+    ],
+    [
+      33,
+      "Read identity before counters",
+      "Lire l’identité avant les compteurs"
+    ],
+    [
+      41,
+      "Make uncertainty explicit",
+      "Rendre l’incertitude visible"
+    ],
+    [
+      49,
+      "Prove the desk can serve visitors",
+      "Vérifier l’accueil des visiteurs"
+    ],
+    [
+      57,
+      "Build a history that survives replacement",
+      "Conserver un historique malgré le remplacement"
+    ],
+    [
+      65,
+      "Run the blind review",
+      "Mener une revue à l’aveugle"
+    ],
+    [
+      73,
+      "Finish the incident report",
+      "Terminer le rapport d’incident"
+    ]
+  ],
+  "quiz": {
+    "7": [
+      2,
+      3,
+      3
+    ],
+    "15": [
+      0,
+      3,
+      3
+    ],
+    "22": [
+      1,
+      2,
+      2
+    ],
+    "30": [
+      2,
+      3,
+      3
+    ],
+    "38": [
+      1,
+      2,
+      2
+    ],
+    "46": [
+      2,
+      3,
+      3
+    ],
+    "54": [
+      0,
+      3,
+      3
+    ],
+    "62": [
+      1,
+      2,
+      2
+    ],
+    "70": [
+      0,
+      2,
+      2
+    ],
+    "77": [
+      2,
+      3,
+      3
+    ]
+  }
+}

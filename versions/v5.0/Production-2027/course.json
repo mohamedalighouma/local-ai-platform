@@ -1,0 +1,137 @@
+{
+  "name": "Valid JSON, Wrong Release",
+  "subtitle": "On-Call Lab 013",
+  "creator": "Mohamed Ali Ghouma",
+  "slot": "class-2027-01-13",
+  "duration": 1800,
+  "story": "lesson.json",
+  "quiz": {
+    "4": [
+      1,
+      3,
+      3
+    ],
+    "14": [
+      0,
+      3,
+      3
+    ],
+    "24": [
+      2,
+      3,
+      3
+    ],
+    "29": [
+      2,
+      3,
+      3
+    ],
+    "39": [
+      1,
+      3,
+      3
+    ],
+    "49": [
+      1,
+      3,
+      3
+    ],
+    "54": [
+      1,
+      3,
+      3
+    ],
+    "64": [
+      2,
+      3,
+      3
+    ],
+    "69": [
+      1,
+      3,
+      3
+    ],
+    "74": [
+      2,
+      3,
+      3
+    ]
+  },
+  "chapters": [
+    [
+      1,
+      "Two identical filenames",
+      "Deux fichiers de même nom"
+    ],
+    [
+      6,
+      "Read the release plan",
+      "Lire le plan de livraison"
+    ],
+    [
+      11,
+      "Syntax is the first test",
+      "Vérifier la syntaxe"
+    ],
+    [
+      16,
+      "What the schema checks",
+      "Ce que vérifie le schéma"
+    ],
+    [
+      21,
+      "A valid but wrong answer",
+      "Une réponse valide mais erronée"
+    ],
+    [
+      26,
+      "Build a baseline",
+      "Définir une référence"
+    ],
+    [
+      31,
+      "The first row trap",
+      "Le piège de la première ligne"
+    ],
+    [
+      36,
+      "Reverse the inputs",
+      "Inverser les entrées"
+    ],
+    [
+      41,
+      "Missing or duplicated",
+      "Entrée absente ou en double"
+    ],
+    [
+      46,
+      "The other file",
+      "L’autre fichier"
+    ],
+    [
+      51,
+      "Old evidence",
+      "Des données périmées"
+    ],
+    [
+      56,
+      "Same finish time",
+      "Deux arrivées simultanées"
+    ],
+    [
+      61,
+      "Test the checker",
+      "Tester le contrôle"
+    ],
+    [
+      66,
+      "Blind challenge",
+      "Défi à l’aveugle"
+    ],
+    [
+      71,
+      "Write a handoff",
+      "Préparer la relève"
+    ]
+  ]
+}

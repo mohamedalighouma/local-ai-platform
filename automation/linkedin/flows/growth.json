@@ -1,0 +1,169 @@
+[
+  {
+    "id": "Motion2027Flow13",
+    "name": "Motion 2027 / followers - OAuth pending",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1",
+      "saveDataSuccessExecution": "none",
+      "saveDataErrorExecution": "none"
+    },
+    "nodes": [
+      {
+        "id": "9c607e93-b07a-47ae-88c1-156a77451d16",
+        "name": "Daily Paris",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "15 7 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "46f215f1-ee21-4ade-a805-39aa44174144",
+        "name": "LinkedIn member total",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          240,
+          0
+        ],
+        "parameters": {
+          "url": "https://api.linkedin.com/rest/memberFollowersCount?q=me",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "oAuth2Api",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "LinkedIn-Version",
+                "value": "202608"
+              },
+              {
+                "name": "X-Restli-Protocol-Version",
+                "value": "2.0.0"
+              }
+            ]
+          },
+          "options": {
+            "timeout": 30000,
+            "redirect": {
+              "redirect": {
+                "followRedirects": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "32b6c3fc-7f9d-4857-bba5-b825af8e7b91",
+        "name": "Save verified count",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          480,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/followers",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ {elements: $json.elements} }}",
+          "options": {
+            "timeout": 30000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Daily Paris": {
+        "main": [
+          [
+            {
+              "node": "LinkedIn member total",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "LinkedIn member total": {
+        "main": [
+          [
+            {
+              "node": "Save verified count",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "MotionGrowthTest",
+    "name": "Motion 2027 / weekly verification",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1",
+      "saveDataSuccessExecution": "none",
+      "saveDataErrorExecution": "none"
+    },
+    "nodes": [
+      {
+        "id": "e4ba7486-3e5c-48ad-b1d5-5930c1e8efa1",
+        "name": "Start",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {}
+      },
+      {
+        "id": "9d58bcb3-fea0-4ec2-8de8-f9470523e60a",
+        "name": "Generate report",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          240,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/weekly",
+          "options": {
+            "timeout": 60000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Start": {
+        "main": [
+          [
+            {
+              "node": "Generate report",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,951 @@
+[
+  {
+    "kind": "detective",
+    "title": "Would you restart the app?",
+    "items": [
+      "Checkout is still spinning"
+    ],
+    "take": "A direct success leaves the entrance untested",
+    "en": "The sale starts in sixty seconds. Checkout is stuck. Your teammate says, restart the application. But the cart just answered my test. Would you still restart it? Watch what happens when I change one digit without touching the application. Which screen would you trust with a sale at stake?",
+    "fr": "La vente commence dans une minute. La page de paiement reste bloquée. Votre collègue propose de redémarrer l’application. Pourtant, le panier vient de répondre à mon test. Vous la redémarrez quand même ? Regardez ce qui se passe quand je change un chiffre sans toucher à l’application. À quel écran vous fier ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Two screens. One minute to decide.",
+    "items": [
+      "Shopper | Checkout keeps spinning",
+      "Engineer | The cart responds immediately"
+    ],
+    "take": "Both reports could be accurate",
+    "en": "On the left, a shopper waiting to pay. On the right, a successful request from inside the system. The engineer did something the shopper cannot do. They called the cart directly. Which part of the trip disappeared from that test? Now imagine answering the customer with only that test.",
+    "fr": "À gauche, une cliente attend de payer. À droite, une requête réussit depuis l’intérieur du système. L’ingénieur a fait ce que la cliente ne peut pas faire. Il a interrogé directement le panier. Quelle partie du trajet manque à ce test ? Que dire au client ?"
+  },
+  {
+    "kind": "route",
+    "title": "Find the missing hop",
+    "items": [
+      "Customer | Public address",
+      "Front door | Route to cart",
+      "Application | Cart response"
+    ],
+    "take": "A diagram is a hypothesis until you measure each hop",
+    "en": "Follow the moving request. The shopper enters through a public address. A gateway forwards the request to the cart. Now imagine walking straight into the kitchen to collect your meal. Did you learn whether the waiter took your order? Trace both routes backwards until your fingers part.",
+    "fr": "Suivez le trajet de la requête. La cliente utilise une adresse publique. Une passerelle transmet la demande au panier. Imaginez maintenant que vous alliez chercher votre plat directement en cuisine. Savez-vous pour autant si le serveur a bien pris votre commande ? Remontez les deux chemins."
+  },
+  {
+    "kind": "trace",
+    "title": "The engineer started somewhere else",
+    "items": [
+      "Internal test | Direct address",
+      "Application | Responds",
+      "Front door | Untested"
+    ],
+    "take": "Find the skipped arrow",
+    "en": "In our fictional incident the engineer contacted the application directly. Trace that shorter journey underneath your first drawing. It never passes through the public entrance. Circle the skipped arrow. We will need another experiment before crossing it off our list. The gateway is still a suspect.",
+    "fr": "Dans notre incident fictif, l’ingénieur a contacté directement l’application. Dessinez ce trajet plus court sous le premier schéma. Il évite complètement l’entrée publique. Entourez la flèche oubliée. Il faudra une autre expérience avant de pouvoir l’écarter de notre enquête. Le doute porte sur la passerelle."
+  },
+  {
+    "kind": "timeline",
+    "title": "Separate a report from a measurement",
+    "items": [
+      "Report | Customer sees a spinning wheel",
+      "Control | Engineer reaches the cart",
+      "Unknown | Which connection failed?"
+    ],
+    "take": "Write down who observed each result",
+    "en": "A spinning wheel describes what someone saw. It cannot tell us whether a connection timed out, failed immediately, or returned a page the browser could not display. Give the screenshot a place in your notes. Keep the network diagnosis blank. Give each observation its own timestamp.",
+    "fr": "Une roue qui tourne décrit une observation. Elle ne distingue pas un délai dépassé, un refus immédiat ou une réponse que le navigateur ne sait pas afficher. Conservez la capture dans vos notes. Laissez encore vide la case du diagnostic réseau. Notez aussi l’heure."
+  },
+  {
+    "kind": "steps",
+    "title": "Can we break it without a restart?",
+    "items": [
+      "A direct request can succeed",
+      "A different destination can fail",
+      "One process can explain both"
+    ],
+    "take": "Keep the same server alive throughout the experiment",
+    "en": "Make a bet before we open the terminal. Can we get a good response, a refusal, then another good response from the very same running setup? In the last chapter, we’ll put a real local gateway in front and try to fool our own test. What result would make you abandon that theory?",
+    "fr": "Avant d’ouvrir le terminal, faites un pari. Peut-on obtenir une bonne réponse, un refus puis une nouvelle réussite sans relancer l’application ? Au dernier chapitre, nous placerons une vraie passerelle locale devant le panier pour essayer de tromper notre propre test. Qu’est-ce qui réfuterait cette hypothèse ?"
+  },
+  {
+    "kind": "quiz",
+    "title": "Which note belongs in the incident record?",
+    "items": [
+      "The public route works",
+      "One direct test passed",
+      "The app needs a restart"
+    ],
+    "take": "State the narrowest supported claim",
+    "en": "Imagine your shift ends right now. Which line would you leave for the next engineer? Take a moment and choose the one you could defend. One direct test passed. That statement survives even if we discover two different faults later. Try crossing out every word you cannot defend.",
+    "fr": "Votre garde se termine maintenant. Quelle phrase laissez-vous à la personne qui prend le relais ? Choisissez celle que vous pourrez défendre demain. Un seul test direct a réussi. Cette observation restera exacte même si nous découvrons ensuite deux pannes différentes. Rayez les mots injustifiables."
+  },
+  {
+    "kind": "detective",
+    "title": "The rule for closing this ticket",
+    "items": [
+      "Reproduce it. Reverse it. Retest."
+    ],
+    "take": "You will also need to know when to stop",
+    "en": "You get two boxes to tick. First, reproduce the failure and reverse one change. Second, repeat the journey that failed. If the second test is missing, keep the ticket open. In a moment you’ll see why an apparently perfect check can miss half the trip. Imagine signing your name under that closure note.",
+    "fr": "Vous avez deux cases à cocher. D’abord, reproduire l’échec et annuler une seule modification. Ensuite, refaire le trajet qui avait échoué. Sans ce deuxième test, gardez le ticket ouvert. Vous allez voir comment un contrôle apparemment parfait peut manquer la moitié du trajet. Signeriez-vous ce compte rendu ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Where the simulation ends",
+    "items": [
+      "Measured | Local cart and gateway requests",
+      "Modeled | Kubernetes routing and the store"
+    ],
+    "take": "No live cluster participates",
+    "en": "Our experiment uses two real web servers on a private loopback network. First we study the cart alone. Later we add the gateway. A small Python rule stands in for the Service mapping. There is no live Kubernetes cluster and no real payment. Keep those limits beside your results.",
+    "fr": "Deux vrais serveurs web tournent dans un environnement local isolé. Nous étudions d’abord le panier seul, puis nous ajoutons la passerelle. Une règle en Python représente la correspondance des ports du Service. Nous n’utilisons aucun cluster Kubernetes réel et aucun paiement n’est effectué. Rappelez ces limites."
+  },
+  {
+    "kind": "code",
+    "title": "The entire shop fits on one line",
+    "items": [
+      "# Fixed response contract",
+      "GET /cart",
+      "200  cart-v7"
+    ],
+    "take": "Choose a recognizable response before running the test",
+    "en": "Our shop sells exactly nothing. Ask for the cart and you should receive a successful status plus a small identifying message. Read the message as cart version seven. That marker helps distinguish the intended application from an unrelated page that happens to answer. Which detail would distinguish our shop from another?",
+    "fr": "Notre boutique ne vend rien. Demandez le panier et vous devez recevoir un code de réussite ainsi qu’un petit message distinctif. Lisez ce message comme panier version sept. Cette marque distingue le serveur attendu d’une autre page qui répondrait par hasard. Quel détail distingue cette boutique ?"
+  },
+  {
+    "kind": "route",
+    "title": "A connection that stays in the room",
+    "items": [
+      "Test program | Local client",
+      "Loopback | 127.0.0.1",
+      "Cart | Local server"
+    ],
+    "take": "The address refers to this network environment",
+    "en": "Both ends of our connection share a private network environment. The address on screen is the loopback address. Think of it as calling a colleague inside the same room. Reaching that colleague says nothing about whether the front gate opens. Picture two laptops running this same example independently.",
+    "fr": "Les deux extrémités de notre connexion partagent un espace réseau privé. L’adresse affichée est celle de la boucle locale. Imaginez un appel à un collègue dans la même pièce. Le joindre ne prouve rien sur le fonctionnement du portail extérieur. Imaginez deux ordinateurs distincts."
+  },
+  {
+    "kind": "terminal",
+    "title": "Run the same evidence check",
+    "items": [
+      "python -I -B demo.py",
+      "6 cart cases + gateway replay",
+      "Read the JSON report"
+    ],
+    "take": "Use the isolated lab environment",
+    "en": "In an isolated copy of the lesson folder, run the command on screen. The first six cases test the cart. A separate replay tests the gateway. You can follow the captured output instead. No passwords, cluster access or customer data are needed. Save the output so you can compare runs later.",
+    "fr": "Dans une copie isolée du dossier de la leçon, lancez la commande affichée. Les six premiers cas testent le panier. Un essai distinct ajoute la passerelle. Vous pouvez aussi suivre les résultats enregistrés. Aucun mot de passe, accès au cluster ou renseignement client n’est nécessaire. Conservez la sortie."
+  },
+  {
+    "kind": "code",
+    "title": "Look at the part that accepts requests",
+    "items": [
+      "IP = '127.0.0.1'",
+      "server = HTTPServer((IP, 8080), Cart)",
+      "known = server.server_address[1]"
+    ],
+    "take": "Read the listener from the server object",
+    "en": "The server opens a listening socket. We read the port from its actual address and record that number separately from the rule we plan to test. Why bother? Copying the expected destination into both fields would hide the very mismatch we want to detect. Copy that number before inspecting the client.",
+    "fr": "Le serveur ouvre un port et se met à l’écoute. Nous lisons le port sur son adresse réelle et gardons ce nombre séparé de la règle à tester. Pourquoi cette précaution ? Copier la même destination aux deux endroits masquerait précisément l’erreur recherchée. Notez ce numéro."
+  },
+  {
+    "kind": "compare",
+    "title": "A second socket plays the silent neighbor",
+    "items": [
+      "8080 | The cart accepts connections",
+      "8081 | Reserved without listening"
+    ],
+    "take": "The control prevents another app from answering there",
+    "en": "We reserve the neighboring port without asking it to listen. Inside this isolated Linux lab that gives us a controlled refusal. If the ports are already in use, the setup should fail. Never stop another application just to make this exercise work. Think of a reserved seat that stays empty.",
+    "fr": "Nous réservons le port voisin sans activer l’écoute. Dans ce laboratoire Linux isolé, cela produit un refus contrôlé. Si les ports sont déjà occupés, la préparation doit échouer. Ne fermez jamais une autre application simplement pour faire fonctionner cet exercice. La place reste réservée."
+  },
+  {
+    "kind": "quiz",
+    "title": "Why reserve the second port?",
+    "items": [
+      "To launch another shop",
+      "To imitate a slow browser",
+      "To control what can answer"
+    ],
+    "take": "Separate a refused connection from a timeout",
+    "en": "Suppose another application occupied our neighboring port and served a friendly welcome page. Which control would prevent that surprise? Choose the purpose of the reservation. It controls what can answer. A quick refusal is a different observation from a long wait. A surprise listener would spoil the experiment.",
+    "fr": "Supposez qu’une autre application occupe le port voisin avec une page de bienvenue. À quoi sert donc notre réservation ? Choisissez la bonne explication. Elle contrôle ce qui peut répondre. Un refus immédiat et une longue attente constituent deux observations différentes. Un intrus fausserait le test."
+  },
+  {
+    "kind": "timeline",
+    "title": "Keep one process alive",
+    "items": [
+      "Start | Create the server and reserve its neighbor",
+      "During | Record results and actual request paths",
+      "Finish | Close sockets and return one report"
+    ],
+    "take": "A repeat run starts with fresh state",
+    "en": "We collect six records while the same cart stays alive. We save its request log, then run a separate gateway experiment with its own records. Finally the program shuts down both servers. Run it again and each list begins empty. Compare the counts across both runs.",
+    "fr": "Nous recueillons six résultats sans arrêter le panier. Nous conservons son journal, puis nous lançons une expérience distincte avec une passerelle et ses propres observations. Enfin, le programme arrête les deux serveurs. À chaque nouvelle exécution, les listes repartent de zéro. Comparez les deux totaux."
+  },
+  {
+    "kind": "detective",
+    "title": "Who dials which number?",
+    "items": [
+      "Keep the contract on port 80"
+    ],
+    "take": "A client can keep the same entry point",
+    "en": "Imagine the shop advertises one phone number. Yesterday, calls went to the right desk. Today, someone changed the extension. Customers still dial the same number. In this example, the Service port is the published number and the target port is the extension. Point to the number the customer would actually use.",
+    "fr": "Imaginez une boutique qui publie un seul numéro de téléphone. Hier, les appels arrivaient au bon bureau. Aujourd’hui, quelqu’un a changé le numéro de poste. Les clients composent toujours le même numéro. Ici, le port du Service correspond au numéro publié et le port cible au poste interne. Quel numéro utilise le client ?"
+  },
+  {
+    "kind": "code",
+    "title": "Read this fragment from the outside in",
+    "items": [
+      "# Inside a Service spec",
+      "ports:",
+      "  - protocol: TCP",
+      "    port: 80",
+      "    targetPort: 8081"
+    ],
+    "take": "Follow the two port fields separately",
+    "en": "Start at the shorter field named port. In this example the client uses eighty when it calls the Service. Now move down to the target port field. It names the destination number used for the selected backend in this example. Cover the second field and read the first aloud.",
+    "fr": "Commencez par le champ court nommé port. Dans notre exemple, le client utilise quatre-vingts pour appeler le Service. Descendez ensuite vers le champ du port cible. Il indique le numéro de destination prévu pour le serveur sélectionné dans cette configuration. Masquez le second champ."
+  },
+  {
+    "kind": "route",
+    "title": "Where does the second number go?",
+    "items": [
+      "Client | Service on 80",
+      "Rule | Choose backend",
+      "Destination | Backend on 8081"
+    ],
+    "take": "This drawing predicts a destination, not a result",
+    "en": "Imagine tracing a request with your finger. Stop before the last arrow. We know where the rule intends to send it, but we have yet to check where the server listens. Keep a little space between those two facts on your diagram. Now trace that destination back to the listener.",
+    "fr": "Suivez la requête du bout du doigt. Arrêtez-vous avant la dernière flèche. On connaît la destination prévue par la règle, mais il reste à vérifier où écoute le serveur. Laissez un petit espace entre ces deux informations sur votre schéma. Retrouvez le point d’écoute."
+  },
+  {
+    "kind": "compare",
+    "title": "Spot the digit before the reveal",
+    "items": [
+      "Rule | Target 8081",
+      "Observed socket | Listening on 8080"
+    ],
+    "take": "A single digit separates the destinations",
+    "en": "Cover the last digit of each port. The rule and the running socket look identical. Uncover the digits. The rule ends in one. The listener ends in zero. Which side would you change if the process must keep its current address? Read both numbers from right to left.",
+    "fr": "Cachez le dernier chiffre de chaque port. La règle et le port en écoute semblent identiques. Découvrez les chiffres. La règle se termine par un, le port en écoute par zéro. Quel côté modifier si le processus doit garder son adresse actuelle ? Comparez les derniers chiffres."
+  },
+  {
+    "kind": "steps",
+    "title": "Keep protocol in the comparison",
+    "items": [
+      "Confirm the selected workload",
+      "Read its listening port",
+      "Compare transport protocols"
+    ],
+    "take": "A matching number alone cannot settle every case",
+    "en": "A number alone is incomplete. You would also check the transport protocol and the network address of the process that owns the socket. Our small web server uses a stream connection over TCP. We have deliberately fixed those details for this comparison. Write both values together.",
+    "fr": "Un numéro seul ne suffit pas. Vérifiez aussi le protocole de transport et l’adresse réseau du processus qui écoute. Notre petit serveur web utilise une connexion en mode flux avec le protocole TCP. Ces paramètres resteront fixes pendant toute la comparaison. Notez les deux."
+  },
+  {
+    "kind": "trace",
+    "title": "Numeric and named destinations",
+    "items": [
+      "Number | Direct port value",
+      "Name | Resolve a port name",
+      "Check | Actual endpoint"
+    ],
+    "take": "This exercise uses explicit numeric values",
+    "en": "You may encounter a target expressed as a name instead of a number. For that case, find the corresponding named port on the selected workload and inspect the resulting endpoints. We use explicit numbers today so that every comparison stays visible. Check which form your example uses.",
+    "fr": "Il arrive que la cible soit un nom plutôt qu’un nombre. Cherchez alors le port nommé correspondant sur la charge sélectionnée et examinez les destinations obtenues. Aujourd’hui nous utilisons des nombres explicites pour garder toute la comparaison visible à l’écran. Quelle forme voyez-vous ?"
+  },
+  {
+    "kind": "quiz",
+    "title": "Which field would you test first?",
+    "items": [
+      "The numeric target port",
+      "The public hostname",
+      "The customer port"
+    ],
+    "take": "Preserve the client contract while testing the target",
+    "en": "The customer must keep the original number. The running process must keep its socket. Which setting sits between those two constraints? Make your pick. The numeric target port links the two sides. We still need a working control before claiming success. Identify the callers affected by changing the other field.",
+    "fr": "La cliente doit garder le numéro initial. Le processus doit conserver son port d’écoute. Quel réglage relie ces deux contraintes ? Faites votre choix. Le port cible numérique relie ces deux côtés. Il faut encore un témoin fonctionnel avant de conclure. Qui subirait l’autre modification ?"
+  },
+  {
+    "kind": "code",
+    "title": "Make the change small enough to explain",
+    "items": [
+      "# Proposed rule change",
+      "- targetPort: 8081",
+      "+ targetPort: 8080",
+      "# client port remains 80"
+    ],
+    "take": "This is a proposed difference, not a command",
+    "en": "The two signs in this sketch show a proposed difference. They are annotations, so do not paste them into a manifest. Our experiment applies the equivalent change to one function argument. Nothing gets submitted to a cluster during this class. Could a teammate explain this difference immediately?",
+    "fr": "Les deux signes de ce dessin représentent une modification envisagée. Ce sont des annotations à ne pas copier dans une configuration. Le laboratoire applique le changement à un seul argument de fonction. Rien ne sera envoyé à un cluster pendant ce cours. La différence est-elle claire ?"
+  },
+  {
+    "kind": "detective",
+    "title": "Can the lab recognize success?",
+    "items": [
+      "Start with a known good case"
+    ],
+    "take": "A control checks the measuring instrument",
+    "en": "Before demonstrating a failure, prove that the experiment can recognize a healthy response. If every possible destination produced an error, a failure would teach us very little. Our first call uses the actual listening port and the expected cart path. Test the measuring tool first.",
+    "fr": "Avant de provoquer une panne, vérifiez que le laboratoire reconnaît une réponse correcte. Si toutes les destinations produisaient une erreur, un échec serait peu instructif. Le premier appel utilise le port réellement en écoute et le chemin prévu pour le panier. Testez d’abord votre outil."
+  },
+  {
+    "kind": "trace",
+    "title": "Follow the baseline request",
+    "items": [
+      "Case | baseline",
+      "Target | 8080",
+      "Request | GET /cart"
+    ],
+    "take": "Keep the method and path in your notes",
+    "en": "The baseline asks the server to read the cart. We use a harmless test page and the same method throughout. Record the path exactly, including the leading slash. Later I will change that path while leaving the destination alone. Follow the request all the way back.",
+    "fr": "Le témoin demande au serveur de lire le panier. Nous utilisons une page de test inoffensive et toujours la même méthode. Notez le chemin exact avec la barre initiale. Ensuite je changerai ce chemin tout en gardant la même destination. Suivez aussi le retour."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the first record",
+    "items": [
+      "baseline  shop",
+      "target    8080",
+      "status    200",
+      "body      cart-v7",
+      "verdict   PASS"
+    ],
+    "take": "The response contains the expected marker",
+    "en": "Here is the first result from our program. The server returned a successful status and the version marker we wrote down earlier. Those two observations satisfy the response contract. Put a small check beside the application end of your drawing.",
+    "fr": "Voici le premier résultat du programme. Le serveur a renvoyé un code de réussite et la marque de version prévue. Ces deux observations respectent le contrat de réponse. Ajoutez une petite coche du côté de l’application sur votre dessin."
+  },
+  {
+    "kind": "compare",
+    "title": "Two hundred can still be misleading",
+    "items": [
+      "Correct page | 200 and cart-v7",
+      "Different page | 200 and a welcome banner"
+    ],
+    "take": "Check one property unique to the intended response",
+    "en": "Imagine a different server answers with a welcome banner. The status could look equally cheerful. Does that tell us anything about the cart? We need a small distinguishing feature. Our version marker gives the exercise a specific property to verify. Imagine getting a beautiful login page instead of your cart.",
+    "fr": "Imaginez un autre serveur qui répond avec une bannière de bienvenue. Le code pourrait sembler tout aussi rassurant. Que savons-nous alors du panier ? Il faut un détail distinctif. Notre marque de version donne au laboratoire un critère précis à vérifier. Imaginez une page de connexion."
+  },
+  {
+    "kind": "code",
+    "title": "Turn the contract into an assertion",
+    "items": [
+      "# Response already read",
+      "expected = (200, 'cart-v7')",
+      "actual = (status, body)",
+      "assert actual == expected"
+    ],
+    "take": "A failed comparison should stop a success claim",
+    "en": "In this tiny example an exact pair is enough. On a changing page, choose a stable property instead of comparing every character. A timestamp or a personalized greeting could make a correct response look broken if you checked the whole page. Which comparison would catch that unexpected login page?",
+    "fr": "Dans ce petit exemple, une paire exacte suffit. Sur une page dynamique, choisissez un élément stable au lieu de comparer chaque caractère. Un horaire ou une formule personnalisée pourrait faire échouer le contrôle d’une réponse pourtant correcte dans son ensemble. Quel test détecterait cette page ?"
+  },
+  {
+    "kind": "steps",
+    "title": "What evidence should travel with the test?",
+    "items": [
+      "Record the case and destination",
+      "Keep the status and test marker",
+      "Exclude personal shopping data"
+    ],
+    "take": "Use invented records and a safe response marker",
+    "en": "For our notes we need only a case label, destination, status and the fictional marker. A real cart might contain a customer address or a session identifier. Design the check to record the verdict without copying the contents of that cart. Would a simple yes or no suffice?",
+    "fr": "Nos notes demandent seulement une étiquette, une destination, un code et la marque fictive. Un panier réel pourrait contenir une adresse ou un identifiant de session. Concevez le contrôle pour garder le verdict sans recopier les informations privées du panier. Un oui ou un non suffirait-il ?"
+  },
+  {
+    "kind": "quiz",
+    "title": "What does the baseline establish?",
+    "items": [
+      "All customers can buy",
+      "Every route is healthy",
+      "This test reached the cart"
+    ],
+    "take": "Scope success to the path that ran",
+    "en": "Your teammate sees the green result and prepares to close the incident. Which statement would make you comfortable signing your name? Read the choices carefully. This particular test reached the cart. Public routing and the rest of the purchase remain open questions. Underline the part you actually exercised.",
+    "fr": "Votre collègue voit le résultat vert et veut fermer le ticket. Quelle affirmation accepteriez-vous de signer ? Relisez les trois propositions avec attention. Ce test précis a atteint le panier. Le trajet public et la suite de l’achat restent à vérifier. Soulignez le trajet testé."
+  },
+  {
+    "kind": "timeline",
+    "title": "Save the control before breaking anything",
+    "items": [
+      "Record | Save the baseline response",
+      "Change | Move the destination by one",
+      "Compare | Look for an absent response"
+    ],
+    "take": "Set a prediction that could be wrong",
+    "en": "Predict what the next record should contain. If the destination is closed, will the cart still send a status? Will its request list grow? Write both answers before the reveal. Different layers of the system can leave different traces. Keep the client and server columns separate.",
+    "fr": "Prévoyez le contenu du prochain résultat. Si la destination est fermée, le panier enverra-t-il un code ? La liste des requêtes reçues va-t-elle grandir ? Écrivez vos réponses avant la révélation. Chaque couche du système peut laisser des traces différentes. Séparez client et serveur."
+  },
+  {
+    "kind": "route",
+    "title": "Move only the last arrow",
+    "items": [
+      "Client rule | Port 80",
+      "Target | 8081",
+      "Socket | Refused"
+    ],
+    "take": "The neighboring port has no listener",
+    "en": "Keep the path, the method and the running server fixed. Switch the destination from eighty eighty to eighty eighty one. The little label showing port eighty belongs to our model. The Python client opens its connection directly to the chosen destination. Keep your eye on the unchanged address.",
+    "fr": "Gardez le chemin, la méthode et le serveur en fonctionnement. Passez du port huit mille quatre-vingts au port huit mille quatre-vingt-un. Le port quatre-vingts affiché appartient au modèle. Le client Python se connecte directement à la destination choisie. Surveillez l’adresse inchangée."
+  },
+  {
+    "kind": "terminal",
+    "title": "The second record has a missing field",
+    "items": [
+      "wrong-port  shop",
+      "target      8081",
+      "calls       1",
+      "verdict     REFUSED"
+    ],
+    "take": "There is no HTTP response status to record",
+    "en": "The client tried once and the connection was refused. Look for a web status in that record. There is none. No conversation with the cart application began on the neighboring socket, so we never received a response from its handler. Try reading the empty field aloud as unavailable.",
+    "fr": "Le client a essayé une fois et la connexion a été refusée. Cherchez un code de réponse web dans ce résultat. Il est absent. Aucun échange avec le panier ne commence sur le port voisin. Le gestionnaire ne renvoie donc aucune réponse. Lisez la case vide comme indisponible."
+  },
+  {
+    "kind": "compare",
+    "title": "Refusal and delay tell different stories",
+    "items": [
+      "Refusal | The connection attempt was rejected",
+      "Timeout | A waiting limit was reached"
+    ],
+    "take": "Keep the original symptom separate",
+    "en": "Our initial customer described a long wait. The lab produced a refusal. Treat those as different observations. A client might retry after a refusal and keep a spinner visible, but that is only a possibility until you inspect the client behavior. Would waiting longer explain an immediate refusal here?",
+    "fr": "La cliente décrivait une longue attente. Le laboratoire montre un refus. Gardez ces observations distinctes. Un client pourrait réessayer après un refus et continuer à afficher une roue. Cette explication reste une hypothèse tant que son comportement demeure inconnu. Pourquoi attendre après un refus immédiat ?"
+  },
+  {
+    "kind": "code",
+    "title": "Keep unexpected failures visible",
+    "items": [
+      "try:",
+      "    c.request('GET', path)",
+      "except ConnectionRefusedError:",
+      "    verdict = 'REFUSED'"
+    ],
+    "take": "Other exceptions should remain distinguishable",
+    "en": "Look at the exception our program handles. It describes one specific failure. If the experiment encounters another kind of problem, we want to know. Turning every exception into a refusal would make a broken test look like a successful demonstration. Keep the original error category.",
+    "fr": "Examinez l’exception prévue par le programme. Elle désigne un échec précis. Si une autre difficulté apparaît pendant l’expérience, nous voulons le savoir. Transformer toutes les exceptions en refus ferait passer un test défectueux pour une démonstration réussie. Gardez la catégorie initiale."
+  },
+  {
+    "kind": "bars",
+    "title": "Count the first two cases",
+    "items": [
+      "Client attempts | 2",
+      "Cart requests | 1",
+      "Verified responses | 1"
+    ],
+    "take": "Counting at two boundaries explains the gap",
+    "en": "After the first two cases we have two client attempts and only one request observed by the cart. That difference is expected. One counter advances before the connection succeeds. The other advances only when the application handles a request. Label each counter by location.",
+    "fr": "Après les deux premiers cas, nous comptons deux tentatives côté client et une seule requête reçue par le panier. Cet écart est prévu. Le premier compteur avance avant la connexion. Le second avance quand le serveur traite effectivement une requête. Situez chaque compteur."
+  },
+  {
+    "kind": "timeline",
+    "title": "Use absence carefully",
+    "items": [
+      "Client | Connection explicitly refused",
+      "Handler | No matching call recorded",
+      "Conclusion | Consistent with the local socket setup"
+    ],
+    "take": "Missing logs alone are weaker evidence",
+    "en": "The empty space in our server record supports the client observation. It would be much weaker on its own. Imagine a log collector that stopped working. You would see the same empty space even if requests continued to arrive. Check whether fresh log entries are still arriving.",
+    "fr": "Le vide dans notre journal appuie l’observation du client. Seul, il serait beaucoup moins convaincant. Imaginez un collecteur de journaux qui cesse de fonctionner. Vous retrouveriez exactement le même vide même si les requêtes continuaient de parvenir au serveur. Vérifiez que les journaux sont à jour."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which number belongs in the status field?",
+    "items": [
+      "404",
+      "No web status",
+      "500"
+    ],
+    "take": "A failed connection precedes the response",
+    "en": "Someone wants a number in every cell of a spreadsheet. They suggest a client error or a server error for the refused attempt. What would you enter? Leave the web status absent. Record the connection failure separately so that the distinction survives. An invented number could mislead the next engineer.",
+    "fr": "Un collègue exige un nombre dans chaque cellule du tableau. Il propose une erreur du client ou du serveur pour la tentative refusée. Que saisiriez-vous ? Laissez le code web absent. Inscrivez le refus de connexion séparément pour conserver cette distinction. Un chiffre inventé serait trompeur."
+  },
+  {
+    "kind": "detective",
+    "title": "Will a second success change the verdict?",
+    "items": [
+      "Reverse the one change"
+    ],
+    "take": "Restoring the original condition tests the explanation",
+    "en": "A success followed by a failure is interesting. A second success after restoring the original setting makes the comparison stronger. We can do that without creating a new server. Before I run the third case, predict the response marker again. What should the application counter do next?",
+    "fr": "Une réussite suivie d’un échec est intéressante. Une nouvelle réussite après rétablissement du réglage initial renforce la comparaison. Nous pouvons le faire sans créer de nouveau serveur. Avant le troisième cas, retrouvez de mémoire la marque attendue dans la réponse. Quel compteur devrait changer ?"
+  },
+  {
+    "kind": "terminal",
+    "title": "The third record brings the marker back",
+    "items": [
+      "repair    shop",
+      "target    8080",
+      "status    200",
+      "body      cart-v7",
+      "verdict   PASS"
+    ],
+    "take": "The original server answers again",
+    "en": "The application returns the same marker as before. Look past the green result and check what stayed constant. We kept the method, path, process and client rule. Restoring the original destination was enough to recover the expected response in this experiment. Compare that marker with your first saved result.",
+    "fr": "Le serveur renvoie la même marque qu’au début. Regardez au-delà du résultat vert pour vérifier les constantes. Nous avons conservé la méthode, le chemin, le processus et la règle cliente. Rétablir la destination initiale suffit à retrouver la réponse attendue dans cette expérience. Comparez les deux marqueurs."
+  },
+  {
+    "kind": "timeline",
+    "title": "Three calls. One running process.",
+    "items": [
+      "Baseline | 8080 returned cart-v7",
+      "Fault | 8081 refused the connection",
+      "Repair | 8080 returned cart-v7 again"
+    ],
+    "take": "The outcome follows the controlled change",
+    "en": "Listen to the pattern. The cart replied, the connection was refused, the cart replied again. Now cross out the last result. Without it, a crash between the first two calls would be harder to rule out. Reversing the change bought us evidence. Try naming another change that could confuse the comparison.",
+    "fr": "Repérez la séquence. Le panier répond, la connexion est refusée, puis le panier répond à nouveau. Rayez le dernier résultat. Sans lui, un arrêt brutal entre les deux premiers appels serait plus difficile à écarter. Le retour en arrière nous apporte un indice supplémentaire. Quel autre changement brouillerait la comparaison ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Keep the repair inside its boundary",
+    "items": [
+      "Demonstrated | Changing the local destination restored access",
+      "Unknown | The original customer journey"
+    ],
+    "take": "A lab repair cannot close an external incident",
+    "en": "You have now repaired a deliberately broken model. The real customer journey is still represented by a drawing and a report. A good engineer can celebrate the first result and keep the second question open without confusing those two levels of confidence.",
+    "fr": "Vous avez corrigé un modèle volontairement cassé. Le parcours de la cliente reste représenté par un dessin et un témoignage. On peut se réjouir du premier résultat et garder la seconde question ouverte sans confondre ces deux niveaux de confiance."
+  },
+  {
+    "kind": "trace",
+    "title": "Add one check at each boundary",
+    "items": [
+      "Endpoint | Direct response",
+      "Service | Client port",
+      "External path | Customer route"
+    ],
+    "take": "Measure the boundaries independently",
+    "en": "In a disposable cluster, you would compare a direct endpoint request with a request through the Service. Then you would repeat the intended external journey from an appropriate test client. Each result gets its own line and its own time. Draw a tick beside each boundary you observed.",
+    "fr": "Dans un cluster de test, comparez une requête directe vers une destination avec un appel passant par le Service. Rejouez ensuite le trajet extérieur depuis un client adapté. Donnez à chaque résultat sa propre ligne et son propre horaire. Cochez chaque frontière observée."
+  },
+  {
+    "kind": "code",
+    "title": "Build a test that can catch a regression",
+    "items": [
+      "baseline, fault, repair = records[:3]",
+      "assert baseline['verdict'] == 'PASS'",
+      "assert fault['verdict'] == 'REFUSED'",
+      "assert repair['verdict'] == 'PASS'"
+    ],
+    "take": "A useful test detects the intentionally broken case",
+    "en": "These three checks work together. If a future edit silently ignores the target argument and always uses the good destination, the middle check fails. A suite containing only successful requests could easily miss that mistake and give us false confidence. Which check fails if all three calls succeed?",
+    "fr": "Ces trois vérifications fonctionnent ensemble. Si une modification ignore la cible et utilise toujours la bonne destination, le contrôle du milieu échoue. Une suite limitée aux requêtes réussies pourrait facilement laisser passer cette erreur et nous donner une confiance injustifiée. Et si les trois réussissaient ?"
+  },
+  {
+    "kind": "steps",
+    "title": "Test the test on paper",
+    "items": [
+      "Pretend the target is ignored",
+      "Replace the middle refusal with success",
+      "Identify which assertion breaks"
+    ],
+    "take": "Predict a failure in your own safety check",
+    "en": "Take twenty seconds with the video paused if you need them. Replace the three outcomes with three successes on your worksheet. Underline the exact condition that rejects that sequence. You have just designed a small experiment to examine your own test. Walk through that mistake before you edit any code.",
+    "fr": "Mettez la vidéo en pause vingt secondes si besoin. Remplacez les trois résultats par trois réussites sur votre feuille. Soulignez la condition exacte qui rejette cette suite. Vous venez de concevoir une petite expérience pour examiner votre propre test. Simulez d’abord cette erreur."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which edit would expose an ignored target?",
+    "items": [
+      "Expect the bad case to fail",
+      "Remove the bad case",
+      "Check only the last response"
+    ],
+    "take": "Keep a deliberate negative control",
+    "en": "A developer simplifies the helper and accidentally discards the destination argument. Which check gives you the best chance of noticing? Think about the second record. Expect the deliberately wrong destination to fail. Its unexpected success is the alert we need. Try predicting the result of an always successful client.",
+    "fr": "Un développeur simplifie la fonction et oublie le paramètre de destination. Quel contrôle permet de le remarquer ? Pensez au deuxième résultat. Attendez un échec sur la cible volontairement incorrecte. Une réussite inattendue à cet endroit constitue précisément le signal recherché. Imaginez un client toujours satisfait."
+  },
+  {
+    "kind": "detective",
+    "title": "A different ticket lands on the desk",
+    "items": [
+      "The ticket says shops"
+    ],
+    "take": "Change the context while freezing the port",
+    "en": "The next ticket looks almost identical. This time the two port numbers match. One extra letter has appeared in the environment label. Can we reuse the same repair? Keep your pencil away from the destination until we examine the new evidence. Which part of your last diagnosis still applies?",
+    "fr": "Le ticket suivant paraît presque identique. Cette fois les deux numéros de port correspondent. Une lettre supplémentaire apparaît dans le nom de l’environnement. Peut-on appliquer la même correction ? Ne touchez pas encore à la destination avant d’examiner les nouveaux indices. Que reste-t-il du diagnostic ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Look for the extra letter",
+    "items": [
+      "Known namespace | shop",
+      "New ticket | shops"
+    ],
+    "take": "The short name cart needs context",
+    "en": "Read the two labels slowly. The first is shop. The second adds a final letter. In a system where names belong to separate namespaces, a tiny change in context can change the object you mean even when the application name stays identical. Compare the names one character at a time.",
+    "fr": "Lisez lentement les deux étiquettes. La première dit shop. La seconde ajoute une lettre finale. Lorsque les noms appartiennent à des espaces distincts, un changement de contexte minuscule peut changer l’objet visé, même si le nom de l’application reste identique. Comparez chaque lettre."
+  },
+  {
+    "kind": "trace",
+    "title": "Give the short name a home",
+    "items": [
+      "Caller | Namespace shop",
+      "Short name | cart",
+      "Intended Service | cart in shop"
+    ],
+    "take": "A caller's namespace matters for ordinary short lookups",
+    "en": "In a typical Kubernetes setup, a caller using a short Service name relies on its namespace context. Imagine a colleague calling from another namespace. The same short name might identify a different Service there, or there might be no matching Service. Identify the caller first.",
+    "fr": "Dans une configuration Kubernetes habituelle, un nom court de Service dépend de l’espace de noms de l’appelant. Imaginez un collègue dans un autre espace. Le même nom court pourrait identifier un autre Service ou ne correspondre à aucun Service disponible. Identifiez l’appelant."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the namespace trial",
+    "items": [
+      "wrong-namespace  shops",
+      "target           8080",
+      "calls            0",
+      "verdict          UNKNOWN_NAMESPACE"
+    ],
+    "take": "Our local table cannot establish that namespace",
+    "en": "The fourth record contains a target but shows zero calls. Our small lookup table recognizes only one live environment for this exercise. It rejects the unfamiliar label before the connection stage. No real name resolution was attempted by this branch. Find the lookup key in your notes.",
+    "fr": "Le quatrième résultat contient une cible mais aucun appel. Notre petite table reconnaît un seul environnement actif pour cet exercice. Elle rejette l’étiquette inconnue avant la connexion. Cette branche ne tente aucune véritable résolution de nom sur le réseau. Retrouvez la clé."
+  },
+  {
+    "kind": "code",
+    "title": "The guard that stopped the request",
+    "items": [
+      "if ns != 'shop':",
+      "    row.update(verdict='UNKNOWN_NAMESPACE')",
+      "# No connection in this branch"
+    ],
+    "take": "The table defines a narrow test boundary",
+    "en": "Notice how little this condition knows. It compares a string with one admitted value. It cannot tell us whether another namespace exists somewhere else. Concluding that a real namespace was deleted would require evidence our model never collected. What evidence would a network call leave?",
+    "fr": "Observez combien cette condition en sait peu. Elle compare un texte à une seule valeur admise. Elle ignore si un autre espace de noms existe ailleurs. Conclure à la suppression d’un espace réel demanderait des preuves absentes de notre modèle. Quelle trace laisserait un appel ?"
+  },
+  {
+    "kind": "steps",
+    "title": "Ask the owner three precise questions",
+    "items": [
+      "Where did the caller run?",
+      "Which Service identity was intended?",
+      "Which name did that caller resolve?"
+    ],
+    "take": "Recover identity before suggesting a change",
+    "en": "Go back to the person who filed the ticket. Ask where the calling workload ran, which Service it was intended to reach, and which name it actually used. Those answers help you distinguish a spelling mistake from a perfectly legitimate second environment. Ask for the exact spelling.",
+    "fr": "Revenez vers la personne qui a créé le ticket. Demandez où tournait le client, quel Service il devait atteindre et quel nom il a réellement utilisé. Ces réponses permettent de distinguer une faute de frappe d’un deuxième environnement parfaitement légitime. Demandez l’orthographe exacte."
+  },
+  {
+    "kind": "route",
+    "title": "A successful call can reach the wrong place",
+    "items": [
+      "Short name | cart",
+      "Other namespace | Another cart",
+      "Response | Check identity"
+    ],
+    "take": "A valid response and the intended response can differ",
+    "en": "Here is a harder possibility. Both namespaces contain a cart Service and both return successful pages. A status check alone would miss the mix up. An approved environment marker could help, provided you know which environment the customer intended to reach. Check the environment behind that familiar name.",
+    "fr": "Autre possibilité plus délicate. Les deux espaces contiennent un Service de panier et renvoient des pages valides. Un simple contrôle du code laisserait passer la confusion. Une marque d’environnement autorisée peut aider si vous connaissez la destination prévue pour la cliente. Vérifiez l’environnement."
+  },
+  {
+    "kind": "quiz",
+    "title": "What did zero calls establish?",
+    "items": [
+      "The cart is offline",
+      "DNS failed in the cluster",
+      "The local rule stopped early"
+    ],
+    "take": "A skipped measurement has its own meaning",
+    "en": "The result shows an unfamiliar namespace and no attempted connection. Which interpretation follows directly from that evidence? Resist the temptation to explain the entire outage. The local rule stopped early. Everything beyond that guard remains unmeasured in this trial. Could the server be healthy during this entire test?",
+    "fr": "Le résultat montre un espace inconnu et aucune tentative de connexion. Quelle interprétation découle directement de cette observation ? Résistez à l’envie d’expliquer toute la panne. La règle locale s’est arrêtée tôt. Tout ce qui suit cette barrière reste sans mesure pendant cet essai. Le serveur pourrait-il fonctionner normalement ?"
+  },
+  {
+    "kind": "compare",
+    "title": "The same symptom now has two branches",
+    "items": [
+      "Wrong target | One attempt and an explicit refusal",
+      "Unknown identity | No attempt and no socket evidence"
+    ],
+    "take": "Different observations require different next steps",
+    "en": "On your worksheet, put these trials on separate lines. The first justifies comparing a target against a listener. The second asks for identity and context. Applying a port change to both tickets would throw away the most useful difference between them. Name the branch first.",
+    "fr": "Sur votre feuille, donnez à chaque essai une ligne distincte. Le premier demande de comparer la cible au port d’écoute. Le second exige une identité et un contexte. Modifier les deux ports ferait perdre la différence la plus utile entre les tickets. Identifiez la branche."
+  },
+  {
+    "kind": "detective",
+    "title": "Which note would fool an assistant?",
+    "items": [
+      "Two notes mention the cart"
+    ],
+    "take": "Test the lookup before trusting its suggestion",
+    "en": "Your assistant retrieves two notes about the cart. Each is accurate in its own environment. The first says eighty eighty. The other ends in one. Would a longer answer make the choice safer? Let’s give the search one piece of context instead. Imagine both notes have equally convincing titles.",
+    "fr": "Votre assistant retrouve deux notes sur le panier. Chacune est exacte dans son environnement. La première indique huit mille quatre-vingts. L’autre se termine par un. Une réponse plus longue rendrait-elle le choix plus sûr ? Ajoutons plutôt un élément de contexte à la recherche. Imaginez deux titres aussi convaincants."
+  },
+  {
+    "kind": "terminal",
+    "title": "Run a deliberately broad lookup",
+    "items": [
+      "query   cart",
+      "shop / cart / listener 8080",
+      "stage / cart / listener 8081"
+    ],
+    "take": "The same keyword returns two environments",
+    "en": "Our program searches two invented notes for the word cart. Both appear in the result. The second note mentions the very port that failed in the shop experiment. If you copied its instruction without context, you could reintroduce the fault. Count the candidates before choosing one.",
+    "fr": "Le programme cherche le mot cart dans deux notes fictives. Les deux ressortent. La seconde mentionne précisément le port qui a échoué dans la boutique. En copiant cette indication sans son contexte, vous pourriez réintroduire la panne dans le premier environnement. Comptez les résultats."
+  },
+  {
+    "kind": "code",
+    "title": "Make the search narrower",
+    "items": [
+      "scope = 'shop / cart /'",
+      "matches = [x for x in notes",
+      "           if x.startswith(scope)]"
+    ],
+    "take": "Select the intended environment and application together",
+    "en": "The revised lookup asks for two identifiers together. We use a prefix because these notes have a fixed format that we control. For a real collection, use structured fields and validate them. Arbitrary paragraphs rarely follow a dependable naming convention. Would filtering by application alone separate these records?",
+    "fr": "La recherche corrigée demande deux identifiants ensemble. Nous utilisons un préfixe car nous maîtrisons le format de ces notes. Dans une vraie collection, utilisez des champs structurés et vérifiez-les. Des paragraphes libres suivent rarement une convention suffisamment fiable. L’application seule suffit-elle ?"
+  },
+  {
+    "kind": "bars",
+    "title": "How much ambiguity did we remove?",
+    "items": [
+      "Broad matches | 2",
+      "Scoped matches | 1",
+      "Live socket checks | 1"
+    ],
+    "take": "One matching note still needs a current observation",
+    "en": "The broad search gives two matches. The scoped search gives one. Our experiment also has a separately observed server address. The note agrees with that observation. Without the live check, a single result could still be a perfectly formatted piece of outdated advice. Ask when that surviving note was last checked.",
+    "fr": "La recherche générale donne deux résultats. La recherche ciblée en donne un. Nous avons aussi relevé séparément l’adresse du serveur. La note concorde avec cette observation. Sans vérification actuelle, un résultat unique pourrait rester un conseil périmé malgré une présentation parfaite. De quand date la vérification ?"
+  },
+  {
+    "kind": "terminal",
+    "title": "Now hide the observed listener",
+    "items": [
+      "no-listener  shop",
+      "target       8080",
+      "calls        0",
+      "verdict      HOLD"
+    ],
+    "take": "A plausible target does not replace missing evidence",
+    "en": "Here comes the missing clue I promised. The fifth case removes the observed listening port from the decision input. The original process still exists. We simply withhold that fact from the helper and check whether it acts on a guess. Leave a blank where the measured value belongs.",
+    "fr": "Voici l’indice manquant promis au début. Le cinquième cas retire le port observé des informations disponibles pour décider. Le processus existe toujours. Nous cachons simplement cette donnée à la fonction pour voir si elle agit sur une supposition. Laissez la mesure en blanc."
+  },
+  {
+    "kind": "steps",
+    "title": "Turn a hold into a useful question",
+    "items": [
+      "Identify the intended environment",
+      "Ask for the current address and port",
+      "Compare with the configured target"
+    ],
+    "take": "A good hold tells the operator what to collect",
+    "en": "Instead of printing a vague warning, give the operator a precise request. Please confirm the current listening address and port for the cart in the intended environment. That question gives a colleague a useful next action without recommending an unverified edit. Could another engineer answer that question directly?",
+    "fr": "Au lieu d’afficher un avertissement vague, formulez une demande précise. Merci de confirmer l’adresse et le port d’écoute actuels du panier dans l’environnement prévu. Cette question propose une action utile au collègue sans lui recommander une modification encore incertaine. La question est-elle précise ?"
+  },
+  {
+    "kind": "quiz",
+    "title": "One note survives. Is that enough?",
+    "items": [
+      "Use the note immediately",
+      "Ask for current listener evidence",
+      "Restart every instance"
+    ],
+    "take": "A unique search result can still be stale",
+    "en": "Only one note matches the environment, but the observation from the running application is missing. What should the assistant do under our rule? Decide before the answer appears. Ask for the current listener. A unique match cannot tell us its own freshness. A perfect match can describe yesterday’s configuration.",
+    "fr": "Une seule note correspond à l’environnement, mais l’observation sur le serveur actif manque. Selon notre règle, quelle décision doit prendre l’assistant ? Choisissez avant la réponse. Demandez le port actuellement en écoute. Un résultat unique ne garantit pas sa propre fraîcheur. La configuration a pu changer."
+  },
+  {
+    "kind": "compare",
+    "title": "Separate retrieval from permission to act",
+    "items": [
+      "Lookup | Find a relevant passage",
+      "Decision | Check identity and evidence before acting"
+    ],
+    "take": "An excerpt is an input to a decision",
+    "en": "The search function and the decision function answer different questions. One finds relevant words. The other decides whether the evidence is sufficient for our limited test. This boundary matters even if you later replace the simple lookup with a more fluent assistant. Who owns the final decision?",
+    "fr": "La recherche et la décision répondent à deux questions différentes. La première trouve des mots pertinents. La seconde juge si les preuves suffisent pour notre test limité. Cette séparation reste précieuse si vous remplacez ensuite la recherche par un assistant plus expressif. Qui décide ?"
+  },
+  {
+    "kind": "detective",
+    "title": "A failure with an answer",
+    "items": [
+      "A correct port can still fail"
+    ],
+    "take": "Now change the requested resource",
+    "en": "Our first failure left no web status. Can you design a failing request that actually reaches the application? Keep the working port. Change only the last two letters of the path. Listen for a response, even if it is an error. Can a failed test still increase the application counter?",
+    "fr": "Le premier échec n’a laissé aucun statut HTTP. Pouvez-vous faire échouer une requête qui atteint vraiment l’application ? Gardez le bon port. Changez seulement les deux dernières lettres du chemin. Guettez une réponse, même si elle signale une erreur. Le compteur peut-il quand même augmenter ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Compare these two requests",
+    "items": [
+      "Original | GET /cart on port 8080",
+      "New request | GET /cash on port 8080"
+    ],
+    "take": "The path changed after the connection was chosen",
+    "en": "The two lines share a method and a destination. Read their final words carefully. Our tiny application recognizes only the first path. The second will reach the same server and ask it for something that the handler does not provide. Read each path character by character before predicting.",
+    "fr": "Les deux lignes partagent une méthode et une destination. Lisez attentivement les derniers mots. Notre application miniature connaît seulement le premier chemin. La seconde requête atteindra le même serveur pour lui demander une ressource que son gestionnaire ne fournit pas. Comparez chaque caractère."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the sixth result",
+    "items": [
+      "wrong-path  /cash",
+      "target      8080",
+      "status      404",
+      "body        unknown",
+      "verdict     WRONG_PATH"
+    ],
+    "take": "An application response carries different evidence",
+    "en": "This time there is a web response. Our handler deliberately returns a missing resource status and the word unknown. Compare that with the empty status in the refused case. The visible page is wrong in both trials, but the measured events differ. Locate the status in the response.",
+    "fr": "Cette fois, une réponse web existe. Notre gestionnaire renvoie volontairement un code de ressource absente et le mot anglais « unknown ». Comparez avec le code absent lors du refus. Les deux essais échouent à afficher le panier, mais les événements mesurés diffèrent. Retrouvez le statut."
+  },
+  {
+    "kind": "trace",
+    "title": "Find the author of the response",
+    "items": [
+      "Client | Receives 404",
+      "Handler log | Shows /cash",
+      "Local code | Returns unknown"
+    ],
+    "take": "A status alone cannot identify its author on a longer route",
+    "en": "We know who generated this response because we control the handler and can inspect the received path. On a longer route a proxy might generate its own missing resource page. Look for corresponding evidence before naming the application as the author.",
+    "fr": "Nous connaissons l’auteur de cette réponse car nous contrôlons le gestionnaire et voyons le chemin reçu. Sur un trajet plus long, un proxy pourrait produire sa propre page d’erreur. Cherchez une trace correspondante avant d’attribuer la réponse à l’application."
+  },
+  {
+    "kind": "bars",
+    "title": "Reconcile all six records",
+    "items": [
+      "Cases | 6",
+      "Connection attempts | 4",
+      "Handler requests | 3"
+    ],
+    "take": "Count holds separately from connection failures",
+    "en": "Here is your accounting puzzle. Six cases produced four connection attempts and three visits to the handler. Two checks stopped before connecting. The reserved neighbor rejected one attempt. Can you name all three visits to the application without looking back? Which category contains no network attempt at all?",
+    "fr": "Voici un exercice de comptage. Six cas donnent quatre tentatives de connexion et trois passages dans le gestionnaire. Deux contrôles s’arrêtent avant la connexion. Le port voisin refuse une tentative. Pouvez-vous retrouver les trois appels reçus sans revenir en arrière ? Quelle catégorie exclut tout appel ?"
+  },
+  {
+    "kind": "terminal",
+    "title": "Open the application ledger",
+    "items": [
+      "1   /cart   baseline",
+      "2   /cart   repair",
+      "3   /cash   wrong-path"
+    ],
+    "take": "One handler visit belongs to a failed test",
+    "en": "The handler saw the cart twice and the unknown path once. The middle visit came from our repair. The final visit belongs to a failed test. That is why a request count by itself cannot tell you how many customers succeeded. Match each visit to a request path.",
+    "fr": "Le gestionnaire a vu deux fois le panier et une fois le chemin inconnu. Le passage du milieu correspond à la correction. Le dernier vient d’un test en échec. Le nombre de requêtes ne révèle donc pas combien de clients ont réussi. Associez visite et chemin."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which record proves the handler ran?",
+    "items": [
+      "The recorded request for /cash",
+      "The reservation of port 8081",
+      "The missing listener input"
+    ],
+    "take": "Choose evidence from the boundary in question",
+    "en": "The team suspects that the final request never reached the web application. Which entry most directly challenges that idea? Think about which component wrote it. The handler recorded the unexpected path itself. The application received the request and rejected the resource. Look for a record created inside the application.",
+    "fr": "L’équipe pense que la dernière requête n’a jamais atteint l’application. Quelle trace contredit le plus directement cette idée ? Demandez-vous qui l’a écrite. Le gestionnaire a lui-même enregistré le chemin inattendu. Le serveur a reçu la requête et rejeté la ressource. Cherchez une trace interne."
+  },
+  {
+    "kind": "steps",
+    "title": "Choose the next check for each class",
+    "items": [
+      "Refused connection means inspect the listener",
+      "Unknown identity means confirm the environment",
+      "Unexpected page means trace its author"
+    ],
+    "take": "Let the observation select the next question",
+    "en": "Close the terminal for a moment. Imagine receiving just one of these three reports on call. For each, say the first question you would ask. If you give the same answer every time, reopen the ledger and compare where each attempt stopped. Try explaining each choice without using the word broken.",
+    "fr": "Fermez le terminal un instant. Imaginez recevoir un seul de ces trois signalements en pleine garde. Pour chacun, formulez votre première question. Si votre réponse est toujours identique, rouvrez le journal et comparez le point d’arrêt de chaque tentative. Justifiez chaque choix sans dire « cassé »."
+  },
+  {
+    "kind": "detective",
+    "title": "Now test the missing hop",
+    "items": [
+      "Add a real loopback gateway"
+    ],
+    "take": "The gateway is a second local HTTP server",
+    "en": "Back to our shopper. We can finally try the journey we skipped. A second local server now plays the gateway. It accepts a request for checkout and asks the cart for its page. We will compare the direct answer with what comes back through that extra hop. Keep both servers visible as the request travels.",
+    "fr": "Retrouvons notre cliente. Nous pouvons enfin tester le trajet oublié. Un deuxième serveur local joue la passerelle. Il reçoit une demande de paiement et interroge le panier. Comparons la réponse directe à celle qui revient en passant par cette étape supplémentaire. Suivez les deux serveurs."
+  },
+  {
+    "kind": "code",
+    "title": "Give the gateway one job",
+    "items": [
+      "try:",
+      "    status, body = fetch(self.server.target, '/cart')",
+      "except ConnectionRefusedError:",
+      "    status, body = 503, 'upstream-refused'"
+    ],
+    "take": "Our gateway turns an upstream refusal into HTTP 503",
+    "en": "Here is the actual forwarding rule. The gateway asks the chosen destination for the cart. If the connection is refused, our code deliberately returns a service unavailable response. That choice belongs to this Python gateway. Another proxy could handle the same failure differently. Separate the error it receives from the answer it sends.",
+    "fr": "Voici la règle de transfert utilisée. La passerelle demande le panier à la destination choisie. Si la connexion est refusée, notre code renvoie volontairement une réponse de service indisponible. Ce choix appartient à notre passerelle Python. Un autre proxy pourrait traiter le même échec autrement. Distinguez erreur reçue et réponse envoyée."
+  },
+  {
+    "kind": "terminal",
+    "title": "One cart. Two different answers.",
+    "items": [
+      "direct     /cart       200  cart-v7",
+      "gateway    /checkout   503  upstream-refused",
+      "upstream   8081",
+      "cart hits  1"
+    ],
+    "take": "A gateway can answer even when its upstream cannot",
+    "en": "Read the two results from our run. The direct request returns two hundred and the cart marker. The gateway points at the reserved neighbor and returns five oh three. Which component wrote that status? The gateway did. Our cart never received that second request. The log still shows one hit.",
+    "fr": "Lisez les deux résultats mesurés. L’appel direct renvoie le statut deux cents et la marque du panier. La passerelle vise le port voisin réservé et répond cinq cent trois. Qui a produit ce statut ? La passerelle. Le panier n’a jamais reçu cette deuxième requête. Le compteur reste à un."
+  },
+  {
+    "kind": "code",
+    "title": "One edit. Same entrance.",
+    "items": [
+      "gateway.target = 8080",
+      "fixed = fetch(gateway.server_port, '/checkout')",
+      "assert fixed == (200, 'cart-v7')"
+    ],
+    "take": "Retest through the same gateway",
+    "en": "Before we switch the target back, predict two things. Which status should the gateway return? How many additional cart requests should appear? We keep the same checkout path and the same servers. Only the gateway’s destination port changes. Check that the client still uses the original entrance.",
+    "fr": "Avant de rétablir la cible, faites deux prédictions. Quel statut la passerelle va-t-elle renvoyer ? Combien de requêtes supplémentaires le panier va-t-il recevoir ? Le chemin de paiement et les serveurs restent identiques. Seul le port de destination de la passerelle change. Vérifiez le point d’entrée."
+  },
+  {
+    "kind": "terminal",
+    "title": "The receipt that proves the repair",
+    "items": [
+      "gateway   /checkout   200  cart-v7",
+      "upstream  8080",
+      "cart hits 2",
+      "change    +1"
+    ],
+    "take": "The same gateway path now returns the expected cart",
+    "en": "The gateway now returns two hundred with our cart marker. One more request appears in the cart log. Compare the two gateway calls. The client never changed its address. No process restarted. We fixed the route in the lab and verified it from the caller’s side. Compare the returned marker with your direct control.",
+    "fr": "La passerelle renvoie maintenant deux cents avec notre marqueur. Une requête de plus apparaît dans le journal du panier. Comparez les deux appels. Le client n’a pas changé d’adresse. Aucun processus n’a redémarré. Nous avons corrigé le trajet du laboratoire et vérifié le résultat côté client. Comparez avec le témoin."
+  },
+  {
+    "kind": "steps",
+    "title": "Give the next engineer a useful answer",
+    "items": [
+      "Confirm the Service and selected endpoints",
+      "Verify the application listener",
+      "Retest from the intended client"
+    ],
+    "take": "A local reproduction is a hypothesis for the real store",
+    "en": "Here is my handoff. The local gateway failed on the wrong port and recovered on the listening port. For the actual store, confirm the Service and its selected endpoints, check the listener, then repeat an approved test through the customer entrance. Keep those conclusions separate. What should the next shift verify first?",
+    "fr": "Voici ma transmission. La passerelle locale a échoué sur le mauvais port, puis a répondu sur le port en écoute. Pour la boutique, vérifiez le Service, ses points de terminaison et le port en écoute. Refaites ensuite un test autorisé depuis l’entrée client. Séparez bien ces conclusions. Que vérifier ensuite ?"
+  },
+  {
+    "kind": "quiz",
+    "title": "What remains open after every lab test passes?",
+    "items": [
+      "Whether the local cart replied",
+      "Whether the bad port refused",
+      "Whether shoppers can check out"
+    ],
+    "take": "The full customer journey still needs a test",
+    "en": "You have the complete local report and every expected assertion passed. Before closing the incident, what question remains unanswered? Give yourself one last prediction. Can shoppers actually check out? Only a suitable test of that journey can supply the missing evidence. Think about the steps that follow opening the cart.",
+    "fr": "Le rapport local est complet et toutes les vérifications prévues réussissent. Avant de fermer le ticket, quelle question reste ouverte ? Faites une dernière prédiction. Les clients peuvent-ils vraiment payer ? Il faut un test adapté à ce trajet pour obtenir la preuve manquante. Et après le panier ?"
+  },
+  {
+    "kind": "route",
+    "title": "Would you still restart the app?",
+    "items": [
+      "Direct cart | 200",
+      "Local gateway | 503 then 200",
+      "Public journey | Still untested"
+    ],
+    "take": "Test the path that failed before declaring a repair",
+    "en": "My answer is no, not on this evidence. Our gateway recovered without a restart. In the store, I’d test the missing hop first. Next time, the staff can open a book that their kiosk cannot find. Which request would you trace first? Bring your drawing to the next case.",
+    "fr": "Ma réponse est non, avec les indices dont nous disposons. Notre passerelle fonctionne à nouveau sans redémarrage. Pour la boutique, je testerais d’abord le trajet manquant. Prochaine enquête, le personnel ouvre un livre que la borne ne trouve pas. Quelle requête suivrez-vous en premier ? Gardez votre schéma sous la main."
+  }
+]

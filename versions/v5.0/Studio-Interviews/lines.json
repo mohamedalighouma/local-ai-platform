@@ -1,0 +1,170 @@
+[
+  {
+    "en": "How do you turn one lesson into two half-hour videos, then fix a mistake without starting from scratch?",
+    "fr": "Comment produire deux vidéos de trente minutes à partir d’un seul cours, puis corriger une erreur sans tout recommencer ?"
+  },
+  {
+    "en": "This is Motion Studio, a video production pipeline running on a Windows computer.",
+    "fr": "Voici Mochone Studio, une chaîne de production vidéo qui tourne sur un ordinateur Ouinedoze."
+  },
+  {
+    "en": "Follow episode thirteen from a teaching idea to a pair of verified files.",
+    "fr": "Suivons l’épisode treize, de l’idée pédagogique jusqu’aux deux fichiers vérifiés."
+  },
+  {
+    "en": "Chat G P T and Code ex helped write the lesson and develop the software.",
+    "fr": "Tchat gé pé té et Codex ont aidé à rédiger le cours et à développer le logiciel."
+  },
+  {
+    "en": "The Kubernetes campaign has a separate review process. O llama runs the Kwen model locally to compare claims with excerpts from official documentation.",
+    "fr": "La série Kubernetes suit un circuit de relecture distinct. Ollama exécute le modèle Kouène en local pour comparer les affirmations à des extraits de la documentation officielle."
+  },
+  {
+    "en": "That review can flag weak evidence. Episode thirteen can render without asking a language model for anything.",
+    "fr": "Cette relecture peut signaler une affirmation mal étayée. Le rendu de l’épisode treize fonctionne sans interroger de modèle de langage."
+  },
+  {
+    "en": "The production input is a pair of JSON files. One describes the course and its chapters.",
+    "fr": "Le logiciel lit deux fichiers JSON. Le premier décrit le cours et ses chapitres."
+  },
+  {
+    "en": "The second holds seventy-five scenes. Each scene specifies what to show and what to say in both languages.",
+    "fr": "Le second contient soixante-quinze scènes. Chaque scène précise ce qu’il faut montrer et dire dans les deux langues."
+  },
+  {
+    "en": "Take scene twenty-two. Its type is terminal, and its example is a wrong release recommendation.",
+    "fr": "Prenons la scène vingt-deux. Elle présente un terminal et illustre une erreur dans le choix de la version à livrer."
+  },
+  {
+    "en": "Inside the lesson, two successful builds produce archives with exactly the same name.",
+    "fr": "Dans le cours, deux compilations réussies produisent des archives qui portent exactement le même nom."
+  },
+  {
+    "en": "A simulated assistant proposes build forty-one. The independent release plan says forty-two.",
+    "fr": "Un assistant simulé propose la version quarante et un. Le plan de livraison indépendant exige la version quarante-deux."
+  },
+  {
+    "en": "Python accepts the structure, compares the numbers, and blocks the choice. This exercise never deploys software.",
+    "fr": "Python valide la structure, compare les numéros et bloque ce choix. Cet exercice ne déploie aucun logiciel."
+  },
+  {
+    "en": "On Windows, a Node worker checks free memory, disk space and competing jobs.",
+    "fr": "Sous Ouinedoze, un programme Naude vérifie la mémoire disponible, l’espace disque et les tâches déjà en cours."
+  },
+  {
+    "en": "It checks the Docker image identifier and starts the requested stage in an isolated container with networking disabled.",
+    "fr": "Il vérifie l’identifiant de l’image Doqueur et lance l’étape demandée dans un conteneur isolé, sans accès au réseau."
+  },
+  {
+    "en": "The worker can read the scripts and models. It writes intermediate results and exports to separate folders.",
+    "fr": "Le conteneur peut lire les scripts et les modèles. Il écrit les résultats intermédiaires et les vidéos dans des dossiers séparés."
+  },
+  {
+    "en": "Piper is the speech engine. It runs two local voice models through Onnix Run time.",
+    "fr": "Païpeur est le moteur de synthèse vocale. Il utilise deux modèles de voix locaux avec Onix reune taïme."
+  },
+  {
+    "en": "Norman reads the English script. Tom reads the French script.",
+    "fr": "Norman lit le texte anglais. Tom lit le texte français."
+  },
+  {
+    "en": "For each sentence, the program records the number of audio samples. That gives the editor a measured duration.",
+    "fr": "Pour chaque phrase, le programme compte les échantillons audio. Il connaît ainsi la durée réelle de la narration."
+  },
+  {
+    "en": "Imagine correcting just the French wording. Should the English narrator record everything again?",
+    "fr": "Imaginons une correction dans le texte français. Faut-il enregistrer à nouveau toute la version anglaise ?"
+  },
+  {
+    "en": "The cash key combines the scene text, language, voice model and synthesis code.",
+    "fr": "La clé de cache dépend du texte de la scène, de la langue, du modèle vocal et du code de synthèse."
+  },
+  {
+    "en": "The unchanged English recording can be reused. The edited French scene gets a new recording.",
+    "fr": "On peut réutiliser l’enregistrement anglais. Seule la scène française modifiée a besoin d’un nouvel enregistrement."
+  },
+  {
+    "en": "The languages take different amounts of time. The mixer fits five scenes into each two-minute chapter.",
+    "fr": "Les deux langues n’ont pas le même rythme. Le programme de mixage répartit cinq scènes dans chaque chapitre de deux minutes."
+  },
+  {
+    "en": "Look at the quiz in scene twenty-four. The French answer appears slightly later, after the question finishes.",
+    "fr": "Regardez le quiz de la scène vingt-quatre. En français, la réponse apparaît un peu plus tard, une fois la question terminée."
+  },
+  {
+    "en": "Both versions still finish the scene together. The same timing data drives the captions.",
+    "fr": "Les deux versions terminent pourtant la scène au même instant. Les sous-titres suivent les mêmes repères temporels."
+  },
+  {
+    "en": "Now return to our terminal scene. Python reads the scene type and calls a drawing function.",
+    "fr": "Revenons à notre terminal. Python lit le type de scène et appelle une fonction de dessin."
+  },
+  {
+    "en": "Pillow draws the terminal, the command and the result returned by the exercise code.",
+    "fr": "La bibliothèque Pilo dessine le terminal, la commande et le résultat fourni par le code de l’exercice."
+  },
+  {
+    "en": "The renderer updates the drawing twelve times per second. F F em peg encodes a video at twenty-four frames per second.",
+    "fr": "Le programme actualise le dessin douze fois par seconde. èfe èfe aime pègue encode une vidéo à vingt-quatre images par seconde."
+  },
+  {
+    "en": "Imagine a crash halfway through chapter nine. Eight chapters have already finished.",
+    "fr": "Imaginons une panne au milieu du neuvième chapitre. Les huit premiers sont déjà terminés."
+  },
+  {
+    "en": "For the same build, the renderer checks each saved record and the fingerprint of its video file.",
+    "fr": "Pour la même version du projet, le programme vérifie chaque fiche de contrôle et l’empreinte du fichier vidéo associé."
+  },
+  {
+    "en": "It can reuse matching chapters and restart the unfinished one. Changing the script can invalidate the whole video cache.",
+    "fr": "Il peut réutiliser les chapitres conformes et reprendre le chapitre interrompu. Modifier le script peut invalider tout le cache vidéo."
+  },
+  {
+    "en": "F F em peg joins the fifteen chapters and adds two audio tracks and two subtitle tracks to each master.",
+    "fr": "èfe èfe aime pègue assemble les quinze chapitres et ajoute deux pistes audio et deux pistes de sous-titres à chaque vidéo."
+  },
+  {
+    "en": "The checks cover the track order, the chapter boundaries and all forty-three thousand two hundred video frames.",
+    "fr": "Les contrôles portent sur l’ordre des pistes, les limites des chapitres et les quarante-trois mille deux cents images."
+  },
+  {
+    "en": "The program reads back the captions and decodes the video and both soundtracks before giving the file its final name.",
+    "fr": "Le programme relit les sous-titres et décode la vidéo et les deux pistes audio avant de donner au fichier son nom définitif."
+  },
+  {
+    "en": "During production the progress display stopped updating. The container was still rendering the French edition.",
+    "fr": "Pendant la production, le tableau de bord a cessé de progresser. Le conteneur poursuivait le rendu de la version française."
+  },
+  {
+    "en": "Checking the output folder revealed new chapter files. Restarting the job would have wasted work.",
+    "fr": "De nouveaux fichiers apparaissaient dans le dossier de sortie. Relancer le traitement aurait gaspillé du temps de calcul."
+  },
+  {
+    "en": "A separate monitor recovered the progress from completed chapter records and checked the final files.",
+    "fr": "Un programme de suivi indépendant a reconstitué l’avancement à partir des chapitres terminés et vérifié les fichiers finaux."
+  },
+  {
+    "en": "The offline player changes the picture and voice together. It also lets viewers search the transcript and try the exercises.",
+    "fr": "Le lecteur hors ligne change simultanément l’image et la voix. Il permet aussi de rechercher un passage et de faire les exercices."
+  },
+  {
+    "en": "Episode eleven shows another use. Selected scenes become a silent animation, a vertical short and a mini lesson.",
+    "fr": "L’épisode onze illustre un autre usage. Des scènes choisies deviennent une animation muette, une vidéo verticale et un mini-cours."
+  },
+  {
+    "en": "Each edit has its own layout or timing. Publishing is a separate decision.",
+    "fr": "Chaque montage a sa propre mise en page ou son propre rythme. La publication reste une décision distincte."
+  },
+  {
+    "en": "Here is the engineering story. One structured lesson drives two localized videos, with speech generated locally.",
+    "fr": "Voici l’idée à retenir. Un cours structuré produit deux vidéos adaptées à chaque langue, avec des voix générées en local."
+  },
+  {
+    "en": "The pipeline can recover from interruptions and verify the actual files before delivery.",
+    "fr": "La chaîne de production peut reprendre après une interruption et vérifier les fichiers avant leur livraison."
+  },
+  {
+    "en": "A video can pass every technical check and still teach the wrong thing. That is why the content also needs human review.",
+    "fr": "Une vidéo peut réussir tous les contrôles techniques et contenir une erreur pédagogique. Une relecture humaine reste donc nécessaire."
+  }
+]

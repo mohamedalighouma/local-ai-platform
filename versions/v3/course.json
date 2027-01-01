@@ -1,0 +1,107 @@
+{
+  "name": "The Blue Checkout",
+  "subtitle": "Build a Python runbook assistant for Kubernetes",
+  "creator": "Mohamed Ali Ghouma",
+  "duration": 1800,
+  "story": "lesson.json",
+  "tagline": "KUBERNETES   /   PYTHON",
+  "chapters": [
+    [
+      1,
+      "The blue checkout",
+      "Le bouton bleu"
+    ],
+    [
+      11,
+      "The file changed. Did the app?",
+      "Le fichier a changé. Et l’application ?"
+    ],
+    [
+      21,
+      "Two replicas, two answers",
+      "Deux répliques, deux réponses"
+    ],
+    [
+      31,
+      "Trace the setting in Python",
+      "Suivre la valeur en Python"
+    ],
+    [
+      41,
+      "Four tricky tickets",
+      "Quatre tickets ambigus"
+    ],
+    [
+      51,
+      "Build the selector",
+      "Construire le sélecteur"
+    ],
+    [
+      61,
+      "Test six replies",
+      "Tester six réponses"
+    ],
+    [
+      71,
+      "Score twelve cases",
+      "Évaluer douze cas"
+    ],
+    [
+      81,
+      "Break the perfect score",
+      "La faille du score parfait"
+    ]
+  ],
+  "quiz": {
+    "7": [
+      1,
+      4,
+      4
+    ],
+    "15": [
+      1,
+      4,
+      4
+    ],
+    "23": [
+      2,
+      4,
+      4
+    ],
+    "29": [
+      2,
+      4,
+      4
+    ],
+    "38": [
+      1,
+      3,
+      3
+    ],
+    "44": [
+      2,
+      2,
+      2
+    ],
+    "58": [
+      0,
+      2,
+      2
+    ],
+    "66": [
+      1,
+      3,
+      3
+    ],
+    "75": [
+      1,
+      3,
+      3
+    ],
+    "85": [
+      1,
+      3,
+      3
+    ]
+  }
+}

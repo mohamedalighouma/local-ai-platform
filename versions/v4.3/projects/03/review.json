@@ -1,0 +1,11 @@
+{
+  "inputs": {
+    "course.json": "6cb758a288f5785fae325123597aa4847a611afb87f870ddc5393d01f049a107",
+    "lesson.json": "8340e4a7addc4cbb5045123163cd2c61cce17764446053367d02ba48caf68555",
+    "demo.py": "5b1a1d6ac9fde892761b29dc0da55c303df42225642434f57ff25ec6fb97950c",
+    "expected.json": "963c520d417baf957b6c4f57917dba31b7dab484b58cb932f3ddaf617ad89f65",
+    "sources.json": "9eaa3a51e8fbc29c20f2bf5c971a862cc9509066de7117b2119ee5782b2c1ab7"
+  },
+  "proof": "9843b5806cc4ea87669a996b0eb578eb387238163dc0108546364f09f812918a",
+  "slot": "class-2027-01-03"
+}

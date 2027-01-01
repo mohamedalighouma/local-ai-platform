@@ -1,0 +1,148 @@
+{
+  "clock": "synthetic seconds",
+  "identity": {
+    "different_namespace": "OTHER_SCOPE",
+    "earlier": "SAME",
+    "later": "SAME",
+    "masked": "UNKNOWN",
+    "transition": "REPLACED"
+  },
+  "input_matrix": {
+    "boolean": "CAPACITY_TYPE",
+    "corrected": "OK",
+    "high": "CAPACITY_RANGE",
+    "low": "CAPACITY_RANGE",
+    "missing": "BAD_FIELDS",
+    "quoted": "CAPACITY_TYPE",
+    "truncated": "BAD_JSON",
+    "wrong_room": "BAD_GALLERY"
+  },
+  "masked": {
+    "app": {
+      "log": "desk opening",
+      "name": "admit",
+      "state": "Running"
+    },
+    "cluster": "museum-lab",
+    "name": "admission-0",
+    "namespace": "tickets",
+    "podReady": false,
+    "request": "NO_TICKET",
+    "t": 12,
+    "uid": null,
+    "validator": {
+      "exitCode": 0,
+      "log": "input OK",
+      "name": "check-input",
+      "restartCount": 0,
+      "result": "OK"
+    }
+  },
+  "rows": [
+    {
+      "app": {
+        "log": null,
+        "name": "admit",
+        "state": "Waiting"
+      },
+      "cluster": "museum-lab",
+      "name": "admission-0",
+      "namespace": "tickets",
+      "podReady": false,
+      "request": "NO_TICKET",
+      "t": 1,
+      "uid": "amber-41",
+      "validator": {
+        "exitCode": 1,
+        "log": "input CAPACITY_TYPE",
+        "name": "check-input",
+        "restartCount": 0,
+        "result": "CAPACITY_TYPE"
+      }
+    },
+    {
+      "app": {
+        "log": null,
+        "name": "admit",
+        "state": "Waiting"
+      },
+      "cluster": "museum-lab",
+      "name": "admission-0",
+      "namespace": "tickets",
+      "podReady": false,
+      "request": "NO_TICKET",
+      "t": 9,
+      "uid": "amber-41",
+      "validator": {
+        "exitCode": 1,
+        "log": "input CAPACITY_TYPE",
+        "name": "check-input",
+        "restartCount": 3,
+        "result": "CAPACITY_TYPE"
+      }
+    },
+    {
+      "app": {
+        "log": "desk opening",
+        "name": "admit",
+        "state": "Running"
+      },
+      "cluster": "museum-lab",
+      "name": "admission-0",
+      "namespace": "tickets",
+      "podReady": false,
+      "request": "NO_TICKET",
+      "t": 12,
+      "uid": "ivory-82",
+      "validator": {
+        "exitCode": 0,
+        "log": "input OK",
+        "name": "check-input",
+        "restartCount": 0,
+        "result": "OK"
+      }
+    },
+    {
+      "app": {
+        "log": "desk ready",
+        "name": "admit",
+        "state": "Running"
+      },
+      "cluster": "museum-lab",
+      "name": "admission-0",
+      "namespace": "tickets",
+      "podReady": true,
+      "request": "NO_TICKET",
+      "t": 15,
+      "uid": "ivory-82",
+      "validator": {
+        "exitCode": 0,
+        "log": "input OK",
+        "name": "check-input",
+        "restartCount": 0,
+        "result": "OK"
+      }
+    },
+    {
+      "app": {
+        "log": "desk ready",
+        "name": "admit",
+        "state": "Running"
+      },
+      "cluster": "museum-lab",
+      "name": "admission-0",
+      "namespace": "tickets",
+      "podReady": true,
+      "request": "PASS_01",
+      "t": 18,
+      "uid": "ivory-82",
+      "validator": {
+        "exitCode": 0,
+        "log": "input OK",
+        "name": "check-input",
+        "restartCount": 0,
+        "result": "OK"
+      }
+    }
+  ]
+}

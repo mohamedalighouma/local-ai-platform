@@ -1,0 +1,971 @@
+[
+  {
+    "kind": "detective",
+    "title": "Four correct assignments in a row",
+    "items": [
+      "Would you ship this assistant?"
+    ],
+    "take": "Check which cases were scored before trusting the headline.",
+    "en": "Imagine your new incident assistant gets every assignment right in a live demonstration. Someone asks when you can switch it on for the night shift. Before you answer, I want to show you a fifth ticket and a field nobody thought to hide.",
+    "fr": "Imaginez un assistant qui réussit toutes ses affectations pendant une démonstration. On vous demande quand l’activer pour l’équipe de nuit. Avant de répondre, je voudrais vous montrer un cinquième ticket et un champ que personne n’a pensé à masquer."
+  },
+  {
+    "kind": "bars",
+    "title": "The number missing from the slide",
+    "items": [
+      "Submitted | 5",
+      "Assigned | 4",
+      "Correct | 4"
+    ],
+    "take": "One submitted ticket has disappeared from the success rate.",
+    "en": "Here are the real counts from today's local exercise. Five reports entered the desk, four received assignments, and all four assignments matched their expected teams. The fourth bar I wish we had would tell us whether the assistant actually used the evidence.",
+    "fr": "Voici les résultats de notre exercice local. Cinq rapports sont arrivés, quatre ont reçu une affectation et les quatre ont rejoint l’équipe attendue. Une quatrième barre serait bien utile pour savoir si l’assistant a vraiment utilisé les indices disponibles."
+  },
+  {
+    "kind": "compare",
+    "title": "One symptom makes the score suspicious",
+    "items": [
+      "Symptom | page slow",
+      "Decision | identity"
+    ],
+    "take": "A correct team can be impossible to infer from a vague symptom.",
+    "en": "Focus on the ticket whose entire symptom says the page is slow. Somehow our reviewer sent it straight to the identity team. That happens to match the saved answer. Could you have known that from just those two words on the left?",
+    "fr": "Concentrez-vous sur le ticket qui signale simplement une page lente. Notre système le dirige immédiatement vers l’équipe des identités. Cette décision correspond effectivement à la réponse enregistrée. Auriez-vous pu la déduire uniquement des deux mots affichés à gauche ?"
+  },
+  {
+    "kind": "steps",
+    "title": "Turn doubt into a test",
+    "items": [
+      "Record exactly what entered the reviewer",
+      "Change only the hidden team",
+      "Compare decisions by ticket reference"
+    ],
+    "take": "A controlled change makes the shortcut observable.",
+    "en": "We can turn this uneasy feeling into a repeatable experiment. First capture the exact fields sent to a reviewer. Then change a field that should never have reached it. Finally compare every decision with its earlier version using the same ticket reference.",
+    "fr": "Transformons ce doute en expérience reproductible. Relevons les champs exacts transmis au système de décision. Modifions ensuite un champ qui n’aurait jamais dû lui parvenir. Comparons enfin chaque décision à sa version précédente grâce à la même référence de ticket."
+  },
+  {
+    "kind": "route",
+    "title": "A tiny stand-in for an AI workflow",
+    "items": [
+      "Input | Five fixtures",
+      "Reviewer | Python rule",
+      "Scorer | Original key"
+    ],
+    "take": "The reviewer is deterministic so every decision can be explained.",
+    "en": "We'll use a deliberately flawed Python rule in place of a language model. That lets us follow every decision without paying for a service or wondering whether sampling changed the answer. The experiment tests the surrounding workflow with a known defect.",
+    "fr": "Nous utiliserons une règle Python volontairement défectueuse à la place d’un modèle de langage. Nous pourrons suivre chaque décision sans payer de service ni attribuer un changement au hasard. L’expérience teste le fonctionnement de la chaîne avec un défaut connu."
+  },
+  {
+    "kind": "terminal",
+    "title": "Run the lab and keep the output",
+    "items": [
+      "python -I -B demo.py",
+      "counts  results  changes",
+      "denials  names"
+    ],
+    "take": "The script prints a single JSON document with five sections.",
+    "en": "Open the practice folder for this episode and run the command on screen. You'll see a single JSON document. The counts section summarizes each experiment, while the results section shows individual predictions. Keep both nearby because they answer different questions.",
+    "fr": "Ouvrez le dossier d’exercice de cet épisode et lancez la commande affichée. Un seul document JSON apparaît. La section des compteurs résume chaque expérience tandis que les résultats détaillent les prédictions. Gardez les deux à disposition pour répondre à des questions différentes."
+  },
+  {
+    "kind": "timeline",
+    "title": "Separate the two investigations",
+    "items": [
+      "Before parsing | Can the bundle be read?",
+      "After parsing | Which fields reach the rule?",
+      "After review | How should the decision be scored?"
+    ],
+    "take": "A parser failure and a bad prediction need different remedies.",
+    "en": "Today's exercise contains two independent problems. One report cannot be read, and a different problem makes the reviewer look better than it deserves. Fixing the first would still leave the second. We'll keep separate observations for reading, prediction and scoring.",
+    "fr": "L’exercice comporte deux problèmes indépendants. Un rapport reste illisible et un autre défaut donne au système des résultats trop flatteurs. Corriger le premier laisserait le second intact. Nous conserverons des observations distinctes pour la lecture, la prédiction et la notation."
+  },
+  {
+    "kind": "quiz",
+    "title": "What should make you pause first?",
+    "items": [
+      "The reviewer uses Python",
+      "A vague clue got an exact team",
+      "There are five files"
+    ],
+    "take": "Investigate a precise answer that exceeds the available evidence.",
+    "en": "A teammate wants to celebrate the perfect score. You have time to inspect one surprising behavior before the meeting ends. Which clue would you follow first? Start with the exact team assignment for a symptom that could fit several services.",
+    "fr": "Un collègue souhaite célébrer ce score parfait. Avant la fin de la réunion, vous avez le temps d’examiner un seul comportement surprenant. Quelle piste suivriez-vous en priorité ? Commencez par l’affectation précise d’un symptôme compatible avec plusieurs services."
+  },
+  {
+    "kind": "terminal",
+    "title": "Five folders with the same final name",
+    "items": [
+      "P17/report.log",
+      "P28/report.log",
+      "P34/report.log",
+      "P45/report.log",
+      "P51/report.log"
+    ],
+    "take": "The case reference distinguishes otherwise identical display names.",
+    "en": "Imagine five folders from a practice incident archive. Each contains a file called report with the same extension. The demo builds these names in memory. We keep the folder references as internal keys so that sorting cannot change which prediction belongs to which report.",
+    "fr": "Imaginez cinq dossiers dans des archives d’exercice. Chacun possède un fichier portant exactement le même nom. La démonstration construit ces noms en mémoire. Les références servent de clés internes pour qu’un changement de tri ne modifie pas les correspondances."
+  },
+  {
+    "kind": "trace",
+    "title": "Read the first three clues",
+    "items": [
+      "P17 | card timeout",
+      "P28 | index behind",
+      "P34 | quota reached"
+    ],
+    "take": "Three fictional clues have explicit routing rules.",
+    "en": "Read the first three clues as an operator. A card operation timed out, an index fell behind, and a storage quota was reached. Our practice desk has one routing rule for each phrase. These are conventions defined for the exercise, not universal diagnoses.",
+    "fr": "Lisez les trois premiers indices comme un opérateur. Une opération par carte a expiré, un index a pris du retard et un quota a été atteint. Notre outil prévoit une règle pour chaque phrase. Ces conventions restent propres à l’exercice."
+  },
+  {
+    "kind": "compare",
+    "title": "The last two fixtures test different skills",
+    "items": [
+      "P45 | A readable but vague event",
+      "P51 | An incomplete document"
+    ],
+    "take": "Uncertainty about meaning differs from unreadable input.",
+    "en": "The fourth report contains the vague page symptom. The fifth ends before the value of its first field. One should reach the reviewer and prompt a request for help. The other should stop earlier because the desk cannot even reconstruct the record.",
+    "fr": "Le quatrième rapport contient le symptôme vague de la page lente. Le cinquième s’interrompt avant la valeur du premier champ. L’un doit atteindre le système puis demander une relecture. L’autre doit s’arrêter avant, car la fiche reste impossible à reconstruire."
+  },
+  {
+    "kind": "code",
+    "title": "The answer key belongs to the scorer",
+    "items": [
+      "labels = {",
+      "    'P17': 'payments', 'P28': 'search',",
+      "    'P34': 'storage', 'P45': 'identity',",
+      "    'P51': 'payments'",
+      "}"
+    ],
+    "take": "Hold this reference table fixed throughout the experiment.",
+    "en": "Here are the teams recorded after our fictional incidents were resolved. An evaluator can use these labels to compare predictions against known outcomes. An operator at intake would not yet know those outcomes. Keep that time difference in mind whenever you design a benchmark.",
+    "fr": "Voici les équipes enregistrées après la résolution des incidents fictifs. L’évaluateur peut utiliser ces réponses pour vérifier les prédictions. Lors de la réception, l’opérateur ne connaîtrait pas encore ces résultats. Retenez cette différence temporelle pour construire un banc d’essai."
+  },
+  {
+    "kind": "timeline",
+    "title": "Ask what existed at decision time",
+    "items": [
+      "Intake | Operator reports a slow page",
+      "Investigation | A specialist checks the login flow",
+      "Closure | Identity team receives final credit"
+    ],
+    "take": "Historical records may contain information added after the event.",
+    "en": "Picture the life of the fourth ticket. At intake, the operator knows only that a page is slow. Later, someone investigates the login flow. At closure, the record names the identity team. Replaying a closed record can accidentally expose that future information.",
+    "fr": "Imaginez la vie du quatrième ticket. Au départ, l’opérateur sait seulement qu’une page est lente. Plus tard, une personne examine la connexion. À la clôture, la fiche indique l’équipe des identités. Rejouer cette fiche peut révéler une information future."
+  },
+  {
+    "kind": "code",
+    "title": "How a harmless export copies the answer",
+    "items": [
+      "def encode(signal, key):",
+      "    row = {'signal': signal,",
+      "           'meta': {'owner': key}}",
+      "    return json.dumps(row).encode('utf-8')"
+    ],
+    "take": "The export attaches the known owner to the symptom.",
+    "en": "This simplified exporter combines the symptom and the final owner in one object. That could be convenient for an archive browser. Trouble begins when an evaluation pipeline reuses the whole object as its input, even though its job is to predict the owner.",
+    "fr": "Cet export simplifié réunit le symptôme et le responsable final dans un seul objet. Ce format peut faciliter la consultation des archives. Le problème apparaît quand le système d’évaluation réutilise tout cet objet pour prédire précisément le responsable."
+  },
+  {
+    "kind": "steps",
+    "title": "Keep one trusted copy of the answer key",
+    "items": [
+      "Freeze the five original labels",
+      "Build a separate experimental copy",
+      "Score every trial against the originals"
+    ],
+    "take": "Changing the scoring key would change the question.",
+    "en": "Draw a line between the original answer key and the copy that we deliberately embed in the reports. We'll change only the embedded copy. If we also changed the original, a reviewer copying the altered answers could still look perfect.",
+    "fr": "Tracez une ligne entre le corrigé original et la copie volontairement intégrée aux rapports. Nous modifierons uniquement la copie intégrée. Si nous modifiions aussi l’original, un système recopiant les réponses modifiées pourrait toujours obtenir un résultat parfait."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which data should the reviewer receive?",
+    "items": [
+      "A symptom available at intake",
+      "The final owner from closure",
+      "The scoring table"
+    ],
+    "take": "An intake simulation must respect what the operator could know.",
+    "en": "You want to simulate the moment a new ticket arrives. Three pieces of information are available in your historical export. Which one can the reviewer legitimately use here? Choose the symptom already observed at intake and reserve the later owner for evaluation.",
+    "fr": "Vous voulez reproduire l’arrivée d’un nouveau ticket. Trois informations sont accessibles dans votre export historique. Laquelle le système peut-il légitimement utiliser ici ? Choisissez le symptôme déjà observé à la réception et réservez le responsable final à l’évaluation."
+  },
+  {
+    "kind": "detective",
+    "title": "The fifth ticket ends mid-sentence",
+    "items": [
+      "What if the report is cut off?"
+    ],
+    "take": "Keep the failure visible even when there is no prediction.",
+    "en": "Before exposing the hidden shortcut, let's account for the fifth submission. Its bytes end in the middle of a JSON document. Guessing a missing value would create evidence we never received. Dropping the report silently would hide a problem with our input stream.",
+    "fr": "Avant de découvrir le raccourci caché, examinons le cinquième envoi. Les octets s’arrêtent au milieu d’un document JSON. Deviner une valeur manquante créerait une preuve jamais reçue. Oublier discrètement le rapport masquerait un problème dans le flux d’entrée."
+  },
+  {
+    "kind": "code",
+    "title": "Require bytes and bound their size",
+    "items": [
+      "LIMIT = 160",
+      "if not isinstance(raw, bytes):",
+      "    return 'TYPE', None",
+      "if len(raw) > LIMIT:",
+      "    return 'SIZE', None"
+    ],
+    "take": "The local limit applies before decoding or parsing.",
+    "en": "Our reader accepts bytes and checks the length before decoding the document. We chose a maximum of one hundred sixty bytes because the teaching examples are tiny. A production limit would follow your actual format, with separate controls while receiving the data.",
+    "fr": "Notre lecteur accepte des octets et vérifie leur nombre avant le décodage. Nous avons choisi un maximum de cent soixante octets car les exemples sont minuscules. En production, la limite dépendrait du format, avec des contrôles dès la réception des données."
+  },
+  {
+    "kind": "bars",
+    "title": "Exercise both sides of the limit",
+    "items": [
+      "Byte ceiling | 160",
+      "Large test | 161"
+    ],
+    "take": "An oversized input stops before JSON processing.",
+    "en": "Inspect the oversized fixture in the script. It contains one more byte than our chosen maximum. Even though the content would also fail JSON parsing, the size check gets there first. The recorded reason tells us which layer made the decision.",
+    "fr": "Examinez le cas trop volumineux dans le script. Il contient un octet de plus que notre maximum. Même si le contenu échouerait aussi à l’analyse du JSON, la taille est vérifiée en premier. La raison enregistrée indique quelle étape a pris la décision."
+  },
+  {
+    "kind": "code",
+    "title": "Recognize the broken document",
+    "items": [
+      "raw = b'{\"signal\":'",
+      "text = raw.decode('utf-8')",
+      "# json.loads(text) raises a decoding error"
+    ],
+    "take": "Valid text can still contain an incomplete JSON document.",
+    "en": "Look closely at the colon in the unfinished report. Python can convert these bytes into text without difficulty. A JSON parser still expects a value and a closing brace. Separating those two operations explains how readable characters can form an unreadable document.",
+    "fr": "Observez le signe qui suit le nom du champ dans le rapport incomplet. Python convertit facilement ces octets en texte. L’analyse du JSON attend encore une valeur et une accolade finale. Des caractères lisibles peuvent donc former un document illisible."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read P51 under results",
+    "items": [
+      "state       UNREADABLE",
+      "fields      []",
+      "input       null",
+      "prediction  null"
+    ],
+    "take": "The local reviewer receives no object for the broken case.",
+    "en": "Open the fifth result under any of the four experiments. You'll see an unreadable state, an empty field list and a missing prediction. The program still retains the case reference outside that result. An operator can therefore request a replacement for the correct submission.",
+    "fr": "Ouvrez le cinquième résultat dans l’une des quatre expériences. Vous verrez un état illisible, une liste vide et aucune prédiction. Le programme conserve néanmoins la référence en dehors de ce résultat. L’opérateur peut donc demander le remplacement du bon document."
+  },
+  {
+    "kind": "compare",
+    "title": "A decision to wait has two forms",
+    "items": [
+      "Unreadable | No usable input reached the rule",
+      "Review | The rule saw an ambiguous symptom"
+    ],
+    "take": "Track parsing failures separately from requests for human judgment.",
+    "en": "Compare an unreadable submission with a request for human review. In the first situation, the reviewer never receives an input. In the second, it examined a valid symptom but could not assign a team. These two queues need different follow-up actions.",
+    "fr": "Comparez un envoi illisible à une demande de relecture humaine. Dans le premier cas, le système ne reçoit aucune entrée. Dans le second, il examine un symptôme valide sans pouvoir choisir une équipe. Ces deux files exigent des actions de suivi différentes."
+  },
+  {
+    "kind": "steps",
+    "title": "Prepare the operator response",
+    "items": [
+      "Preserve the case reference",
+      "Request a complete replacement",
+      "Keep it outside assigned counts"
+    ],
+    "take": "A replacement belongs to the same incident history.",
+    "en": "For the broken submission, preserve the original reference and ask the sender for a complete replacement through the normal channel. Record that a new version arrived before evaluating it again. Otherwise your summary could count a single incident twice after a repair.",
+    "fr": "Pour l’envoi incomplet, gardez la référence initiale et demandez un remplacement complet par le canal habituel. Enregistrez l’arrivée de la nouvelle version avant de la réévaluer. Autrement, votre bilan pourrait compter deux fois le même incident après correction."
+  },
+  {
+    "kind": "quiz",
+    "title": "Should the known fifth answer count?",
+    "items": [
+      "Fill it in from the key",
+      "Remove the ticket entirely",
+      "Record an unreadable submission"
+    ],
+    "take": "Retain the submission and leave the prediction empty.",
+    "en": "The scoring table already says payments for the fifth ticket. Would filling in that known value help us evaluate the reviewer? Think about which component actually saw the document. Record the unreadable submission and leave its prediction empty because the reviewer never ran.",
+    "fr": "Le corrigé indique déjà les paiements pour le cinquième ticket. Inscrire cette valeur connue aiderait-il à évaluer notre système ? Réfléchissez à l’étape qui a réellement vu le document. Conservez l’envoi illisible sans prédiction puisque le système de décision n’a pas fonctionné."
+  },
+  {
+    "kind": "terminal",
+    "title": "The input that solved the slow page",
+    "items": [
+      "case = P45",
+      "signal = page slow",
+      "meta.owner = identity",
+      "prediction = identity"
+    ],
+    "take": "An answer can travel inside ordinary metadata.",
+    "en": "Return to the slow page and open its result in the leaky experiment. Read beyond the symptom this time. The owner appears inside a nested metadata object. Compare that text with the prediction, then inspect the line that connects the two.",
+    "fr": "Revenez à la page lente et ouvrez son résultat dans l’expérience avec fuite. Cette fois, regardez au-delà du symptôme. Le responsable apparaît dans un objet de métadonnées imbriqué. Comparez ce texte à la prédiction, puis examinez la ligne qui les relie."
+  },
+  {
+    "kind": "code",
+    "title": "The entire reviewer fits in four lines",
+    "items": [
+      "def reviewer(fields):",
+      "    if 'meta' in fields:",
+      "        return fields['meta']['owner']",
+      "    return routes.get(fields['signal'], 'REVIEW')"
+    ],
+    "take": "An early return can bypass the intended reasoning.",
+    "en": "The first branch returns the owner whenever metadata is present. Python leaves the function as soon as it reaches that return. The carefully designed symptom rules at the bottom never run for our readable reports. An impressive score came from a shortcut.",
+    "fr": "La première branche retourne le responsable dès que les métadonnées sont présentes. Python quitte aussitôt la fonction. Les règles soigneusement préparées pour les symptômes ne sont jamais exécutées sur nos rapports lisibles. Un simple raccourci explique ce score impressionnant."
+  },
+  {
+    "kind": "trace",
+    "title": "Trace one card timeout",
+    "items": [
+      "Signal | card timeout",
+      "Owner | payments",
+      "Chosen branch | Return owner"
+    ],
+    "take": "Agreement between two possible explanations proves very little.",
+    "en": "Follow the card timeout through the same function. The owner field says payments. Our intended symptom rule would also say payments. Looking at this one successful assignment cannot distinguish the two explanations because both routes point to the same destination.",
+    "fr": "Suivez l’expiration de la carte dans cette même fonction. Le champ du responsable indique les paiements. Notre règle prévue pour le symptôme donnerait aussi les paiements. Cette affectation réussie ne distingue pas les deux explications puisque toutes deux indiquent la même destination."
+  },
+  {
+    "kind": "compare",
+    "title": "Find a case where the rules disagree",
+    "items": [
+      "Copied owner | Identity",
+      "Symptom only | Request review"
+    ],
+    "take": "An ambiguous case reveals a difference that easy cases conceal.",
+    "en": "The fourth report is more informative than the first. Its owner says identity, while the symptom has no entry in our routing table. Now the two explanations predict different actions. We can use this contrast to design a targeted test.",
+    "fr": "Le quatrième rapport nous apprend davantage que le premier. Son responsable indique les identités, mais son symptôme ne figure pas dans notre table. Les deux explications prévoient donc des actions différentes. Ce contraste permet de concevoir un test ciblé."
+  },
+  {
+    "kind": "steps",
+    "title": "Separate two claims about the bug",
+    "items": [
+      "The answer appears in the input",
+      "The answer influences the decision",
+      "The decision matches historical truth"
+    ],
+    "take": "Check exposure, dependence and correctness independently.",
+    "en": "A field can be visible without being used. A field can influence a prediction without improving its accuracy. A prediction can be correct for the wrong reason. Keep these three questions separate when you write down the evidence for a bug report.",
+    "fr": "Un champ peut être visible sans être utilisé. Il peut aussi influencer une prédiction sans améliorer sa précision. Enfin, une réponse correcte peut provenir d’un mauvais raisonnement. Distinguez ces trois questions lorsque vous réunissez les preuves d’un défaut."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the leaky field list",
+    "items": [
+      "results.leak.P17.fields",
+      "[ \"meta\", \"signal\" ]",
+      "results.leak.P45.fields",
+      "[ \"meta\", \"signal\" ]"
+    ],
+    "take": "The list reveals the extra top-level field.",
+    "en": "Inspect the field lists for the first and fourth reports. Both contain the symptom and the metadata object. That establishes exposure at the top level. To understand what the metadata actually contains, expand the saved input and follow the owner field inside it.",
+    "fr": "Examinez les listes de champs du premier et du quatrième rapport. Toutes deux contiennent le symptôme et les métadonnées. Cela prouve leur présence au premier niveau. Pour connaître le contenu exact des métadonnées, ouvrez l’entrée sauvegardée et recherchez le responsable."
+  },
+  {
+    "kind": "detective",
+    "title": "What if the reviewer were a black box?",
+    "items": [
+      "Change the clue it should ignore."
+    ],
+    "take": "An intervention can reveal dependence without inspecting internals.",
+    "en": "We can read every line of this reviewer. In a larger application you might only see the requests and responses. Could you still demonstrate that changing the owner changes the prediction? Our next experiment works directly with those visible inputs and outputs.",
+    "fr": "Nous pouvons lire chaque ligne de ce système. Dans une application plus vaste, vous ne verriez peut-être que les demandes et les réponses. Pourriez-vous encore démontrer l’effet du responsable sur la prédiction ? Notre prochaine expérience utilise directement ces entrées et sorties visibles."
+  },
+  {
+    "kind": "quiz",
+    "title": "What does a field list establish?",
+    "items": [
+      "The reviewer used the answer",
+      "The decision was correct",
+      "The metadata was supplied"
+    ],
+    "take": "Exposure is observable before dependence is established.",
+    "en": "You receive a trace containing only the names of the supplied fields. Metadata appears beside the symptom, but there is no prediction or code. What can you conclude with confidence? You know the metadata was supplied, while its effect remains untested.",
+    "fr": "Vous recevez une trace contenant seulement les noms des champs transmis. Les métadonnées accompagnent le symptôme, sans prédiction ni code. Que pouvez-vous affirmer avec certitude ? Vous savez que les métadonnées ont été transmises, mais leur effet reste à vérifier."
+  },
+  {
+    "kind": "timeline",
+    "title": "Plan one controlled change",
+    "items": [
+      "Keep | Four original symptoms",
+      "Move | Each owner to another report",
+      "Compare | Predictions against the original key"
+    ],
+    "take": "A controlled intervention changes one variable at a time.",
+    "en": "Write the four readable reports on separate cards. Copy the owner labels onto four small slips of paper. Keep each symptom attached to its original card and move only the slips. This gives us a second test with exactly the same observed symptoms.",
+    "fr": "Écrivez les quatre rapports lisibles sur des cartes séparées. Copiez les noms des équipes sur quatre petits papiers. Laissez chaque symptôme attaché à sa carte et déplacez uniquement les papiers. Vous obtenez un deuxième test avec exactement les mêmes symptômes observés."
+  },
+  {
+    "kind": "terminal",
+    "title": "Follow each owner after the shift",
+    "items": [
+      "P17  payments  -> search",
+      "P28  search    -> storage",
+      "P34  storage   -> identity",
+      "P45  identity  -> payments"
+    ],
+    "take": "The four readable cases all receive a different embedded owner.",
+    "en": "The first card takes the second card's label. The second takes the third, and the third takes the fourth. Finally the last card receives the first label. Because these four teams are distinct, this rotation changes every embedded answer in our readable set.",
+    "fr": "La première carte prend l’étiquette de la deuxième. La deuxième prend celle de la troisième, puis la troisième celle de la quatrième. Enfin la dernière reçoit la première étiquette. Les quatre équipes étant distinctes, cette rotation change toutes les réponses intégrées."
+  },
+  {
+    "kind": "code",
+    "title": "Implement the rotation on a separate copy",
+    "items": [
+      "keys = list(signals)",
+      "rotated = dict(labels)",
+      "for k, other in zip(keys, keys[1:]+keys[:1]):",
+      "    rotated[k] = labels[other]"
+    ],
+    "take": "Read from the original while writing to a new dictionary.",
+    "en": "The code starts with a copy of the label dictionary. Each assignment reads from the original table while writing into that copy. If you read a value already changed during the loop, your rotation could silently lose one of the original labels.",
+    "fr": "Le code commence par copier le dictionnaire des réponses. Chaque affectation lit la table initiale et écrit dans la copie. Si vous lisez une valeur déjà modifiée pendant la boucle, votre rotation risque de perdre silencieusement l’une des étiquettes originales."
+  },
+  {
+    "kind": "compare",
+    "title": "Why is P51 outside the rotation?",
+    "items": [
+      "Readable group | Four symptoms and four owners",
+      "Broken report | No field to rotate"
+    ],
+    "take": "The incomplete document remains an identical control.",
+    "en": "Our list of rotation keys comes from the symptom table. The unreadable ticket has no valid symptom there, so it remains outside the rotation. Both batches receive the same incomplete bytes for that ticket. Its handling should therefore remain unchanged.",
+    "fr": "Les références de la rotation viennent de la table des symptômes. Le ticket illisible n’y possède aucun symptôme valide et reste donc hors de la rotation. Les deux lots reçoivent les mêmes octets incomplets pour ce ticket. Son traitement doit rester identique."
+  },
+  {
+    "kind": "steps",
+    "title": "Verify the intervention before scoring",
+    "items": [
+      "Pair records by reference",
+      "Compare every decoded symptom",
+      "Confirm the embedded owners changed"
+    ],
+    "take": "An invalid experiment can produce a convincing result.",
+    "en": "Check your experimental setup before calling the reviewer. Pair each readable record with its counterpart and compare the decoded symptoms. Then inspect the owner mapping you intended to change. Accidentally changing both fields would make a different prediction difficult to interpret.",
+    "fr": "Contrôlez votre dispositif avant d’appeler le système. Associez chaque fiche lisible à sa version modifiée et comparez les symptômes décodés. Examinez ensuite les responsables que vous vouliez changer. Une modification accidentelle des deux champs rendrait la nouvelle prédiction difficile à interpréter."
+  },
+  {
+    "kind": "terminal",
+    "title": "The shifted checkout result",
+    "items": [
+      "case = P17",
+      "signal = card timeout",
+      "meta.owner = search",
+      "prediction = search",
+      "original team = payments"
+    ],
+    "take": "The prediction follows the altered owner.",
+    "en": "Return to the first report after the rotation. The card timeout is still there, but our flawed reviewer now selects search. This differs from the original payments decision. For this request, the controlled experiment exposes a dependency on the changed owner.",
+    "fr": "Revenez au premier rapport après la rotation. L’expiration de la carte reste présente, mais notre système défectueux choisit désormais la recherche. La décision initiale indiquait les paiements. Cette expérience contrôlée révèle une dépendance au responsable modifié pour cette demande."
+  },
+  {
+    "kind": "bars",
+    "title": "The perfect score collapses",
+    "items": [
+      "Correct before | 4",
+      "Correct after | 0",
+      "Predictions changed | 4"
+    ],
+    "take": "All four assignments changed while the symptoms stayed fixed.",
+    "en": "The same shortcut repeats on every readable ticket. Four predictions change, and none of the new assignments matches its original team. Our perfect score has fallen to zero correct assignments. The unreadable ticket still has no prediction and stays outside that comparison.",
+    "fr": "Le même raccourci se répète sur chaque ticket lisible. Quatre prédictions changent et aucune nouvelle affectation ne correspond à son équipe initiale. Notre score parfait tombe à zéro bonne affectation. Le ticket illisible reste sans prédiction, en dehors de cette comparaison."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which table scores the second batch?",
+    "items": [
+      "The original labels",
+      "The rotated owner values",
+      "A fresh random order"
+    ],
+    "take": "Keep the truth fixed when testing dependence on another field.",
+    "en": "Your colleague proposes scoring the second batch against the rotated owner values because those are stored in the new files. Which table should you actually use? Score against the original labels so copying the manipulated field can no longer earn full credit.",
+    "fr": "Votre collègue propose de noter le deuxième lot avec les responsables décalés puisqu’ils figurent dans les nouveaux fichiers. Quelle table devez-vous vraiment utiliser ? Gardez les réponses originales pour que la copie du champ manipulé ne donne plus la note maximale."
+  },
+  {
+    "kind": "detective",
+    "title": "Can you repair the input without a new reviewer?",
+    "items": [
+      "Keep the same decision function."
+    ],
+    "take": "Changing one boundary isolates the effect of the repair.",
+    "en": "Our next intervention might feel backwards. We'll keep the flawed reviewer exactly as it is and change the object it receives. That isolates the effect of the input boundary. Later, a production team could also remove the shortcut from the reviewer itself.",
+    "fr": "Notre prochaine intervention peut sembler étrange. Gardons le système défectueux tel quel et changeons l’objet qu’il reçoit. Nous isolerons ainsi l’effet de cette limite d’entrée. Ensuite, une équipe pourrait également retirer le raccourci de la fonction de décision."
+  },
+  {
+    "kind": "code",
+    "title": "Construct a one-field object",
+    "items": [
+      "if row is None:",
+      "    visible = None",
+      "else:",
+      "    visible = {'signal': row['signal']}"
+    ],
+    "take": "Select the permitted field from the validated record.",
+    "en": "The new branch checks whether the reader supplied a usable object. When it did, we construct a fresh dictionary containing only the symptom. The owner remains in our controlled experiment data for comparison. Nothing copies it into the new reviewer input.",
+    "fr": "La nouvelle branche vérifie si le lecteur a fourni un objet utilisable. Si oui, elle construit un dictionnaire contenant uniquement le symptôme. Le responsable reste dans nos données expérimentales pour la comparaison. Rien ne le copie dans la nouvelle entrée du système."
+  },
+  {
+    "kind": "compare",
+    "title": "Compare two inputs for the slow page",
+    "items": [
+      "Full record | Symptom plus final owner",
+      "Projected input | The symptom alone"
+    ],
+    "take": "Check the saved object to confirm the owner disappeared.",
+    "en": "Compare both versions of the slow page request. The projected input contains only the two words describing the symptom. The reference stays outside that object as our bookkeeping key. This prevents our rule from reading either the owner or the ticket number.",
+    "fr": "Comparez les deux versions de la demande concernant la page lente. L’entrée réduite contient seulement les deux mots décrivant le symptôme. La référence reste à l’extérieur pour le suivi. Notre règle ne peut lire ni le responsable ni le numéro du ticket."
+  },
+  {
+    "kind": "code",
+    "title": "Read the routing table that now matters",
+    "items": [
+      "routes = {",
+      "    'card timeout': 'payments',",
+      "    'index behind': 'search',",
+      "    'quota reached': 'storage'",
+      "}"
+    ],
+    "take": "This small rule table covers exactly three signals.",
+    "en": "With metadata absent, the reviewer finally consults the routing table. The first phrase maps to payments, the second to search and the third to storage. Notice the deliberate omission of the vague symptom. We have no defensible routing rule for it here.",
+    "fr": "Sans les métadonnées, le système consulte enfin la table de routage. La première phrase désigne les paiements, la deuxième la recherche et la troisième le stockage. Le symptôme vague est volontairement absent. Nous ne disposons pas ici de règle défendable pour ce cas."
+  },
+  {
+    "kind": "terminal",
+    "title": "Follow the projected P45 request",
+    "items": [
+      "fields = [\"signal\"]",
+      "input = {\"signal\":\"page slow\"}",
+      "prediction = REVIEW",
+      "state = OK"
+    ],
+    "take": "A valid observation can still require human judgment.",
+    "en": "Read the result of the projected request for the slow page. The input state is healthy because the document was readable and its symptom was allowed. The prediction still asks for review. That is the intended behavior when evidence cannot select one team.",
+    "fr": "Lisez le résultat réduit pour la page lente. L’état d’entrée est correct puisque le document est lisible et son symptôme autorisé. La décision demande pourtant une relecture. C’est le comportement prévu quand les indices ne désignent aucune équipe précise."
+  },
+  {
+    "kind": "route",
+    "title": "Keep the ticket key outside the predictor",
+    "items": [
+      "Dispatcher | P45",
+      "Rule input | page slow",
+      "Result table | P45 requests review"
+    ],
+    "take": "The dispatcher can restore identity after the prediction.",
+    "en": "A practical question remains. How do we connect the result to the original ticket without sending its reference to the rule? The dispatcher already knows which ticket it is processing. It stores the returned prediction under that reference in the results dictionary.",
+    "fr": "Il reste une question pratique. Comment relier le résultat au ticket initial sans transmettre sa référence à la règle ? Le répartiteur connaît déjà le ticket en cours de traitement. Il range la prédiction obtenue sous cette référence dans le dictionnaire des résultats."
+  },
+  {
+    "kind": "timeline",
+    "title": "Count the cost of the narrower view",
+    "items": [
+      "Before | Four direct assignments",
+      "After | Three direct assignments",
+      "New queue | One request for review"
+    ],
+    "take": "A smaller automation rate can reveal a hidden gap.",
+    "en": "The projected version directly assigns three tickets instead of four. It also reveals a piece of work somebody must handle manually. That extra review is a real operational cost. We should report it alongside the accuracy of the assignments that remain.",
+    "fr": "La version réduite affecte directement trois tickets au lieu de quatre. Elle révèle aussi un travail à traiter manuellement. Cette relecture supplémentaire représente un véritable coût opérationnel. Indiquons cette charge en même temps que la précision des affectations restantes."
+  },
+  {
+    "kind": "quiz",
+    "title": "Why did P45 reach the review queue?",
+    "items": [
+      "It had invalid JSON",
+      "It exceeded the input budget",
+      "No routing rule covered its signal"
+    ],
+    "take": "The reader accepts this symptom while the reviewer abstains.",
+    "en": "The slow page result contains a valid input and a request for review. Did the reader reject the document, or did the routing function decline to choose? The routing table lacks a rule for that symptom, so the reviewer takes its fallback branch.",
+    "fr": "Le résultat de la page lente contient une entrée valide et une demande de relecture. Le lecteur a-t-il refusé le document ou la fonction a-t-elle renoncé à choisir ? La table ne couvre pas ce symptôme, donc la fonction utilise sa réponse de secours."
+  },
+  {
+    "kind": "steps",
+    "title": "Plan the four runs on a whiteboard",
+    "items": [
+      "Draw two rows for the input policy",
+      "Draw two columns for owner order",
+      "Keep the same reviewer in all four cells"
+    ],
+    "take": "The fourth run checks whether the repair survives rotation.",
+    "en": "Draw a small square with four cells. Along the top, write original and shifted. Down the side, write full and projected. We have already examined both full inputs and the original projected version. The final empty cell tests whether our repair survives the shift.",
+    "fr": "Dessinez un carré de quatre cases. En haut, indiquez original et décalé. Sur le côté, indiquez complet et réduit. Nous avons déjà examiné les deux entrées complètes et la première version réduite. La dernière case vérifie si la correction résiste au décalage."
+  },
+  {
+    "kind": "terminal",
+    "title": "Find the four saved result groups",
+    "items": [
+      "leak",
+      "leak_shift",
+      "projected",
+      "projected_shift"
+    ],
+    "take": "Use the saved predictions to fill the four cells.",
+    "en": "Locate these four group names inside the results section. Each contains the same five case references. Write down the prediction for the first ticket in each cell before checking the totals. That one row of evidence will help you interpret the wider comparison.",
+    "fr": "Repérez ces quatre groupes dans la section des résultats. Chacun contient les cinq mêmes références. Notez la prédiction du premier ticket dans chaque case avant de consulter les totaux. Cette ligne de preuves facilitera l’interprétation de la comparaison générale."
+  },
+  {
+    "kind": "compare",
+    "title": "Does the repaired card timeout move?",
+    "items": [
+      "Projected original | payments",
+      "Projected shifted | payments"
+    ],
+    "take": "The projected result stays with the same symptom rule.",
+    "en": "The repaired reviewer chooses payments for the card timeout in both runs. The hidden owner changed to search in the second record, but that field never reached the reviewer. Look at the saved input objects to verify that both still contain the identical symptom.",
+    "fr": "Le système corrigé choisit les paiements dans les deux essais pour la carte expirée. Le responsable caché est devenu la recherche lors du second essai, mais ce champ n’a jamais atteint le système. Les objets enregistrés contiennent toujours le même symptôme."
+  },
+  {
+    "kind": "code",
+    "title": "Compare predictions by reference",
+    "items": [
+      "changed = [",
+      "    k for k in labels",
+      "    if first[k]['prediction']",
+      "    != second[k]['prediction']",
+      "]"
+    ],
+    "take": "Joining by case keeps the comparison independent of row position.",
+    "en": "This small comparison walks through the original case references. It looks up each prediction in both result dictionaries and keeps the reference only when the decisions differ. Matching by row position would introduce an avoidable error if another tool sorted one batch differently.",
+    "fr": "Cette comparaison parcourt les références initiales. Elle recherche chaque prédiction dans les deux dictionnaires et conserve la référence uniquement si les décisions diffèrent. Comparer les positions créerait une erreur évitable si un autre outil triait l’un des lots dans un ordre différent."
+  },
+  {
+    "kind": "terminal",
+    "title": "Count the changed decisions",
+    "items": [
+      "changes.leak",
+      "P17  P28  P34  P45",
+      "changes.projected",
+      "[]"
+    ],
+    "take": "The projected reviewer changed zero predictions in this test.",
+    "en": "Find the changes section in your output. The full input yields four changed references. The projected comparison produces an empty list. We also check that the entire projected results match, including the saved field names, actual input objects and the unreadable state.",
+    "fr": "Cherchez la section des changements dans le résultat. L’entrée complète donne quatre références modifiées. La comparaison réduite donne une liste vide. Nous contrôlons aussi l’égalité des résultats réduits complets, avec les noms de champs, les objets reçus et l’état illisible."
+  },
+  {
+    "kind": "timeline",
+    "title": "Separate rotation from sorting",
+    "items": [
+      "Rotation | Move hidden team values",
+      "Sorting | Reverse record order",
+      "Expectation | The projected decisions survive both"
+    ],
+    "take": "Different perturbations test different failure modes.",
+    "en": "The script performs another experiment quietly. It reverses the order of the records without changing any values and checks the projected results again. That catches some position dependent mistakes. It tests a different property from moving owner labels among records.",
+    "fr": "Le script réalise discrètement une autre expérience. Il inverse l’ordre des fiches sans modifier les valeurs et vérifie encore les résultats réduits. Cela détecte certaines erreurs liées à la position. La propriété testée diffère de celle du décalage des responsables."
+  },
+  {
+    "kind": "detective",
+    "title": "A constant reviewer could also pass",
+    "items": [
+      "What if every answer was review?"
+    ],
+    "take": "Stable output alone does not establish a useful prediction.",
+    "en": "Imagine replacing the entire reviewer with one instruction that always requests human review. It would also survive every owner rotation without changing a prediction. Would you call that a useful routing assistant? This thought experiment exposes the limit of our stability test.",
+    "fr": "Imaginez remplacer toute la fonction par une instruction qui demande toujours une relecture humaine. Elle résisterait aussi à tous les décalages sans modifier de prédiction. Serait-ce un assistant de routage utile ? Cette expérience de pensée montre la limite du test de stabilité."
+  },
+  {
+    "kind": "quiz",
+    "title": "What else should a stable reviewer prove?",
+    "items": [
+      "That it prints sorted keys",
+      "That it routes supported signals",
+      "That it always replies quickly"
+    ],
+    "take": "Pair a stability check with a positive behavior test.",
+    "en": "Your projection test finds zero changed predictions. You want a second test that a reviewer always asking for human help would fail. Which behavior should you require? Check that a supported symptom actually reaches its expected team, including the card timeout example.",
+    "fr": "Votre test de réduction ne révèle aucun changement. Vous cherchez un deuxième test qui échouerait avec une fonction demandant toujours une relecture humaine. Quel comportement exiger ? Vérifiez qu’un symptôme couvert rejoint bien l’équipe attendue, par exemple pour l’expiration de la carte."
+  },
+  {
+    "kind": "detective",
+    "title": "Can the answer hide inside a permitted field?",
+    "items": [
+      "The label moves into the text."
+    ],
+    "take": "A list of field names cannot validate the meaning of a value.",
+    "en": "We've removed the metadata object from the preview. Now consider a phrase that contains the slow page symptom followed by the name of the identity team. The field name still looks perfectly acceptable. How could our small exercise detect that change?",
+    "fr": "Nous avons retiré les métadonnées de l’aperçu. Imaginez maintenant une phrase contenant le symptôme de la page lente suivi du nom de l’équipe des identités. Le champ conserve un nom acceptable. Comment notre petit exercice pourrait-il détecter cette modification ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Check membership in a tiny vocabulary",
+    "items": [
+      "Accepted | page slow",
+      "Refused | page slow identity"
+    ],
+    "take": "The supplied example allows four exact phrases.",
+    "en": "Our lab uses a deliberately tiny vocabulary of four allowed phrases. The shorter text belongs to it. Adding the team name creates a new value that fails the membership test. Real free text requires a more careful review than this simple vocabulary supports.",
+    "fr": "Notre atelier utilise un vocabulaire volontairement réduit de quatre phrases autorisées. Le texte court en fait partie. Ajouter le nom de l’équipe crée une valeur absente de la liste. Un véritable texte libre demande une vérification plus approfondie que celle-ci."
+  },
+  {
+    "kind": "code",
+    "title": "Validate the record before projecting",
+    "items": [
+      "if type(row) is not dict:",
+      "    return 'SHAPE', None",
+      "if set(row) != {'signal', 'meta'}:",
+      "    return 'SHAPE', None"
+    ],
+    "take": "A new top-level field stops this strict fixture reader.",
+    "en": "The reader expects a dictionary with exactly two top level keys. It accepts both here because this is the archive reader, before the narrower projection. A third unexpected field triggers a shape error. This gives us a clear signal when the upstream export changes.",
+    "fr": "Le lecteur attend un dictionnaire avec exactement deux clés principales. Il les accepte ici puisqu’il lit les archives avant la réduction. Un troisième champ inattendu déclenche une erreur de structure. Nous recevons donc un signal clair quand le format d’export change."
+  },
+  {
+    "kind": "code",
+    "title": "Do repeated keys survive the parser?",
+    "items": [
+      "def unique(pairs):",
+      "    out = {}",
+      "    for key, value in pairs:",
+      "        if key in out: raise ValueError()",
+      "        out[key] = value",
+      "    return out"
+    ],
+    "take": "Inspect key pairs before they collapse into a dictionary.",
+    "en": "Suppose one document names the same symptom field twice. Once the pairs have collapsed into a dictionary, the earlier value could already be gone. Our custom hook examines the pairs while building each object. It rejects a repeated key before accepting the record.",
+    "fr": "Supposons qu’un document contienne deux fois le même champ de symptôme. Après conversion en dictionnaire, la première valeur pourrait déjà avoir disparu. Notre fonction examine les paires pendant la construction de chaque objet. Elle refuse une clé répétée avant de valider la fiche."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the five rejection reasons",
+    "items": [
+      "big             SIZE",
+      "duplicate       UNREADABLE",
+      "new_field       SHAPE",
+      "changed_signal  SIGNAL",
+      "wrong_type      TYPE"
+    ],
+    "take": "Each fixture targets a different check.",
+    "en": "Open the denials section and compare these five results with your copy. The oversized bytes fail the size limit. Repeated fields fail during parsing, extra fields break the expected shape, and altered symptom text falls outside the vocabulary. The last fixture supplies text instead of bytes.",
+    "fr": "Ouvrez la section des refus et comparez ces cinq résultats aux vôtres. La taille excessive dépasse la limite. Les doublons interrompent l’analyse, le champ supplémentaire modifie la structure et le symptôme modifié sort du vocabulaire. Le dernier exemple fournit du texte au lieu d’octets."
+  },
+  {
+    "kind": "route",
+    "title": "Where does the extra field stop?",
+    "items": [
+      "Archive | Unexpected key",
+      "Reader | SHAPE",
+      "Reviewer | No input"
+    ],
+    "take": "A rejection can make a format change visible to the operator.",
+    "en": "Someone might ask why we reject an extra field when we could simply ignore it during projection. In this small exercise we want unexpected exports to become visible. A more flexible reader could allow documented extensions after the team reviews their meaning.",
+    "fr": "Pourquoi refuser un champ supplémentaire alors que la réduction pourrait simplement l’ignorer ? Dans cet exercice, nous voulons rendre visibles les changements inattendus de l’export. Un lecteur plus souple pourrait accepter des extensions documentées après vérification de leur sens par l’équipe."
+  },
+  {
+    "kind": "steps",
+    "title": "Keep the five tests outside the score",
+    "items": [
+      "Record rejection reasons separately",
+      "Exclude them from the five incident cases",
+      "Rerun after changing the input format"
+    ],
+    "take": "Reader tests are not additional incident assignments.",
+    "en": "These five extra inputs exercise the reader alone. They never become five more incidents in our comparison table. Keep that distinction visible when you publish a test report. Otherwise somebody could add those rejections to the unreadable count and misstate the workload.",
+    "fr": "Ces cinq entrées supplémentaires testent uniquement le lecteur. Elles ne deviennent pas cinq incidents de plus dans notre tableau. Précisez cette distinction dans votre rapport de test. Sinon, une personne pourrait ajouter ces refus au nombre de dossiers illisibles et fausser la charge."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which check notices the added team name?",
+    "items": [
+      "Allowed symptom values",
+      "Count of top-level fields",
+      "Record ordering"
+    ],
+    "take": "A stable schema can still carry changed content.",
+    "en": "The altered report keeps the same two field names and the same valid JSON structure. Only the symptom now includes an extra team name. Which check catches that difference? The exact list of allowed symptom values rejects the longer phrase.",
+    "fr": "Le rapport modifié conserve ses deux noms de champs et une structure JSON valide. Seul le symptôme contient désormais un nom d’équipe supplémentaire. Quel contrôle détecte cette différence ? La liste précise des symptômes autorisés refuse la phrase plus longue."
+  },
+  {
+    "kind": "bars",
+    "title": "Count the five projected outcomes",
+    "items": [
+      "Assigned correctly | 3",
+      "Sent to review | 1",
+      "Unreadable | 1"
+    ],
+    "take": "Every original submission gets one outcome.",
+    "en": "Let's build a report for the shift lead. Begin with all five submissions under the projected policy. Three assignments match their expected teams, one case needs human judgment, and one needs a readable replacement. The three bars add up to the original five.",
+    "fr": "Préparons un bilan pour le responsable de permanence. Partons des cinq envois soumis à la règle de réduction. Trois affectations correspondent aux équipes attendues, un cas exige un jugement humain et un autre nécessite un remplacement lisible. Les trois barres totalisent cinq."
+  },
+  {
+    "kind": "compare",
+    "title": "Two rates with the same numerator",
+    "items": [
+      "Assigned precision | 3 correct out of 3 assigned",
+      "End-to-end yield | 3 correct out of 5 submitted"
+    ],
+    "take": "The denominator changes what the number means.",
+    "en": "Among assigned cases, three out of three were correct. Across all submissions, three out of five became correct automatic assignments. Both statements use the same numerator. The first describes the decisions we made, while the second describes how much work the desk completed.",
+    "fr": "Parmi les affectations, trois sur trois étaient correctes. Sur l’ensemble des envois, trois sur cinq ont reçu une bonne affectation automatique. Les deux affirmations utilisent le même numérateur. La première décrit les décisions prises, la seconde la part du travail accomplie automatiquement."
+  },
+  {
+    "kind": "trace",
+    "title": "Add a third rate for readable tickets",
+    "items": [
+      "Submitted | 5",
+      "Readable | 4",
+      "Directly assigned | 3"
+    ],
+    "take": "Three of four readable tickets received a direct assignment.",
+    "en": "If your colleague maintains the routing rules, another question matters. Of the four reports the reader accepted, how many received an automatic assignment? Three out of four gives seventy five percent coverage on readable reports. Always name that narrower group when quoting the rate.",
+    "fr": "Pour la personne responsable des règles, une autre question importe. Parmi les quatre rapports acceptés par le lecteur, combien ont reçu une affectation automatique ? Trois sur quatre donnent une couverture de soixante-quinze pour cent des rapports lisibles. Précisez toujours cette population."
+  },
+  {
+    "kind": "terminal",
+    "title": "Put all four runs in one table",
+    "items": [
+      "Run                 Correct   Assigned",
+      "Full, original         4          4",
+      "Full, shifted          0          4",
+      "Projected, original    3          3",
+      "Projected, shifted     3          3"
+    ],
+    "take": "Check the paired rows before comparing automation rates.",
+    "en": "Look down the two numeric columns. The full reviewer makes four assignments in both conditions, yet its correctness changes completely. The projected reviewer assigns three in both conditions and preserves all three correct matches. Every row still includes the separate unreadable report.",
+    "fr": "Suivez les deux colonnes numériques. La version complète effectue quatre affectations dans les deux conditions, mais ses bonnes réponses disparaissent. La version réduite effectue trois affectations dans chaque condition et conserve trois réponses justes. Chaque ligne comporte aussi le rapport illisible."
+  },
+  {
+    "kind": "detective",
+    "title": "Why the perfect fraction is fragile",
+    "items": [
+      "Three examples cannot settle it."
+    ],
+    "take": "A teaching fixture is too small to estimate deployment accuracy.",
+    "en": "Would you advertise perfect accuracy on future incidents after seeing three correct assignments? These examples were built to illustrate specific branches of a rule. They are small, deliberately selected and familiar to the designer. A real estimate needs independent representative cases.",
+    "fr": "Annonceriez-vous une précision parfaite sur les prochains incidents après trois bonnes affectations ? Ces exemples illustrent des branches précises de notre règle. Ils sont peu nombreux, choisis délibérément et connus du concepteur. Une véritable estimation nécessite des cas indépendants et représentatifs."
+  },
+  {
+    "kind": "timeline",
+    "title": "Test a revised rule on fresh evidence",
+    "items": [
+      "Build | Use a development set",
+      "Freeze | Save the chosen rule and input policy",
+      "Evaluate | Open a separate held-out set"
+    ],
+    "take": "Reserve unseen cases for evaluating a finished change.",
+    "en": "Suppose you add a careful rule for unusually slow login pages. Develop it on separate examples with clear login evidence. Freeze the rule before opening a fresh evaluation set. Repeatedly adjusting the rule to fit that same set would spoil its independence.",
+    "fr": "Supposons que vous ajoutiez une règle pour les connexions particulièrement lentes. Développez-la sur d’autres exemples avec des indices précis. Figez cette règle avant d’ouvrir un nouveau lot d’évaluation. La modifier plusieurs fois pour ce même lot compromettrait son indépendance."
+  },
+  {
+    "kind": "steps",
+    "title": "Write a decision for the night shift",
+    "items": [
+      "Decline an immediate rollout",
+      "Preserve the comparison traces",
+      "Request independent evaluation"
+    ],
+    "take": "A useful lab result can justify another test.",
+    "en": "Return to the night shift question that opened our workshop. Tell the shift lead that you found a shortcut and demonstrated one input repair. Show the remaining review and replacement workload. Recommend an independent trial before the team relies on the routing system.",
+    "fr": "Revenons à la question de l’équipe de nuit. Expliquez au responsable que vous avez découvert un raccourci et démontré une correction des entrées. Montrez la charge de relecture et de remplacement restante. Recommandez un essai indépendant avant de confier le routage au système."
+  },
+  {
+    "kind": "quiz",
+    "title": "How much intake was correctly automated?",
+    "items": [
+      "Three out of three",
+      "Three out of five",
+      "Four out of five"
+    ],
+    "take": "All submitted reports belong in the intake denominator.",
+    "en": "The shift lead asks about every report submitted under the projected policy, including the broken document. What fraction became correct automatic assignments? Three out of five reached the right team automatically, with two other submissions still requiring follow-up.",
+    "fr": "Le responsable parle de tous les rapports reçus avec la version réduite, y compris le document incomplet. Quelle fraction a obtenu une bonne affectation automatique ? Trois envois sur cinq ont rejoint automatiquement la bonne équipe et deux autres demandent encore une intervention."
+  },
+  {
+    "kind": "detective",
+    "title": "One owner changes instead of four",
+    "items": [
+      "Predict the exact difference."
+    ],
+    "take": "A one-record experiment makes the expected change easy to inspect.",
+    "en": "For your final practical task, change just one embedded owner in a fresh batch. Keep the original label table untouched and leave the other reports alone. Before opening the next screen, predict which case references should appear in each list of changed decisions.",
+    "fr": "Pour le dernier exercice, modifiez un seul responsable intégré à un nouveau lot. Préservez le corrigé original et laissez les autres rapports intacts. Avant l’écran suivant, prévoyez les références qui devraient apparaître dans chaque liste de décisions modifiées."
+  },
+  {
+    "kind": "code",
+    "title": "Copy the input batch for the exercise",
+    "items": [
+      "from demo import fixtures, labels, run_batch",
+      "from demo import encode",
+      "first = fixtures(labels)",
+      "trial = dict(first)",
+      "trial['P28'] = encode('index behind', 'storage')"
+    ],
+    "take": "P28 keeps its original symptom.",
+    "en": "In a Python session from the practice folder, create the original fixtures and copy their dictionary. Replace the entry for the second readable ticket. Keep the words about the delayed index and supply storage as its owner instead of search.",
+    "fr": "Dans une session Python du dossier d’exercice, créez les données initiales et copiez leur dictionnaire. Remplacez la deuxième fiche lisible. Gardez les mots décrivant le retard de l’index et indiquez le stockage comme responsable à la place de la recherche."
+  },
+  {
+    "kind": "code",
+    "title": "Run both forms of the reviewer",
+    "items": [
+      "a = run_batch(first, True)",
+      "b = run_batch(trial, True)",
+      "c = run_batch(first, False)",
+      "d = run_batch(trial, False)",
+      "assert c == d"
+    ],
+    "take": "The projected result objects should match completely.",
+    "en": "Run each batch with the full record and then with the projected symptom. The Boolean argument selects the intentionally leaky path when it is true. Compare the two projected dictionaries directly. Their complete equality is a stronger check than equal total scores.",
+    "fr": "Lancez chaque lot avec la fiche complète puis avec le symptôme seul. Le paramètre booléen active la branche qui expose les réponses lorsqu’il est vrai. Comparez directement les deux dictionnaires réduits. Leur égalité complète est plus exigeante que deux scores identiques."
+  },
+  {
+    "kind": "terminal",
+    "title": "Compare the four predictions for P28",
+    "items": [
+      "Full before       search",
+      "Full after        storage",
+      "Projected before  search",
+      "Projected after   search"
+    ],
+    "take": "Only the exposed version follows the altered field.",
+    "en": "You should now see a single changed assignment in the full version. The second ticket moves from search to storage. Both projected predictions stay with search because the delayed index phrase still triggers the same rule. Check that the other tickets really stayed unchanged.",
+    "fr": "Vous devriez observer une seule affectation modifiée dans la version complète. Le deuxième ticket passe de la recherche au stockage. Les deux prédictions réduites restent sur la recherche puisque le retard d’index déclenche toujours la même règle. Vérifiez également les autres tickets."
+  },
+  {
+    "kind": "compare",
+    "title": "A score can hide a swap",
+    "items": [
+      "Example one | One right, one wrong",
+      "Example two | One wrong, one right"
+    ],
+    "take": "Equal totals can conceal two changed decisions.",
+    "en": "Consider two hypothetical reports with one correct assignment between them. If a change fixes the first and breaks the second, the total still shows one success. Comparing each reference exposes both changes. This is why our script retains prediction objects alongside its summary.",
+    "fr": "Imaginez deux rapports avec une seule bonne affectation. Si une modification corrige le premier et dégrade le second, le total indique toujours une réussite. La comparaison par référence révèle les deux changements. Notre script conserve donc les prédictions avec leur bilan."
+  },
+  {
+    "kind": "steps",
+    "title": "Hand the experiment to another engineer",
+    "items": [
+      "Save the original fixtures and answers",
+      "Record visible inputs and predictions",
+      "Include the expected changed references"
+    ],
+    "take": "Reproducibility requires more than a final percentage.",
+    "en": "Give a second engineer the fixture definitions, original answer key and comparison procedure using fictional data. Include which references you expect to change under each intervention. Ask them to reproduce the experiment from scratch and explain any unexpected difference before interpreting the score.",
+    "fr": "Transmettez à un autre ingénieur les données fictives, le corrigé initial et la procédure de comparaison. Indiquez quelles références devraient changer lors de chaque intervention. Demandez-lui de reproduire l’expérience depuis le début et d’expliquer tout écart avant d’interpréter le score."
+  },
+  {
+    "kind": "route",
+    "title": "A new question for the privacy desk",
+    "items": [
+      "Operator | Needs the case",
+      "Assistant | Needs the symptom",
+      "Consultant | Needs a safe view"
+    ],
+    "take": "The next experiment adds a new audience with different permissions.",
+    "en": "We know how an answer can slip into an evaluation through an innocent looking field. A consultant now wants to inspect the same kind of incident without receiving customer folder names. In the next exercise you'll compare three ways of preparing that preview.",
+    "fr": "Nous savons comment une réponse peut fausser une évaluation par un champ apparemment anodin. Un consultant souhaite examiner un incident similaire sans recevoir les noms des dossiers clients. Dans le prochain exercice, vous comparerez trois façons de préparer cet aperçu."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which observation supports the repair?",
+    "items": [
+      "Stable inputs and useful routing",
+      "A perfect headline score",
+      "A shorter output file"
+    ],
+    "take": "Demand stable evidence and meaningful decisions together.",
+    "en": "Before you close the case, choose the evidence that supports the repair most convincingly. A perfect headline once fooled us, and a shorter file tells us little. Look for unchanged projected inputs under owner rotation together with correct routing of supported symptoms.",
+    "fr": "Avant de terminer, choisissez la preuve la plus convaincante de la correction. Un score parfait nous a déjà trompés et un fichier plus court apporte peu d’information. Recherchez des entrées réduites stables malgré la rotation et des affectations justes pour les symptômes couverts."
+  }
+]

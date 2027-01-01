@@ -1,0 +1,49 @@
+{
+ "course": {
+  "name":"One Wrong Port",
+  "subtitle":"Why a healthy app refuses your request",
+  "creator":"Mohamed Ali Ghouma",
+  "story":"lesson.json",
+  "duration":210,
+  "tagline":"SERVICE   /   PORTS",
+  "chapters":[[1,"One wrong digit","Un chiffre de trop"],[4,"Predict the result","À vous de prédire"],[7,"Run the experiment","L’expérience locale"],[10,"Check a cluster","Vérifier sur un cluster"]],
+  "quiz":{"6":[1,4,4]}
+ },
+ "sources": {
+  "mapping":{"url":"https://kubernetes.io/docs/concepts/services-networking/service/","anchor":"A Service can map any incoming `port` to a `targetPort`.","claim":"Clients and backends can use different numeric ports."},
+  "debug":{"url":"https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/","anchor":"Is the `targetPort` correct for your Pods (some Pods use a different port than the Service)?","claim":"Compare the target with the actual listener. Check endpoints, protocol and application behavior separately."},
+  "experiment":{"file":"demo.py","claim":"Only the two fixed target ports are tried on loopback. Missing listener evidence produces a hold in this exercise."}
+ },
+ "scenes":[
+  {"refs":["mapping","experiment"],"kind":"detective","title":"The app is up. Why is checkout down?","items":["One digit did it."],"take":"Start with the destination of the request",
+   "en":"Your checkout page just disappeared. Your teammate says the app is running and offers to restart it. Give me three minutes. We'll find the digit that broke our example, then test the fix without touching a real store.",
+   "fr":"La page de paiement a disparu. Votre collègue vous assure que le serveur fonctionne et propose de le redémarrer. Donnez-moi trois minutes. On va trouver le chiffre en cause et tester la correction dans un laboratoire isolé."},
+  {"refs":["mapping"],"kind":"trace","title":"Two ports, two different jobs","items":["Customer | Request","Service | Port {{front}}","Backend | targetPort"],"take":"The client uses the Service port",
+   "en":"Imagine calling a hotel. You dial reception, then the operator connects you to a room. In Kubernetes, the client uses the Service port. The target port tells us which port to reach on the selected backend.",
+   "fr":"Imaginez un hôtel. Vous appelez la réception, puis on vous passe une chambre. Dans Kubernetes, le client utilise le port du Service. Le port cible indique le port à joindre sur le serveur sélectionné."},
+  {"refs":["mapping","experiment"],"kind":"code","title":"Read this Service fragment","items":["# Inside the Service spec","ports:","  - protocol: TCP","    port: {{front}}","    targetPort: {{wrong}}"],"take":"One Service port maps to one target in this example",
+   "en":"Read the last two lines aloud. The Service accepts traffic on port {{front}}. Here it directs that traffic to port {{wrong}}. Those numbers can differ. The question is whether anyone is listening at that second number.",
+   "fr":"Lisez les deux dernières lignes. Le Service reçoit le trafic sur le port {{front}} et le dirige ici vers le port {{wrong}}. Ces numéros peuvent différer. Reste à vérifier si un programme écoute sur le second."},
+  {"refs":["experiment","debug"],"kind":"compare","title":"Read the server log beside the rule","items":["Rule | Send to port {{wrong}}","App | Listening on {{good}}"],"take":"The last digit differs",
+   "en":"Here is the clue from our test server. It opened port {{good}}. Compare the last digit with the rule on the left. A perfectly healthy process can still be waiting behind a completely different door.",
+   "fr":"Voici l’indice fourni par notre serveur de test. Il écoute sur le port {{good}}. Comparez le dernier chiffre avec celui de la règle, à gauche. Un processus peut fonctionner parfaitement derrière une autre porte."},
+  {"refs":["experiment","mapping"],"kind":"route","title":"Where does the connection stop?","items":["Test client | GET /color","Service rule | port {{front}}","Target | {{wrong}} refused"],"take":"Port 80 is modeled. The test contacts the target directly.",
+   "en":"Let's isolate that last hop. In our Docker lab, the app and the client share a local network address. We represent the Service with a rule and contact its target directly. There is no Kubernetes proxy in this test.",
+   "fr":"Isolons le dernier trajet. Dans notre laboratoire Docker, le client et le serveur utilisent la même adresse locale. Une règle représente le Service. Nous contactons directement sa cible, sans passer par un proxy Kubernetes."},
+  {"refs":["mapping","experiment"],"kind":"quiz","title":"Change one thing. Which one?","items":["Change the client port","Point targetPort at {{good}}","Restart the healthy app"],"take":"B   Keep the client contract and correct the target",
+   "en":"Your customers still need port {{front}}. The application must keep its current listener. Which one change will reconnect the two? Make your choice. Move the target to {{good}} and keep the client settings exactly as they are.",
+   "fr":"Les clients doivent garder le port {{front}}. Le serveur doit conserver son port actuel. Quel changement pourrait les reconnecter ? Faites votre choix. Dirigez la cible vers le port {{good}}, sans modifier les paramètres du client."},
+  {"refs":["experiment"],"kind":"terminal","title":"A real local request, before and after","items":["python -B demo.py","{{log0}}","{{log1}}","{{log2}}","{{log3}}"],"take":"Check the response body as well as the status",
+   "en":"Run the exercise. The first connection is refused. The corrected target gives us status two hundred and the word coral. That little word is important. It tells us we received the content our test server was supposed to return.",
+   "fr":"Lancez l’exercice. La première connexion est refusée. La seconde renvoie le code deux cents et le mot anglais coral. Ce détail compte. Il confirme que la réponse contient bien le texte attendu de notre serveur de test."},
+  {"refs":["experiment","debug"],"kind":"timeline","title":"When should the assistant stop?","items":["Run 1 | Target {{wrong}} refused the connection","Run 2 | Target {{good}} returned coral","Run 3 | Listener unknown. Ask for the log."],"take":"Unknown and failed are different outcomes",
+   "en":"Now hide the server log. Should an assistant suggest the same correction? Our third case pauses before making a request. Without the listener information, copying the last fix is a guess. Ask for the missing observation.",
+   "fr":"Masquons le journal du serveur. L’assistant doit-il proposer la même correction ? Dans le troisième cas, il s’arrête avant toute requête. Sans connaître le port d’écoute, mieux vaut demander l’information manquante."},
+  {"refs":["experiment"],"kind":"bars","title":"Three cases. How many calls?","items":["Target attempts | {{attempts}}","Correct responses | {{ok}}","Held before a call | {{hold}}"],"take":"Two attempts, one expected response, one deliberate pause",
+   "en":"Count the calls with me. Two attempts reached the connection step. Only one returned the expected page. The remaining case made no call. A report that counts it as another network failure would send your team looking for a problem nobody observed.",
+   "fr":"Comptons les essais. Deux tentatives de connexion, une seule réponse conforme. Dans le dernier cas, aucune requête n’est partie. Le compter comme un nouvel échec réseau ferait chercher une panne que personne n’a observée."},
+  {"refs":["debug","mapping"],"kind":"steps","title":"Can you prove it in a cluster?","items":["Read the Service port and targetPort","Check selected endpoints and readiness","Verify the listener, then test via the Service"],"take":"Challenge   What if the Service selects no Pods?",
+   "en":"In a real cluster, check the Service, then its endpoint slices. Confirm which backends are ready, verify the listening port, and test through the Service from a client. Here's your next puzzle. What if the Service selects no Pods at all?",
+   "fr":"Sur un vrai cluster, examinez le Service puis ses points de terminaison. Vérifiez les serveurs prêts, confirmez le port d’écoute et testez le Service depuis un client. Dernière énigme. Et si le Service ne sélectionnait aucun pod ?"}
+ ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/names/",
+    "scope": "Names, namespaces and immutable object identity."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "scope": "Pod lifetime and replacement."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/",
+    "scope": "Init container sequencing, failure and retry semantics."
+  },
+  {
+    "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+    "scope": "Container-specific logs and the previous instance."
+  },
+  {
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-init-containers/",
+    "scope": "Examining init container status."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+    "scope": "Readiness checks help determine traffic eligibility."
+  },
+  {
+    "url": "https://docs.python.org/3/library/json.html",
+    "scope": "Python JSON decoding and syntax errors."
+  },
+  {
+    "url": "https://docs.python.org/3/library/stdtypes.html",
+    "scope": "The boolean type is a subclass of the integer type in Python."
+  }
+]

@@ -3,7 +3,7 @@ import base64,hashlib,hmac,http.server,json,os,secrets,urllib.parse,urllib.reque
 from pathlib import Path
 from yt_common import *
 SECRET=Path("/ytsecrets"); CLIENT=SECRET/"client_secret.json"; TOKEN=SECRET/"token.json"
-CHANNEL="UC-qaO2xVa5OF-caqvBsIptg"
+CHANNEL=os.environ["YOUTUBE_CHANNEL_ID"]
 SCOPES="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
 API="https://youtube.googleapis.com/youtube/v3/"
 def load_client():

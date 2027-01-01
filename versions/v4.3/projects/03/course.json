@@ -1,0 +1,112 @@
+{
+  "name": "Green Deploy, Broken Checkout",
+  "subtitle": "An incident drill with two routes, five trials and a stubborn gateway",
+  "tagline": "CASE 03 / PROXY",
+  "creator": "Mohamed Ali Ghouma",
+  "duration": 1800,
+  "story": "lesson.json",
+  "chapters": [
+    [
+      1,
+      "The green dashboard",
+      "Le tableau tout vert"
+    ],
+    [
+      9,
+      "What synchronized means",
+      "Que signifie synchronisé"
+    ],
+    [
+      17,
+      "Wire two independent checks",
+      "Brancher deux contrôles indépendants"
+    ],
+    [
+      25,
+      "Capture the working pair",
+      "Enregistrer les deux témoins"
+    ],
+    [
+      33,
+      "Break the second connection",
+      "Rompre la seconde connexion"
+    ],
+    [
+      41,
+      "Repair without moving the target",
+      "Corriger sans déplacer le serveur"
+    ],
+    [
+      49,
+      "Make the error return",
+      "Faire revenir l’erreur"
+    ],
+    [
+      57,
+      "Stop a misleading release test",
+      "Déjouer un contrôle trompeur"
+    ],
+    [
+      65,
+      "A real ticket with fewer clues",
+      "Un ticket avec moins d’indices"
+    ],
+    [
+      73,
+      "The incident review",
+      "Le bilan de l’incident"
+    ]
+  ],
+  "quiz": {
+    "7": [
+      2,
+      3,
+      3
+    ],
+    "15": [
+      1,
+      3,
+      3
+    ],
+    "23": [
+      0,
+      2,
+      2
+    ],
+    "31": [
+      1,
+      3,
+      3
+    ],
+    "39": [
+      2,
+      3,
+      3
+    ],
+    "47": [
+      0,
+      2,
+      2
+    ],
+    "55": [
+      1,
+      2,
+      2
+    ],
+    "63": [
+      2,
+      2,
+      2
+    ],
+    "71": [
+      0,
+      3,
+      3
+    ],
+    "79": [
+      2,
+      2,
+      2
+    ]
+  }
+}

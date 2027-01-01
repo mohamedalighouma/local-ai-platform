@@ -1,0 +1,6 @@
+[
+{"url":"https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/","scope":"Separate Service checks, direct backend tests, endpoints and target ports."},
+{"url":"https://kubernetes.io/docs/concepts/services-networking/ingress/","scope":"Service reference, request path, host rules and distinct HTTP routing layer."},
+{"url":"https://docs.python.org/3/library/dataclasses.html#dataclasses.replace","scope":"Controlled changes to a dataclass instance in the simulated replay."},
+{"url":"https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.name","scope":"The filename is the final path component. The admission policy is a rule of this exercise."}
+]

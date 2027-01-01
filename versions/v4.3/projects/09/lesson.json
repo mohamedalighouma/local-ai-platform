@@ -1,0 +1,969 @@
+[
+  {
+    "kind": "detective",
+    "title": "The weather board goes blank",
+    "items": [
+      "Three running. Zero ready."
+    ],
+    "take": "What does a running process promise a passenger?",
+    "en": "Three copies of a weather application are running. A station employee points at three green indicators, yet every passenger sees a blank forecast. You have permission to observe the system. Can you explain this contradiction without restarting a single container?",
+    "fr": "Trois copies d’une application météo fonctionnent. Un agent de la gare montre trois voyants verts, mais les voyageurs ne voient aucune prévision. Vous avez l’autorisation d’observer le système. Pouvez-vous expliquer cette contradiction sans redémarrer le moindre conteneur ?"
+  },
+  {
+    "kind": "bars",
+    "title": "Stop the clock at eight seconds",
+    "items": [
+      "Running processes | 3",
+      "Ready Pods | 0",
+      "Ready endpoints | 0"
+    ],
+    "take": "Count three different properties at the same instant",
+    "en": "Freeze our exercise at eight seconds. Count the application processes first, then the ready Pods, then the ready endpoints. The numbers are three, zero and zero. They describe the same instant. Each indicator is answering a different operational question.",
+    "fr": "Arrêtons notre exercice à huit secondes. Comptons les processus applicatifs, puis les pods prêts, puis les destinations prêtes. Nous obtenons trois, zéro et zéro au même instant. Chaque indicateur répond simplement à une question opérationnelle différente pour les personnes de permanence."
+  },
+  {
+    "kind": "trace",
+    "title": "Follow one forecast request",
+    "items": [
+      "Station display | Request weather",
+      "Dispatcher | Choose a server",
+      "Forecast | Return a result"
+    ],
+    "take": "A program can be alive while it loads its data",
+    "en": "A display asks for the forecast. A dispatcher must find a destination, and that destination needs weather data to answer. Imagine starting the application with an empty map. The process can run while the first batch of observations is still loading.",
+    "fr": "Un panneau demande la météo. Un répartiteur doit trouver une destination, qui a besoin de données pour répondre. Imaginez que l’application démarre avec une carte vide. Son processus peut fonctionner pendant que le premier lot d’observations est encore en cours de chargement."
+  },
+  {
+    "kind": "compare",
+    "title": "Separate this lab from a live cluster",
+    "items": [
+      "Input | A fictional sequence of observations",
+      "Test | A local Python request at each sample"
+    ],
+    "take": "All times belong to the exercise",
+    "en": "Our Python lab supplies a fictional series of state changes. A small dispatcher actually evaluates a request against each sample in memory. We never contact a live cluster. Every time on the screen belongs to the exercise, including the delays between observations.",
+    "fr": "Notre laboratoire Python fournit une série fictive de changements d’état. Un petit répartiteur évalue réellement une requête en mémoire pour chaque relevé. Nous ne contactons aucun cluster réel. Tous les horaires affichés appartiennent à l’exercice, y compris les délais entre les observations."
+  },
+  {
+    "kind": "steps",
+    "title": "Build your own incident worksheet",
+    "items": [
+      "Write the sample time and Pod identity",
+      "Record process and readiness separately",
+      "Add the endpoint and request result"
+    ],
+    "take": "Each row needs a time and an object",
+    "en": "Start a worksheet with a time column and a Pod identifier. Leave separate spaces for the application process, readiness, endpoint condition and actual request result. Avoid a single column called healthy. We need to see exactly where these observations disagree.",
+    "fr": "Préparez une feuille avec l’heure et l’identifiant du pod. Réservez des colonnes distinctes au processus, à la disponibilité, à la condition de la destination et au résultat de la requête. Évitez un unique voyant de santé. Nous devons repérer précisément les écarts."
+  },
+  {
+    "kind": "terminal",
+    "title": "Open the local replay",
+    "items": [
+      "python -B demo.py",
+      "clock        virtual seconds",
+      "timeline     15 sample times",
+      "pending      2 practice records"
+    ],
+    "take": "The timeline is reproducible without a live deployment",
+    "en": "Run the included script and find the timeline array. It contains fifteen snapshots from a virtual clock. Each snapshot holds details for three replicas and a response from the dispatcher. Keep the two separate pending examples for a challenge near the end.",
+    "fr": "Lancez le programme fourni et retrouvez le tableau chronologique. Il contient quinze relevés issus d’une horloge virtuelle. Chaque relevé détaille les trois répliques et la réponse du répartiteur. Réservez les deux exemples de pods en attente pour le défi final."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which observation would explain the blank screen?",
+    "items": [
+      "The image name alone",
+      "A request and its destination",
+      "The dashboard color"
+    ],
+    "take": "Inspect the actual client result and selected destination",
+    "en": "The application process is visible and the forecast is missing. Which observation brings you closest to the passenger experience? Pick the image name, the color of a tile or a request with its destination. The request and its destination reveal whether any backend answered.",
+    "fr": "Le processus est visible, mais les prévisions manquent. Quelle observation reflète le mieux l’expérience des voyageurs ? Choisissez le nom de l’image, la couleur du voyant ou une requête avec sa destination. La requête et sa destination indiquent si un serveur a répondu."
+  },
+  {
+    "kind": "timeline",
+    "title": "Start the investigation before the app exists",
+    "items": [
+      "First | A Pod needs a node",
+      "Next | Two setup steps must complete",
+      "Then | The application begins loading"
+    ],
+    "take": "Rewind to the first recorded observation",
+    "en": "Rewind from the blank display to the moment the Pod appears. There is no application process yet. A node assignment and two setup steps stand between this first sample and the initial forecast request. We will follow one replica through that sequence.",
+    "fr": "Revenons du panneau vide au moment où le pod apparaît. Aucun processus applicatif n’existe encore. Une affectation à un nœud et deux préparatifs précèdent la première demande de météo. Nous allons suivre une réplique pendant toute cette séquence."
+  },
+  {
+    "kind": "trace",
+    "title": "Choose a single weather replica",
+    "items": [
+      "North | First to load",
+      "East | Second to load",
+      "West | Last to load"
+    ],
+    "take": "Track North first, then compare the group",
+    "en": "Our replicas are named North, East and West. They use the same setup procedure, but their weather data becomes available at different times. Follow North for the first half of the investigation. Later we will see exactly how one ready replica affects the group.",
+    "fr": "Nos répliques s’appellent Nord, Est et Ouest. Leur préparation est identique, mais leurs données météo deviennent disponibles à des moments différents. Suivons d’abord la réplique Nord. Nous verrons ensuite comment une seule réplique prête modifie le bilan de tout le groupe."
+  },
+  {
+    "kind": "code",
+    "title": "Read the illustrative Pod template",
+    "items": [
+      "spec:",
+      "  initContainers:",
+      "    - name: prepare",
+      "    - name: verify",
+      "  containers:",
+      "    - name: forecast"
+    ],
+    "take": "The fixture uses placeholder images and stays offline",
+    "en": "Open the template inside the Python script. The first regular init container prepares a directory. The second represents a verification step. The forecast application comes last. These names describe the planned sequence. The placeholder images are for reading this example only.",
+    "fr": "Consultez le modèle dans le programme Python. Le premier conteneur d’initialisation classique représente la préparation d’un dossier. Le deuxième représente une vérification. L’application météo vient ensuite. Ces noms décrivent l’ordre prévu. Les images fictives servent uniquement à illustrer cet exemple."
+  },
+  {
+    "kind": "timeline",
+    "title": "The setup contract",
+    "items": [
+      "Prepare | Finish with success",
+      "Verify | Check the prepared input",
+      "Forecast | Begin loading weather data"
+    ],
+    "take": "Regular init containers run sequentially here",
+    "en": "For regular init containers, the next one waits for the current one to finish successfully. That ordering lets the verifier rely on completed preparation. In this example neither setup container is a restartable sidecar. Different startup rules can apply to those sidecars.",
+    "fr": "Pour des conteneurs d’initialisation classiques, le suivant attend la réussite du précédent. La vérification peut donc s’appuyer sur une préparation terminée. Aucun de nos préparatifs n’utilise un conteneur auxiliaire redémarrable. Les règles de démarrage de ces auxiliaires peuvent être différentes."
+  },
+  {
+    "kind": "terminal",
+    "title": "Sample two shows work in progress",
+    "items": [
+      "t = 2      weather-north",
+      "node       ridge",
+      "prepare    Running",
+      "verify     Waiting",
+      "forecast   Waiting"
+    ],
+    "take": "One setup process is already doing work",
+    "en": "Read North at second two. It has a node called Ridge. Preparation is running, while verification and the forecast application are waiting. If a colleague reports that nothing has started, point to the preparation row. Work is already happening inside this Pod.",
+    "fr": "À la deuxième seconde, la réplique Nord a un nœud nommé Ridge. La préparation est en cours, la vérification et l’application météo attendent. Si un collègue affirme que rien n’a démarré, montrez la ligne de préparation. Ce pod travaille déjà."
+  },
+  {
+    "kind": "compare",
+    "title": "At second four the roles change",
+    "items": [
+      "Prepare | Succeeded in the fixture",
+      "Verify | Running at the next sample"
+    ],
+    "take": "Check the completed step before blaming the waiting app",
+    "en": "At second four, preparation has completed and verification is running. Our fixture uses the word succeeded as a shorthand. In Kubernetes, inspect the terminated state and exit code for a completed regular init container. A waiting application is entirely expected here.",
+    "fr": "À quatre secondes, la préparation est terminée et la vérification commence. Le modèle résume la réussite en un mot. Dans Kubernetes, examinez l’état terminé et le code de sortie du conteneur d’initialisation. Il est parfaitement normal que l’application attende encore."
+  },
+  {
+    "kind": "quiz",
+    "title": "What blocks the application at second four?",
+    "items": [
+      "The last forecast response",
+      "An absent node assignment",
+      "The unfinished verification"
+    ],
+    "take": "The second regular init step is still running",
+    "en": "North has a node. Preparation has completed successfully. The verification process remains active, and no forecast process exists yet. Which observation explains the wait? The second regular init step is unfinished. The application cannot start through this sequence until that step succeeds.",
+    "fr": "Nord a un nœud. La préparation a réussi. Le processus de vérification reste actif et aucun processus météo n’existe encore. Quelle observation explique l’attente ? La deuxième étape d’initialisation est inachevée. Dans ce scénario, l’application doit attendre sa réussite avant de démarrer."
+  },
+  {
+    "kind": "steps",
+    "title": "Map simplified states back to real fields",
+    "items": [
+      "Find status.initContainerStatuses",
+      "Find the named container entry",
+      "Read state, lastState and restartCount"
+    ],
+    "take": "Match by name before interpreting a status",
+    "en": "When reading a real Pod document, find the list of init container statuses. Locate the entry by its name. Read the current state, the previous state when available and the restart counter together. A position in a screenshot is a fragile way to identify a container.",
+    "fr": "Dans un document réel, cherchez la liste des états des conteneurs d’initialisation. Retrouvez l’entrée par son nom. Lisez ensemble l’état actuel, le précédent si disponible et le compteur de redémarrages. La position sur une capture reste un moyen fragile d’identifier un conteneur."
+  },
+  {
+    "kind": "bars",
+    "title": "At six seconds the regular setup is complete",
+    "items": [
+      "Completed setup steps | 2",
+      "Forecast processes on North | 1",
+      "Loaded datasets on North | 0"
+    ],
+    "take": "These counts describe just the North Pod",
+    "en": "At second six, both regular setup steps have succeeded. Our single North application starts, but its dataset is still empty. Notice that this chart covers one Pod. The first chart covered three. Always write the population next to a count you plan to compare.",
+    "fr": "À six secondes, les deux préparatifs ont réussi. L’application de Nord démarre, mais ses données restent absentes. Ce graphique concerne un seul pod, alors que le premier en couvrait trois. Précisez toujours la population à côté du nombre que vous souhaitez comparer."
+  },
+  {
+    "kind": "detective",
+    "title": "The most misleading word in the room",
+    "items": [
+      "Running"
+    ],
+    "take": "A Pod phase summarizes a lifecycle stage",
+    "en": "A dashboard can put the word running next to an application that cannot serve a single request. Before interpreting the label, find its source. You might be reading the Pod phase, a container state or a summary supplied by a monitoring tool.",
+    "fr": "Un tableau de bord peut afficher un état actif pour une application incapable de servir la moindre requête. Avant de conclure, identifiez la source. Vous lisez peut-être la phase du pod, l’état d’un conteneur ou un résumé fourni par un outil de surveillance."
+  },
+  {
+    "kind": "compare",
+    "title": "A phase and a state have different scopes",
+    "items": [
+      "Pod phase | A broad lifecycle summary",
+      "Container state | One particular container"
+    ],
+    "take": "Identify the object each label describes",
+    "en": "The Pod phase gives a broad view of the entire Pod. A container state belongs to one named container and can be waiting, running or terminated. In a Pod with several containers, one can be executing while another still needs attention.",
+    "fr": "La phase donne une vue générale du pod. L’état d’un conteneur concerne un seul élément nommé, qui peut attendre, fonctionner ou être terminé. Dans un pod comportant plusieurs conteneurs, l’un peut s’exécuter pendant qu’un autre nécessite encore votre attention."
+  },
+  {
+    "kind": "code",
+    "title": "Locate the conditions in a Pod document",
+    "items": [
+      "status:",
+      "  phase: Running",
+      "  conditions:",
+      "    - type: Ready",
+      "      status: \"False\""
+    ],
+    "take": "The phase and the Ready condition can legitimately disagree",
+    "en": "Read the top value and the bottom value together. The phase says running, while the Ready condition is false. This combination can describe an application warming up normally. It can also describe a persistent problem. One sample cannot tell you which story applies.",
+    "fr": "Lisez ensemble la valeur du haut et celle du bas. La phase indique que le pod fonctionne, mais sa disponibilité reste fausse. Cette combinaison peut traduire un démarrage normal ou un problème persistant. Un seul relevé ne permet pas de trancher."
+  },
+  {
+    "kind": "trace",
+    "title": "Follow the conditions on North",
+    "items": [
+      "Initialized | True",
+      "ContainersReady | False",
+      "Ready | False"
+    ],
+    "take": "The initial setup has completed by second eight",
+    "en": "At eight seconds, North has completed initialization. Its forecast container is running, but the readiness check has yet to succeed. Our fixture records both container readiness and Pod readiness as false. Enter those two values separately, even though they currently agree.",
+    "fr": "À huit secondes, Nord a terminé son initialisation. Son conteneur météo fonctionne, mais la vérification de disponibilité n’a pas encore réussi. Le modèle indique une disponibilité fausse pour le conteneur et pour le pod. Notez les deux valeurs séparément, même si elles concordent."
+  },
+  {
+    "kind": "steps",
+    "title": "What can keep a Pod unready?",
+    "items": [
+      "Check every relevant container",
+      "Look for additional readiness gates",
+      "Read condition reasons and messages"
+    ],
+    "take": "One ready application need not make the entire Pod ready",
+    "en": "The exercise uses one application per Pod and no extra readiness gates. A real workload may include additional containers or custom conditions. Check the entire list before concluding that a successful application check should make the Pod ready. Record the reason when one is provided.",
+    "fr": "Notre exercice utilise une application par pod sans condition supplémentaire. Une charge réelle peut contenir plusieurs conteneurs ou des conditions personnalisées. Consultez la liste complète avant de conclure qu’un test applicatif réussi suffit. Relevez le motif indiqué lorsqu’il est disponible."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the dispatcher result at second eight",
+    "items": [
+      "t = 8",
+      "status     503",
+      "body       NO_BACKEND",
+      "uid        null"
+    ],
+    "take": "Our local dispatcher found no installed destination",
+    "en": "Look at what the passenger request actually received in the exercise. The Python dispatcher returned an unavailable status and a marker meaning no backend. The destination identifier is empty. This response is specific to our program. Other systems may report a different error.",
+    "fr": "Regardez la réponse reçue par le voyageur dans cet exercice. Le répartiteur Python indique une indisponibilité et précise qu’il ne trouve aucun serveur. L’identifiant de destination est vide. Cette réponse appartient à notre programme. D’autres systèmes pourraient signaler une erreur différente."
+  },
+  {
+    "kind": "quiz",
+    "title": "Is the weather service ready at second eight?",
+    "items": [
+      "No destination is installed",
+      "Every replica can respond",
+      "Both setup steps have failed"
+    ],
+    "take": "Use the request result alongside the conditions",
+    "en": "All three application processes exist, and both setup jobs completed in every Pod. Does the dispatcher have somewhere to send a request at second eight? No destination is installed. We know this from the recorded counts and the dispatcher response together.",
+    "fr": "Les trois processus existent et les deux préparatifs ont réussi dans chaque pod. Le répartiteur peut-il envoyer la requête quelque part à la huitième seconde ? Aucune destination n’est installée. Les nombres relevés et la réponse du répartiteur le confirment ensemble."
+  },
+  {
+    "kind": "timeline",
+    "title": "Ask whether the system is making progress",
+    "items": [
+      "Second 2 | Preparation running",
+      "Second 4 | Verification running",
+      "Second 8 | Application loading"
+    ],
+    "take": "Progress is visible even before the first successful request",
+    "en": "Review the changes in those early samples. Preparation advanced to verification. Verification completed, and the forecast process started. We have evidence of progress alongside an unavailable route. Now we need a signal that reflects the application’s ability to answer a useful question.",
+    "fr": "Relisez les premiers changements. La préparation a laissé place à la vérification. Celle-ci s’est achevée et le processus météo a démarré. Nous observons une progression malgré une route indisponible. Il faut maintenant mesurer la capacité de l’application à fournir une réponse utile."
+  },
+  {
+    "kind": "route",
+    "title": "What should the station test?",
+    "items": [
+      "Client | Ask for weather",
+      "Handler | Read a local map",
+      "Response | A forecast"
+    ],
+    "take": "Start with the operation passengers depend on",
+    "en": "A station passenger needs a forecast. Our application answers from a weather map stored in memory. Until the initial map is usable, a successful connection would be misleading. A better question for this application is whether it can read a valid map.",
+    "fr": "Un voyageur attend une prévision. Notre application répond à partir d’une carte météo en mémoire. Tant que la première carte reste inutilisable, une connexion réussie serait trompeuse. Ici, mieux vaut vérifier que le programme peut réellement lire une carte valide."
+  },
+  {
+    "kind": "code",
+    "title": "A small readiness probe fragment",
+    "items": [
+      "readinessProbe:",
+      "  httpGet:",
+      "    path: /ready",
+      "    port: 8080"
+    ],
+    "take": "The application defines what its readiness handler checks",
+    "en": "The illustrative template asks for a readiness path on port 8080. The path itself has no magic meaning. Your application must implement a handler that answers according to its ability to serve. For this example, a validated weather map would satisfy that contract.",
+    "fr": "Notre modèle propose une route de disponibilité sur le port 8080. Son nom n’a aucun pouvoir particulier. L’application doit fournir une réponse qui reflète sa capacité à servir. Dans notre exemple, une carte météo validée permettrait de satisfaire cette exigence."
+  },
+  {
+    "kind": "compare",
+    "title": "A socket test or a content check?",
+    "items": [
+      "Port open | A connection can be accepted",
+      "Map usable | The forecast handler has usable data"
+    ],
+    "take": "Choose a check appropriate to the application",
+    "en": "A simple socket test may be enough for a basic relay. For the station, it would miss the empty weather map. A cheap local check of the validated dataset gives us a stronger signal. The passenger request remains an independent test of the full path.",
+    "fr": "Un simple test de connexion peut suffire pour un relais élémentaire. À la gare, il manquerait la carte météo vide. Une vérification locale et légère des données validées fournit un indice plus pertinent. La requête du voyageur vérifie toujours le parcours complet."
+  },
+  {
+    "kind": "trace",
+    "title": "Three probe questions",
+    "items": [
+      "Startup | Has startup finished?",
+      "Readiness | Can I serve now?",
+      "Liveness | Should I restart?"
+    ],
+    "take": "These checks carry different operational consequences",
+    "en": "A startup probe can give a slow application time to initialize before the other probes begin. Readiness asks whether traffic is appropriate now. Liveness helps decide whether the container should be restarted. Treating every temporary data delay as a restart signal can make recovery harder.",
+    "fr": "Une sonde de démarrage peut laisser du temps avant les autres contrôles. La disponibilité indique si le trafic peut arriver maintenant. La vitalité aide à décider si le conteneur doit redémarrer. Transformer tout retard de chargement en redémarrage peut compliquer la reprise."
+  },
+  {
+    "kind": "timeline",
+    "title": "A costly mistake during warmup",
+    "items": [
+      "Attempt | Start loading an empty map",
+      "Mistake | Restart whenever loading is incomplete",
+      "Risk | Discard progress on every attempt"
+    ],
+    "take": "A slow but progressing loader may need time",
+    "en": "Imagine a loader that keeps its progress only in memory. Restart it each time the map is incomplete and it may begin from zero again. That creates a loop in our thought experiment. Use measured startup behavior to choose suitable checks and thresholds.",
+    "fr": "Imaginez un chargeur qui garde toute sa progression en mémoire. Le redémarrer dès que la carte est incomplète peut le ramener à zéro. Cette expérience de pensée illustre une boucle possible. Mesurez le démarrage avant de choisir vos contrôles et leurs seuils."
+  },
+  {
+    "kind": "steps",
+    "title": "Make the readiness handler economical",
+    "items": [
+      "Check a local validated flag",
+      "Keep the answer fast and bounded",
+      "Test failures without causing extra load"
+    ],
+    "take": "Avoid a full dataset import on every probe",
+    "en": "Do not import the entire weather map every time a probe arrives. Let the loader validate one complete version and publish a small local signal. Keep the answer fast and test what happens when validation fails. A probe that overloads the application defeats its purpose.",
+    "fr": "Évitez de recharger la carte entière à chaque passage de la sonde. Laissez le chargeur valider une version complète et publier un signal local léger. Gardez une réponse rapide et testez l’échec de validation. Une sonde trop coûteuse deviendrait elle-même un problème."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which signal should reflect an empty map?",
+    "items": [
+      "Restart on every empty map",
+      "Keep readiness false while loading",
+      "Declare readiness at process start"
+    ],
+    "take": "A progressing loader can stay alive and unready",
+    "en": "The application is making progress and cannot serve forecasts yet. Which policy protects customers without repeatedly throwing away that progress? Keep readiness false during the load. A separate check can assess whether the program has stopped making progress and may need intervention.",
+    "fr": "L’application progresse sans pouvoir encore fournir de prévisions. Quelle règle protège les voyageurs sans effacer continuellement cette progression ? Gardez une disponibilité fausse pendant le chargement. Un contrôle distinct pourra déterminer si le programme a cessé de progresser et nécessite une intervention."
+  },
+  {
+    "kind": "terminal",
+    "title": "The template and the replay are separate",
+    "items": [
+      "Template    HTTP path and port",
+      "Replay      Recorded probe outcomes",
+      "Dispatcher  Local Python function"
+    ],
+    "take": "The fixture simulates probe results and exercises routing",
+    "en": "Our template describes the intended probe. The offline exercise supplies the recorded outcomes as inputs and tests the routing logic in Python. It does not launch a kubelet or send a real probe. Keep that distinction in your worksheet when presenting the results.",
+    "fr": "Le modèle décrit la sonde prévue. L’exercice fournit des résultats simulés et teste la logique de répartition en Python. Il ne lance aucun agent Kubernetes et n’envoie aucune sonde réelle. Précisez cette distinction sur votre feuille lorsque vous présenterez les résultats."
+  },
+  {
+    "kind": "timeline",
+    "title": "North has four distinct event times",
+    "items": [
+      "12 seconds | Weather map loaded",
+      "14 seconds | Readiness succeeds",
+      "16 seconds | Endpoint observed ready"
+    ],
+    "take": "A fourth event arrives when the local route is installed",
+    "en": "Watch the North timeline closely. Its map becomes available at second twelve. The readiness check succeeds at fourteen. The endpoint appears ready at sixteen. Write three separate marks on the page. Leave space for a fourth mark when traffic can actually reach the server.",
+    "fr": "Observez attentivement la chronologie de Nord. Sa carte devient disponible à douze secondes. Le contrôle réussit à quatorze secondes. La destination apparaît prête à seize secondes. Tracez trois repères distincts. Réservez une quatrième marque au moment où le trafic atteint effectivement le serveur."
+  },
+  {
+    "kind": "compare",
+    "title": "At twelve seconds, what has changed?",
+    "items": [
+      "Data loaded | True on North",
+      "Pod Ready | Still false at this sample"
+    ],
+    "take": "An application event can precede its observation",
+    "en": "Look only at second twelve. The application has usable data, but the readiness observation still says false. That is possible when a check has yet to confirm the new state. We supplied these times explicitly. They do not predict your own probe intervals.",
+    "fr": "Regardez seulement la douzième seconde. Les données sont utilisables, mais la disponibilité indique encore une valeur fausse. Cela peut arriver avant la confirmation du nouvel état par une sonde. Les horaires sont fournis pour l’exercice. Ils ne prédisent pas vos propres intervalles."
+  },
+  {
+    "kind": "bars",
+    "title": "The first successful readiness signal",
+    "items": [
+      "Running processes | 3",
+      "Ready Pods | 1",
+      "Ready endpoints | 0"
+    ],
+    "take": "At second fourteen only North has passed readiness",
+    "en": "Move ahead by two seconds. All three applications are still running, and one Pod now reports readiness. The endpoint count remains zero. Rather than guessing whether routing works, keep the difference visible and look for the result of the next separate observation.",
+    "fr": "Avançons de deux secondes. Les trois applications fonctionnent toujours, et un pod se déclare maintenant prêt. Le nombre de destinations prêtes reste nul. Au lieu de deviner si le routage fonctionne, conservez cet écart visible et cherchez le résultat de la prochaine observation."
+  },
+  {
+    "kind": "code",
+    "title": "Find the endpoint condition",
+    "items": [
+      "endpoints:",
+      "  - conditions:",
+      "      ready: true",
+      "    targetRef:",
+      "      name: weather-north"
+    ],
+    "take": "This simplified fragment illustrates where to look",
+    "en": "In a slice associated with our Service, look for the endpoint and its conditions. When a target reference is present, match it to the intended Pod and verify identity. The fragment illustrates the field layout. The Python collector stores a simpler readiness flag.",
+    "fr": "Dans une tranche associée au Service, cherchez la destination et ses conditions. Lorsqu’une référence existe, retrouvez le pod visé et vérifiez son identité. L’extrait illustre l’organisation des champs. Le collecteur Python utilise un indicateur de disponibilité plus simple pour cet exercice."
+  },
+  {
+    "kind": "terminal",
+    "title": "At sixteen seconds, the request still fails",
+    "items": [
+      "running          3",
+      "ready Pods       1",
+      "ready endpoints  1",
+      "installed        0",
+      "response         NO_BACKEND"
+    ],
+    "take": "A ready endpoint has appeared before our route",
+    "en": "At sixteen seconds, the endpoint is marked ready. The dispatcher still has no installed route to that destination. Our Python request returns the same unavailable result as before. This is the moment a dashboard limited to endpoint counts would give the operator false confidence.",
+    "fr": "À seize secondes, la destination est marquée prête. Le répartiteur ne possède encore aucune route installée vers elle. La requête Python renvoie le même résultat d’indisponibilité. Voilà le moment où un tableau limité au nombre de destinations prêtes inspirerait une confiance excessive."
+  },
+  {
+    "kind": "quiz",
+    "title": "What can you claim at second sixteen?",
+    "items": [
+      "The passenger saw the forecast",
+      "All three replicas are ready",
+      "One ready endpoint is recorded"
+    ],
+    "take": "The request still reports NO_BACKEND",
+    "en": "You are about to update the station manager. Has every replica become available? Did the passenger receive a forecast? What can you prove without guessing? One ready endpoint was recorded. The request result still says the dispatcher found no destination.",
+    "fr": "Vous allez informer la responsable de la gare. Toutes les répliques sont-elles disponibles ? Le voyageur a-t-il reçu sa météo ? Que pouvez-vous prouver sans faire de supposition ? Une destination prête a été relevée. Le répartiteur indique encore qu’il ne trouve aucun serveur."
+  },
+  {
+    "kind": "route",
+    "title": "At nineteen seconds a request succeeds",
+    "items": [
+      "Display | Ask for weather",
+      "Dispatcher | Select North",
+      "Forecast | HTTP 200 / SUN"
+    ],
+    "take": "The first successful sample identifies its destination",
+    "en": "At second nineteen, North finally appears in our installed destinations. The dispatcher chooses it and receives the expected sunshine marker. Record the successful response and the selected identifier. Now we have evidence that one end to end request succeeded in the model.",
+    "fr": "À dix-neuf secondes, Nord apparaît enfin parmi les destinations installées. Le répartiteur la choisit et obtient le marqueur de soleil attendu. Notez la réussite et l’identifiant sélectionné. Nous avons maintenant la preuve qu’une requête complète a réussi dans notre modèle."
+  },
+  {
+    "kind": "steps",
+    "title": "Report what the timing supports",
+    "items": [
+      "Last sampled failure at second 16",
+      "First sampled success at second 19",
+      "Keep the interval visible"
+    ],
+    "take": "Real samples bracket a transition without pinpointing it",
+    "en": "In the fixture we know the exact installation time because we wrote the input. In the field, two samples usually tell you less. A failure at sixteen and success at nineteen bound the observed change. They cannot exclude other transitions between those checks.",
+    "fr": "Le scénario donne l’heure exacte d’installation puisque nous avons défini cette donnée. Sur le terrain, deux relevés renseignent moins. Un échec à seize secondes puis une réussite à dix-neuf encadrent le changement observé. Ils n’excluent pas d’autres transitions entre les deux contrôles."
+  },
+  {
+    "kind": "detective",
+    "title": "Can the first success fool us again?",
+    "items": [
+      "One sunny result for three copies"
+    ],
+    "take": "Inspect where the successful request went",
+    "en": "A forecast finally appears. Before declaring the incident over, ask which application returned it. North might be doing all the work while East and West still load data. A single correct answer is valuable evidence, but it does not demonstrate spare capacity.",
+    "fr": "Une prévision apparaît enfin. Avant de clore l’incident, demandez quelle application l’a fournie. Nord pourrait faire tout le travail pendant que les autres chargent leurs données. Une bonne réponse est un indice précieux, mais elle ne démontre aucune réserve de capacité."
+  },
+  {
+    "kind": "code",
+    "title": "A deliberately simple selection policy",
+    "items": [
+      "for r in rows:",
+      "    if r['installed']:",
+      "        # use the first installed destination",
+      "        ..."
+    ],
+    "take": "North precedes East and West in this fixture",
+    "en": "Our dispatcher reads the replicas in a fixed order. It selects the first installed destination and returns immediately. This makes the exercise reproducible and easy to inspect. Real Service implementations can distribute requests differently. Never infer a cluster balancing policy from this little loop.",
+    "fr": "Le répartiteur parcourt les répliques dans un ordre fixe. Il choisit la première destination installée puis renvoie la réponse. Cette règle rend l’exercice reproductible et facile à examiner. La répartition réelle peut varier. Ne déduisez aucune politique Kubernetes de cette petite boucle."
+  },
+  {
+    "kind": "terminal",
+    "title": "Follow the selected identifier",
+    "items": [
+      "t          19",
+      "status     200",
+      "body       SUN",
+      "uid        lab-north-01"
+    ],
+    "take": "Preserve a destination identifier in the exercise",
+    "en": "The successful record includes a status, a body and a destination identifier. Match that last field to the North sample. You now know which copy answered this request. Our identifiers are short fictional strings so you can practice the join without sharing real infrastructure details.",
+    "fr": "Le relevé contient un statut, une réponse et un identifiant de destination. Rapprochez ce dernier champ de la ligne Nord. Vous savez maintenant quelle copie a répondu. Nos identifiants fictifs sont courts pour faciliter le rapprochement sans exposer de véritables informations d’infrastructure."
+  },
+  {
+    "kind": "compare",
+    "title": "An empty route or a cold application?",
+    "items": [
+      "NO_BACKEND | No installed destination was found",
+      "WARMING | A selected application lacked data"
+    ],
+    "take": "Two failures can share the same status code",
+    "en": "We included a separate negative control. It deliberately sends a request to North at second eight by forcing a local test flag. The selected application lacks data and returns a warming marker. Both failures share an unavailable status, yet their explanations differ.",
+    "fr": "Nous avons inclus un contrôle négatif distinct. Il force un indicateur local pour envoyer une requête à Nord à huit secondes. L’application sélectionnée manque de données et signale son chargement. Les deux échecs partagent un statut d’indisponibilité, mais leurs explications diffèrent."
+  },
+  {
+    "kind": "timeline",
+    "title": "Understand the early route control",
+    "items": [
+      "Original | No destination at second eight",
+      "Test copy | Mark just North as installed",
+      "Result | WARMING from the selected application"
+    ],
+    "take": "Only a copied row changes in this negative control",
+    "en": "Read the early route section separately from the timeline. It uses a copy of the North record. Only the installed flag changes. The original snapshots remain intact, allowing us to compare the two responses without corrupting the history of the exercise.",
+    "fr": "Lisez le contrôle de routage anticipé séparément de la chronologie. Il utilise une copie du relevé Nord. Seul l’indicateur de route installée change. Les relevés d’origine restent intacts. On peut ainsi comparer les réponses sans altérer l’historique de l’exercice."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which response proves a cold app was selected?",
+    "items": [
+      "WARMING with a destination ID",
+      "NO_BACKEND with no destination",
+      "A green process indicator"
+    ],
+    "take": "The negative control reaches North before its map is loaded",
+    "en": "The display receives the same unavailable status in two experiments. Which additional evidence identifies the one that actually reached a cold application? The warming marker and the destination identifier together. Our empty route response has neither a selected replica nor that marker.",
+    "fr": "Le panneau reçoit le même statut d’indisponibilité dans les deux essais. Quel indice permet de reconnaître celui qui atteint une application encore en démarrage ? Le marqueur de chargement accompagné de l’identifiant de destination. La réponse sans route ne contient ni réplique sélectionnée ni ce marqueur."
+  },
+  {
+    "kind": "bars",
+    "title": "Count results across two deliberate failures",
+    "items": [
+      "Unavailable responses | 2",
+      "Requests reaching North | 1",
+      "Successful forecasts | 0"
+    ],
+    "take": "The status alone merges different failure locations",
+    "en": "Across the two deliberate failures, count two unavailable responses and just one request reaching North. Neither returns a forecast. A chart that counted only error codes would group both events together. Adding destination evidence lets you place the failure more precisely.",
+    "fr": "Sur ces deux échecs volontaires, nous comptons deux réponses d’indisponibilité et une seule requête atteignant Nord. Aucune ne fournit de prévision. Un graphique limité aux codes d’erreur les regrouperait. L’identifiant de destination permet de situer l’échec avec davantage de précision."
+  },
+  {
+    "kind": "steps",
+    "title": "Design the smallest useful request record",
+    "items": [
+      "Preserve sample time and request identity",
+      "Keep status and a safe content marker",
+      "Include the destination when observable"
+    ],
+    "take": "A missing identifier can remain explicitly unknown",
+    "en": "For a real diagnostic collector, keep the sample time and a request identifier. Record the status and a safe marker for the expected content. Include the destination only when you can establish it. An explicit unknown is better than a guessed server name.",
+    "fr": "Pour un collecteur réel, gardez l’heure du relevé et un identifiant de requête. Notez le statut et un marqueur sûr du contenu attendu. Ajoutez la destination seulement si vous pouvez l’établir. Une valeur inconnue vaut mieux qu’un nom de serveur inventé."
+  },
+  {
+    "kind": "trace",
+    "title": "East follows a different clock",
+    "items": [
+      "Loaded | Second 18",
+      "Probe passes | Second 20",
+      "Installed | Second 23"
+    ],
+    "take": "The East endpoint becomes ready at second 22",
+    "en": "Shift your attention to East. Its map loads at second eighteen, its probe passes at twenty, its endpoint becomes ready at twenty two, and its route appears at twenty three. These are input events. The sample table captures only selected moments along that sequence.",
+    "fr": "Passons à la réplique Est. Sa carte arrive à dix-huit secondes, sa sonde réussit à vingt, sa destination est prête à vingt-deux et sa route apparaît à vingt-trois. Ces horaires sont des données d’entrée. Le tableau n’enregistre que certains instants de cette séquence."
+  },
+  {
+    "kind": "bars",
+    "title": "Observe the group at second twenty three",
+    "items": [
+      "Running applications | 3",
+      "Ready Pods | 2",
+      "Installed destinations | 2"
+    ],
+    "take": "Two destinations can answer while the third is warming",
+    "en": "At the next group sample there are three application processes, two ready Pods and two installed destinations. West is still loading. Write down what you would tell the station manager. Service has resumed in the exercise, while the third replica still needs attention.",
+    "fr": "Au relevé suivant, nous comptons trois processus applicatifs, deux pods prêts et deux destinations installées. Ouest charge encore ses données. Que dire à la responsable de la gare ? Le service a repris dans l’exercice, mais la troisième réplique reste à surveiller."
+  },
+  {
+    "kind": "compare",
+    "title": "Eligibility differs from actual selection",
+    "items": [
+      "East | Installed and available",
+      "North | Selected by the sample request"
+    ],
+    "take": "One successful destination does not exercise every replica",
+    "en": "At twenty three, East is eligible in our dispatcher. Which destination actually answers? North still appears first in the list. The request tells you nothing about a direct response from East. That would require a distinct test that deliberately exercises the other replica.",
+    "fr": "À vingt-trois secondes, Est est disponible pour notre répartiteur. Quelle destination répond réellement ? Nord figure toujours en premier. La requête ne démontre aucune réponse directe d’Est. Pour cela, il faudrait un essai distinct qui sollicite volontairement cette autre réplique."
+  },
+  {
+    "kind": "timeline",
+    "title": "West reaches the final milestones",
+    "items": [
+      "27 seconds | Data loaded",
+      "29 seconds | Pod ready",
+      "30 seconds | Endpoint ready"
+    ],
+    "take": "The last installed destination appears at second 33",
+    "en": "West is the slowest copy in this run. Its map loads at twenty seven seconds. Its Pod becomes ready at twenty nine, and the endpoint follows at thirty. The final route appears at thirty three. Mark these events in a separate color on your worksheet.",
+    "fr": "Ouest est la copie la plus lente de cet essai. Les données arrivent à vingt-sept secondes, le pod est prêt à vingt-neuf et la destination à trente. La dernière route apparaît à trente-trois. Marquez ces événements avec une autre couleur sur votre feuille."
+  },
+  {
+    "kind": "terminal",
+    "title": "Write the four counts in order",
+    "items": [
+      "time  running  ready  endpoint  route",
+      "  8      3       0       0       0",
+      " 16      3       1       1       0",
+      " 23      3       2       2       2",
+      " 33      3       3       3       3"
+    ],
+    "take": "All four counts converge only in the final sample",
+    "en": "Read down the application column. It never changes across these four samples. Now read across each row. The columns begin to agree only as the remaining checks catch up. Monitoring a single unchanging process count would have hidden the entire recovery.",
+    "fr": "Lisez la colonne des applications. Elle ne change jamais sur ces quatre relevés. Parcourez maintenant chaque ligne horizontalement. Les colonnes finissent par converger au fil des vérifications. Surveiller uniquement le nombre constant de processus aurait masqué toute la reprise du service."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which sample shows full route installation?",
+    "items": [
+      "Second 19",
+      "Second 33",
+      "Second 23"
+    ],
+    "take": "Wait for all three installed destinations",
+    "en": "The first valid response arrived at nineteen seconds. The second destination was installed at twenty three. Which sample first shows installation for all three replicas? Second thirty three. The first successful forecast and the final installation answer different operational questions.",
+    "fr": "La première réponse valide arrive à dix-neuf secondes. La deuxième destination est installée à vingt-trois. Quel relevé montre pour la première fois trois destinations installées ? Celui de trente-trois secondes. La première réussite et la dernière installation répondent à deux questions différentes."
+  },
+  {
+    "kind": "steps",
+    "title": "Two milestones for the incident timeline",
+    "items": [
+      "First sampled forecast at 19 seconds",
+      "Three installed destinations at 33 seconds",
+      "Difference between these samples is 14 seconds"
+    ],
+    "take": "Do not treat this example as a service objective",
+    "en": "Subtract nineteen from thirty three. Fourteen virtual seconds separate the first successful sample and the first sample with all routes installed. These numbers belong to our tiny exercise. For a service objective you would need a defined workload and measurements over many real starts.",
+    "fr": "Soustrayez dix-neuf de trente-trois. Quatorze secondes virtuelles séparent la première réussite observée du premier relevé complet. Ces nombres appartiennent à notre exercice. Pour fixer un objectif de service, il faudrait définir la charge et mesurer de nombreux démarrages réels."
+  },
+  {
+    "kind": "detective",
+    "title": "What happens if North disappears?",
+    "items": [
+      "Who answered the last request?"
+    ],
+    "take": "Availability needs a separate failover test",
+    "en": "Imagine North disappears just after the final sample. East and West have installed routes, yet we have never actually selected either in the ordinary replay. Predict the outcome, then design a separate controlled test. Keep predictions and measured results in different columns.",
+    "fr": "Imaginez que Nord disparaisse après le dernier relevé. Est et Ouest ont des routes installées, mais la simulation normale ne les a jamais choisies. Prévoyez le résultat puis concevez un essai distinct et contrôlé. Séparez vos hypothèses des résultats effectivement mesurés."
+  },
+  {
+    "kind": "code",
+    "title": "A snapshot begins with identity",
+    "items": [
+      "row = sample('north', 16)",
+      "identity = row['uid']",
+      "when = row['t']"
+    ],
+    "take": "Pair every reading with the object and time",
+    "en": "Open the sample function and identify its two inputs. One chooses a replica, the other chooses a moment. Every output row carries both an identifier and a time. That pairing prevents a common mistake when several copies share almost identical names.",
+    "fr": "Ouvrez la fonction de relevé et repérez ses deux entrées. L’une choisit une réplique, l’autre choisit un instant. Chaque ligne produite contient un identifiant et une heure. Cette association évite une erreur fréquente lorsque plusieurs copies portent des noms presque identiques."
+  },
+  {
+    "kind": "trace",
+    "title": "Collect the state in layers",
+    "items": [
+      "Pod | Node and phase",
+      "Container | State and setup",
+      "Conditions | Ready flags"
+    ],
+    "take": "A useful collector preserves the original fields",
+    "en": "Copy the node and phase first. Then copy both setup entries and the application state. Finally capture the conditions you plan to compare. Keep the original values beside any derived summary so a reviewer can check exactly how you counted ready applications.",
+    "fr": "Copiez d’abord le nœud et la phase. Ajoutez les deux préparatifs et l’état de l’application. Relevez enfin les conditions à comparer. Conservez les valeurs initiales avec tout résumé calculé pour permettre à un collègue de vérifier votre décompte des applications prêtes."
+  },
+  {
+    "kind": "code",
+    "title": "Count a condition explicitly",
+    "items": [
+      "rows = [sample(z, 16) for z in EVENTS]",
+      "ready = sum(",
+      "    r['conditions']['Ready'] for r in rows",
+      ")"
+    ],
+    "take": "The fixture uses Python booleans",
+    "en": "Our exercise stores real Python boolean values. Adding them counts each true value once. A Kubernetes document often stores a condition status as text instead. Parse that text explicitly. Treating every nonempty string as true would count even a written false as success.",
+    "fr": "L’exercice utilise de véritables booléens Python. Leur somme compte chaque valeur vraie une fois. Dans un document Kubernetes, le statut d’une condition est souvent du texte. Interprétez-le explicitement. Considérer toute chaîne non vide comme vraie ferait passer même une valeur fausse pour une réussite."
+  },
+  {
+    "kind": "compare",
+    "title": "The string that breaks a chart",
+    "items": [
+      "Python expression | bool('False') returns True",
+      "Explicit test | 'False' == 'True' returns False"
+    ],
+    "take": "Check the actual representation before aggregating",
+    "en": "Try these two expressions in a Python shell. The word false inside quotation marks is a nonempty string, so the first expression returns true. The second compares the actual spelling. Add a separate branch for unknown or absent values in your collector.",
+    "fr": "Essayez ces deux expressions en Python. Entre guillemets, le mot anglais signifiant faux est une chaîne non vide. La première expression renvoie donc vrai. La seconde compare le texte lui-même. Prévoyez également une branche pour les valeurs inconnues ou absentes."
+  },
+  {
+    "kind": "terminal",
+    "title": "Capture the source of each observation",
+    "items": [
+      "Pod status       Ready condition",
+      "EndpointSlice    ready flag",
+      "Local dispatcher installed destinations",
+      "Request          body and destination"
+    ],
+    "take": "Different sources may have different collection times",
+    "en": "A live collector may fetch Pod status and endpoint information several seconds apart. A client request has its own timestamp as well. Save the observation time for every source. Joining records by Pod name alone can create a timeline that never actually happened.",
+    "fr": "Un collecteur réel peut lire le pod et ses destinations à plusieurs secondes d’intervalle. La requête possède aussi son propre horaire. Conservez le moment de chaque observation. Rapprocher uniquement les noms de pods peut créer une chronologie qui ne s’est jamais produite."
+  },
+  {
+    "kind": "quiz",
+    "title": "What happens to the string False in Python?",
+    "items": [
+      "It becomes an empty string",
+      "It always behaves like zero",
+      "It is truthy when nonempty"
+    ],
+    "take": "Parse the condition text before counting",
+    "en": "A collector receives the word false as a string and passes it directly to the boolean function. Does the conversion produce a negative result? Think about the length of the input. The nonempty string evaluates as true. Compare its contents deliberately instead.",
+    "fr": "Le collecteur reçoit le mot anglais signifiant faux sous forme de chaîne et le convertit directement en booléen. La conversion donne-t-elle faux ? Pensez à la longueur du texte. Une chaîne non vide donne vrai. Comparez explicitement son contenu pour éviter cette erreur."
+  },
+  {
+    "kind": "steps",
+    "title": "Handle evidence you could not collect",
+    "items": [
+      "Keep missing values as unknown",
+      "Store the collection failure separately",
+      "Avoid silently replacing gaps with zeros"
+    ],
+    "take": "An unknown field deserves its own count",
+    "en": "Suppose one endpoint report never arrives. Two known ready destinations and one unknown are different from a complete count of two ready destinations out of three. Make the uncertainty visible. A decision about capacity may depend on that final observation.",
+    "fr": "Imaginez qu’un relevé de destination manque. Deux destinations prêtes et une inconnue diffèrent d’un bilan complet indiquant deux destinations prêtes sur trois. Affichez cette incertitude. Une décision concernant la capacité peut dépendre de cette dernière observation encore absente."
+  },
+  {
+    "kind": "timeline",
+    "title": "A collector should preserve contradictions",
+    "items": [
+      "Pod | Ready observed first",
+      "Endpoint | New snapshot arrives later",
+      "Request | Test at the customer boundary"
+    ],
+    "take": "Keep contradictory samples available for explanation",
+    "en": "Resist the temptation to replace every older reading with the newest value from another source. A delay between sources may be precisely what explains the incident. Preserve each reading and build the explanation from the sequence, including any uncertainty about ordering.",
+    "fr": "Résistez à la tentation de remplacer chaque ancien relevé par la dernière valeur d’une autre source. Un retard entre sources peut justement expliquer l’incident. Conservez chaque lecture et construisez votre explication à partir de la séquence, en précisant les incertitudes sur son ordre."
+  },
+  {
+    "kind": "compare",
+    "title": "The second shift sees matching phase labels",
+    "items": [
+      "North at second 0 | Pending with no node",
+      "East at second 2 | Pending on ridge"
+    ],
+    "take": "Two timestamps and two separate records",
+    "en": "A colleague brings two saved records. Both carry the phase called pending. One describes North at the start of the replay. The other shows East two seconds later. Can you choose the next observation for each without treating them as one event?",
+    "fr": "Un collègue apporte deux relevés enregistrés. Tous deux indiquent une phase en attente. L’un décrit Nord au début de la simulation. L’autre montre Est deux secondes plus tard. Pouvez-vous choisir la prochaine observation pour chacun sans confondre ces deux événements ?"
+  },
+  {
+    "kind": "terminal",
+    "title": "Record one has no assigned node",
+    "items": [
+      "Pod       weather-north",
+      "time      0",
+      "phase     Pending",
+      "node      null"
+    ],
+    "take": "Look for scheduling evidence first",
+    "en": "In the first record the node field is empty. The next useful evidence concerns scheduling. Check the scheduling condition and recent events for this particular Pod. A missing assignment at the first instant could be ordinary startup, so avoid declaring a scheduling failure prematurely.",
+    "fr": "Le champ du nœud est vide dans le premier relevé. Cherchez d’abord des indices concernant le placement. Vérifiez la condition correspondante et les événements récents de ce pod. Une affectation encore absente au premier instant peut être normale. Évitez un diagnostic prématuré."
+  },
+  {
+    "kind": "terminal",
+    "title": "Record two has an assigned node",
+    "items": [
+      "Pod       weather-east",
+      "time      2",
+      "phase     Pending",
+      "node      ridge",
+      "prepare   Running"
+    ],
+    "take": "Look at startup progress on the assigned node",
+    "en": "The second record already names a node. Read the init status and you find preparation in progress. That makes startup evidence more useful than another search for available nodes. Look for changes in the setup state or errors associated with the assigned Pod.",
+    "fr": "Le second relevé indique déjà un nœud. La lecture des états d’initialisation montre une préparation en cours. Les indices de démarrage deviennent plus utiles qu’une nouvelle recherche de nœuds disponibles. Surveillez la progression des préparatifs et les erreurs associées au pod affecté."
+  },
+  {
+    "kind": "steps",
+    "title": "A read-only path on an authorized cluster",
+    "items": [
+      "Read the Pod and its node assignment",
+      "Inspect conditions and current events",
+      "Read the relevant container status"
+    ],
+    "take": "Use the current namespace and object identity",
+    "en": "On an authorized cluster, start from the Pod in the correct namespace. Capture its identity and assignment, then inspect conditions and events. If it has a node, read the relevant container statuses. The most useful detail might be a reason attached to a waiting state.",
+    "fr": "Sur un cluster autorisé, retrouvez le pod dans le bon espace de noms. Relevez son identité et son affectation, puis consultez conditions et événements. Si un nœud existe, examinez les états des conteneurs. Le détail décisif peut être le motif associé à une attente."
+  },
+  {
+    "kind": "code",
+    "title": "How the helper branches",
+    "items": [
+      "if r['phase'] != 'Pending':",
+      "    return 'OTHER_PHASE'",
+      "if r['node'] is None:",
+      "    return 'CHECK_SCHEDULING'",
+      "return 'CHECK_STARTUP'"
+    ],
+    "take": "The helper chooses another observation",
+    "en": "Read the helper as a routing rule for your attention. A different phase leaves this exercise. A pending record without a node points toward scheduling. An assigned pending record points toward startup. The function proposes a useful next check without claiming a root cause.",
+    "fr": "Lisez cette fonction comme une règle qui oriente votre attention. Une autre phase sort de cet exercice. Sans nœud, on examine le placement. Avec un nœud, on examine le démarrage. La fonction suggère une vérification utile sans prétendre avoir découvert la cause."
+  },
+  {
+    "kind": "quiz",
+    "title": "Choose the next pair of checks",
+    "items": [
+      "North scheduling, East startup",
+      "North startup, East scheduling",
+      "Restart both applications"
+    ],
+    "take": "Node assignment separates these two records",
+    "en": "North has no assigned node. East already has one and is preparing its input. Which pair of checks best uses those observations? Inspect scheduling for North and startup for East. The matching pending labels alone could never have supplied that distinction.",
+    "fr": "Nord n’a pas encore de nœud. Est en a déjà un et prépare ses données. Quelle paire de contrôles tient compte de ces observations ? Examinez le placement pour Nord et le démarrage pour Est. Le libellé identique ne suffisait pas à faire cette distinction."
+  },
+  {
+    "kind": "timeline",
+    "title": "A placement problem needs more than a label",
+    "items": [
+      "First sample | No node assigned",
+      "Next evidence | Scheduling condition and events",
+      "Decision | Classify delay only with supporting detail"
+    ],
+    "take": "Capacity is just one possible explanation",
+    "en": "A teammate suggests buying more capacity because North is pending. Ask what evidence supports that particular diagnosis. Placement constraints, timing and available resources can all matter. In our recorded sequence North receives its node at second one. A bigger cluster was never part of the exercise.",
+    "fr": "Un collègue propose d’ajouter de la capacité parce que Nord attend. Demandez quelle preuve soutient cette explication. Contraintes, délais et ressources peuvent intervenir. Dans notre séquence, Nord reçoit son nœud dès la première seconde. Aucun agrandissement du cluster n’est prévu dans cet exercice."
+  },
+  {
+    "kind": "trace",
+    "title": "Return to East and verify progress",
+    "items": [
+      "Second 2 | Preparing",
+      "Second 4 | Verifying",
+      "Second 6 | Loading the map"
+    ],
+    "take": "Follow one object across samples",
+    "en": "Follow the East identifier across the next two samples. Preparation completes, verification starts and the application begins loading at second six. You have turned an ambiguous phase into an observed progression. Preserve that progression when handing the incident to another engineer.",
+    "fr": "Suivez l’identifiant d’Est pendant les deux relevés suivants. La préparation se termine, la vérification commence et l’application charge sa carte à six secondes. Une phase ambiguë devient une progression observée. Conservez cette progression lors de la transmission à un autre ingénieur."
+  },
+  {
+    "kind": "detective",
+    "title": "The station manager calls again",
+    "items": [
+      "When did service return?"
+    ],
+    "take": "Choose the milestone that matches the question",
+    "en": "The station manager calls back. She asks when the service returned. Before giving a number, clarify whether she means the first successful forecast or the moment all routes were installed. The same dataset supports two different answers to those questions.",
+    "fr": "La responsable de la gare rappelle. Elle demande quand le service est revenu. Avant de donner un chiffre, précisez si elle attend la première prévision réussie ou le moment où toutes les routes étaient installées. Les mêmes données fournissent deux réponses différentes."
+  },
+  {
+    "kind": "timeline",
+    "title": "Read the passenger timeline",
+    "items": [
+      "8 seconds | No installed backend",
+      "16 seconds | Still no installed backend",
+      "19 seconds | First sampled forecast"
+    ],
+    "take": "At nineteen seconds the exercise returns SUN",
+    "en": "For the passenger question, use the actual dispatcher results. At eight seconds there is no installed destination. At sixteen the same problem remains. At nineteen the expected forecast appears. That is the earliest successful passenger sample available in the recorded exercise.",
+    "fr": "Pour répondre aux voyageurs, utilisez les résultats du répartiteur. À huit secondes, aucune destination n’est installée. À seize secondes, le même problème persiste. À dix-neuf secondes, la prévision attendue apparaît. C’est la première réussite observée dans les relevés de notre exercice."
+  },
+  {
+    "kind": "bars",
+    "title": "Read the route installation timeline",
+    "items": [
+      "Second 19 | 1",
+      "Second 23 | 2",
+      "Second 33 | 3"
+    ],
+    "take": "Count installed destinations across the final samples",
+    "en": "For the installation question, report one route at nineteen seconds, two at twenty three and three at thirty three. This chart compares a single measure over time. Do not mix it with the earlier chart that compared different measures at one instant.",
+    "fr": "Pour les routes, annoncez une destination à dix-neuf secondes, deux à vingt-trois et trois à trente-trois. Ce graphique suit une seule mesure dans le temps. Distinguez-le du premier graphique, qui comparait plusieurs mesures différentes au même instant de la simulation."
+  },
+  {
+    "kind": "compare",
+    "title": "A common production exception",
+    "items": [
+      "Default example | Ordinary readiness filtering",
+      "Special setting | publishNotReadyAddresses"
+    ],
+    "take": "Check the Service configuration before assuming eligibility",
+    "en": "Our exercise assumes ordinary readiness filtering. Some Services deliberately publish addresses for backends that are not ready, for example to enable peer discovery. Check the actual configuration before assuming how a readiness change affects traffic. Also separate existing connections from new requests.",
+    "fr": "Notre exercice suppose un filtrage ordinaire selon la disponibilité. Certains Services publient volontairement des adresses encore indisponibles, par exemple pour permettre la découverte entre membres. Consultez la configuration avant de prévoir l’effet sur le trafic. Distinguez aussi connexions existantes et nouvelles requêtes."
+  },
+  {
+    "kind": "steps",
+    "title": "Try the worksheet without the solution",
+    "items": [
+      "Hide the installed count at second 16",
+      "Keep the ready endpoint count visible",
+      "Predict what the request will tell you"
+    ],
+    "take": "A ready endpoint alone cannot reveal the client outcome",
+    "en": "Cover the installed count and the request result at second sixteen. Leave the single ready endpoint visible. Ask a partner whether the passenger can receive a forecast. The strongest answer asks to see the request. Reveal the unavailable result and explain why it matters.",
+    "fr": "Masquez le nombre de routes et la réponse à seize secondes. Laissez visible l’unique destination prête. Demandez à un partenaire si le voyageur reçoit sa météo. La meilleure réponse consiste à réclamer le résultat du test. Révélez ensuite l’indisponibilité et expliquez son importance."
+  },
+  {
+    "kind": "quiz",
+    "title": "What should the final handoff say?",
+    "items": [
+      "Every process was broken",
+      "All routes existed at second 14",
+      "First sampled success at second 19"
+    ],
+    "take": "Pair that milestone with three installed routes at second 33",
+    "en": "Choose the statement supported by the request history. Were all processes broken? Did every route exist at fourteen seconds? When did we first observe the required response? The first successful sample arrived at nineteen seconds. Complete installation came later in the exercise.",
+    "fr": "Choisissez l’affirmation confirmée par l’historique des requêtes. Tous les processus étaient-ils défaillants ? Toutes les routes existaient-elles à quatorze secondes ? Quand avons-nous observé la réponse demandée ? Le premier succès apparaît à dix-neuf secondes. L’installation complète arrive plus tard dans cet exercice."
+  },
+  {
+    "kind": "terminal",
+    "title": "Replay and compare your worksheet",
+    "items": [
+      "python -B demo.py",
+      "pending[0]   CHECK_SCHEDULING",
+      "pending[1]   CHECK_STARTUP",
+      "early_route  WARMING",
+      "timeline     First SUN at 19"
+    ],
+    "take": "Check the negative control and both pending examples",
+    "en": "Run the script again with assertions enabled. Check the two pending recommendations, the early routing control and the first sunshine response. If your worksheet differs, identify which column you compared. Many mistakes come from substituting a readiness flag for an actual request.",
+    "fr": "Relancez le programme avec les assertions actives. Vérifiez les deux recommandations, le contrôle de routage anticipé et le premier retour de soleil. Si votre feuille diffère, identifiez la colonne comparée. Beaucoup d’erreurs viennent d’une confusion entre disponibilité déclarée et requête réellement testée."
+  },
+  {
+    "kind": "trace",
+    "title": "Three questions to carry into the next incident",
+    "items": [
+      "Process | Is it running?",
+      "Readiness | Can it serve?",
+      "Request | Did this path work?"
+    ],
+    "take": "Return to the passenger experience",
+    "en": "The dashboard was telling the truth about three running processes. The passenger was also telling the truth about a blank screen. Your timeline connects those reports through readiness, endpoint observations and a tested route. Keep one question for every future incident. What did the customer actually receive?",
+    "fr": "Le tableau décrivait correctement trois processus actifs. Le voyageur décrivait aussi fidèlement son écran vide. Votre chronologie relie ces observations grâce à la disponibilité, aux destinations et au trajet testé. Gardez cette question pour le prochain incident. Qu’a réellement reçu le client ?"
+  }
+]

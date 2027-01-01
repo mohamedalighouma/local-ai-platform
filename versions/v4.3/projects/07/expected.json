@@ -1,0 +1,98 @@
+{
+  "decisions": {
+    "excerpt": {
+      "A7": "payments",
+      "K2": "payments",
+      "M8": "hold",
+      "T4": "storage",
+      "V9": "search",
+      "Z1": "hold"
+    },
+    "local_rule": {
+      "A7": "payments",
+      "K2": "payments",
+      "M8": "identity",
+      "T4": "storage",
+      "V9": "search",
+      "Z1": "hold"
+    },
+    "name_guess": {
+      "A7": "payments",
+      "K2": "payments",
+      "M8": "payments",
+      "T4": "payments",
+      "V9": "payments",
+      "Z1": "payments"
+    },
+    "name_hold": {
+      "A7": "hold",
+      "K2": "hold",
+      "M8": "hold",
+      "T4": "hold",
+      "V9": "hold",
+      "Z1": "hold"
+    }
+  },
+  "human_timing": "Run --practice name, --practice excerpt or --practice local separately.",
+  "names": {
+    "A7": "report.log",
+    "K2": "report.log",
+    "M8": "report.log",
+    "T4": "report.log",
+    "V9": "report.log",
+    "Z1": "report.log"
+  },
+  "scores": {
+    "excerpt": {
+      "correct": 4,
+      "held": 2,
+      "wrong": 0
+    },
+    "local_rule": {
+      "correct": 5,
+      "held": 1,
+      "wrong": 0
+    },
+    "name_guess": {
+      "correct": 2,
+      "held": 0,
+      "wrong": 4
+    },
+    "name_hold": {
+      "correct": 0,
+      "held": 6,
+      "wrong": 0
+    }
+  },
+  "states": {
+    "A7": "OK",
+    "K2": "OK",
+    "M8": "OK",
+    "T4": "OK",
+    "V9": "OK",
+    "Z1": "PATH"
+  },
+  "visible": {
+    "A7": {
+      "case": "A7",
+      "excerpt": "card declined"
+    },
+    "K2": {
+      "case": "K2",
+      "excerpt": "card timeout"
+    },
+    "M8": {
+      "case": "M8",
+      "excerpt": "page slow"
+    },
+    "T4": {
+      "case": "T4",
+      "excerpt": "quota reached"
+    },
+    "V9": {
+      "case": "V9",
+      "excerpt": "index behind"
+    },
+    "Z1": null
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "reads": 5,
+  "ready": 3,
+  "records": 5,
+  "statuses": {
+    "R14": "READY",
+    "R27": "READY",
+    "R32": "READY",
+    "R46": "READY",
+    "R58": "RESTRICTED"
+  },
+  "tests": {
+    "absent": {
+      "state": "NO_BUNDLE",
+      "trace": [
+        [
+          "matches",
+          1
+        ]
+      ],
+      "visible": null
+    },
+    "changed": {
+      "state": "UNAPPROVED",
+      "trace": [
+        [
+          "matches",
+          1
+        ],
+        [
+          "read",
+          "R32"
+        ]
+      ],
+      "visible": null
+    },
+    "duplicate": {
+      "state": "AMBIGUOUS",
+      "trace": [
+        [
+          "matches",
+          2
+        ]
+      ],
+      "visible": null
+    },
+    "long": {
+      "state": "OVER_LIMIT",
+      "trace": [
+        [
+          "matches",
+          1
+        ],
+        [
+          "read",
+          "R32"
+        ]
+      ],
+      "visible": null
+    },
+    "name": {
+      "state": "BAD_ID",
+      "trace": [],
+      "visible": null
+    },
+    "notes": {
+      "state": "READY",
+      "trace": [
+        [
+          "matches",
+          1
+        ],
+        [
+          "read",
+          "R32"
+        ]
+      ],
+      "visible": {
+        "case": "R32",
+        "excerpt": "checkout late"
+      }
+    },
+    "restricted": {
+      "state": "RESTRICTED",
+      "trace": [
+        [
+          "matches",
+          1
+        ]
+      ],
+      "visible": null
+    },
+    "reversed": {
+      "state": "READY",
+      "trace": [
+        [
+          "matches",
+          1
+        ],
+        [
+          "read",
+          "R32"
+        ]
+      ],
+      "visible": {
+        "case": "R32",
+        "excerpt": "checkout late"
+      }
+    },
+    "unknown": {
+      "state": "MISSING",
+      "trace": [
+        [
+          "matches",
+          0
+        ]
+      ],
+      "visible": null
+    },
+    "valid": {
+      "state": "READY",
+      "trace": [
+        [
+          "matches",
+          1
+        ],
+        [
+          "read",
+          "R32"
+        ]
+      ],
+      "visible": {
+        "case": "R32",
+        "excerpt": "checkout late"
+      }
+    }
+  },
+  "unique_ids": 5,
+  "unique_names": 1
+}

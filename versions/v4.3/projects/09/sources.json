@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+    "scope": "Startup, readiness and liveness probes have different consequences."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+    "scope": "Pod phase, conditions, containers and scheduling."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/",
+    "scope": "Regular init containers run sequentially until they succeed."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/",
+    "scope": "EndpointSlice ready and serving conditions, terminal states and exceptions."
+  },
+  {
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-init-containers/",
+    "scope": "Inspect progress through init status, detailed events and logs."
+  }
+]

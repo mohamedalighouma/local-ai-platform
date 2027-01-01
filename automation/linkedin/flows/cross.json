@@ -1,0 +1,470 @@
+[
+  {
+    "id": "MotionCross202701",
+    "name": "Motion 2027 / inventory vertical videos",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "d4db25fc-cb42-4469-b419-fcf56f888186",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "30 3 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "15f99155-300e-4ce6-a438-5907e6985007",
+        "name": "inventory",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          250,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/inventory",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "inventory",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "MotionCross202702",
+    "name": "Motion 2027 / youtube monitor",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "11c3fa29-e681-4f95-8d12-cec45486804e",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "12 * * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "bace438a-84d5-4613-adbe-15494218b27b",
+        "name": "youtube",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          250,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/youtube",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "youtube",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "MotionCross202703",
+    "name": "Motion 2027 / instagram vertical videos",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "7b6d8430-043e-4702-ba54-93011eb377be",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "0,10,20 18 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "056e079a-714e-461d-acb5-ad7ac650a624",
+        "name": "instagram",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          250,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/instagram",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "instagram",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "MotionCross202704",
+    "name": "Motion 2027 / facebook vertical videos",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "679d1b61-dfbf-434e-a770-63fc8a304749",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "2,12,22 18 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "6c9b8612-11d7-494b-98bd-934038e5d6b6",
+        "name": "facebook",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          250,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/facebook",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "facebook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "MotionCross202705",
+    "name": "Motion 2027 / tiktok vertical videos",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "id": "36b4a0be-1d25-4ffd-9642-818eeacde068",
+        "name": "Timer",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "40 * * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ff4bc39a-09e4-41af-a13b-6bbe97ad2d14",
+        "name": "tiktok",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          250,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/tiktok",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Timer": {
+        "main": [
+          [
+            {
+              "node": "tiktok",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "MotionCrossDry01",
+    "name": "Motion cross-platform checks",
+    "active": false,
+    "nodes": [
+      {
+        "id": "48778419-ff9a-4869-b283-21fdf1f3ca88",
+        "name": "Start",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {}
+      },
+      {
+        "id": "15f99155-300e-4ce6-a438-5907e6985007",
+        "name": "inventory",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          250,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/check/inventory",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "bace438a-84d5-4613-adbe-15494218b27b",
+        "name": "youtube",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          500,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/check/youtube",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "056e079a-714e-461d-acb5-ad7ac650a624",
+        "name": "instagram",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          750,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/check/instagram",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "6c9b8612-11d7-494b-98bd-934038e5d6b6",
+        "name": "facebook",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1000,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/check/facebook",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      },
+      {
+        "id": "ff4bc39a-09e4-41af-a13b-6bbe97ad2d14",
+        "name": "tiktok",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1250,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://crosspost:8071/check/tiktok",
+          "options": {
+            "timeout": 600000
+          }
+        }
+      }
+    ],
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "connections": {
+      "Start": {
+        "main": [
+          [
+            {
+              "node": "inventory",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "inventory": {
+        "main": [
+          [
+            {
+              "node": "youtube",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "youtube": {
+        "main": [
+          [
+            {
+              "node": "instagram",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "instagram": {
+        "main": [
+          [
+            {
+              "node": "facebook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "facebook": {
+        "main": [
+          [
+            {
+              "node": "tiktok",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
+]

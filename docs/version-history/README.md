@@ -1,0 +1,29 @@
+# Engineering history and comparison
+
+[Platform overview](../../README.md) · [Media evidence](../multilingual-production/README.md)
+
+Version labels follow the surviving directories. These are recovered snapshots. No original release dates were assigned to Git commits. V2, V4.1 and V4.2 survive as embedded stages. V4.5 has a separate media candidate.
+
+| Snapshot | New engineering work | Engine | Narration | Verified output |
+|---|---|---|---|---|
+| [v3](../../versions/v3/README.md) | A shared clock for two voices | Python, Pillow, NumPy | Piper EN/FR | 1,800 s |
+| [v4](../../versions/v4/README.md) | Evidence before animation | Python, Pillow, NumPy | Piper EN/FR | 210 s |
+| [v4.3](../../versions/v4.3/README.md) | Recover a batch by chapter | Node + Python, FFmpeg | Piper EN/FR | 5 h |
+| [v4.5.1](../../versions/v4.5.1/README.md) | A more legible checkout lesson | Node + Python, FFmpeg | Piper EN/FR | 30 min |
+| [v4.6](../../versions/v4.6/README.md) | Direct the viewer’s attention | Node + Python, FFmpeg | Piper EN/FR | 30 min |
+| [v4.7](../../versions/v4.7/README.md) | Make the failure reproducible | Node + Python, FFmpeg | Piper EN/FR | 30 min |
+| [v5.0](../../versions/v5.0/README.md) | Localize the picture and the voice | Node + Python, FFmpeg | Piper EN/FR | 800 files |
+| [v6.0](../../versions/v6.0/README.md) | Coordinate two language queues | Node Canvas + Python | Piper EN + Supertonic AR | 15 h |
+
+All versions use local media processing. V3–V5 use authored text. References to Ollama in guards or training content are insufficient evidence of inference. Only the separate campaign has verified Qwen3 review records.
+
+## Visual index
+
+[v3](../infographics/v3.svg)
+[v4](../infographics/v4.svg)
+[v4.3](../infographics/v4.3.svg)
+[v4.5.1](../infographics/v4.5.1.svg)
+[v4.6](../infographics/v4.6.svg)
+[v4.7](../infographics/v4.7.svg)
+[v5.0](../infographics/v5.0.svg)
+[v6.0](../infographics/v6.0.svg)

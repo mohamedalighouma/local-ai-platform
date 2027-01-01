@@ -1,0 +1,52 @@
+{
+  "early": {
+    "sample": "run17-t05",
+    "phase": "Running",
+    "slice": {
+      "apiVersion": "discovery.k8s.io/v1",
+      "kind": "EndpointSlice",
+      "metadata": {
+        "name": "checkout-demo",
+        "namespace": "shop",
+        "labels": {"kubernetes.io/service-name": "checkout"}
+      },
+      "addressType": "IPv4",
+      "ports": [{"name": "http", "port": 8080, "protocol": "TCP"}],
+      "endpoints": [{
+        "addresses": ["192.0.2.7"],
+        "targetRef": {"kind": "Pod", "namespace": "shop", "name": "checkout-7", "uid": "pod-7"},
+        "conditions": {"ready": false, "terminating": false}
+      }]
+    }
+  },
+  "late": {
+    "sample": "run17-t20",
+    "phase": "Running",
+    "slice": {
+      "apiVersion": "discovery.k8s.io/v1",
+      "kind": "EndpointSlice",
+      "metadata": {
+        "name": "checkout-demo",
+        "namespace": "shop",
+        "labels": {"kubernetes.io/service-name": "checkout"}
+      },
+      "addressType": "IPv4",
+      "ports": [{"name": "http", "port": 8080, "protocol": "TCP"}],
+      "endpoints": [{
+        "addresses": ["192.0.2.7"],
+        "targetRef": {"kind": "Pod", "namespace": "shop", "name": "checkout-7", "uid": "pod-7"},
+        "conditions": {"ready": true, "terminating": false}
+      }]
+    },
+    "canary": {
+      "sample": "run17-t20",
+      "request": {"method": "GET", "path": "/checkout/preview", "cart": "cart-17"},
+      "response": {
+        "pod_uid": "pod-7",
+        "revision": "r42",
+        "status": 200,
+        "body": {"cart": "cart-17", "currency": "EUR", "total_cents": 1299}
+      }
+    }
+  }
+}

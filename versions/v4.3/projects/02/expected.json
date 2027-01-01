@@ -1,0 +1,132 @@
+{
+  "choices": [
+    "A",
+    "B",
+    "A",
+    "B"
+  ],
+  "events": [
+    [
+      "S1",
+      "client",
+      "/catalog/7"
+    ],
+    [
+      "S1",
+      "service",
+      "A"
+    ],
+    [
+      "S1",
+      "A",
+      "/catalog/7"
+    ],
+    [
+      "K1",
+      "client",
+      "/books/7"
+    ],
+    [
+      "K1",
+      "proxy",
+      "/books/7"
+    ],
+    [
+      "K2",
+      "client",
+      "/catalog/7"
+    ],
+    [
+      "K2",
+      "proxy",
+      "/catalog/7"
+    ],
+    [
+      "K2",
+      "service",
+      "B"
+    ],
+    [
+      "K2",
+      "B",
+      "/catalog/7"
+    ],
+    [
+      "S2",
+      "client",
+      "/catalog/7"
+    ],
+    [
+      "S2",
+      "service",
+      "A"
+    ],
+    [
+      "S2",
+      "A",
+      "/catalog/7"
+    ],
+    [
+      "K3",
+      "client",
+      "/catalog/8"
+    ],
+    [
+      "K3",
+      "proxy",
+      "/catalog/8"
+    ],
+    [
+      "K3",
+      "service",
+      "B"
+    ],
+    [
+      "K3",
+      "B",
+      "/catalog/8"
+    ]
+  ],
+  "results": [
+    [
+      "S1",
+      200,
+      "Atlas",
+      true
+    ],
+    [
+      "K1",
+      404,
+      "route-missing",
+      false
+    ],
+    [
+      "K2",
+      200,
+      "Atlas",
+      true
+    ],
+    [
+      "S2",
+      200,
+      "Atlas",
+      true
+    ],
+    [
+      "K3",
+      404,
+      "book-missing",
+      false
+    ]
+  ],
+  "smoke": {
+    "corrected": {
+      "kiosk": true,
+      "staff": true
+    },
+    "initial": {
+      "kiosk": false,
+      "staff": true
+    }
+  }
+}

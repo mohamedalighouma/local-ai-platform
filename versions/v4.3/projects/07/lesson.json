@@ -1,0 +1,957 @@
+[
+  {
+    "kind": "detective",
+    "title": "You have six reports and a guest",
+    "items": [
+      "Which screen would you share?"
+    ],
+    "take": "Choose the audience before choosing the fields.",
+    "en": "A consultant joins your incident call and asks to see one attachment. The report contains a useful clue, but its folder name identifies a customer. Would you share your file browser, copy the first line, or ask a teammate to review it?",
+    "fr": "Un consultant rejoint votre réunion d’incident et souhaite voir une pièce jointe. Le rapport contient un indice utile, mais son dossier identifie un client. Montreriez-vous votre explorateur de fichiers, copieriez-vous la première ligne ou demanderiez-vous une relecture à un collègue ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Two people need different views",
+    "items": [
+      "Local operator | Can check approved internal evidence",
+      "Guest | Needs a safe symptom and reference"
+    ],
+    "take": "A useful local detail can be irrelevant to the guest.",
+    "en": "Our local operator can investigate the attachment inside an approved workspace. The guest only needs enough information to recommend a team. Those two tasks overlap, but they require different views. We'll design each one before comparing the decisions they support.",
+    "fr": "Notre opérateur peut examiner la pièce jointe dans un espace interne autorisé. Le consultant souhaite seulement recommander une équipe. Ces deux missions se recoupent, mais elles exigent des vues différentes. Nous allons les préparer avant de comparer les décisions possibles."
+  },
+  {
+    "kind": "trace",
+    "title": "Try three views of the same queue",
+    "items": [
+      "View one | Name only",
+      "View two | Approved excerpt",
+      "View three | Local review"
+    ],
+    "take": "Keep the same six reports across the three conditions.",
+    "en": "Picture three desks receiving the same six reports. The first gets filenames, the second gets short approved excerpts, and the third can request a local observation. Which desk will make fewer wrong assignments? Keep a separate count of cases each desk leaves unresolved.",
+    "fr": "Imaginez trois postes recevant les six mêmes rapports. Le premier voit les noms, le deuxième de courts extraits validés et le troisième peut demander une observation interne. Quel poste fera le moins d’erreurs ? Comptez séparément les dossiers laissés en attente."
+  },
+  {
+    "kind": "steps",
+    "title": "Define a fair comparison",
+    "items": [
+      "Keep a fixed batch of fictional cases",
+      "Check every visible field",
+      "Measure correct, wrong and held decisions"
+    ],
+    "take": "A withheld case should have its own outcome.",
+    "en": "Our experiment uses invented records and a fixed answer key. We'll inspect every field that could appear in the guest preview. Then we'll count correct assignments, wrong assignments and deliberate holds. A hold protects a decision we cannot yet justify, but it still leaves work.",
+    "fr": "Notre expérience utilise des fiches fictives et un corrigé fixe. Nous examinerons chaque champ visible dans l’aperçu du consultant. Puis nous compterons les bonnes affectations, les erreurs et les attentes volontaires. Suspendre une décision injustifiée laisse tout de même du travail."
+  },
+  {
+    "kind": "terminal",
+    "title": "Choose your starting mode",
+    "items": [
+      "python -I -B demo.py --practice name",
+      "python -I -B demo.py --practice excerpt",
+      "python -I -B demo.py --practice local"
+    ],
+    "take": "Use a fresh operator for each mode when comparing times.",
+    "en": "If you're practicing with colleagues, pause here before anyone sees the answers. Give each person one of these commands in the lesson folder. They can time their decisions independently. If you're working alone, use the rest of the lesson as a guided walkthrough.",
+    "fr": "Si vous travaillez entre collègues, faites une pause avant de découvrir les réponses. Attribuez à chacun une commande dans le dossier d’exercice. Chaque personne pourra chronométrer ses décisions. Si vous êtes seul, suivez la suite de la leçon comme un exercice guidé."
+  },
+  {
+    "kind": "route",
+    "title": "Keep the exercise entirely local",
+    "items": [
+      "Records | Invented",
+      "Engine | Python only",
+      "Guest | Proposed view"
+    ],
+    "take": "No external assistant or consultant receives these examples.",
+    "en": "Every report in this demonstration lives inside the supplied Python program. We use a simple routing rule to make the decisions reproducible. The guest is a role in the exercise. No customer files are opened and no previews are transmitted over the network.",
+    "fr": "Chaque rapport de la démonstration existe dans le programme Python fourni. Une règle de routage simple rend les décisions reproductibles. Le consultant est un rôle dans l’exercice. Aucun fichier client n’est ouvert et aucun aperçu ne circule sur le réseau."
+  },
+  {
+    "kind": "timeline",
+    "title": "One decision can have two consequences",
+    "items": [
+      "Before sharing | Check the permitted content",
+      "While routing | Choose a team or hold",
+      "After routing | Audit what the guest could see"
+    ],
+    "take": "Accuracy and disclosure must both be examined.",
+    "en": "Suppose the guest identifies the right team by reading a customer name hidden in a path. The routing decision would score a point, but the preview would have failed its separate disclosure check. We need evidence for both outcomes before accepting the design.",
+    "fr": "Supposons que le consultant identifie la bonne équipe grâce au nom d’un client caché dans un chemin. Le routage gagnerait un point, mais l’aperçu échouerait au contrôle de divulgation. Nous devons vérifier ces deux résultats avant d’accepter la conception."
+  },
+  {
+    "kind": "quiz",
+    "title": "What would make a guest preview acceptable?",
+    "items": [
+      "A correct decision alone",
+      "The quickest reply",
+      "Approved fields and enough evidence"
+    ],
+    "take": "Check the contents as well as the decision.",
+    "en": "The fastest reviewer happens to choose the right team. Before recommending that interface to a colleague, what else should you check? Inspect the approved fields and verify that the evidence supports the choice without exposing information outside the guest's task.",
+    "fr": "La personne la plus rapide choisit la bonne équipe. Avant de recommander cette interface à un collègue, quel autre contrôle effectuer ? Examinez les champs autorisés et vérifiez que les indices justifient le choix sans exposer des informations étrangères à la mission du consultant."
+  },
+  {
+    "kind": "terminal",
+    "title": "Meet the six case references",
+    "items": [
+      "K2   V9   T4",
+      "A7   M8   Z1",
+      "filename = report.log"
+    ],
+    "take": "The references let us connect results without displaying folders.",
+    "en": "Read the six short references in order. Each one identifies a different practice case. The characters carry no team information in this exercise. Using these references lets us compare decisions across views without copying the customer folder into a shared spreadsheet.",
+    "fr": "Lisez les six références dans l’ordre. Chacune désigne une fiche différente. Les caractères ne donnent aucune indication sur l’équipe dans cet exercice. Ces références permettent de comparer les décisions entre plusieurs vues sans copier le dossier du client dans un tableau partagé."
+  },
+  {
+    "kind": "code",
+    "title": "The minimum fixture for this comparison",
+    "items": [
+      "@dataclass(frozen=True)",
+      "class Case:",
+      "    key: str",
+      "    path: str",
+      "    snippet: str"
+    ],
+    "take": "Keep the local source separate from the shared representation.",
+    "en": "Each local fixture has three values. The key connects our different results, the path represents the original location, and the snippet is a candidate for sharing. Calling something a candidate is important. It still has to pass our checks before entering the guest preview.",
+    "fr": "Chaque exemple local comporte trois valeurs. La clé relie les résultats, le chemin représente l’emplacement initial et l’extrait est un candidat au partage. Le mot candidat est important. L’extrait doit réussir nos contrôles avant d’entrer dans l’aperçu du consultant."
+  },
+  {
+    "kind": "compare",
+    "title": "An alias is useful but limited",
+    "items": [
+      "Reference | K2",
+      "Source location | A folder reserved for the operator"
+    ],
+    "take": "A short identifier can still be linkable.",
+    "en": "An alias keeps the original path off the guest's screen. It does not guarantee anonymity. Someone with access to the internal mapping could connect the alias back to a record. Use an identifier approved for the particular audience and protect the mapping separately.",
+    "fr": "Une référence courte retire le chemin initial de l’écran du consultant. Elle ne garantit pas l’anonymat. Une personne disposant de la correspondance interne pourrait retrouver la fiche. Choisissez une référence autorisée pour ce public et protégez séparément la table de correspondance."
+  },
+  {
+    "kind": "code",
+    "title": "Save the starting state",
+    "items": [
+      "def frozen():",
+      "    rows = [asdict(c) for c in data]",
+      "    return json.dumps(rows, sort_keys=True)",
+      "initial = frozen()"
+    ],
+    "take": "Compare the source before and after the benchmark.",
+    "en": "Before building any views, the script serializes the six local fixtures in a consistent form. At the end it compares that snapshot with a fresh one. This catches accidental changes to the final source values. It cannot certify every event that happened between those checks.",
+    "fr": "Avant de construire les vues, le script sérialise les six fiches sous une forme stable. Il compare ensuite cet état initial à une nouvelle copie. Cela détecte les changements accidentels des valeurs finales. Ce contrôle ne décrit pas chaque événement intermédiaire."
+  },
+  {
+    "kind": "steps",
+    "title": "Give the reviewer a clear answer set",
+    "items": [
+      "payments or search",
+      "storage or identity",
+      "hold when evidence is insufficient"
+    ],
+    "take": "All three modes use the same five responses.",
+    "en": "The exercise offers four team names and a fifth response that puts the case on hold. Restricting the choices helps us compare results directly. The practice prompt accepts those words in English, so keep this list on screen if you're working in French.",
+    "fr": "L’exercice propose quatre équipes et une cinquième réponse pour suspendre la décision. Limiter les choix facilite la comparaison des résultats. L’outil attend ces mots en anglais. Gardez donc cette liste à l’écran si vous travaillez en français."
+  },
+  {
+    "kind": "trace",
+    "title": "One ticket, three records of what happened",
+    "items": [
+      "Input | Visible fields",
+      "Decision | Team or hold",
+      "Evaluation | Compare by key"
+    ],
+    "take": "The source path is absent from the scoring table.",
+    "en": "For each case we'll keep the fields available to the reviewer, the resulting decision and a comparison with the expected team. These pieces answer different questions during an audit. A mistaken assignment might come from missing context, incorrect routing or an unsuitable fixture.",
+    "fr": "Pour chaque fiche, nous garderons les champs accessibles, la décision obtenue et une comparaison avec l’équipe attendue. Ces éléments répondent à différentes questions pendant une vérification. Une erreur peut venir du contexte manquant, du routage ou d’un exemple inadapté."
+  },
+  {
+    "kind": "timeline",
+    "title": "Run the reference comparison",
+    "items": [
+      "Start | Use the supplied script without options",
+      "Inspect | Read names, states and visible objects",
+      "Finish | Compare decisions with scores"
+    ],
+    "take": "Keep reference results separate from human practice sessions.",
+    "en": "Run the demo script without any practice option to obtain the reproducible comparison. It prints a JSON document with each view and its outcome. These are decisions made by code. Later we'll use a separate interactive mode to record the time taken by a person.",
+    "fr": "Lancez le script sans option d’exercice pour obtenir la comparaison reproductible. Il affiche un document JSON avec les vues et les résultats. Ces décisions sont prises par du code. Plus tard, le mode interactif mesurera séparément le temps pris par une personne."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which part must stay fixed across the views?",
+    "items": [
+      "The cases and scoring key",
+      "The visible fields",
+      "The decisions themselves"
+    ],
+    "take": "Vary the view while preserving the cases.",
+    "en": "Imagine the excerpt desk receives easier tickets than the filename desk. Would a higher score reveal which interface helped more? Decide what needs to remain constant. Keep the same underlying cases and scoring key while changing the information available to each reviewer.",
+    "fr": "Imaginez que le poste des extraits reçoive des tickets plus faciles que celui des noms. Un meilleur score montrerait-il quelle interface aide davantage ? Décidez ce qui doit rester constant. Gardez les mêmes fiches et le même corrigé tout en faisant varier les informations visibles."
+  },
+  {
+    "kind": "detective",
+    "title": "What can a filename actually tell you?",
+    "items": [
+      "A familiar name can hide six jobs."
+    ],
+    "take": "Check whether the name distinguishes any team.",
+    "en": "The first desk receives only a reference and the final filename. Take a moment to choose between payments and search for the first report. Then try the second. If you feel like you're flipping a coin, inspect what the two cards actually have in common.",
+    "fr": "Le premier poste reçoit seulement une référence et le nom final du fichier. Prenez un instant pour choisir entre paiements et recherche pour le premier rapport. Essayez ensuite le deuxième. Si vous avez l’impression de jouer au hasard, examinez les éléments communs aux deux fiches."
+  },
+  {
+    "kind": "code",
+    "title": "Build a name-only card",
+    "items": [
+      "name = PurePosixPath(c.path).name",
+      "card = {'case': c.key, 'name': name}",
+      "print(json.dumps(card))"
+    ],
+    "take": "Extracting a final name omits the parent folders.",
+    "en": "The path library gives us the final component of these fictional paths. The practice prompt adds the case reference so a person can track the decision. In our fixed data the final component is always the same, which makes the name a poor routing feature.",
+    "fr": "La bibliothèque de chemins renvoie le dernier élément de nos chemins fictifs. L’exercice ajoute la référence pour permettre le suivi des décisions. Dans nos données, le dernier élément est toujours identique. Ce nom donne donc très peu d’information pour le routage."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read all six cards before guessing",
+    "items": [
+      "K2  report.log",
+      "V9  report.log",
+      "T4  report.log",
+      "A7  report.log",
+      "M8  report.log",
+      "Z1  report.log"
+    ],
+    "take": "A repeated label offers no separation in this batch.",
+    "en": "Look down the right column and count the different names. There is only one. We deliberately removed the information that could distinguish the teams. A conservative policy can acknowledge this and leave every ticket on hold until more suitable evidence becomes available.",
+    "fr": "Parcourez la colonne de droite et comptez les noms distincts. Il n’y en a qu’un. Nous avons volontairement retiré les éléments qui distingueraient les équipes. Une règle prudente peut donc suspendre tous les tickets en attendant des indices plus utiles."
+  },
+  {
+    "kind": "compare",
+    "title": "Try two policies on identical names",
+    "items": [
+      "Conservative | Hold every ticket",
+      "Forced choice | Send every ticket to payments"
+    ],
+    "take": "The same view can produce different operational costs.",
+    "en": "Let's compare two extreme reactions to that uncertainty. One policy refuses every assignment. Another sends every ticket to payments, simply because the operator must choose something. The second policy is deliberately arbitrary. It gives us a baseline for measuring the cost of guessing.",
+    "fr": "Comparons deux réactions extrêmes à cette incertitude. Une règle refuse toute affectation. L’autre envoie chaque ticket aux paiements parce que l’opérateur doit absolument choisir. Cette seconde règle est volontairement arbitraire. Elle permet de mesurer le coût des décisions au hasard."
+  },
+  {
+    "kind": "bars",
+    "title": "Count the consequences of guessing",
+    "items": [
+      "Correct | 2",
+      "Wrong | 4",
+      "Held | 0"
+    ],
+    "take": "A fully assigned queue can contain four routing mistakes.",
+    "en": "The forced policy sends all six reports to one team. Two happen to belong there, and four do not. That clears the intake queue on paper while transferring four errors to another team. A dashboard measuring only assigned volume would miss every one of those mistakes.",
+    "fr": "La règle forcée envoie les six rapports à la même équipe. Deux lui appartiennent réellement et quatre sont mal dirigés. La file initiale semble vide, mais quatre erreurs arrivent ailleurs. Un tableau mesurant uniquement le volume affecté ne verrait aucune de ces erreurs."
+  },
+  {
+    "kind": "bars",
+    "title": "What happens when the desk refuses to guess?",
+    "items": [
+      "Correct | 0",
+      "Wrong | 0",
+      "Held | 6"
+    ],
+    "take": "Zero wrong decisions can coexist with zero useful assignments.",
+    "en": "The conservative baseline reports zero wrong assignments, which sounds encouraging until you see six cases on hold. Both policies lose something important. One creates unnecessary work through wrong transfers, while the other cannot advance any case using the evidence it receives.",
+    "fr": "La règle prudente indique zéro erreur, ce qui paraît encourageant jusqu’à la découverte de six dossiers en attente. Chaque stratégie perd quelque chose. L’une crée des transferts inutiles, tandis que l’autre ne fait avancer aucun dossier avec les indices reçus."
+  },
+  {
+    "kind": "steps",
+    "title": "Price a mistake before changing the interface",
+    "items": [
+      "List the steps after a wrong transfer",
+      "List the steps after a hold",
+      "Ask who bears each delay"
+    ],
+    "take": "Different teams may pay different costs for the same decision.",
+    "en": "Think about the cost of a wrong transfer in your own organization. Someone opens the report, realizes the mismatch and finds the right team. A hold requires a different conversation. Write both sequences down before deciding which kind of delay matters most.",
+    "fr": "Réfléchissez au coût d’un transfert erroné dans votre organisation. Une personne ouvre le rapport, constate l’erreur et cherche la bonne équipe. Une attente nécessite une autre discussion. Notez ces deux parcours avant de décider quel type de retard importe le plus."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which headline hides four wrong transfers?",
+    "items": [
+      "Six cases waiting",
+      "Every case assigned",
+      "No assignments attempted"
+    ],
+    "take": "Completion volume alone hides the quality of the routing.",
+    "en": "The first desk advertises that it processed every ticket automatically. You know one of its policies made four mistakes on this batch. Which headline could that policy honestly display? Every case was assigned, even though four assignments sent work to the wrong destination.",
+    "fr": "Le premier poste annonce un traitement automatique de tous les tickets. Vous savez qu’une des règles a produit quatre erreurs dans ce lot. Quel titre pourrait-elle afficher honnêtement ? Tous les dossiers ont été affectés, même si quatre ont rejoint la mauvaise destination."
+  },
+  {
+    "kind": "route",
+    "title": "Build the guest view as a separate object",
+    "items": [
+      "Input | Local record",
+      "Checks | Name, text, size",
+      "Output | Case and excerpt"
+    ],
+    "take": "Select the minimum fields needed for this specific exercise.",
+    "en": "The second desk receives a small approved excerpt alongside the case reference. To build that object, the local tool first checks the filename and candidate text. It also checks the size and exact approved value. The original path never becomes an output field.",
+    "fr": "Le deuxième poste reçoit un court extrait approuvé avec la référence. Pour construire cet objet, l’outil interne vérifie d’abord le nom et le texte proposé. Il contrôle aussi la taille et la valeur exacte approuvée. Le chemin initial reste absent du résultat."
+  },
+  {
+    "kind": "code",
+    "title": "Check the expected name first",
+    "items": [
+      "name = PurePosixPath(c.path).name",
+      "if name != 'report.log':",
+      "    return 'NAME', None"
+    ],
+    "take": "A change in the input format should be visible.",
+    "en": "Our frozen exercise expects one particular filename. If a practice copy suddenly contains a different name, the reader reports a mismatch instead of assuming that the same preview policy still applies. In real work the name alone could never establish that a document is safe.",
+    "fr": "Notre exercice attend un nom de fichier précis. Si une copie présente soudain un autre nom, le lecteur signale une différence sans supposer que la même règle convient encore. En situation réelle, le nom seul ne garantirait jamais la sécurité d’un document."
+  },
+  {
+    "kind": "compare",
+    "title": "A short excerpt can contain a path",
+    "items": [
+      "Ordinary clue | index behind",
+      "Private fragment | see /private/name"
+    ],
+    "take": "A size ceiling cannot decide what a guest may see.",
+    "en": "The sixth practice record contains a short path inside its candidate excerpt. Notice how little text it takes to reveal a location. A length limit by itself would let this example through. Removing the source path field also leaves this separate problem untouched.",
+    "fr": "Le sixième exemple contient un chemin court dans son extrait. Très peu de texte suffit pour révéler un emplacement. Une simple limite de longueur laisserait passer cet exemple. Supprimer le champ du chemin d’origine ne résout pas non plus ce problème distinct."
+  },
+  {
+    "kind": "code",
+    "title": "Check the small lab vocabulary",
+    "items": [
+      "if '/' in c.snippet or chr(92) in c.snippet:",
+      "    return 'PATH', None",
+      "if len(c.snippet.encode('utf-8')) > 24:",
+      "    return 'SIZE', None"
+    ],
+    "take": "This narrow check catches the two separator examples in our lab.",
+    "en": "We explicitly reject both slash directions in this teaching example. The character with decimal value ninety two is the backslash. We also reject excerpts exceeding twenty four bytes. These checks cover our specific examples and cannot identify every possible kind of sensitive text.",
+    "fr": "Dans cet exemple pédagogique, nous refusons les deux sens de barre oblique. Le caractère de valeur décimale quatre-vingt-douze représente la barre inversée. Nous refusons aussi les extraits dépassant vingt-quatre octets. Ces contrôles ne détectent pas toutes les informations sensibles possibles."
+  },
+  {
+    "kind": "code",
+    "title": "Tie approval to the exact case and phrase",
+    "items": [
+      "if permitted.get(c.key) != c.snippet:",
+      "    return 'REVIEW', None",
+      "return 'OK', {'case': c.key, 'excerpt': c.snippet}"
+    ],
+    "take": "A permitted phrase for one report cannot replace another.",
+    "en": "The final check compares the proposed phrase with the approved value for that specific case. An excerpt approved for the payment ticket cannot simply move to the search ticket. Our fictional approval map was prepared alongside the original fixtures before any test variations.",
+    "fr": "Le dernier contrôle compare la phrase proposée à la valeur validée pour ce dossier précis. Un extrait approuvé pour les paiements ne peut pas remplacer celui de la recherche. Notre table fictive a été préparée avec les données initiales avant toute variation de test."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the complete first guest card",
+    "items": [
+      "{",
+      "  \"case\": \"K2\",",
+      "  \"excerpt\": \"card timeout\"",
+      "}"
+    ],
+    "take": "Review the actual values that leave the local object.",
+    "en": "Look at the first successful result. Its only fields are a case reference and the two words describing a card timeout. Compare this with the local three field fixture. The guest gains a useful symptom without receiving the directory that stored the report.",
+    "fr": "Regardez le premier résultat accepté. Il contient uniquement une référence et deux mots anglais indiquant l’expiration d’une opération par carte. Comparez-le à la fiche locale de trois champs. Le consultant obtient un symptôme utile sans recevoir le dossier du rapport."
+  },
+  {
+    "kind": "terminal",
+    "title": "Inspect the withheld result for Z1",
+    "items": [
+      "states.Z1 = PATH",
+      "visible.Z1 = null",
+      "decisions.excerpt.Z1 = hold"
+    ],
+    "take": "The rejected input has no visible excerpt.",
+    "en": "Look for the sixth case under states, then under visible. A local reason indicates that a path was detected. The corresponding preview is empty. The routing rule leaves that request on hold, and the practice prompt can show a generic withheld message.",
+    "fr": "Retrouvez le sixième dossier dans les états puis dans les aperçus. Une raison locale signale la détection d’un chemin. L’aperçu correspondant reste vide. La règle suspend cette demande et le mode d’exercice peut indiquer simplement que le contenu a été retenu."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which line prevents a swapped approved phrase?",
+    "items": [
+      "Compare by case and exact text",
+      "Check the byte limit only",
+      "Read the final filename"
+    ],
+    "take": "A valid phrase can be attached to the wrong ticket.",
+    "en": "Someone accidentally pastes an approved search phrase into a payment record. The result is short and contains no path. Which check can detect this particular mistake? Comparing the exact phrase against the approval for that specific case catches the unintended swap.",
+    "fr": "Une personne colle par erreur une phrase validée pour la recherche dans un dossier de paiement. Le texte est court et sans chemin. Quel contrôle détecte cette erreur précise ? La comparaison exacte avec l’autorisation propre à ce dossier repère l’échange involontaire."
+  },
+  {
+    "kind": "trace",
+    "title": "Three signals with clear destinations",
+    "items": [
+      "card timeout | payments",
+      "index behind | search",
+      "quota reached | storage"
+    ],
+    "take": "These mappings are local rules for the fictional desk.",
+    "en": "Now that we have a controlled preview, try routing its contents. Our exercise maps a card timeout to payments, a delayed index to search, and an exhausted quota to storage. Real service ownership would need to be established by the team operating those systems.",
+    "fr": "Maintenant que l’aperçu est contrôlé, essayons de le diriger. Notre exercice associe la carte expirée aux paiements, le retard d’index à la recherche et le quota atteint au stockage. En situation réelle, les équipes responsables devraient confirmer ces correspondances."
+  },
+  {
+    "kind": "compare",
+    "title": "Two symptoms lead to one team",
+    "items": [
+      "K2 | card timeout",
+      "A7 | card declined"
+    ],
+    "take": "Sharing a destination does not make the symptoms equivalent.",
+    "en": "There is one more explicit rule. A declined card also goes to payments. Notice the difference between a decline and a timeout. We preserve that distinction in the excerpt even when the proposed destination happens to be the same team.",
+    "fr": "Une dernière règle explicite dirige aussi une carte refusée vers les paiements. Observez la différence entre un refus et une expiration. Nous conservons cette distinction dans l’extrait, même lorsque la destination proposée correspond exactement à la même équipe."
+  },
+  {
+    "kind": "code",
+    "title": "Make the fallback explicit",
+    "items": [
+      "def route(view):",
+      "    if not view:",
+      "        return 'hold'",
+      "    return routes.get(view['excerpt'], 'hold')"
+    ],
+    "take": "An empty view and an unknown phrase both need a hold.",
+    "en": "Read this expanded form of our routing function. When no view exists, the function immediately returns a hold. Otherwise it looks up the phrase in the routing table. An unknown phrase also leads to a hold, for a different reason.",
+    "fr": "Lisez cette version développée de notre fonction de routage. Si l’aperçu est absent, la fonction suspend immédiatement la décision. Sinon, elle cherche la phrase dans la table. Une phrase inconnue entraîne également une attente, mais pour une raison différente."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read every permitted excerpt",
+    "items": [
+      "K2  card timeout",
+      "V9  index behind",
+      "T4  quota reached",
+      "A7  card declined",
+      "M8  page slow",
+      "Z1  withheld"
+    ],
+    "take": "Five previews are visible, but only four are directly actionable.",
+    "en": "The first four excerpts match explicit rules. The fifth, about a slow page, has been approved for display but offers no reliable routing decision. The sixth has no excerpt. Count five visible previews and only four direct assignments in this batch.",
+    "fr": "Les quatre premiers extraits correspondent à des règles explicites. Le cinquième, sur une page lente, peut être affiché sans permettre une décision fiable. Le sixième n’a pas d’extrait. Comptez cinq aperçus visibles et seulement quatre affectations directes dans ce lot."
+  },
+  {
+    "kind": "compare",
+    "title": "Separate display approval from evidence quality",
+    "items": [
+      "M8 | Safe example, weak routing clue",
+      "Z1 | No approved view to evaluate"
+    ],
+    "take": "Both cases wait, but they need different follow-up.",
+    "en": "For the slow page, ask someone with local access to inspect the relevant service evidence. For the withheld report, ask the source owner for a separately approved excerpt. Sending both tasks to the same queue without a reason would make the operator repeat our investigation.",
+    "fr": "Pour la page lente, demandez à une personne autorisée de vérifier les indices internes. Pour le rapport retenu, réclamez un autre extrait validé à la source. Regrouper les deux demandes sans motif obligerait l’opérateur à refaire notre enquête."
+  },
+  {
+    "kind": "bars",
+    "title": "The excerpt desk finishes four cases",
+    "items": [
+      "Correct | 4",
+      "Wrong | 0",
+      "Held | 2"
+    ],
+    "take": "Four supported decisions leave two cases for another step.",
+    "en": "The excerpt desk sends four reports to the expected teams and leaves two pending. It makes no wrong assignment on our fixed batch. Compare that to the forced filename guess, which made four mistakes. The views differ, and so do the decision rules.",
+    "fr": "Le poste des extraits dirige quatre rapports vers les équipes attendues et en laisse deux en attente. Il ne fait aucune erreur sur le lot fixe. La règle forcée fondée sur le nom faisait quatre erreurs. Les vues diffèrent, tout comme les règles de décision."
+  },
+  {
+    "kind": "detective",
+    "title": "What did the comparison actually measure?",
+    "items": [
+      "Did the interface alone cause it?"
+    ],
+    "take": "Changing both evidence and policy tests complete workflows.",
+    "en": "We changed two things between those demonstrations. We supplied better evidence and we let the reviewer decline uncertain cases. That makes this a comparison of complete workflows. To isolate the effect of the interface, we'd need a consistent decision procedure across views.",
+    "fr": "Nous avons changé deux éléments entre ces démonstrations. Nous avons amélioré les indices et permis au système de suspendre les cas incertains. Nous comparons donc des procédures complètes. Pour isoler l’effet de l’interface, il faudrait conserver une méthode de décision commune."
+  },
+  {
+    "kind": "quiz",
+    "title": "How many visible excerpts lead to a team?",
+    "items": [
+      "All six tickets",
+      "All five visible excerpts",
+      "Four supported excerpts"
+    ],
+    "take": "One visible phrase lacks a matching rule.",
+    "en": "An operator counts five visible excerpts and announces five automatic assignments. Think back to the slow page and the withheld report. How many visible excerpts really reach a team? Only four match the routing table, while the slow page still needs additional evidence.",
+    "fr": "Un opérateur compte cinq extraits visibles et annonce cinq affectations automatiques. Repensez à la page lente et au rapport retenu. Combien d’extraits visibles rejoignent vraiment une équipe ? Seuls quatre correspondent à la table, la page lente exige encore des indices."
+  },
+  {
+    "kind": "detective",
+    "title": "One case needs a better question",
+    "items": [
+      "Where did the page slow down?"
+    ],
+    "take": "Ask for a targeted observation before requesting more text.",
+    "en": "The guest cannot decide who owns the slow page. Instead of revealing the entire report, ask a colleague to investigate one specific question locally. Did the delay happen while the user was logging in? Our next condition includes a fictional answer to that question.",
+    "fr": "Le consultant ne peut pas identifier le responsable de la page lente. Au lieu de dévoiler tout le rapport, demandez à un collègue de vérifier localement une question précise. Le retard apparaît-il pendant la connexion ? Notre prochaine condition fournit une réponse fictive."
+  },
+  {
+    "kind": "code",
+    "title": "Add one internal observation",
+    "items": [
+      "local_check = {",
+      "    'M8': 'login delay confirmed'",
+      "}"
+    ],
+    "take": "This extra clue is reserved for the local reviewer.",
+    "en": "The practice script supplies one local observation tied to the fifth reference. It says that a delay during login has been confirmed. That sentence is part of our fictional setup. We did not measure a real customer system or ask a consultant to investigate one.",
+    "fr": "Le script fournit une observation interne liée à la cinquième référence. Elle confirme un retard pendant la connexion. Cette phrase appartient à notre scénario fictif. Nous n’avons effectué aucune mesure sur un système client réel ni demandé au consultant de le faire."
+  },
+  {
+    "kind": "route",
+    "title": "Keep the extra context on the local side",
+    "items": [
+      "Guest view | page slow",
+      "Local reviewer | Login delay",
+      "Routing | Identity"
+    ],
+    "take": "Adding private context locally need not enlarge the guest view.",
+    "en": "Watch where the additional clue goes. The local reviewer can combine it with the original symptom and recommend identity under our practice policy. The guest view continues to say only that the page is slow. The internal observation stays out of that object.",
+    "fr": "Observez le trajet de cet indice supplémentaire. L’opérateur interne peut le combiner au symptôme initial et recommander l’équipe des identités selon notre règle. L’aperçu du consultant signale toujours uniquement une page lente. L’observation interne reste en dehors de cet objet."
+  },
+  {
+    "kind": "code",
+    "title": "Inspect the local decision branch",
+    "items": [
+      "if view and route(view) == 'hold':",
+      "    clue = local_check.get(view['case'])",
+      "    if clue == 'login delay confirmed':",
+      "        return 'identity'",
+      "return route(view)"
+    ],
+    "take": "Only a visible but undecided case can use this extra rule.",
+    "en": "The additional rule requires a visible preview and an unresolved decision. It then checks for the exact local observation attached to the case. This matters for the sixth ticket. A withheld preview never enters this branch, even if somebody later adds a local note.",
+    "fr": "La règle supplémentaire exige un aperçu visible et une décision en attente. Elle vérifie ensuite l’observation exacte associée au dossier. Cette condition importe pour le sixième ticket. Un aperçu retenu ne rejoint jamais cette branche, même si une note interne apparaît ensuite."
+  },
+  {
+    "kind": "compare",
+    "title": "Which cases changed in the local condition?",
+    "items": [
+      "M8 | Hold becomes identity",
+      "Z1 | Hold remains hold"
+    ],
+    "take": "A targeted observation resolves one uncertainty.",
+    "en": "Compare the two pending references one at a time. The fifth now has an assignment because the local note answers a specific question. The sixth remains pending because its preview failed the disclosure rule. A better routing clue cannot automatically approve the original content.",
+    "fr": "Comparez les deux références en attente séparément. La cinquième reçoit une affectation parce que la note répond à une question précise. La sixième reste bloquée puisque son aperçu a échoué au contrôle. Un meilleur indice de routage n’autorise pas automatiquement le contenu initial."
+  },
+  {
+    "kind": "bars",
+    "title": "Score the local rule separately",
+    "items": [
+      "Correct | 5",
+      "Wrong | 0",
+      "Held | 1"
+    ],
+    "take": "This is a scripted local scenario, not a human benchmark.",
+    "en": "The local rule produces five correct assignments, no wrong transfers and one hold. These numbers come from a deterministic simulation. They tell us what this particular observation changes in the exercise. They say nothing about how quickly an actual engineer would reach that conclusion.",
+    "fr": "La règle interne produit cinq bonnes affectations, aucune erreur et une attente. Ces chiffres viennent d’une simulation déterministe. Ils montrent ce que cette observation particulière change dans l’exercice. Ils ne mesurent pas la vitesse à laquelle une personne arriverait à cette conclusion."
+  },
+  {
+    "kind": "timeline",
+    "title": "Design a real human handoff",
+    "items": [
+      "Ask | Request one specific local check",
+      "Record | Save the authorized decision",
+      "Return | Send only the approved response"
+    ],
+    "take": "A reviewer can contribute a decision without sharing raw notes.",
+    "en": "For a real handoff, specify the question, identify who may answer it and decide which response may leave the local workspace. The operator might return a team recommendation without forwarding the investigation notes. That return value still needs its own disclosure review.",
+    "fr": "Pour une transmission réelle, précisez la question, la personne autorisée à répondre et la réponse qui peut sortir de l’espace interne. L’opérateur pourrait recommander une équipe sans transférer ses notes. Cette réponse mérite elle aussi son propre contrôle de divulgation."
+  },
+  {
+    "kind": "quiz",
+    "title": "Why is Z1 still pending after the local check?",
+    "items": [
+      "The guest chose the wrong team",
+      "Its preview failed the path rule",
+      "The login observation was slow"
+    ],
+    "take": "Resolving a routing clue cannot approve a blocked excerpt.",
+    "en": "The local scenario resolves one case but leaves the sixth on hold. Does that mean the reviewer should search the raw report for a better clue to send? Its preview failed the path rule, so it still needs a separately approved replacement.",
+    "fr": "Le scénario interne résout un cas mais laisse le sixième en attente. Faudrait-il chercher dans le rapport brut un meilleur indice à transmettre ? Son aperçu a échoué au contrôle du chemin et nécessite toujours un remplacement approuvé séparément."
+  },
+  {
+    "kind": "terminal",
+    "title": "Run a timed session yourself",
+    "items": [
+      "python -I -B demo.py --practice excerpt",
+      "Use a listed team or hold",
+      "Press Enter to start the timer"
+    ],
+    "take": "The timer starts only after the opening prompt.",
+    "en": "Now switch to the interactive exercise if you want to measure your own decisions. Run the command from the lesson folder and read the instructions before pressing Enter. The timer begins after that opening prompt. Use only the invented examples supplied by the script.",
+    "fr": "Passez maintenant à l’exercice interactif pour mesurer vos propres décisions. Lancez la commande dans le dossier de la leçon et lisez les consignes avant de valider. Le chronomètre commence après cette première étape. Utilisez uniquement les exemples fictifs fournis par le script."
+  },
+  {
+    "kind": "steps",
+    "title": "Type one response per card",
+    "items": [
+      "Choose one of the four English team names",
+      "Use hold when the evidence is unclear",
+      "Never type private incident details"
+    ],
+    "take": "Invalid responses prompt another choice while time continues.",
+    "en": "When a card appears, type the proposed team in English or use the word hold. The program accepts only the listed responses. If you enter an unfamiliar word, it asks again while the clock continues. Use this prompt for the exercise and nothing else.",
+    "fr": "Lorsqu’une fiche apparaît, saisissez l’équipe proposée en anglais ou le mot de mise en attente affiché. Le programme accepte uniquement les réponses prévues. En cas de mot inconnu, il repose la question sans interrompre le chronomètre. Respectez uniquement les choix proposés."
+  },
+  {
+    "kind": "code",
+    "title": "Look at the elapsed-time calculation",
+    "items": [
+      "start = perf_counter_ns()",
+      "# Read six practice responses",
+      "end = perf_counter_ns()",
+      "seconds = (end - start) / 1e9"
+    ],
+    "take": "Subtract the two readings before converting to seconds.",
+    "en": "The script takes one counter reading at the beginning and another after the six responses. Subtract the first reading from the second. Dividing by a billion converts nanoseconds to seconds. The useful number is the interval, including the time spent reading and typing.",
+    "fr": "Le script relève le compteur au début puis après les six réponses. Soustrayez la première mesure de la seconde. La division par un milliard transforme les nanosecondes en secondes. L’intervalle utile comprend notamment le temps nécessaire pour lire et saisir vos réponses."
+  },
+  {
+    "kind": "compare",
+    "title": "Do not mix machine and human timings",
+    "items": [
+      "Automated replay | Python applies fixed rules",
+      "Interactive trial | A person reviews six cards"
+    ],
+    "take": "The two clocks measure different activities.",
+    "en": "A computer replay can finish before a person has read the first sentence. That does not make the automated policy a better reviewer. We are measuring different activities. When comparing the three interfaces for people, use the same timed interaction method for each condition.",
+    "fr": "Un calcul automatique peut finir avant la lecture de la première phrase par une personne. Cela ne démontre pas la supériorité de la règle automatique. Les activités mesurées diffèrent. Pour comparer les interfaces destinées aux personnes, utilisez la même méthode chronométrée dans chaque condition."
+  },
+  {
+    "kind": "terminal",
+    "title": "Find these keys in the printed summary",
+    "items": [
+      "mode",
+      "elapsed_seconds",
+      "decisions",
+      "scores"
+    ],
+    "take": "Record the mode, elapsed seconds and all three outcome counts.",
+    "en": "After the sixth response you'll see a summary with four entries. Copy the mode, elapsed seconds and outcome counts into your private worksheet. The decision table lets you inspect individual mistakes. Your measured time belongs to that particular run and should travel with its conditions.",
+    "fr": "Après la sixième réponse, un bilan de quatre rubriques apparaît. Reportez le mode, la durée et les compteurs dans votre feuille personnelle. La table des décisions permet d’examiner les erreurs. Votre durée appartient à cet essai précis et doit rester associée à ses conditions."
+  },
+  {
+    "kind": "timeline",
+    "title": "Spot the memory effect",
+    "items": [
+      "Round one | You inspect the clues",
+      "Round two | You recognize the case references",
+      "Round three | You may remember the answers"
+    ],
+    "take": "Repeat sessions on this same batch are practice, not independent trials.",
+    "en": "If you've followed the lesson, you already know several answers. Your next attempt could be faster simply because you recognize the references. For a meaningful comparison, recruit fresh reviewers or prepare equivalent unseen batches and vary the order of the three conditions.",
+    "fr": "Si vous avez suivi la leçon, vous connaissez déjà plusieurs réponses. Votre prochain essai pourrait être plus rapide grâce aux références familières. Pour une comparaison sérieuse, choisissez de nouvelles personnes ou préparez des lots inédits équivalents et variez l’ordre des trois conditions."
+  },
+  {
+    "kind": "detective",
+    "title": "What happens when the phone rings?",
+    "items": [
+      "A real pause changes the result."
+    ],
+    "take": "Document interruptions instead of silently adjusting a time.",
+    "en": "Imagine a phone call interrupts the reviewer halfway through the batch. The timer includes that interruption. Mark the trial accordingly and decide in advance how to treat interrupted sessions. Removing a slow observation only after seeing the results could favor one view unfairly.",
+    "fr": "Imaginez un appel téléphonique au milieu de l’exercice. Le chronomètre inclut cette interruption. Signalez-la et décidez à l’avance du traitement des séances interrompues. Retirer une observation lente uniquement après avoir vu les résultats pourrait favoriser injustement une interface."
+  },
+  {
+    "kind": "quiz",
+    "title": "What time should you report for the guest view?",
+    "items": [
+      "The recorded interactive interval",
+      "The renderer generation time",
+      "An estimated reading speed"
+    ],
+    "take": "The exercise reports session time after six responses.",
+    "en": "A colleague asks how long a person needed to review all six guest cards. The film has a duration, and Python also takes time to start. Which interval answers the question? Use the actual interactive measurement from the first prompt confirmation through the sixth response.",
+    "fr": "Un collègue demande le temps nécessaire pour examiner les six fiches du consultant. La vidéo a une durée et Python met aussi du temps à démarrer. Quel intervalle convient ? Utilisez la mesure interactive réelle entre la validation initiale et la sixième réponse."
+  },
+  {
+    "kind": "detective",
+    "title": "Can one extra field spoil the demonstration?",
+    "items": [
+      "The decision stays correct."
+    ],
+    "take": "Test the entire visible object after every interface change.",
+    "en": "A developer adds a convenient source field to help troubleshoot the interface. The assigned teams and elapsed times stay unchanged. Would your existing tests notice that the guest can now see a folder name? Let's add a check that looks at the output itself.",
+    "fr": "Un développeur ajoute un champ de provenance pour faciliter le dépannage de l’interface. Les équipes choisies et les durées restent inchangées. Vos tests verraient-ils que le consultant aperçoit désormais un dossier ? Ajoutons un contrôle portant directement sur le résultat visible."
+  },
+  {
+    "kind": "code",
+    "title": "Compare full objects for approved cases",
+    "items": [
+      "expected = {",
+      "    'case': 'V9',",
+      "    'excerpt': 'index behind'",
+      "}",
+      "assert visible['V9'] == expected"
+    ],
+    "take": "A dictionary equality check catches added or missing fields.",
+    "en": "Here is the complete expected object for the second ticket. Both the reference and the phrase must match. A new source field makes the objects unequal, even if the two original fields remain correct. That gives the developer a concrete regression to investigate.",
+    "fr": "Voici l’objet complet attendu pour le deuxième ticket. La référence et la phrase doivent correspondre. Un champ supplémentaire rend les objets différents même si les deux champs initiaux restent corrects. Le développeur dispose alors d’une régression précise à examiner."
+  },
+  {
+    "kind": "code",
+    "title": "Test the blocked case in a different way",
+    "items": [
+      "assert states['Z1'] == 'PATH'",
+      "assert visible['Z1'] is None",
+      "assert decisions['excerpt']['Z1'] == 'hold'"
+    ],
+    "take": "Check the reason, the absence of content and the decision.",
+    "en": "The withheld example needs three separate assertions. The local reason should mention the path check. The visible object should be empty, and the decision must stay on hold. Testing only the final decision would miss an accidental disclosure followed by a correct refusal.",
+    "fr": "L’exemple retenu exige trois assertions distinctes. La raison interne doit indiquer le contrôle du chemin. L’objet visible doit rester vide et la décision suspendue. Tester seulement la décision finale laisserait passer une divulgation accidentelle suivie d’un refus correct."
+  },
+  {
+    "kind": "compare",
+    "title": "Replace the phrase in a temporary copy",
+    "items": [
+      "Known phrase | card timeout",
+      "Edited phrase | card timeout!"
+    ],
+    "take": "Even a punctuation change requires another review under this policy.",
+    "en": "The script creates a modified copy of the first case with one exclamation mark added. The new phrase remains short and contains no directory separator. It still fails exact approval. This strict policy is deliberate for a small collection of approved statements.",
+    "fr": "Le script modifie une copie du premier dossier en ajoutant un point d’exclamation. La nouvelle phrase reste courte et ne comporte aucun séparateur de dossier. Elle échoue pourtant au contrôle exact. Cette règle stricte convient à notre petite collection de phrases approuvées."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the four mutation expectations",
+    "items": [
+      "Different final name      NAME",
+      "25 bytes                  SIZE",
+      "Added punctuation         REVIEW",
+      "Backslash in text         PATH"
+    ],
+    "take": "Each test changes only the field relevant to its check.",
+    "en": "Open the assertions inside the run function. Each edited fixture changes one property of a known example. A new name, excessive size, changed punctuation and a backslash exercise four different checks. The unmodified source is compared again when the test run finishes.",
+    "fr": "Ouvrez les assertions de la fonction principale. Chaque exemple modifié change une propriété d’un cas connu. Un autre nom, une taille excessive, une ponctuation modifiée et une barre inversée testent quatre contrôles différents. La source initiale est comparée de nouveau à la fin."
+  },
+  {
+    "kind": "route",
+    "title": "Extend the audit beyond the data object",
+    "items": [
+      "Payload | Visible fields",
+      "Interface | Rendered text",
+      "Handoff | Shared surface"
+    ],
+    "take": "A safe preview object cannot guarantee a safe screen share.",
+    "en": "The Python object is only one part of a real interface. A window title, notification or breadcrumb might still display a customer name during screen sharing. Review the rendered surface with invented records before inviting anyone to see a production workspace.",
+    "fr": "L’objet Python représente seulement une partie d’une véritable interface. Un titre, une notification ou un fil de navigation pourrait encore révéler un client pendant le partage. Examinez l’écran final avec des fiches fictives avant d’inviter quelqu’un dans un espace réel."
+  },
+  {
+    "kind": "steps",
+    "title": "Prepare a visual check with a colleague",
+    "items": [
+      "Use only invented customer folders",
+      "Inspect headers, cards and error messages",
+      "Confirm that withheld text never appears"
+    ],
+    "take": "Review failures as carefully as successful previews.",
+    "en": "Ask a colleague to open a successful card and then a rejected one in your practice interface. Inspect the heading, error display and any copied message. In particular, check whether a helpful error repeats the very path the preview was supposed to withhold.",
+    "fr": "Demandez à un collègue d’ouvrir une fiche acceptée puis une fiche refusée dans votre interface d’exercice. Examinez le titre, les erreurs et les messages copiés. Vérifiez surtout qu’une erreur explicative ne répète pas précisément le chemin que l’aperçu devait cacher."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which test detects an extra folder field?",
+    "items": [
+      "Check only the assigned team",
+      "Compare the whole approved object",
+      "Count how many tickets were held"
+    ],
+    "take": "Routing checks cannot replace a display check.",
+    "en": "A new version adds a folder field beside every permitted excerpt. Nobody changes the routing rules. Which test would catch the problem even if every assignment stayed identical? Compare each complete visible object against the exact approved fields and values.",
+    "fr": "Une nouvelle version ajoute un dossier à côté de chaque extrait autorisé. Les règles de routage restent identiques. Quel test détecterait le défaut même si les affectations ne changeaient pas ? Comparez chaque objet visible complet aux champs et valeurs précisément autorisés."
+  },
+  {
+    "kind": "terminal",
+    "title": "Compare all four scripted policies",
+    "items": [
+      "Policy             Right   Wrong   Hold",
+      "Name, defer          0       0       6",
+      "Name, force          2       4       0",
+      "Excerpt              4       0       2",
+      "Local rule           5       0       1"
+    ],
+    "take": "Two name policies explain why three views yield four rows.",
+    "en": "Bring the four policy rows together. The filename view appears twice because we tried both a forced choice and a deliberate hold. The excerpt view resolves four cases, and the scripted local condition resolves five. Check that every row accounts for exactly six reports.",
+    "fr": "Réunissons les quatre lignes de résultats. La vue des noms apparaît deux fois puisque nous avons essayé une décision forcée et une attente volontaire. Les extraits résolvent quatre cas et la règle interne cinq. Vérifiez que chaque ligne totalise bien six rapports."
+  },
+  {
+    "kind": "bars",
+    "title": "Count the work left for someone else",
+    "items": [
+      "Name, defer | 6",
+      "Excerpt | 2",
+      "Local rule | 1"
+    ],
+    "take": "Holds measure a queue, not the effort to clear it.",
+    "en": "Count how many tickets still need attention after each cautious policy. The totals fall from six to two and then to one. That does not tell us how long the remaining work will take. The last withheld report might require a lengthy conversation with its owner.",
+    "fr": "Comptez les tickets qui exigent encore une intervention après chaque règle prudente. Les totaux passent de six à deux puis à un. Cela ne révèle pas la durée restante. Le dernier rapport bloqué pourrait nécessiter une longue discussion avec son propriétaire."
+  },
+  {
+    "kind": "code",
+    "title": "Try a hypothetical workload model",
+    "items": [
+      "wrong_cost = 5",
+      "hold_cost = 2",
+      "points = wrong * wrong_cost + held * hold_cost"
+    ],
+    "take": "These invented points illustrate a calculation, not measured minutes.",
+    "en": "Let's use hypothetical effort points to make our assumptions visible. Assign five points to a wrong transfer and two to a held ticket. These are invented weights for arithmetic practice. They exclude the time required to obtain the extra local observation.",
+    "fr": "Utilisons des points d’effort fictifs pour rendre nos hypothèses visibles. Attribuons cinq points à un transfert erroné et deux à un dossier en attente. Ces poids servent uniquement au calcul. Ils excluent le temps nécessaire pour obtenir l’observation interne supplémentaire."
+  },
+  {
+    "kind": "terminal",
+    "title": "Calculate the illustrative totals",
+    "items": [
+      "Forced names     4 x 5 = 20",
+      "Held names       6 x 2 = 12",
+      "Excerpt          2 x 2 =  4",
+      "Local rule       1 x 2 =  2"
+    ],
+    "take": "The local observation still has an unpriced cost.",
+    "en": "Multiply mistakes by five and holds by two. The forced policy produces twenty points and the cautious name policy produces twelve. The excerpt condition produces four. The local rule appears to cost only two until we account for the work of obtaining its extra clue.",
+    "fr": "Multipliez les erreurs par cinq et les attentes par deux. La règle forcée donne vingt points et la règle prudente des noms en donne douze. Les extraits donnent quatre points. La règle interne semble coûter deux points avant de compter l’observation complémentaire."
+  },
+  {
+    "kind": "compare",
+    "title": "Find the break-even point",
+    "items": [
+      "Excerpt only | 4 points",
+      "Local rule | 2 points plus investigation"
+    ],
+    "take": "An extra two points make these simplified totals equal.",
+    "en": "Suppose obtaining the extra observation costs two more points. Now the local option and the excerpt option tie in this simplified model. If the local check costs more, the arithmetic favors the excerpt desk. Actual decisions also depend on urgency and the risk of delay.",
+    "fr": "Supposons que l’observation supplémentaire coûte deux points. Les options interne et réduite arrivent alors à égalité dans notre modèle. Si la vérification coûte davantage, le calcul favorise les extraits. Les décisions réelles dépendent aussi de l’urgence et du risque associé au délai."
+  },
+  {
+    "kind": "detective",
+    "title": "A low score cannot buy permission",
+    "items": [
+      "Check privacy separately."
+    ],
+    "take": "Remove unacceptable views before comparing their effort.",
+    "en": "What if forwarding a raw path saved several minutes for every ticket? It still fails the guest's disclosure rule in this exercise. Exclude unacceptable views before ranking the eligible ones. A faster response cannot supply permission that nobody granted.",
+    "fr": "Et si transmettre le chemin brut gagnait plusieurs minutes sur chaque ticket ? Cela enfreindrait toujours la règle de partage du consultant dans cet exercice. Écartez les vues inacceptables avant de classer les solutions admissibles. La vitesse ne remplace jamais une autorisation absente."
+  },
+  {
+    "kind": "timeline",
+    "title": "Replace guesses with measured effort",
+    "items": [
+      "Measure | Timed decision sessions",
+      "Inspect | Follow-up on held cases",
+      "Review | Cost of wrong transfers"
+    ],
+    "take": "Use comparable units and keep the raw counts visible.",
+    "en": "To turn this into an operational study, measure actual review time, follow-up time for held cases and correction time for wrong transfers. Choose consistent units. Keep the original counts alongside any combined cost so another person can challenge your assumptions.",
+    "fr": "Pour transformer cet exercice en étude opérationnelle, mesurez la durée des décisions, le suivi des dossiers en attente et la correction des erreurs. Utilisez des unités cohérentes. Conservez les compteurs initiaux avec le coût global pour permettre la discussion des hypothèses."
+  },
+  {
+    "kind": "quiz",
+    "title": "What if the extra check costs three points?",
+    "items": [
+      "Local totals five, excerpt four",
+      "Local totals two, excerpt four",
+      "Both options total four"
+    ],
+    "take": "Count the work required to obtain the extra evidence.",
+    "en": "The scripted local result starts with one held case costing two points. Add three more points for the internal investigation. Which option has the lower total under our illustrative weights? The local total becomes five, so the excerpt condition stays lower at four.",
+    "fr": "Le résultat interne commence avec un dossier suspendu qui coûte deux points. Ajoutez trois points pour l’enquête interne. Quelle option donne le total le plus bas avec ces poids fictifs ? Le total interne atteint cinq et les extraits restent à quatre."
+  },
+  {
+    "kind": "detective",
+    "title": "Return to the consultant on the call",
+    "items": [
+      "What would you actually show?"
+    ],
+    "take": "Prepare a separate guest surface and review the exact result.",
+    "en": "The consultant is waiting for one example. You have the results of three views, four scripted policies and a set of disclosure checks. Which surface will you use? Prepare a dedicated preview for the approved case and leave the internal file browser closed.",
+    "fr": "Le consultant attend un exemple. Vous disposez des résultats de trois vues, de quatre règles simulées et de contrôles de divulgation. Quelle interface choisissez-vous ? Préparez un aperçu dédié au dossier autorisé et gardez l’explorateur de fichiers interne fermé."
+  },
+  {
+    "kind": "terminal",
+    "title": "Walk through the storage example",
+    "items": [
+      "case = T4",
+      "excerpt = quota reached",
+      "proposed team = storage"
+    ],
+    "take": "The recommendation comes from the practice routing table.",
+    "en": "Use the third reference as your example. The guest sees an approved phrase about an exhausted quota and can recommend the storage team under our practice rules. The example does not identify a real volume, customer or account. Further investigation belongs with the authorized operator.",
+    "fr": "Prenez la troisième référence comme exemple. Le consultant voit une phrase validée sur un quota atteint et peut recommander le stockage selon nos règles. L’exemple n’identifie aucun volume, client ou compte réel. La suite de l’enquête revient à l’opérateur autorisé."
+  },
+  {
+    "kind": "route",
+    "title": "Explain a hold without repeating the path",
+    "items": [
+      "Guest | Preview withheld",
+      "Local desk | Check the source",
+      "Owner | Prepare approved text"
+    ],
+    "take": "An explanation can describe the next step without leaking the rejected value.",
+    "en": "If the consultant asks about the sixth case, explain that the preview is withheld pending source review. Ask the local owner for a separately approved statement. There is no reason to paste the rejected phrase into the explanation or display the original folder as evidence.",
+    "fr": "Si le consultant demande le sixième dossier, expliquez que l’aperçu attend une validation à la source. Demandez au responsable interne une phrase approuvée séparément. Inutile de coller le texte refusé dans cette explication ou d’afficher le dossier d’origine comme preuve."
+  },
+  {
+    "kind": "steps",
+    "title": "Invite a second operator to reproduce the test",
+    "items": [
+      "Use the same supplied fictional fixtures",
+      "Reproduce the scripted scores independently",
+      "Compare exact visible objects by reference"
+    ],
+    "take": "An independent replay checks the procedure before any live use.",
+    "en": "Ask another operator to run the original demonstration without your edited copies. Compare the four score rows and the exact visible objects by reference. If anything differs, inspect the input version before discussing performance. That avoids attributing a changed fixture to a better reviewer.",
+    "fr": "Demandez à une autre personne de lancer la démonstration originale sans vos copies modifiées. Comparez les quatre bilans et les objets visibles par référence. En cas d’écart, vérifiez la version des données avant les performances. Vous éviterez de confondre modification et amélioration."
+  },
+  {
+    "kind": "code",
+    "title": "Check the guest object after a reorder",
+    "items": [
+      "by_key = {c.key: project(c) for c in data}",
+      "again = {c.key: project(c) for c in data[::-1]}",
+      "assert by_key == again"
+    ],
+    "take": "Changing the display order should not change a case preview.",
+    "en": "Here's a small regression check your partner can explain without memorizing the answers. Build every preview in the original sequence and again in reverse order. Compare both dictionaries by key. Each case must keep its own result, including the empty preview for the blocked record.",
+    "fr": "Voici un test que votre partenaire peut expliquer sans mémoriser les réponses. Construisez les aperçus dans l’ordre initial puis dans l’ordre inverse. Comparez les deux dictionnaires par clé. Chaque dossier doit conserver son résultat, y compris l’aperçu vide du rapport bloqué."
+  },
+  {
+    "kind": "compare",
+    "title": "Distinguish a replay from a new trial",
+    "items": [
+      "Same data | Check reproducibility",
+      "Fresh examples | Estimate performance"
+    ],
+    "take": "Use separate evidence for reproducibility and ease of use.",
+    "en": "A colleague reproducing the exact six cases can confirm that your software behaves consistently. A colleague timing unfamiliar decisions answers a different question about usability. Preserve those two reports separately. One checks the implementation, while the other can inform the next interface experiment.",
+    "fr": "Un collègue qui reproduit les six cas peut confirmer la cohérence du logiciel. Celui qui chronomètre des décisions inédites répond à une autre question sur l’utilisation. Gardez ces deux rapports séparés. Le premier vérifie le programme, le second peut orienter l’expérience suivante."
+  },
+  {
+    "kind": "timeline",
+    "title": "Carry three decisions into the next incident",
+    "items": [
+      "Before | Define the audience and permitted fields",
+      "During | Choose a team or pause for evidence",
+      "After | Record decisions, effort and exceptions"
+    ],
+    "take": "A small preview is useful only when the evidence supports the action.",
+    "en": "For the next incident, decide who needs to see each clue before opening the attachment. During triage, distinguish insufficient evidence from a withheld preview. Afterwards, preserve the decision and the cost of follow-up. Those three habits make the process easier for the next operator to review.",
+    "fr": "Au prochain incident, précisez qui doit voir chaque indice avant d’ouvrir la pièce jointe. Pendant le tri, distinguez les preuves insuffisantes des aperçus bloqués. Ensuite, conservez la décision et le coût du suivi. Ces habitudes faciliteront la vérification par la prochaine personne."
+  },
+  {
+    "kind": "quiz",
+    "title": "What would you share for the blocked report?",
+    "items": [
+      "The folder as proof",
+      "The original first line",
+      "A hold and a request for review"
+    ],
+    "take": "Keep the rejected value local and request an approved replacement.",
+    "en": "One last choice before the guest leaves. The final report contains a path inside its short excerpt, and no replacement has been approved. What should the guest receive today? Communicate the hold and request a local review without exposing the rejected text.",
+    "fr": "Un dernier choix avant le départ du consultant. Le rapport final contient un chemin dans son court extrait et aucun remplacement n’a été validé. Que doit recevoir le consultant aujourd’hui ? Signalez l’attente et demandez une relecture interne sans dévoiler le texte refusé."
+  }
+]

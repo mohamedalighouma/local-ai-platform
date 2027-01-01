@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Mohamed Ali Ghouma</title>
+<style>
+*{box-sizing:border-box}html{background:#0e1524;color:#eef6ff;font:16px/1.53 system-ui,sans-serif}
+body{margin:0 auto;padding:24px clamp(14px,4vw,64px) 50px;max-width:1640px}
+header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}header b{font-size:20px;letter-spacing:-.05em}header b span{color:#7eead9}
+small,.mono{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#8cebd9}h1{font-size:clamp(29px,3.8vw,52px);line-height:1.04;margin:10px 0;letter-spacing:-.04em;text-wrap:balance}h2{font-size:21px;line-height:1.3;letter-spacing:-.02em;margin:10px 0}
+p{margin:8px 0 16px;color:#c6d5e8}main{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(294px,1fr);gap:24px;margin-top:12px}aside{background:#142838;border-radius:20px;padding:20px;align-self:start}video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#070e1c}
+button,select{cursor:pointer;background:#142838;color:white;font:600 15px/1.45 system-ui,sans-serif;border-radius:12px;border:1px solid #415473;padding:9px 14px;max-width:100%;min-width:0}button[aria-pressed=true],button:hover,button:focus-visible,select:focus-visible{background:#78e6d3;color:#0c1a28}
+aside button{display:block;width:100%;text-align:left;background:#101b2c;margin:8px 0;font-weight:500}#chapters button{font-size:14px;border:0;margin:5px 0;padding:7px 10px}#chapters .time{font:13px monospace;margin-right:10px}body button:focus-visible{outline:2px solid #ffcb74;outline-offset:3px}
+#caption{display:flex;justify-content:center;text-align:center;align-items:center;min-height:84px;font-size:clamp(17px,1.7vw,22px);line-height:1.32;padding:8px 14px}
+#hint{font-size:14px;overflow-wrap:anywhere;min-height:24px;color:#c9d6ec}#hint.err{color:#ffc476}#panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:9px;margin:12px 0 20px}
+#panel button{display:flex;flex-direction:column;justify-content:space-between;text-align:left;min-height:105px;background:#142838;border:1px solid #253b5a;transition:background .15s;color:#e3edf8;padding:12px 14px;font-size:15px}
+#panel button[aria-pressed=true],#panel button:hover{border-color:#81e7d6;background:#224353}#panel button strong{color:#83ead4;font:14px monospace}
+a{overflow-wrap:anywhere;color:#9edbff;text-underline-offset:4px}footer{margin-top:24px}hr{border:0;border-top:1px solid #374b66;margin:19px 0}label{display:inline-flex;align-items:center;gap:6px;max-width:100%}input[type=checkbox]{accent-color:#70ecda;width:18px;height:18px}#question{font-size:18px}#why{font-size:15px;color:#ffdc95}details{margin-top:22px;border:1px solid #3a4960;border-radius:12px;padding:15px}summary{cursor:pointer;color:#a8ddff}#list{scroll-margin:20px}
+@media (max-width:860px){main{grid-template-columns:1fr}#caption{min-height:92px}body{padding-top:10px}header{gap:4px}nav{gap:7px}aside{padding:16px}#panel{grid-template-columns:1fr 1fr}#panel button{min-height:118px}#language{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#sandbox{border-radius:16px;border:1px solid #2e505a;background:#102633;margin:18px 0;padding:16px}
+#sandbox summary{color:#86eecb;font-size:17px}
+#testline{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;gap:8px}
+#testline div{position:relative;text-align:center;padding:11px 2px;background:#0a1a24;border:2px solid #355264;border-radius:12px;min-width:0;word-wrap:break-word}
+#testline b{display:block;color:#a6c1ca;font-size:clamp(11px,1.3vw,16px)}
+#testline em{display:block;color:white;font:600 clamp(14px,1.7vw,23px)/1.8 monospace}
+#testline div.ok{border-color:#65f2c0}#testline div.fail{border-color:#ff9869}#testline div.ok em{color:#65f2c0}#testline div.fail em{color:#ff9869}
+#explain{min-height:44px;color:#e5efee;margin:8px 0}
+#runlab{background:#83eed0;color:#0c2431}
+#review[hidden]{display:none}
+#review{color:#ffe49d}
+#sandbox label{flex-wrap:wrap}
+#sandbox{container-type:inline-size}
+#labSteps{list-style:none;padding:0;margin:6px 0 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#labSteps li{display:flex;align-items:center;gap:8px;min-width:0;padding:10px;border-radius:10px;border:1px solid #385566;background:#0a1a24;color:#c5d4de;font-weight:600;font-size:14px;line-height:1.28}
+#labSteps li b{font:600 14px/25px ui-monospace,monospace;text-align:center;flex:none;width:25px;height:25px;border-radius:50%;background:#213949;color:#dae7f0}
+#labSteps li[aria-current=step]{border-color:#ffdc95;color:#ffdc95}
+#labSteps li[aria-current=step] b{background:#ffdc95;color:#102433}
+#labSteps .done{border-color:#356a60;color:#8cebd9}
+#labSteps .done b{background:#8cebd9;color:#102433}
+#labHint{color:#ffdc95;font-weight:500;line-height:1.42;margin:6px 0 14px}
+#labHint.complete{color:#8cebd9}
+#level{color:#ffdc95;margin-top:3px;display:block}
+#sandbox :disabled{cursor:default}
+@container(max-width:550px){#labSteps{grid-template-columns:1fr}#labSteps li{padding:6px 10px}}
+@media(max-width:650px){#labSteps{grid-template-columns:1fr}}
+@media(min-width:861px){main>section{min-width:0}}
+</style>
+<body>
+<header><b>Mohamed Ali Ghouma <span> / </span> DevOps Engineer</b><a href="#list" id="browse">Episode ↓</a></header>
+<small id="edition"></small>
+<h1 id="headline"></h1><p id="subtitle"></p>
+<nav><button id="en">English</button><button id="fr">Français</button><button id="pick">Choose local MP4</button><input id="file" type="file" accept="video/mp4" hidden>
+<label><span id="ccLabel">Captions</span><select id="cc"><option value="auto">Auto</option><option value="en">English</option><option value="fr">Français</option><option value="off">—</option></select></label>
+<select id="choose" aria-label="Select film"></select></nav>
+<p id="hint" role="status"></p>
+<main><section><video id="film" controls playsinline preload="metadata"></video>
+<div id="caption"></div>
+<div class="row"><label><input id="hold" type="checkbox"><span id="pause">Pause at predictions</span></label><span class="mono" id="score"></span></div>
+<details id="sandbox"><summary id="tryit"></summary>
+<p id="challenge"></p>
+<small id="labCount"></small>
+<ol id="labSteps" aria-labelledby="labCount"></ol>
+<p id="labHint" role="status" aria-atomic="true"></p>
+<div class="row"><label><span id="routeLabel"></span><select id="labroute"><option value="gateway"></option><option value="direct"></option></select></label>
+<label><span id="portLabel"></span><select id="labport"><option value="8081">8081</option><option value="8080">8080</option></select></label><button id="runlab"></button></div>
+<div id="testline"><div><b id="caller"></b><em id="request">—</em></div><div><b id="proxy"></b><em id="gateway">—</em></div><div><b id="cartlab"></b><em id="cartreply">—</em></div></div>
+<p id="explain" role="status"></p><div class="row"><button id="replaylab"></button><button id="resetlab"></button></div></details>
+<details><summary id="proof">How to run the experiment</summary><p id="instruction"></p><footer id="resources"></footer></details>
+<details><summary id="numbers">Production results</summary><p id="numbersText"></p><a href="Generation-times.csv">CSV</a> · <a href="Production.json">JSON</a></details></section>
+<aside><small id="which"></small><small id="level"></small><h2 id="question"></h2>
+<div id="answers"></div><p id="why" role="status"></p><button id="review" hidden></button><button id="replay">Replay clue</button><hr>
+<small id="sectionLabel">Chapters</small><div id="chapters"></div>
+</aside></main>
+<h2 id="list">01   /   Checkout</h2><div id="panel"></div>
+<footer><small>Motion Studio 4.7</small> · <a href="Guide.txt">Guide</a></footer>
+<script>
+'use strict';
+const list=/*LIST*/[],q=id=>document.getElementById(id),v=q('film'),langs=['en','fr'];
+const quizFR=[["Que faut-il écrire dans le compte rendu ?", ["Le trajet public fonctionne", "Un test direct a réussi", "Il faut redémarrer l’application"], "Une requête directe ne vérifie pas la passerelle."], ["Pourquoi réserver le deuxième port ?", ["Pour lancer une autre boutique", "Pour simuler un navigateur lent", "Pour contrôler ce qui peut répondre"], "Le port réservé sans écoute permet de reproduire un refus."], ["Quel champ tester en premier ?", ["Le port cible numérique", "Le nom d’hôte public", "Le port utilisé par la cliente"], "Comparez le port cible au port d’écoute du serveur."], ["Que démontre le test de référence ?", ["Tout le monde peut payer", "Tous les trajets fonctionnent", "Ce test a atteint le panier"], "Le témoin confirme uniquement le trajet testé."], ["Quel statut HTTP indiquer ?", ["404", "Aucun statut HTTP", "500"], "La connexion a été refusée avant la réponse HTTP."], ["Comment détecter une cible ignorée ?", ["Vérifier que le mauvais port échoue", "Supprimer le test en échec", "Regarder seulement la dernière réponse"], "Le test négatif doit produire le refus attendu."], ["Que prouvent zéro tentative et un espace inconnu ?", ["Le panier est hors ligne", "Le DNS du cluster est en panne", "La règle locale s’est arrêtée avant l’appel"], "La règle ne mesure pas la disponibilité du serveur."], ["Une seule note correspond. Que faire ?", ["Utiliser la note immédiatement", "Vérifier le port actuellement en écoute", "Redémarrer toutes les instances"], "La seule note restante pourrait être périmée."], ["Quelle trace prouve que le gestionnaire a reçu la requête ?", ["La requête /cash dans son journal", "La réservation du port 8081", "L’absence d’information sur le port"], "Le journal du gestionnaire confirme le passage de la requête."], ["Quelle question reste ouverte ?", ["Le panier local a-t-il répondu ?", "Le mauvais port a-t-il refusé la connexion ?", "La cliente peut-elle vraiment payer ?"], "Le trajet de la cliente doit encore être testé dans son environnement."]];
+const ui={
+ en:{browse:'Episode ↓',pick:'Choose local MP4',ccLabel:'Captions',pause:'Pause at predictions',proof:'Run the experiment',instruction:'From the episode folder, use Python 3.11 or newer and run python -I -B demo.py. Compare the JSON with expected.json. The teaching exercises use local inputs. They never operate a live cluster.',numbers:'Production results',replay:'↺ Replay the question',sectionLabel:'Chapters',list:'Choose a field test',ok:'Local file verified. Language switching is ready.',pickMsg:'For audio switching choose the bilingual movie in',bad:'Choose the original bilingual MP4 for this edition.',correct:'Correct.',again:'Try another answer or replay the question.',time:'Generated in',open:'Open',question:'Prediction',reveal:'Show explanation'},
+ fr:{browse:'Épisode ↓',pick:'Choisir le MP4',ccLabel:'Sous-titres',pause:'Faire une pause avant la réponse',proof:'Reproduire l’expérience',instruction:'Dans le dossier de l’épisode, lancez python -I -B demo.py avec Python 3.11 ou plus récent. Comparez le résultat avec expected.json. Les exercices utilisent des données locales et ne modifient aucun cluster réel.',numbers:'Résultats de production',replay:'↺ Revoir la question',sectionLabel:'Chapitres',list:'Choisir une expérience',ok:'Fichier local vérifié. Le choix de langue est disponible.',pickMsg:'Pour changer de langue, choisissez le MP4 bilingue dans',bad:'Choisissez le MP4 bilingue original de cette édition.',correct:'Exact.',again:'Essayez une autre réponse ou rejouez la question.',time:'Généré en',open:'Ouvrir',question:'Prédiction',reveal:'Afficher la solution'}};
+let current=0,item=list[0],language='en',wanted='en',selected=-1,urls={},guesses={},serial=0,stopped=new Set();
+const labText={
+ en:['Try it  /  Can you fix checkout?','A simulation of the Python lab. The cart listens on 8080. Predict the result before you send the request.','Request path','Via gateway','Direct to cart','Gateway target','Run test','Client','Gateway','Cart','Not tested','No request','The cart answered directly. Can you reach it through the gateway?','The gateway returned 503 after the connection to 8081 was refused. Change one digit and try again.','The gateway received cart-v7 on 8080. The local checkout now returns 200. The public store remains untested.','Replay the experiment','Reset','Review a missed question'],
+ fr:['À vous de jouer  /  Réparez le paiement','Simulation de notre laboratoire Python. Le panier écoute sur 8080. Prévoyez le résultat avant de lancer le test.','Trajet','Par la passerelle','Accès direct','Port cible','Tester','Client','Passerelle','Panier','Non testée','Aucun appel','Le panier répond en direct. Pouvez-vous le joindre par la passerelle ?','La passerelle répond 503 après le refus sur 8081. Changez un chiffre et réessayez.','La passerelle reçoit cart-v7 sur 8080. Le paiement local répond 200. La boutique publique reste à tester.','Revoir l’expérience','Réinitialiser','Revoir une erreur']
+}
+const practice={
+ en:{
+   levels:['Observe','Diagnose','Verify'],level:'Level',completed:'Challenges completed',
+   steps:['Test the cart','Reproduce the failure','Verify the repair'],
+   hints:['Choose Direct to cart. Can it answer without the gateway?',
+          'Choose Via gateway and target 8081. Which component sends the response?',
+          'Keep the gateway route. Choose the port the cart listens on and retest /checkout.'],
+   done:'All three checks passed. You saw the cart answer directly, reproduced the gateway error and verified the repair. The public store still needs its own test.',
+   order:'That route works. First record both the direct result and the gateway failure, then repeat this check.'
+ },
+ fr:{
+   levels:['Observer','Diagnostiquer','Vérifier'],level:'Niveau',completed:'Défis réussis',
+   steps:['Tester le panier','Reproduire la panne','Vérifier la correction'],
+   hints:['Choisissez « Accès direct ». Le panier peut-il répondre sans la passerelle ?',
+          'Choisissez « Par la passerelle » et le port cible 8081. Qui envoie la réponse ?',
+          'Gardez la passerelle. Choisissez le port d’écoute du panier et testez à nouveau /checkout.'],
+   done:'Les trois défis sont réussis. Vous avez testé le panier seul, reproduit l’erreur de la passerelle et vérifié la correction. La boutique publique reste à tester.',
+   order:'Ce trajet fonctionne. Observez d’abord le résultat direct et la panne de la passerelle, puis refaites cet essai.'
+ }
+};
+let turn=0,trial=null;
+const labProgress=new Set();
+function progressLab(){
+ const words=practice[language],next=words.steps.findIndex((_,k)=>!labProgress.has(k));
+ q('labCount').textContent=words.completed+' · '+labProgress.size+' / 3';
+ q('labSteps').replaceChildren(...words.steps.map((name,k)=>{
+   const li=document.createElement('li'),badge=document.createElement('b'),checked=labProgress.has(k);
+   badge.textContent=checked?'✓':String(k+1);
+   if(checked)li.className='done';
+   if(k===next)li.setAttribute('aria-current','step');
+   li.append(badge,document.createTextNode(name));return li
+ }));
+ q('labHint').classList.toggle('complete',next<0);
+ q('labHint').textContent=next<0?words.done:words.hints[next]
+}
+function labels(){
+ const s=labText[language];
+ for(let [k,n] of Object.entries({tryit:0,challenge:1,routeLabel:2,portLabel:5,runlab:6,caller:7,proxy:8,cartlab:9,replaylab:15,resetlab:16,review:17}))q(k).textContent=s[n];
+ q('labroute').options[0].text=s[3];q('labroute').options[1].text=s[4];drawlab(false);
+}
+function drawlab(animate){
+ const s=labText[language],direct=q('labroute').value==='direct',ok=q('labport').value==='8080',version=++turn;
+ q('labport').disabled=direct;
+ const nodes=[q('request'),q('gateway'),q('cartreply')];
+ const states=direct?['/cart',s[10],'200']:ok?['/checkout','200','cart-v7']:['/checkout','503',s[11]];
+ nodes.forEach(x=>{x.parentNode.className='';x.textContent='—'});
+ q('explain').textContent='';progressLab();
+ if(!trial)return;
+ function step(i){
+  if(version!==turn)return;
+  nodes[i].textContent=states[i];nodes[i].parentNode.className=i===0||direct&&i===1?'':direct||ok?'ok':'fail'
+  if(i===2){
+   // A solution only counts after both controls. Replays and language changes
+   // preserve the recorded results without granting credit for unrun tests.
+   const result=direct?0:ok?2:1,early=result===2&&!(labProgress.has(0)&&labProgress.has(1));
+   if(animate&&!early){labProgress.add(result);progressLab()}
+   q('explain').textContent=early?practice[language].order:s[direct?12:ok?14:13];return
+  }
+  if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>step(i+1),390);else step(i+1)
+ }
+ step(0)
+}
+q('sandbox').ontoggle=()=>{if(q('sandbox').open)v.pause()}
+q('labroute').onchange=q('labport').onchange=()=>{trial=null;drawlab(false)}
+q('resetlab').onclick=()=>{labProgress.clear();q('labroute').value='gateway';q('labport').value='8081';trial=null;drawlab(false)}
+q('runlab').onclick=()=>{trial=true;drawlab(true)}
+q('replaylab').onclick=()=>{q('sandbox').open=false;jump(item.chapters[9].at);v.scrollIntoView({block:'center'})}
+function missed(){return item.questions.findIndex((r,k)=>guesses[k]!==undefined&&guesses[k]!==r.answer)}
+q('review').onclick=()=>{let k=missed();if(k<0)return;delete guesses[k];stopped.delete(k);selected=-1;jump(item.questions[k].at);v.scrollIntoView({block:'center'})}
+function msg(s,err=false){q('hint').textContent=s;q('hint').className=err?'err':''}
+function time(t){return Math.floor(t/60).toString().padStart(2,'0')+':'+Math.floor(t%60).toString().padStart(2,'0')}
+function button(label,fn,active=false){let e=document.createElement('button');e.textContent=label;e.onclick=fn;e.setAttribute('aria-pressed',String(active));return e}
+function jump(at){if(!v.readyState)return;v.currentTime=at;v.play().catch(()=>{})}
+function cues(){
+ const lang=q('cc').value,arr=item.cues[lang==='auto'?language:lang]||[],n=v.currentTime;
+ q('caption').textContent=arr.find(([a,b])=>n>=a&&n<b)?.[2]||'';
+ let ch=item.chapters.findLastIndex(i=>n>=i.at);ch=Math.max(0,ch);
+ if(ch!==selected){selected=ch;question()}
+ let t=item.questions[ch];if(n<t.at)stopped.delete(ch);
+ if(q('hold').checked&&!stopped.has(ch)&&n>=t.stop&&n<t.stop+1&&guesses[ch]===undefined){stopped.add(ch);v.pause()}
+}
+function question(){
+ const i=Math.max(0,selected),base=item.questions[i],t=ui[language],r=language==='fr'?{...base,title:quizFR[i][0],options:quizFR[i][1],take:quizFR[i][2]}:base;
+ const tier=i<3?0:i<7?1:2,words=practice[language];
+ q('level').textContent=words.level+' '+(tier+1)+' · '+words.levels[tier];
+ q('which').textContent=t.question+'  '+(i+1)+' / 10';q('question').textContent=r.title;
+ q('answers').replaceChildren(...r.options.map((s,j)=>button('ABC'[j]+'   '+s,()=>{guesses[i]=j;question()},guesses[i]===j)));
+ q('review').hidden=missed()<0;
+ q('score').textContent=Object.entries(guesses).filter(([k,a])=>item.questions[k].answer===a).length+' / 10';
+ q('why').textContent=guesses[i]===undefined?'':guesses[i]===r.answer?t.correct+' '+r.take:t.again;
+ if(guesses[i]!==undefined){
+   const b=button(t.reveal,()=>{q('why').textContent=r.explain[language]});q('answers').appendChild(b)
+ }
+ Array.from(q('chapters').children).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)))
+}
+function render(){
+ labels();
+ let t=ui[language];document.documentElement.lang=language;
+ for(let [k,s] of Object.entries(t))if(q(k))q(k).textContent=s;
+ for(let k of langs)q(k).setAttribute('aria-pressed',String(k===language));
+ q('edition').textContent='FIELD LAB   /   '+item.id+'   ·   30:00   ·   EN + FR   ·   1080p   ·   24 fps';
+ q('headline').textContent=language==='fr'?'Paiement bloqué. Redémarreriez-vous l’application ?':item.name;q('subtitle').textContent=language==='fr'?'Les ports d’un Service Kubernetes et un laboratoire Python en deux étapes':item.about;
+ q('choose').value=String(current);
+ q('choose').options[0].text='01 · '+q('headline').textContent;
+ q('cc').options[3].text=language==='fr'?'Sans':'Off';
+ q('numbersText').textContent=t.time+' '+time(Math.round(item.seconds))+'  ·  '+(item.size/1e6).toFixed(1)+' MB  ·  '+item.frames+' frames  ·  EN '+item.captions.en+'  /  FR '+item.captions.fr;
+ const base='exports/'+item.id+'/';
+ q('resources').replaceChildren(...[item.file,'demo.py','lab.py','expected.json','sources.json','en.srt','fr.srt'].map(f=>{let a=document.createElement('a');a.textContent=f;a.href=base+f;return a}));
+ q('chapters').replaceChildren(...item.chapters.map(({at,...c})=>{let b=button(c[language],()=>jump(at)),s=document.createElement('span');s.className='time';s.textContent=time(at);b.prepend(s);return b}));
+ q('panel').replaceChildren(...list.map((i,n)=>{let b=button(q('headline').textContent,()=>{openItem(n);window.scrollTo(0,0)},n===current);let k=document.createElement('strong');k.textContent=i.id+'   /   30:00';b.prepend(k);return b}));
+ selected=-1;cues()
+}
+function clearURLs(){Object.values(urls).forEach(URL.revokeObjectURL);urls={}}
+function openItem(n){++serial;labProgress.clear();trial=null;v.pause();v.onloadedmetadata=null;clearURLs();current=n;item=list[n];language=wanted='en';guesses={};stopped.clear();v.src='exports/'+item.id+'/'+item.file;render();msg(ui.en.pickMsg+' exports/'+item.id+'/'+item.file)}
+function select(lang,force=false){
+ wanted=lang;if(language===lang&&!force)return;
+ if(!urls[lang]){msg(ui[lang].pickMsg+' exports/'+item.id+'/'+item.file);q('file').click();return}
+ const position=v.currentTime,playing=!v.paused,index=++serial;v.pause();language=lang;
+ v.onloadedmetadata=()=>{if(serial===index){v.currentTime=position;if(playing)v.play().catch(()=>{});cues()}};
+ v.src=urls[lang];render();msg(ui[lang].ok)
+}
+async function loadFilm(f){
+ if(!f||!list.some(x=>x.size===f.size))throw Error(ui[wanted].bad);
+ const order=serial,body=await f.arrayBuffer(),d=await crypto.subtle.digest('SHA-256',body);if(order!==serial)return;
+ const hex=Array.from(new Uint8Array(d),a=>a.toString(16).padStart(2,'0')).join(''),k=list.findIndex(x=>x.sha256===hex);
+ if(k<0)throw Error(ui[wanted].bad);
+ const lang=wanted;if(k!==current)openItem(k);clearURLs();
+ // Only the two metadata bytesets change in memory. Keep the original media data in the selected file.
+ for(let i=0;i<2;i++){
+  const h=item.tracks[0],j=item.tracks[1],end=j+24;
+  const header=new Uint8Array(body.slice(0,end));
+  header.set([102,114,101,101],item.tracks[1-i]);header[item.tracks[i]+15]|=1;
+  urls[langs[i]]=URL.createObjectURL(new Blob([header,f.slice(end)],{type:'video/mp4'}))
+ }
+ select(lang,true);
+}
+q('choose').replaceChildren(...list.map((x,n)=>new Option(x.id+' · '+x.name,String(n))));
+q('choose').onchange=e=>openItem(Number(e.target.value));
+q('pick').onclick=()=>{wanted=language;q('file').click()};
+q('file').onchange=async e=>{try{await loadFilm(e.target.files[0])}catch(err){msg(err.message,true)}finally{e.target.value=''}};
+for(let l of langs)q(l).onclick=()=>select(l);
+q('replay').onclick=()=>{let i=Math.max(0,selected);stopped.delete(i);jump(item.questions[i].at)};
+q('cc').onchange=cues;v.ontimeupdate=cues;
+v.onerror=()=>msg(ui[wanted].pickMsg+' exports/'+item.id+'/'+item.file,true);
+openItem(0);
+</script></body></html>

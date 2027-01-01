@@ -1,0 +1,331 @@
+{
+  "schema": "studio4.outline.v1",
+  "calendar_sha256": "7c50cd992385f1666d4dfb95b83286242bd34c731261077d6e7afcc8b951245e",
+  "topics_sha256": "25deaa95194d7ba5dd00a3e0899f165b9d9c350869a193ddbe47a05db0bb73c4",
+  "answers_sha256": "f82f4626e4fd6ba670cca5d4e543bc00dfc1611905b1d822e3c0f16b003c0e3f",
+  "calendar_days": 365,
+  "calendar_hours": 730,
+  "scope": "One opening segment per date. References cover only the named concept. Each full lesson needs independent review and a recorded demonstration.",
+  "briefs": [
+    {
+      "date": "2027-01-01",
+      "slot": "class-2027-01-01",
+      "track": "Orientation",
+      "format": "Opening lab",
+      "hook": "Can you solve a Service timeout without restarting the app?",
+      "demonstration": "Create a fictional checkout incident with a reachable Pod and an unreachable external URL. Build two request paths and a client-side evidence log. Replay one ambiguous clue using a local text lookup.",
+      "challenge": "Swap one port and one namespace in separate fixtures. Find which change the evidence identifies and which one requires another observation.",
+      "output": "A sanitized case file, diagram, working baseline and three failing tests.",
+      "layout": "route",
+      "reference": {
+        "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+        "section": "Port definitions",
+        "scope_en": "A named or numeric destination can differ from the port a client calls."
+      },
+      "lab_required": "A refused request, a successful control and a trace showing no request when the listener is unknown.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "Checkout is offline. Would you restart a healthy app?",
+        "demo": "Change one digit in the destination and preserve the client port. Compare refusal with a successful call.",
+        "question": "What would you ask for if the listener log vanished?",
+        "reveal": "Ask for the actual listening address and port in the intended environment. A refusal alone cannot tell you which port is correct."
+      },
+      "fr": {
+        "open": "La page de paiement est inaccessible. Faut-il redémarrer une application en bonne santé ?",
+        "demo": "Modifiez un chiffre du port cible sans changer celui du client. Comparez le refus et la réussite.",
+        "question": "Que demanderiez-vous si le journal du serveur était absent ?",
+        "reveal": "Demandez l’adresse et le port réellement utilisés dans l’environnement visé. Un refus seul ne suffit pas pour trouver le bon port."
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "slot": "class-2027-01-02",
+      "track": "Kubernetes",
+      "format": "Build",
+      "hook": "Your app works from another Pod. Outside the cluster, it times out. Where would you look first?",
+      "demonstration": "Trace a local bookstore request through a test reverse proxy, Service and two Pods. Put the same request ID in each log and build a map of observed hops.",
+      "challenge": "A campus library’s catalog works in the staff app but fails at the kiosk. Prove which connection the staff check skipped.",
+      "output": "An annotated request map and a smoke test with separate internal and external verdicts.",
+      "layout": "trace",
+      "reference": {
+        "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+        "section": "What is Ingress?",
+        "scope_en": "In an Ingress example, external HTTP routing to a Service is another part of the path."
+      },
+      "lab_required": "A request ID at each observed hop, plus a separate verdict for the direct path.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "The staff computer can open a book. The kiosk cannot. Which hop did we skip?",
+        "demo": "Draw both paths. Trace one ID from the kiosk to the HTTP route and compare it with a direct Service request.",
+        "question": "Which path actually exercised the HTTP route?",
+        "reveal": "Only the request that reached the HTTP route tests that hop. Match the kiosk request ID to the proxy log before attributing the failure."
+      },
+      "fr": {
+        "open": "Le catalogue fonctionne au bureau, mais pas sur la borne. Quelle étape manque ?",
+        "demo": "Dessinez les deux trajets. Comparez une requête de la borne et un accès direct au Service.",
+        "question": "Quel trajet a réellement utilisé la route HTTP ?",
+        "reveal": "Seule la requête qui atteint la route HTTP teste cette étape. Cherchez l’identifiant de la borne dans le journal du proxy avant de conclure."
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "slot": "class-2027-01-03",
+      "track": "Kubernetes",
+      "format": "Failure drill",
+      "hook": "What does a successful in-cluster request leave untested?",
+      "demonstration": "Misroute only the proxy’s upstream port. Prove that the internal Service still answers, repair the route and retest both paths.",
+      "challenge": "A delivery team sees Git in sync while checkout times out. Give the incident lead one observation from each hop.",
+      "output": "An annotated request map and a smoke test with separate internal and external verdicts.",
+      "layout": "compare",
+      "reference": {
+        "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+        "section": "What is Ingress?",
+        "scope_en": "In an Ingress example, external HTTP routing to a Service is another part of the path."
+      },
+      "lab_required": "Internal result unchanged across both trials, with the proxy settings and external results recorded separately.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "Every internal check passed. The first customer still gets an error.",
+        "demo": "Freeze the backend. Vary only the upstream port in a test proxy and compare internal and external outcomes.",
+        "question": "Does a successful direct call clear the proxy?",
+        "reveal": "No. The direct request bypasses the proxy. Replay the external request before and after the single upstream change."
+      },
+      "fr": {
+        "open": "Tous les tests internes passent. Le premier client reçoit encore une erreur.",
+        "demo": "Gardez le même serveur. Modifiez le port amont du proxy de test et comparez les résultats internes et externes.",
+        "question": "Un appel direct réussi permet-il de disculper le proxy ?",
+        "reveal": "Non. La requête directe contourne le proxy. Rejouez la requête externe avant et après la modification du port amont."
+      }
+    },
+    {
+      "date": "2027-01-04",
+      "slot": "class-2027-01-04",
+      "track": "Kubernetes",
+      "format": "Comparison",
+      "hook": "Why Can Only Your Other Pods Reach This Kubernetes App?",
+      "demonstration": "Contrast three identical timeout reports using synthetic traces for name resolution, backend selection and routing. Pick the cheapest discriminating check for each.",
+      "challenge": "Ask a second operator to rerun the comparison from the saved input. A campus library’s catalog works in the staff app but fails at the kiosk. Prove which connection the staff check skipped.",
+      "output": "An annotated request map and a smoke test with separate internal and external verdicts.",
+      "layout": "timeline",
+      "reference": {
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+        "section": "Is the Service defined correctly?",
+        "scope_en": "Inspect target port, protocol and endpoint selection, then test each relevant path."
+      },
+      "lab_required": "Three traces with one changed variable each, including an explicit unknown when a hop is unobserved.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "Three tickets say timeout. Can one test separate all three?",
+        "demo": "Compare resolution, selected endpoints and the final connection in three independent traces. Mark untested hops explicitly.",
+        "question": "Which observation would distinguish an empty selection from an incorrect port?",
+        "reveal": "Check for matching endpoint addresses first. If present, compare their ports against a measured listener. An empty set alone does not establish why selection failed."
+      },
+      "fr": {
+        "open": "Trois tickets signalent un délai dépassé. Un test suffit-il pour les départager ?",
+        "demo": "Comparez la résolution, les points de terminaison et la connexion dans trois traces. Marquez les étapes sans mesure.",
+        "question": "Quelle observation distingue une sélection vide d’un port incorrect ?",
+        "reveal": "Cherchez d’abord les adresses des points de terminaison. Si elles existent, comparez les ports à celui du serveur. Un ensemble vide ne suffit pas à en expliquer la cause."
+      }
+    },
+    {
+      "date": "2027-01-05",
+      "slot": "class-2027-01-05",
+      "track": "AI automation",
+      "format": "Build",
+      "hook": "Read-only file triage in practice",
+      "demonstration": "Assemble a read-only triage desk for sample log bundles. Let an operator reveal one excerpt and inspect exactly what a model would receive.",
+      "challenge": "An SRE sorts five identically named incident reports.",
+      "output": "A trace viewer with a field allowlist and replayable fixtures.",
+      "layout": "terminal",
+      "reference": {
+        "url": "https://docs.python.org/3/library/pathlib.html",
+        "section": "PurePath.name",
+        "scope_en": "The last component alone omits the directory. Separate files can have the same name."
+      },
+      "lab_required": "Two equal names, distinct records, a successful lookup and a rejected ambiguous lookup.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "Five incident reports share a name. Which one goes into your ticket?",
+        "demo": "Create a local manifest with case identifiers, then reveal a short excerpt only after matching the requested ID.",
+        "question": "Can two records share a filename and still be distinct?",
+        "reveal": "Yes. The same final name can appear in separate directories. Look up the approved record by case ID and reject ambiguous matches."
+      },
+      "fr": {
+        "open": "Cinq rapports portent le même nom. Lequel joindre au ticket ?",
+        "demo": "Créez un inventaire local avec des identifiants. Affichez un extrait seulement après vérification de l’identifiant.",
+        "question": "Deux fichiers de même nom peuvent-ils être distincts ?",
+        "reveal": "Oui. Deux dossiers peuvent contenir le même nom. Recherchez la fiche autorisée par son identifiant et refusez tout résultat ambigu."
+      }
+    },
+    {
+      "date": "2027-01-06",
+      "slot": "class-2027-01-06",
+      "track": "AI automation",
+      "format": "Failure drill",
+      "hook": "An SRE sorts five identically named incident reports.",
+      "demonstration": "Hide the answer key in a mock metadata field, add an unreadable bundle and test whether the preview boundary or the reviewer catches either fault.",
+      "challenge": "A consultant needs a preview without customer paths.",
+      "output": "A trace viewer with a field allowlist and replayable fixtures.",
+      "layout": "code",
+      "reference": {
+        "url": "https://docs.python.org/3/library/json.html",
+        "section": "Warning on untrusted JSON",
+        "scope_en": "Limit sizes when handling untrusted JSON. Parsed fields still need task-specific checks."
+      },
+      "lab_required": "Saved input field lists and predictions before and after shuffling, with a separate unreadable case.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "The assistant got every test right. Then I removed a hidden answer.",
+        "demo": "Separate labels from inputs, impose a size bound and withhold the answer for an unreadable case.",
+        "question": "Will the result survive a shuffled answer key?",
+        "reveal": "Predictions should stay unchanged when only a hidden answer key changes. Compare the decisions by case ID before scoring against the original key."
+      },
+      "fr": {
+        "open": "L’assistant avait tout juste. Puis j’ai retiré une réponse cachée.",
+        "demo": "Séparez les réponses des entrées, limitez la taille et suspendez la décision si le cas est illisible.",
+        "question": "Le résultat résiste-t-il à un mélange du corrigé ?",
+        "reveal": "Si seul le corrigé caché change, les prédictions doivent rester identiques. Comparez les décisions par identifiant avant de les évaluer avec le vrai corrigé."
+      }
+    },
+    {
+      "date": "2027-01-07",
+      "slot": "class-2027-01-07",
+      "track": "AI automation",
+      "format": "Comparison",
+      "hook": "A consultant needs a preview without customer paths.",
+      "demonstration": "Route a sealed set of incident attachments using filenames, short excerpts and a manual reviewer. Record time and false assignments.",
+      "challenge": "Ask a second operator to rerun the comparison from the saved input. An SRE sorts five identically named incident reports.",
+      "output": "A trace viewer with a field allowlist and replayable fixtures.",
+      "layout": "quiz",
+      "reference": {
+        "url": "https://docs.python.org/3/library/pathlib.html",
+        "section": "PurePath.name",
+        "scope_en": "The last component alone omits the directory. Separate files can have the same name."
+      },
+      "lab_required": "An exact visible-field snapshot for each ticket, including a rejected example with a private path.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "Which preview would you let a customer see?",
+        "demo": "Show a name, a bounded excerpt and a review request side by side. Check every exposed field against the approved list.",
+        "question": "Which version preserves enough evidence without exposing the full path?",
+        "reveal": "Use a short approved excerpt and an opaque case ID if both are sufficient. Escalate ambiguous or sensitive cases before revealing any more."
+      },
+      "fr": {
+        "open": "Quel aperçu montreriez-vous à un client ?",
+        "demo": "Comparez un nom, un extrait limité et une demande de contrôle. Vérifiez chaque champ visible.",
+        "question": "Quelle version garde les indices utiles sans dévoiler le chemin complet ?",
+        "reveal": "Utilisez un court extrait autorisé et un identifiant opaque si cela suffit. En cas de doute ou de données sensibles, demandez une validation."
+      }
+    },
+    {
+      "date": "2027-01-08",
+      "slot": "class-2027-01-08",
+      "track": "Joint challenge",
+      "format": "Field test",
+      "hook": "Can you pass the blind review? Works inside. why?",
+      "demonstration": "Run two unseen tickets and make a handoff decision on each. A delivery team sees Git in sync while checkout times out. Give the incident lead one observation from each hop. An SRE sorts five identically named incident reports.",
+      "challenge": "Swap the proposed explanation for a plausible wrong one in each case. Which exact check catches the error? What does a successful in-cluster request leave untested?",
+      "output": "A two-case field report with cited evidence, the first wrong turn and one regression test per ticket.",
+      "layout": "steps",
+      "reference": {
+        "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+        "section": "Is the Service defined correctly?",
+        "scope_en": "Inspect target port, protocol and endpoint selection, then test each relevant path."
+      },
+      "lab_required": "One falsifiable diagnosis and one regression test for each of the two tickets.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "A deployment is in sync. Can a customer actually check out?",
+        "demo": "Pair two unseen tickets with plausible but misleading explanations. Ask the operator to identify the missing hop.",
+        "question": "Which test would contradict the first explanation?",
+        "reveal": "Replay the customer path with a trace ID. A successful internal request and a failed external request contradict the claim that every route is healthy."
+      },
+      "fr": {
+        "open": "Le déploiement est synchronisé. Un client peut-il régler sa commande ?",
+        "demo": "Proposez deux tickets inédits avec des explications trompeuses. Retrouvez l’étape manquante.",
+        "question": "Quel test contredirait la première explication ?",
+        "reveal": "Rejouez le trajet du client avec un identifiant. Un succès interne et un échec externe contredisent l’affirmation que toutes les routes fonctionnent."
+      }
+    },
+    {
+      "date": "2027-01-09",
+      "slot": "class-2027-01-09",
+      "track": "Kubernetes",
+      "format": "Build",
+      "hook": "The dashboard says Running. The Service has zero ready backends. Both can be true.",
+      "demonstration": "Create a Pod with two ordered setup steps and a slow data loader. Capture init status, container state, conditions and endpoint readiness as a timeline.",
+      "challenge": "An on-call engineer sees Pending on two Pods. Sort them by node assignment and identify the next observation for each.",
+      "output": "A lifecycle timeline worksheet and a diagnostic collector that records Pod identity with every sample.",
+      "layout": "bars",
+      "reference": {
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+        "section": "Readiness probe",
+        "scope_en": "A failed readiness check can leave the container running while the Pod is unready."
+      },
+      "lab_required": "A timestamped run showing process, readiness and actual routing signals without inventing their order.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "Three running containers. Why does the customer have no ready backend?",
+        "demo": "Capture process state, readiness and actual routing during a slow startup. Display the counts at the same instant.",
+        "question": "Which signal changes when the data loader finishes?",
+        "reveal": "Look for the readiness check to succeed. Sample routing separately, because propagation can lag. A running process by itself does not establish readiness."
+      },
+      "fr": {
+        "open": "Trois conteneurs en cours d’exécution. Pourquoi aucun serveur n’est-il prêt ?",
+        "demo": "Mesurez l’état des processus, la disponibilité et le routage pendant un démarrage lent au même instant.",
+        "question": "Quel signal change à la fin du chargement ?",
+        "reveal": "Vérifiez que la sonde de disponibilité réussit. Observez le routage séparément, car la propagation peut prendre du temps. Un processus actif ne suffit pas."
+      }
+    },
+    {
+      "date": "2027-01-10",
+      "slot": "class-2027-01-10",
+      "track": "Kubernetes",
+      "format": "Failure drill",
+      "hook": "Which identifier reveals that Kubernetes replaced the Pod?",
+      "demonstration": "Make a synthetic input fail validation before the app starts. Use the correct container’s logs, correct the fixture and show when the app can accept traffic.",
+      "challenge": "A support agent reports that a restart counter returned to zero. Establish whether the old and new screenshots describe the same object.",
+      "output": "A lifecycle timeline worksheet and a diagnostic collector that records Pod identity with every sample.",
+      "layout": "detective",
+      "reference": {
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+        "section": "Pod lifetime",
+        "scope_en": "Compare UIDs. A replacement can keep a Pod name and have a different identity."
+      },
+      "lab_required": "Two observations sharing a name with different UIDs, followed by a replay with one UID missing.",
+      "status": "draft",
+      "added_credit_ms": 0,
+      "renderable": false,
+      "en": {
+        "open": "The restart count dropped to zero. Did the same Pod recover?",
+        "demo": "Put the two identifiers next to the identical names before interpreting the logs. Hide one ID and replay.",
+        "question": "Can the name alone establish continuity?",
+        "reveal": "No. Compare the Pod UIDs. Different UIDs identify different objects. A missing UID leaves the question open."
+      },
+      "fr": {
+        "open": "Le compteur de redémarrages est revenu à zéro. Est-ce toujours le même pod ?",
+        "demo": "Comparez les deux identifiants avant de lire les journaux. Masquez un identifiant et recommencez.",
+        "question": "Le nom suffit-il à prouver la continuité ?",
+        "reveal": "Non. Comparez les UID des pods. Deux UID différents désignent deux objets distincts. Sans UID, la question reste ouverte."
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "backend": [
+    "control-I",
+    "control-E",
+    "fault-I",
+    "restore-I",
+    "restore-E",
+    "replay-I",
+    "final-I",
+    "final-E"
+  ],
+  "counts": {
+    "pair_success": 3,
+    "pairs": 5,
+    "proxy_calls": 5,
+    "visits": 8
+  },
+  "proxy": [
+    [
+      "control-E",
+      8180,
+      "ANSWER"
+    ],
+    [
+      "fault-E",
+      8181,
+      "REFUSED"
+    ],
+    [
+      "restore-E",
+      8180,
+      "ANSWER"
+    ],
+    [
+      "replay-E",
+      8181,
+      "REFUSED"
+    ],
+    [
+      "final-E",
+      8180,
+      "ANSWER"
+    ]
+  ],
+  "trials": [
+    {
+      "applied": 8180,
+      "configured": 8180,
+      "direct": [
+        200,
+        "pickup-Friday"
+      ],
+      "match": true,
+      "passed": true,
+      "phase": "control",
+      "via_proxy": [
+        200,
+        "pickup-Friday"
+      ]
+    },
+    {
+      "applied": 8181,
+      "configured": 8181,
+      "direct": [
+        200,
+        "pickup-Friday"
+      ],
+      "match": true,
+      "passed": false,
+      "phase": "fault",
+      "via_proxy": [
+        502,
+        "gateway-refused"
+      ]
+    },
+    {
+      "applied": 8180,
+      "configured": 8180,
+      "direct": [
+        200,
+        "pickup-Friday"
+      ],
+      "match": true,
+      "passed": true,
+      "phase": "restore",
+      "via_proxy": [
+        200,
+        "pickup-Friday"
+      ]
+    },
+    {
+      "applied": 8181,
+      "configured": 8181,
+      "direct": [
+        200,
+        "pickup-Friday"
+      ],
+      "match": true,
+      "passed": false,
+      "phase": "replay",
+      "via_proxy": [
+        502,
+        "gateway-refused"
+      ]
+    },
+    {
+      "applied": 8180,
+      "configured": 8180,
+      "direct": [
+        200,
+        "pickup-Friday"
+      ],
+      "match": true,
+      "passed": true,
+      "phase": "final",
+      "via_proxy": [
+        200,
+        "pickup-Friday"
+      ]
+    }
+  ]
+}

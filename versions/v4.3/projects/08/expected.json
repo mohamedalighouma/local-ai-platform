@@ -1,0 +1,107 @@
+{
+  "file_results": [
+    {
+      "evidence": "late",
+      "status": "READY",
+      "ticket": "T8"
+    },
+    {
+      "evidence": "late",
+      "status": "READY",
+      "ticket": "T8"
+    },
+    {
+      "status": "HOLD"
+    },
+    {
+      "status": "REVIEW"
+    },
+    {
+      "status": "HOLD"
+    },
+    {
+      "status": "HOLD"
+    }
+  ],
+  "first_guesses": [
+    "T2",
+    "T4"
+  ],
+  "name_count": 1,
+  "path_actions": [
+    "COMPARE_PORTS",
+    "PASS",
+    "HOLD",
+    "HOLD",
+    "CHECK_ROUTE",
+    "CHECK_BACKEND"
+  ],
+  "path_cases": [
+    {
+      "edge": [
+        "P17",
+        81
+      ],
+      "inside": 200,
+      "outside": 504,
+      "route": "/pay",
+      "service": 80,
+      "sync": true
+    },
+    {
+      "edge": [
+        "P17",
+        80
+      ],
+      "inside": 200,
+      "outside": 200,
+      "route": "/pay",
+      "service": 80,
+      "sync": true
+    },
+    {
+      "edge": [
+        "P17",
+        null
+      ],
+      "inside": 200,
+      "outside": 504,
+      "route": "/pay",
+      "service": 80,
+      "sync": true
+    },
+    {
+      "edge": [
+        "P18",
+        81
+      ],
+      "inside": 200,
+      "outside": 504,
+      "route": "/pay",
+      "service": 80,
+      "sync": true
+    },
+    {
+      "edge": [
+        "P17",
+        80
+      ],
+      "inside": 200,
+      "outside": 404,
+      "route": "/cash",
+      "service": 80,
+      "sync": true
+    },
+    {
+      "edge": [
+        "P17",
+        80
+      ],
+      "inside": 503,
+      "outside": 503,
+      "route": "/pay",
+      "service": 80,
+      "sync": true
+    }
+  ]
+}

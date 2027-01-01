@@ -1,0 +1,677 @@
+[
+  {
+    "title": "Vous déployez cette version ?",
+    "items": [
+      "Phase du Pod = Running",
+      "Aucune destination prête",
+      "Aperçu en attente"
+    ],
+    "take": "À vous de trancher avant de lire le ticket."
+  },
+  {
+    "title": "Un panier de test, aucun débit",
+    "items": [
+      "Panier 17",
+      "Aperçu uniquement",
+      "Total attendu   12,99 €"
+    ],
+    "take": "Fixez le montant attendu avant le test."
+  },
+  {
+    "title": "Un contrôle avant la mise en production",
+    "items": [
+      "Données enregistrées",
+      "Décision en Python",
+      "Trafic inchangé"
+    ],
+    "take": "Le contrôle évalue des données enregistrées hors ligne."
+  },
+  {
+    "title": "À cinq secondes, que faites-vous ?",
+    "items": [
+      "A   Valider maintenant",
+      "B   Attendre des preuves",
+      "C   Redémarrer le Pod"
+    ],
+    "take": "B   Attendre que la destination soit prête."
+  },
+  {
+    "title": "Ouvrez les deux instantanés",
+    "items": [
+      "replay.json",
+      "early   run17-t05",
+      "late   run17-t20"
+    ],
+    "take": "Comparez deux instants du même déploiement."
+  },
+  {
+    "title": "Que s’est-il passé entre les deux ?",
+    "items": [
+      "5 s   Premier relevé",
+      "15 s   Sans observation",
+      "20 s   Second relevé"
+    ],
+    "take": "Deux instantanés laissent un intervalle sans observation."
+  },
+  {
+    "title": "Quel service checkout ?",
+    "items": [
+      "Espace de noms   shop",
+      "Service   checkout",
+      "Type   EndpointSlice"
+    ],
+    "take": "Vérifiez le Service et son espace de noms."
+  },
+  {
+    "title": "À quel Pod mène cette adresse ?",
+    "items": [
+      "Adresse   192.0.2.7",
+      "Nom du Pod   checkout-7",
+      "UID du Pod   pod-7"
+    ],
+    "take": "Repérez l’identifiant unique du Pod dans targetRef."
+  },
+  {
+    "title": "Même Pod, deux instants",
+    "items": [
+      "5 s   pod-7   Running",
+      "20 s   pod-7   Running",
+      "Comparez les conditions"
+    ],
+    "take": "Les deux instantanés montrent le même UID de Pod."
+  },
+  {
+    "title": "Quelle condition a changé ?",
+    "items": [
+      "5 s   ready = false",
+      "20 s   ready = true",
+      "Toujours terminating = false"
+    ],
+    "take": "La phase reste Running quand ready passe à true."
+  },
+  {
+    "title": "Lancez le contrôle à cinq secondes",
+    "items": [
+      "python -B gate.py early",
+      "Aucune destination prête",
+      "Test non rejoué"
+    ],
+    "take": "Le contrôle s’arrête au premier critère non satisfait."
+  },
+  {
+    "title": "Où la fonction s’arrête-t-elle ?",
+    "items": [
+      "Instantané et Service OK",
+      "Une seule cible dans shop",
+      "Arrêt sur ready"
+    ],
+    "take": "Repérez la première condition qui échoue dans le code."
+  },
+  {
+    "title": "Et si une condition manque ?",
+    "items": [
+      "ready doit valoir true",
+      "terminating doit être false",
+      "Absence = blocage"
+    ],
+    "take": "Ce labo exige deux conditions explicites."
+  },
+  {
+    "title": "Liste vide ou cible indisponible ?",
+    "items": [
+      "Liste vide   Blocage",
+      "Cible non prête   Blocage",
+      "Plusieurs cibles   Hors TP"
+    ],
+    "take": "Un même message peut avoir plusieurs causes."
+  },
+  {
+    "title": "Lisez le code de sortie",
+    "items": [
+      "PowerShell   $LASTEXITCODE",
+      "1   Déploiement bloqué",
+      "0   Contrôle réussi"
+    ],
+    "take": "Le pipeline peut décider à partir du code de sortie."
+  },
+  {
+    "title": "Préparez la relève",
+    "items": [
+      "Une cible non prête",
+      "Réponse encore inconnue",
+      "Nouveau relevé à faire"
+    ],
+    "take": "Un déploiement bloqué ne prouve pas qu’il y a une panne."
+  },
+  {
+    "title": "Essayez le second instantané",
+    "items": [
+      "python -B gate.py late",
+      "r42   Aperçu validé",
+      "Test rejoué"
+    ],
+    "take": "Vérifiez ce qui a permis de donner le feu vert."
+  },
+  {
+    "title": "Ouvrez le bloc canary",
+    "items": [
+      "canary.sample   run17-t20",
+      "request   Requête simulée",
+      "response   Réponse reçue"
+    ],
+    "take": "Reliez le test à son instantané grâce au champ sample."
+  },
+  {
+    "title": "Quelle requête a-t-on simulée ?",
+    "items": [
+      "GET /checkout/preview",
+      "Panier   cart-17",
+      "Lecture seule"
+    ],
+    "take": "Vérifiez la requête avant de vous fier à sa réponse."
+  },
+  {
+    "title": "Qui a fourni l’aperçu ?",
+    "items": [
+      "Cible prête   pod-7",
+      "Réponse de   pod-7",
+      "Version attendue   r42"
+    ],
+    "take": "Vérifiez l’identité du Pod et la version qui a répondu."
+  },
+  {
+    "title": "Chaque centime compte",
+    "items": [
+      "Statut   200",
+      "Corps   cart-17 / EUR",
+      "Total   1 299 centimes"
+    ],
+    "take": "Comparez le panier, la devise et le montant aux valeurs prévues."
+  },
+  {
+    "title": "Le contrat fixe aussi le type",
+    "items": [
+      "Total attendu   entier",
+      "1299   Type accepté",
+      "1299.0   Type refusé"
+    ],
+    "take": "Le contrat impose un nombre entier de centimes."
+  },
+  {
+    "title": "Pourquoi ce feu vert ?",
+    "items": [
+      "A   Quinze secondes de plus",
+      "B   La phase Running à elle seule",
+      "C   Cible prête et aperçu conforme"
+    ],
+    "take": "C   La destination est prête et l’aperçu est conforme."
+  },
+  {
+    "title": "Un raccourci tentant",
+    "items": [
+      "Lancer un chronomètre",
+      "Attendre 20 secondes",
+      "Sauter le contrôle ?"
+    ],
+    "take": "Essayez ce délai avec un démarrage plus lent."
+  },
+  {
+    "title": "Même instant, un détail a changé",
+    "items": [
+      "Scénario   delayed",
+      "Temps écoulé   20 s",
+      "Ticket toujours présent"
+    ],
+    "take": "Avant le test, devinez où le programme va s’arrêter."
+  },
+  {
+    "title": "Vingt secondes et toujours bloqué",
+    "items": [
+      "Temps écoulé   20 s",
+      "ready = false",
+      "Aucune destination prête"
+    ],
+    "take": "Le délai déclenche le contrôle sans garantir son succès."
+  },
+  {
+    "title": "Une seule modification à vingt secondes",
+    "items": [
+      "Partir du scénario late",
+      "Passer ready à false",
+      "Garder le ticket intact"
+    ],
+    "take": "Seule la valeur de ready a changé entre les deux essais."
+  },
+  {
+    "title": "Un essai peut-il fausser le suivant ?",
+    "items": [
+      "Premier essai   delayed",
+      "Relire le fichier",
+      "Second essai   late"
+    ],
+    "take": "Chaque essai relit le fichier pour repartir de zéro."
+  },
+  {
+    "title": "À quoi bon attendre davantage ?",
+    "items": [
+      "Contrôle à 20 s",
+      "Nouveau relevé",
+      "Arrêt à l’échéance fixée"
+    ],
+    "take": "Fixez un délai et mesurez la disponibilité à chaque essai."
+  },
+  {
+    "title": "Quel sera votre prochain contrôle ?",
+    "items": [
+      "A   Attendre exactement une minute",
+      "B   Vérifier à nouveau la disponibilité",
+      "C   Réutiliser le ticket précédent"
+    ],
+    "take": "B   Faites un nouveau relevé avant de décider."
+  },
+  {
+    "title": "Le serveur répond avec succès",
+    "items": [
+      "Panier   cart-17",
+      "Version   r42",
+      "HTTP   200"
+    ],
+    "take": "Gardez le montant attendu sous les yeux."
+  },
+  {
+    "title": "Qui a offert le panier ?",
+    "items": [
+      "Attendu   12,99 €",
+      "Reçu   0,00 €",
+      "Écart   12,99 €"
+    ],
+    "take": "Une réponse HTTP 200 peut contenir un montant erroné."
+  },
+  {
+    "title": "Retrouvez le champ du montant",
+    "items": [
+      "canary → response",
+      "body → total_cents",
+      "1299 → 0"
+    ],
+    "take": "Un seul champ a changé dans cet exemple."
+  },
+  {
+    "title": "Lisez le message jusqu’au bout",
+    "items": [
+      "bad-checkout",
+      "Réponse non conforme",
+      "Test rejoué"
+    ],
+    "take": "Cette fois, le programme a examiné la réponse."
+  },
+  {
+    "title": "Deux blocages, deux enquêtes",
+    "items": [
+      "delayed → disponibilité",
+      "bad-checkout → réponse",
+      "Code de sortie   1"
+    ],
+    "take": "Le motif du blocage indique où poursuivre l’enquête."
+  },
+  {
+    "title": "Et si zéro était le bon prix ?",
+    "items": [
+      "Panier connu   12,99 €",
+      "Cadeau possible   0 €",
+      "Comparer au prix attendu"
+    ],
+    "take": "Un prix positif peut lui aussi être faux."
+  },
+  {
+    "title": "Deux nombres qui semblent identiques",
+    "items": [
+      "1299   Entier",
+      "1299.0   Flottant",
+      "Type attendu   int"
+    ],
+    "take": "Dans ce labo, le total en centimes doit être de type int."
+  },
+  {
+    "title": "Quel contrôle choisissez-vous ?",
+    "items": [
+      "A   Le statut HTTP seul",
+      "B   Un prix positif quelconque",
+      "C   Le bon statut et le contenu attendu"
+    ],
+    "take": "C   Vérifiez le statut et le contenu complet de la réponse."
+  },
+  {
+    "title": "Le ticket parfait",
+    "items": [
+      "Panier   cart-17",
+      "HTTP   200",
+      "Total   12,99 €"
+    ],
+    "take": "Quelle version a réellement répondu ?"
+  },
+  {
+    "title": "Repérez l’ancienne version",
+    "items": [
+      "Version visée   r42",
+      "Réponse de   r41",
+      "Même panier, même prix"
+    ],
+    "take": "Une réponse de r41 ne permet pas de valider r42."
+  },
+  {
+    "title": "Qui a fixé la version cible ?",
+    "items": [
+      "gate.py   REVISION = r42",
+      "scenario()   version r41",
+      "Deux sources distinctes"
+    ],
+    "take": "Fixez la cible avant de lire la réponse."
+  },
+  {
+    "title": "Un test qui donne toujours raison",
+    "items": [
+      "Réponse   r41",
+      "Cible recopiée   r41",
+      "Cible prévue   r42"
+    ],
+    "take": "Une cible copiée sur la réponse invalide le test."
+  },
+  {
+    "title": "Quel contrôle bloque en premier ?",
+    "items": [
+      "wrong-revision",
+      "Mauvaise version",
+      "Test rejoué"
+    ],
+    "take": "Le contrôle de version précède celui du prix."
+  },
+  {
+    "title": "Deux erreurs dans une même réponse",
+    "items": [
+      "A   La version d’abord",
+      "B   Le montant d’abord",
+      "C   Les deux erreurs à la fois"
+    ],
+    "take": "A   Le contrôle s’arrête à la première erreur."
+  },
+  {
+    "title": "Pourquoi l’ancienne version répond-elle ?",
+    "items": [
+      "Constat   r41 a répondu",
+      "Hypothèse   ancien routage",
+      "Tracer cette requête"
+    ],
+    "take": "L’écart de version nous donne une piste à vérifier."
+  },
+  {
+    "title": "Il manque une preuve",
+    "items": [
+      "missing-probe",
+      "Aucune preuve de commande",
+      "Test non rejoué"
+    ],
+    "take": "La destination est prête. L’aperçu manque."
+  },
+  {
+    "title": "Que dire à l’équipe ?",
+    "items": [
+      "Acquis   destination prête",
+      "Inconnu   résultat du test",
+      "Demander un nouvel aperçu"
+    ],
+    "take": "Signalez la preuve manquante sans conclure à une panne."
+  },
+  {
+    "title": "On a retrouvé un ticket",
+    "items": [
+      "Instantané   run17-t20",
+      "Test   run17-t05",
+      "Même essai, autre instant"
+    ],
+    "take": "Comparez les identifiants complets des échantillons."
+  },
+  {
+    "title": "Changer l’étiquette ne change pas l’heure",
+    "items": [
+      "Copier late",
+      "Changer l’étiquette du test",
+      "early reste sans ticket"
+    ],
+    "take": "Nous avons volontairement créé un décalage entre les relevés."
+  },
+  {
+    "title": "Le mauvais instant",
+    "items": [
+      "stale-probe",
+      "Test d’un autre instantané",
+      "Test non rejoué"
+    ],
+    "take": "Vérifiez d’abord quand la réponse a été enregistrée."
+  },
+  {
+    "title": "Un ticket au bon moment",
+    "items": [
+      "Même échantillon",
+      "Même aperçu de commande",
+      "Qui a répondu ?"
+    ],
+    "take": "Identifiez l’instance qui a fourni l’aperçu."
+  },
+  {
+    "title": "Retrouver la destination prévue",
+    "items": [
+      "late → slice → endpoints",
+      "targetRef.kind = Pod",
+      "targetRef.uid = pod-7"
+    ],
+    "take": "La référence targetRef indique l’identité du Pod attendu."
+  },
+  {
+    "title": "Remonter de la réponse au Pod",
+    "items": [
+      "Même demande pour cart-17",
+      "canary → response",
+      "pod_uid = pod-2"
+    ],
+    "take": "La réponse enregistrée désigne un autre Pod."
+  },
+  {
+    "title": "Quelle conclusion peut-on défendre ?",
+    "items": [
+      "A   Les deux Pods fonctionnent",
+      "B   Les identifiants diffèrent",
+      "C   Le routeur est en panne"
+    ],
+    "take": "Seul l’écart entre les identifiants est établi."
+  },
+  {
+    "title": "Tester le cas du mauvais Pod",
+    "items": [
+      "python gate.py wrong-backend",
+      "BLOCAGE · UID incorrect",
+      "Test rejoué · code 1"
+    ],
+    "take": "Même rejoué, le test peut bloquer la mise en production."
+  },
+  {
+    "title": "Plusieurs Pods, une même version",
+    "items": [
+      "Version cible · r42",
+      "Deux instances de r42",
+      "Un UID par instance"
+    ],
+    "take": "La version seule ne suffit pas à identifier le Pod."
+  },
+  {
+    "title": "Comment identifier le Pod ?",
+    "items": [
+      "TP · pod_uid enregistré",
+      "En production · trace fiable",
+      "Même requête à retrouver"
+    ],
+    "take": "Vérifiez comment le Pod a été identifié."
+  },
+  {
+    "title": "À vous de tester la commande",
+    "items": [
+      "Reprendre le cas late",
+      "Garder l’original intact",
+      "Modifier un seul champ"
+    ],
+    "take": "Gardez un exemple fonctionnel comme point de comparaison."
+  },
+  {
+    "title": "Où se trouve la devise ?",
+    "items": [
+      "replay.json → late → canary",
+      "response → body → currency",
+      "Valeur initiale · EUR"
+    ],
+    "take": "Modifiez uniquement le fichier du dossier de travail."
+  },
+  {
+    "title": "Mêmes chiffres, autre devise",
+    "items": [
+      "EUR → USD",
+      "total_cents = 1299",
+      "status = 200"
+    ],
+    "take": "Changer la devise change le sens du montant."
+  },
+  {
+    "title": "Quel sera le verdict de late ?",
+    "items": [
+      "A   PASS · le montant correspond",
+      "B   HOLD · le contenu diffère",
+      "C   HOLD · le Pod n’est pas prêt"
+    ],
+    "take": "La devise fait partie du contenu attendu."
+  },
+  {
+    "title": "Relancer late dans la copie modifiée",
+    "items": [
+      "python gate.py late",
+      "BLOCAGE · réponse incorrecte",
+      "Test rejoué · code 1"
+    ],
+    "take": "La copie modifiée échoue au contrôle de la commande."
+  },
+  {
+    "title": "La ligne qui a repéré l’erreur",
+    "items": [
+      "Corps comparé à EXPECTED",
+      "Même panier, même montant",
+      "Devise différente"
+    ],
+    "take": "La comparaison du corps entier détecte le changement de devise."
+  },
+  {
+    "title": "Faut-il refuser un champ en plus ?",
+    "items": [
+      "TP · égalité stricte",
+      "Champ ajouté · écart",
+      "Choisir les champs requis"
+    ],
+    "take": "Définissez le contrat de réponse avant de l’appliquer."
+  },
+  {
+    "title": "Retour au dossier d’origine",
+    "items": [
+      "Fichier initial · EUR",
+      "Relancer late",
+      "PASS attendu · code 0"
+    ],
+    "take": "Retrouvez le résultat initial avant de poursuivre."
+  },
+  {
+    "title": "Tester le contrôle lui-même",
+    "items": [
+      "Dossier d’origine du TP",
+      "python -B -m unittest -v",
+      "Quatre groupes de tests"
+    ],
+    "take": "Vérifiez les décisions du contrôle de mise en production."
+  },
+  {
+    "title": "Sept blocages, quatre tests réussis ?",
+    "items": [
+      "A   Les tests ont ignoré les échecs",
+      "B   Les blocages étaient prévus",
+      "C   Toutes les versions sont sûres"
+    ],
+    "take": "B   Le test réussit quand le refus attendu se produit."
+  },
+  {
+    "title": "Lire les deux valeurs attendues",
+    "items": [
+      "early → not-ready, False",
+      "wrong-backend → backend,True",
+      "late → ok, True"
+    ],
+    "take": "Vérifiez le motif et jusqu’où le programme est allé."
+  },
+  {
+    "title": "Pourquoi 1 ne vaut pas true ici",
+    "items": [
+      "ready = true · accepté",
+      "ready = 1 · refusé",
+      "ready = null · refusé"
+    ],
+    "take": "Dans ce TP, la règle exige un booléen explicite."
+  },
+  {
+    "title": "Un fichier qui s’arrête trop tôt",
+    "items": [
+      "Fichier absent",
+      "JSON incomplet",
+      "HOLD · preuve invalide"
+    ],
+    "take": "Un fichier illisible ne permet pas de valider la version."
+  },
+  {
+    "title": "Deux langues, une même décision",
+    "items": [
+      "EN · PASS / HOLD",
+      "FR · FEU VERT / BLOCAGE",
+      "Codes de sortie · 0 / 1"
+    ],
+    "take": "Le code pilote la décision. Le message l’explique."
+  },
+  {
+    "title": "Pourquoi une seule destination ?",
+    "items": [
+      "TP · une destination",
+      "Plusieurs EndpointSlices",
+      "Examiner chaque destination"
+    ],
+    "take": "Les autres chemins restent à tester après un premier succès."
+  },
+  {
+    "title": "Des preuves encore assez récentes ?",
+    "items": [
+      "Même échantillon",
+      "Deux copies d’hier ?",
+      "Vérifier l’heure de collecte"
+    ],
+    "take": "Deux identifiants égaux ne prouvent pas la fraîcheur des données."
+  },
+  {
+    "title": "Validez-vous cette mise en production ?",
+    "items": [
+      "5 s · aucune cible prête",
+      "20 s · cas late d’origine",
+      "r42 · cart-17 · 12,99 EUR"
+    ],
+    "take": "Seul le cas late d’origine passe ce contrôle."
+  },
+  {
+    "title": "Deux versions, un seul nom de fichier",
+    "items": [
+      "Pipeline A → release.zip",
+      "Pipeline B → release.zip",
+      "Quel fichier récupérer ?"
+    ],
+    "take": "À suivre · L’IA peut-elle choisir la bonne version par son nom ?"
+  }
+]

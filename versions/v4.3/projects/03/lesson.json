@@ -1,0 +1,942 @@
+[
+  {
+    "kind": "detective",
+    "title": "Can a perfect deployment break shopping?",
+    "items": [
+      "The pickup estimate disappeared"
+    ],
+    "take": "A configuration can be applied exactly and still be wrong",
+    "en": "Your deployment dashboard turns green. At that exact moment the first customer calls. Checkout no longer shows when a package will be ready for pickup. Everyone looks at the same reassuring screen. Which observation would you put beside it to challenge that confidence?",
+    "fr": "Le tableau de déploiement passe au vert. Au même instant, une cliente appelle. Le paiement n’affiche plus la date de retrait du colis. Toute l’équipe regarde le même écran rassurant. Quelle observation pourriez-vous placer à côté pour remettre cette confiance en question ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Read the disagreement out loud",
+    "items": [
+      "Delivery team | The intended revision is deployed",
+      "Customer | The pickup estimate is unavailable"
+    ],
+    "take": "These observations measure different properties",
+    "en": "The delivery team says the running configuration matches its approved revision. The customer says the estimate is missing. Both statements can be true at the same time. One describes agreement between configurations. The other describes the outcome of a transaction.",
+    "fr": "L’équipe de livraison affirme que la configuration active correspond à la révision approuvée. La cliente ne voit aucune date. Les deux affirmations peuvent être vraies simultanément. La première décrit un accord entre configurations. La seconde porte sur le résultat d’une transaction."
+  },
+  {
+    "kind": "trace",
+    "title": "Three questions for the incident lead",
+    "items": [
+      "Intent | What was requested?",
+      "Applied | What is active?",
+      "Behavior | What does a user get?"
+    ],
+    "take": "Preserve all three observations",
+    "en": "Open a notebook and divide the page into three columns. Write the intended destination first. Record the active destination independently in the second column. Save the widest column for the customer result. It will need space for a status and a response marker.",
+    "fr": "Ouvrez un carnet et divisez la page en trois colonnes. Notez la destination prévue puis relevez séparément la destination active. Réservez la colonne la plus large au résultat de la cliente. Il faudra y inscrire un code et une marque de réponse."
+  },
+  {
+    "kind": "timeline",
+    "title": "Give the evidence an order",
+    "items": [
+      "Before | Capture the working contract",
+      "During | Change one proxy setting",
+      "After | Retest the original customer route"
+    ],
+    "take": "A timeline gives your comparison a starting point",
+    "en": "We will recreate the incident inside an isolated container. First we need a working reference. Then we will deliberately break one setting and test a repair. Finally we will bring the fault back under controlled conditions to see if the explanation survives.",
+    "fr": "Nous allons reproduire l’incident dans un conteneur isolé. Il faudra d’abord un témoin fonctionnel. Puis nous modifierons volontairement un seul réglage et testerons une correction. Enfin nous reproduirons la panne en conditions contrôlées pour vérifier la solidité de notre explication."
+  },
+  {
+    "kind": "steps",
+    "title": "Keep the drill away from real customers",
+    "items": [
+      "Use only a private test environment",
+      "Use a fictional pickup date",
+      "Keep the checkout transaction read only"
+    ],
+    "take": "The demonstration never places an order",
+    "en": "This is a fault drill for a private laboratory. There are no customer accounts and no orders. We request a fictional estimate using a harmless read operation. Deliberately breaking a live checkout would be an entirely different activity and has no place here.",
+    "fr": "Il s’agit d’un exercice de panne en laboratoire privé. Aucun compte client, aucune commande. Nous demandons une date fictive par une simple lecture. Provoquer volontairement une panne sur une boutique en production serait une autre activité qui n’a aucune place ici."
+  },
+  {
+    "kind": "route",
+    "title": "Where does the extra connection begin?",
+    "items": [
+      "Checkout | Calls the gateway",
+      "Gateway | Opens a new connection",
+      "Upstream | Provides the estimate"
+    ],
+    "take": "A proxy can answer the client even when its own call fails",
+    "en": "Imagine ordering a coffee through a receptionist. You can reach the receptionist while the kitchen phone remains disconnected. Our gateway has a similar double role. It receives a request from the customer and becomes a client when it contacts the estimate server.",
+    "fr": "Imaginez une commande de café à l’accueil. Vous pouvez joindre la réception alors que le téléphone de la cuisine reste débranché. Notre passerelle joue ce double rôle. Elle reçoit la requête de la cliente puis devient cliente du serveur de dates."
+  },
+  {
+    "kind": "quiz",
+    "title": "What would you test beside the green indicator?",
+    "items": [
+      "The color of another badge",
+      "The revision number again",
+      "An estimate through the gateway"
+    ],
+    "take": "A behavior check adds independent information",
+    "en": "The incident lead gives you one extra line on the dashboard. Which observation covers something the configuration comparison cannot measure? Choose the most direct test. Request an estimate through the gateway. Check that the response actually contains the expected pickup day.",
+    "fr": "La responsable vous offre une ligne supplémentaire sur le tableau. Quelle observation ajoute une information inaccessible à la comparaison des configurations ? Choisissez le test le plus direct. Demandez une date par la passerelle. Vérifiez que le jour de retrait attendu apparaît dans la réponse."
+  },
+  {
+    "kind": "detective",
+    "title": "Write down a claim we could disprove",
+    "items": [
+      "The estimate server has stopped"
+    ],
+    "take": "One successful direct request could challenge this explanation",
+    "en": "Someone suggests the estimate server stopped during deployment. That explanation makes a useful prediction. A direct request to that same server should also fail while it remains stopped. Keep that prediction close. The first pair of checks will help us examine it.",
+    "fr": "Quelqu’un propose que le serveur de dates se soit arrêté pendant le déploiement. Cette explication produit une prévision utile. Un appel direct au même serveur devrait échouer tant qu’il reste arrêté. Gardez cette idée pour interpréter les premières mesures comparées."
+  },
+  {
+    "kind": "compare",
+    "title": "A written order and a delivered package",
+    "items": [
+      "Desired | The destination requested in configuration",
+      "Applied | The destination actually used by the proxy"
+    ],
+    "take": "Agreement says nothing about whether the destination works",
+    "en": "Picture a delivery note that lists the wrong apartment. The driver follows the note exactly and leaves the package at that apartment. Comparing the note with the delivery record gives a perfect match. The intended recipient still has an empty doorstep.",
+    "fr": "Imaginez un bon de livraison qui indique le mauvais appartement. Le livreur suit exactement le bon et dépose le colis à cette adresse. Le reçu correspond parfaitement aux instructions. La personne qui attend le colis ne trouve pourtant rien devant sa porte."
+  },
+  {
+    "kind": "code",
+    "title": "Represent the intended setting",
+    "items": [
+      "desired = {'upstream': 8180}",
+      "applied = {}",
+      "applied.update(desired)"
+    ],
+    "take": "The exercise copies one field into the active dictionary",
+    "en": "Our miniature delivery process uses two dictionaries in Python. The first holds the destination we request. Updating the second dictionary makes that setting active for the proxy. We deliberately keep this mechanism tiny so you can inspect every step of the comparison.",
+    "fr": "Notre petit mécanisme de livraison utilise deux dictionnaires en Python. Le premier contient la destination demandée. La mise à jour du second active ce réglage pour la passerelle. Le mécanisme reste volontairement simple pour permettre de vérifier chaque étape de la comparaison."
+  },
+  {
+    "kind": "code",
+    "title": "Compute one small indicator",
+    "items": [
+      "same = desired == applied",
+      "print(same)",
+      "# True when the two dictionaries agree"
+    ],
+    "take": "The indicator never opens a network connection",
+    "en": "Look carefully at the expression on the first line. It compares two data structures. No server is contacted and no estimate is requested. If we type the wrong port into the intended configuration and copy it faithfully, this expression still returns true.",
+    "fr": "Regardez l’expression de la première ligne. Elle compare deux structures de données. Elle ne contacte aucun serveur et ne demande aucune date. Si nous inscrivons un mauvais port dans la configuration prévue puis le recopions fidèlement, cette expression reste vraie."
+  },
+  {
+    "kind": "trace",
+    "title": "Relate the model to a Git workflow",
+    "items": [
+      "Repository | Desired resources",
+      "Live state | Running resources",
+      "Comparison | Sync status"
+    ],
+    "take": "The model illustrates one concept from delivery tools",
+    "en": "In a Git based workflow, a tool such as Argo CD can compare desired application resources with their live state. Synchronization status describes that comparison within the tool’s rules. Our dictionaries illustrate the concept locally. The demonstration never connects to a repository or a cluster.",
+    "fr": "Dans un processus fondé sur Git, un outil comme Argo CD peut comparer les ressources souhaitées aux ressources actives. La synchronisation décrit cette comparaison selon ses règles. Nos dictionnaires illustrent le principe localement. Le programme ne contacte ni dépôt ni cluster."
+  },
+  {
+    "kind": "steps",
+    "title": "Read the scope of every status",
+    "items": [
+      "Identify the resource being compared",
+      "Check which differences count",
+      "Ask whether a user journey was measured"
+    ],
+    "take": "A tool can display multiple independent indicators",
+    "en": "Some deployment screens also show health information. Read its definition separately. A component health check might measure a useful condition while skipping the specific request involved here. Ask what the indicator reads and which part of the checkout journey it covers.",
+    "fr": "Certains écrans de déploiement affichent aussi un état de santé. Consultez sa définition séparément. Un contrôle peut mesurer une condition utile sans vérifier la requête concernée. Demandez quelles informations il lit et quelle partie du parcours de paiement il couvre."
+  },
+  {
+    "kind": "timeline",
+    "title": "A mistake can survive a perfect rollout",
+    "items": [
+      "Author | Selects an unused destination",
+      "Delivery | Applies the requested value",
+      "Customer | Cannot retrieve the estimate"
+    ],
+    "take": "Identify the first decision that needs review",
+    "en": "Imagine the unused destination is already present in the approved configuration. Repeating the delivery simply restores that same value. Before asking the system to synchronize again, compare the intended setting to a separately established destination that can answer the request.",
+    "fr": "Imaginez que la destination inutilisée figure déjà dans la configuration approuvée. Refaire la livraison rétablit simplement la même valeur. Avant de relancer une synchronisation, comparez le réglage prévu avec une destination vérifiée séparément qui peut répondre à la demande."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which result can coexist with a failed checkout?",
+    "items": [
+      "Only an unknown comparison",
+      "A perfect configuration match",
+      "Only a visible difference"
+    ],
+    "take": "A wrong value can be copied accurately",
+    "en": "Both the requested and applied dictionaries contain exactly the same unused destination. Predict the configuration verdict before the proxy makes its call. What will the comparison report? A perfect match. We have checked fidelity to an instruction that happens to be wrong.",
+    "fr": "Les deux dictionnaires contiennent exactement la même destination inutilisée. Prévoyez le verdict avant le premier appel de la passerelle. Que donnera la comparaison ? Une correspondance parfaite. Nous avons vérifié la fidélité à une instruction qui se trouve être incorrecte."
+  },
+  {
+    "kind": "detective",
+    "title": "Design an independent second witness",
+    "items": [
+      "The server knows its own address"
+    ],
+    "take": "Read the real endpoint separately from the proxy setting",
+    "en": "There is an easy way to spoil the investigation. Let the direct test take its destination from the same configuration as the proxy. Then both could fail together for one bad setting. Our next step is to remove that hidden dependency.",
+    "fr": "Il existe un moyen simple de fausser l’enquête. Faites lire au test direct la destination configurée pour la passerelle. Les deux appels pourraient alors échouer ensemble pour un même réglage erroné. Nous allons supprimer cette dépendance cachée avant de commencer."
+  },
+  {
+    "kind": "route",
+    "title": "The internal request takes a shortcut",
+    "items": [
+      "Internal client | Known server address",
+      "Estimate server | Port 8180",
+      "Expected reply | Pickup on Friday"
+    ],
+    "take": "The internal check uses the server address directly",
+    "en": "We start a small web server on the local loopback address. The setup function returns the actual port from that server. Our internal check uses this returned value directly. It never consults the destination field that the gateway will read.",
+    "fr": "Nous démarrons un petit serveur web sur la boucle locale. La fonction de démarrage récupère le port réel du serveur. Le contrôle interne utilise directement cette valeur. Il ne consulte jamais le champ de destination que la passerelle lira pour son propre appel."
+  },
+  {
+    "kind": "trace",
+    "title": "The second request includes the proxy",
+    "items": [
+      "External model | Calls proxy entrance",
+      "Proxy client | Reads active setting",
+      "Upstream | Tries selected port"
+    ],
+    "take": "External describes the route in the model",
+    "en": "The second check contacts the gateway first. The gateway reads the active setting and attempts a separate connection. We label this the external path because it crosses the proxy. Every actual socket still lives inside the private experiment on this computer.",
+    "fr": "Le second contrôle contacte d’abord la passerelle. Elle lit le réglage actif et tente une connexion séparée. Nous appelons ce trajet extérieur parce qu’il traverse le proxy. Toutes les connexions réelles restent dans l’expérience privée sur cet ordinateur."
+  },
+  {
+    "kind": "code",
+    "title": "Keep the two destinations independent",
+    "items": [
+      "server = start(Estimate, 8180)",
+      "proxy = start(Proxy, 0)",
+      "inside = fetch(server, 'control-I')",
+      "outside = fetch(proxy, 'control-E')"
+    ],
+    "take": "The caller keeps both entry addresses fixed",
+    "en": "Notice the two variables on the left. The first holds the server port. The other holds a freely assigned entrance for our gateway. We keep both addresses fixed for all five rounds. Only the gateway’s own destination will move during the exercise.",
+    "fr": "Observez les deux variables à gauche. La première contient le port du serveur. La seconde conserve une entrée attribuée librement à la passerelle. Ces deux adresses resteront fixes pendant les cinq tours. Seule la destination utilisée par la passerelle changera."
+  },
+  {
+    "kind": "terminal",
+    "title": "Choose a response you can recognize",
+    "items": [
+      "GET /estimate",
+      "status    200",
+      "body      pickup-Friday"
+    ],
+    "take": "Both paths must satisfy the same contract",
+    "en": "Ask for the estimate path. A correct answer contains a successful status and the marker for Friday pickup. That day is a fixed fixture for our lesson. There is no calendar calculation, customer address or real order behind this response.",
+    "fr": "Demandez la ressource qui fournit la date prévue. Une bonne réponse contient un code de réussite et la marque du retrait vendredi. Ce jour est une donnée fixe de l’exercice. La réponse ne dépend d’aucun calendrier, client ou achat réel."
+  },
+  {
+    "kind": "compare",
+    "title": "Prepare a neighboring destination",
+    "items": [
+      "8180 | The estimate server listens here",
+      "8181 | A bound socket with no listener"
+    ],
+    "take": "An isolated Linux socket provides a repeatable fault",
+    "en": "Inside the isolated Linux container, we reserve the neighboring port with a socket that never starts listening. The application cannot accidentally answer there. If either fixed port is occupied, the demonstration stops during setup. Use a fresh isolated environment for the exercise.",
+    "fr": "Dans le conteneur Linux isolé, nous réservons le port voisin sans jamais activer l’écoute. Le serveur ne peut pas répondre accidentellement à cet endroit. Si un port prévu est occupé, la préparation s’arrête. Utilisez un environnement isolé neuf pour cet exercice."
+  },
+  {
+    "kind": "timeline",
+    "title": "Use two labels for every round",
+    "items": [
+      "Internal | The phase name followed by I",
+      "External | The phase name followed by E",
+      "Ledger | Application records received labels"
+    ],
+    "take": "A gateway visit and a backend visit are recorded separately",
+    "en": "Each round has a name. Add one letter to mark the direct request and a different letter for the gateway request. The server records the labels it receives. The gateway keeps another list showing which destination it attempted and whether it answered.",
+    "fr": "Chaque tour porte un nom. Ajoutez une lettre pour la requête directe et une autre pour celle de la passerelle. Le serveur conserve les références reçues. La passerelle tient une liste distincte des destinations contactées et des résultats de ses tentatives."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which direct check remains independent?",
+    "items": [
+      "Read the port from the running app",
+      "Reuse the proxy destination",
+      "Call the gateway a second time"
+    ],
+    "take": "The reference path must avoid the suspected setting",
+    "en": "We are about to change the gateway’s active destination. Which way of choosing the direct address keeps that test independent of our experiment? Read the port from the running application. A direct test that copied the gateway field would inherit its error.",
+    "fr": "Nous allons changer la destination active de la passerelle. Comment choisir l’adresse directe pour préserver l’indépendance du contrôle ? Relevez le port sur l’application en fonctionnement. Un test direct qui copierait la destination de la passerelle hériterait en même temps de son erreur."
+  },
+  {
+    "kind": "steps",
+    "title": "Before you run the experiment",
+    "items": [
+      "Freeze the two entry points",
+      "Keep the response marker constant",
+      "Predict which labels will reach the server"
+    ],
+    "take": "Separate the experimental change from the tracing labels",
+    "en": "We will change the destination setting between rounds. The request labels also change so we can follow them, but the application never uses those labels to choose a response. The method, path, expected marker and running server all stay fixed.",
+    "fr": "Nous modifierons le réglage de destination entre les tours. Les références changent aussi pour suivre les appels, mais le serveur ne les utilise jamais pour choisir sa réponse. La méthode, le chemin, la marque attendue et le serveur actif restent fixes."
+  },
+  {
+    "kind": "terminal",
+    "title": "Run all five rounds in one session",
+    "items": [
+      "python -B demo.py",
+      "trials    direct and proxy responses",
+      "proxy     destination and connection outcome",
+      "backend   observed request labels",
+      "counts    summary of the experiment"
+    ],
+    "take": "The program prints one structured report",
+    "en": "Run the included script from the third lesson folder in the isolated laboratory. It completes all five rounds before returning a report. Fold a sheet of paper over the lower rows if you want to make each prediction without seeing what happened next.",
+    "fr": "Exécutez le programme de la troisième leçon dans le laboratoire isolé. Il termine les cinq tours avant de rendre un rapport. Cachez le bas du tableau avec une feuille de papier pour faire vos prévisions sans découvrir tout de suite la suite des événements."
+  },
+  {
+    "kind": "trace",
+    "title": "Read the control settings",
+    "items": [
+      "Requested | 8180",
+      "Applied | 8180",
+      "Comparison | Match"
+    ],
+    "take": "The control begins with a reachable destination",
+    "en": "The first round is called control. Both settings show the listening port. The comparison succeeds. We have established that the active dictionary contains the requested number. Now move your attention to the actual requests and see whether the estimate makes it back.",
+    "fr": "Le premier tour sert de témoin. Les deux réglages affichent le port d’écoute. La comparaison réussit. Nous avons établi que le dictionnaire actif contient le nombre demandé. Regardons les requêtes réelles pour savoir si la date de retrait parvient bien au client."
+  },
+  {
+    "kind": "compare",
+    "title": "Inspect both control responses",
+    "items": [
+      "Direct | 200 and pickup-Friday",
+      "Via proxy | 200 and pickup-Friday"
+    ],
+    "take": "Both callers received the required marker",
+    "en": "The direct client receives Friday pickup. The second client receives the same response through the proxy. This matters because a later gateway failure would be hard to interpret if we had never seen a single successful request pass through that entrance.",
+    "fr": "Le client direct obtient un retrait vendredi. Le second reçoit la même réponse par le proxy. Ce point est important. Une panne ultérieure de la passerelle serait difficile à interpréter sans avoir vu une seule demande réussir par cette entrée."
+  },
+  {
+    "kind": "timeline",
+    "title": "Trace the gateway's successful call",
+    "items": [
+      "Arrival | The proxy receives control-E",
+      "Attempt | The proxy selects port 8180",
+      "Return | The upstream answers the request"
+    ],
+    "take": "The proxy records one upstream outcome per gateway request",
+    "en": "Open the proxy section of the report. The first entry carries the external control label, the listening port and the word answer. That last word records an upstream reply. The result section gives us the status and the exact message returned to the caller.",
+    "fr": "Ouvrez la section consacrée au proxy. La première ligne contient la référence extérieure du témoin, le port d’écoute et une indication de réponse. Cette dernière confirme un retour du serveur. La section des résultats précise le code et le message reçus par le client."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the application ledger",
+    "items": [
+      "control-I    received",
+      "control-E    received",
+      "visits       2"
+    ],
+    "take": "One application handled both control requests",
+    "en": "Two labels appear in the application list. One came from the direct client. The other traveled through the gateway. We now have evidence at three boundaries for the longer path, including the final response observed by the caller.",
+    "fr": "Deux références apparaissent dans le journal applicatif. La première vient du client direct. La seconde a traversé la passerelle. Nous possédons maintenant des observations à trois frontières pour le trajet long, y compris la réponse finale observée par le client."
+  },
+  {
+    "kind": "code",
+    "title": "Compute one verdict for the pair",
+    "items": [
+      "expected = [200, 'pickup-Friday']",
+      "direct_ok = inside == expected",
+      "proxy_ok = outside == expected",
+      "passed = direct_ok and proxy_ok"
+    ],
+    "take": "Keep the individual results alongside the combined verdict",
+    "en": "The pair passes only when both answers match the expected value. Keep the two original responses in the record. The combined decision will help summarize the experiment, while the separate values will show which path changed when we introduce the fault.",
+    "fr": "La paire réussit uniquement si les deux réponses correspondent à la valeur attendue. Gardez les réponses complètes dans le rapport. La décision commune résume l’expérience. Les valeurs séparées montreront quel trajet change lorsque nous introduisons la panne dans le laboratoire."
+  },
+  {
+    "kind": "quiz",
+    "title": "What makes a useful control pair?",
+    "items": [
+      "Only matching port numbers",
+      "Two verified pickup responses",
+      "A successful direct call alone"
+    ],
+    "take": "Demonstrate the full contract before breaking it",
+    "en": "Your teammate wants to skip the initial gateway request to save a little time. What would we lose by doing that? Pick the evidence a useful control must contain. Both verified pickup responses establish that each entrance can work before our change.",
+    "fr": "Votre collègue veut économiser un peu de temps en sautant le premier appel par la passerelle. Quelle information perdrions-nous ? Choisissez la preuve indispensable au témoin. Deux réponses vérifiées montrent que les deux entrées peuvent fonctionner avant la modification de notre réglage."
+  },
+  {
+    "kind": "detective",
+    "title": "Commit to a prediction before the fault",
+    "items": [
+      "Which label will disappear?"
+    ],
+    "take": "Think like the server rather than the dashboard",
+    "en": "Write the next two labels on your worksheet. The round will be called fault. One request will still use the original server address, while the gateway will try the reserved port. Cross out the label you expect the server to miss.",
+    "fr": "Écrivez les deux prochaines références sur votre feuille. Le tour représente la panne. Une requête conservera l’adresse initiale du serveur et la passerelle essaiera le port réservé. Barrez la référence qui devrait manquer dans le journal de l’application."
+  },
+  {
+    "kind": "code",
+    "title": "Introduce a single wrong value",
+    "items": [
+      "desired = {'upstream': 8181}",
+      "applied.update(desired)",
+      "assert desired == applied"
+    ],
+    "take": "The same delivery mechanism accepts the bad destination",
+    "en": "We change the last digit of the destination in the intended configuration. The update mechanism copies the new value correctly. Look at the final line. Our comparison still succeeds even though the destination we selected cannot accept a connection.",
+    "fr": "Nous modifions le dernier chiffre de la destination dans la configuration prévue. Le mécanisme de mise à jour recopie correctement cette nouvelle valeur. Regardez la dernière ligne. La comparaison réussit encore même si la destination choisie ne peut accepter aucune connexion."
+  },
+  {
+    "kind": "compare",
+    "title": "The green check and the broken journey",
+    "items": [
+      "Configuration | Requested and applied values agree",
+      "Via proxy | 502 and gateway-refused"
+    ],
+    "take": "The customer route fails despite the match",
+    "en": "Here is the disagreement we wanted to investigate. The requested and applied values match perfectly. Yet the customer entrance returns a gateway error. This is the first moment when our independent behavior check adds information the configuration comparison could never provide.",
+    "fr": "Voici le désaccord que nous voulions étudier. Les valeurs prévue et appliquée correspondent parfaitement. Pourtant l’entrée de la cliente renvoie une erreur de passerelle. Le contrôle indépendant du comportement apporte ici une information que la comparaison des réglages ne pourrait jamais fournir."
+  },
+  {
+    "kind": "route",
+    "title": "Follow the failed call in two pieces",
+    "items": [
+      "Client | Reaches proxy",
+      "Proxy | Tries port 8181",
+      "Upstream | Connection refused"
+    ],
+    "take": "The first connection can work while the second fails",
+    "en": "Trace the first arrow from the client to the proxy. That connection worked well enough to return a web response. Now trace the second arrow. The gateway attempted to open a connection to the reserved port and received an explicit refusal.",
+    "fr": "Suivez la première flèche entre le client et le proxy. Cette connexion fonctionne suffisamment pour renvoyer une réponse web. Passez à la seconde flèche. La passerelle tente d’ouvrir une connexion vers le port réservé et reçoit un refus explicite."
+  },
+  {
+    "kind": "code",
+    "title": "Find the source of the gateway response",
+    "items": [
+      "try:",
+      "    status, body = fetch(port, rid)",
+      "except ConnectionRefusedError:",
+      "    status = 502",
+      "    body = 'gateway-refused'"
+    ],
+    "take": "The lab proxy chooses how to report a refusal",
+    "en": "Our gateway catches a refused connection and creates the response shown here. The exact mapping is a choice in this program. Another proxy could expose different details. You cannot infer a unique underlying cause from a gateway status number alone.",
+    "fr": "La passerelle intercepte le refus de connexion et construit la réponse affichée. Cette correspondance est un choix de notre programme. Un autre proxy pourrait fournir des détails différents. Le code de la passerelle ne suffit pas à identifier une cause unique."
+  },
+  {
+    "kind": "terminal",
+    "title": "Now reveal the direct result",
+    "items": [
+      "fault-I    200   pickup-Friday",
+      "fault-E    502   gateway-refused",
+      "match      true",
+      "passed     false"
+    ],
+    "take": "The estimate server still answers the independent client",
+    "en": "The direct request returns the expected Friday marker during the same round. Our opening theory said the application had stopped. This successful call challenges that explanation. Remember that both requests ran in sequence, so timing still matters when interpreting a real incident.",
+    "fr": "La requête directe renvoie la marque du vendredi pendant ce même tour. Notre première hypothèse supposait l’arrêt du serveur. Cette réussite remet cette explication en cause. Les deux appels restent successifs. Le moment de chaque mesure compte pour interpréter un incident réel."
+  },
+  {
+    "kind": "bars",
+    "title": "Reconcile the fault round",
+    "items": [
+      "Client calls | 2",
+      "Application visits | 1",
+      "Successful proxy calls | 0"
+    ],
+    "take": "The missing application label belongs to the proxy path",
+    "en": "Two clients made requests in this round. Only the internal label reached the application. Check the label you crossed out before the experiment. The missing external visit agrees with the refusal recorded by the proxy and the response received by the caller.",
+    "fr": "Deux clients ont fait une demande pendant ce tour. Seule la référence interne atteint l’application. Vérifiez la référence barrée avant l’expérience. L’absence de visite extérieure concorde avec le refus relevé par le proxy et avec la réponse reçue par le client."
+  },
+  {
+    "kind": "quiz",
+    "title": "Who created the 502 in this example?",
+    "items": [
+      "The estimate handler",
+      "The configuration comparison",
+      "The proxy handling the refusal"
+    ],
+    "take": "Locate the component that constructed the response",
+    "en": "The incident lead asks whether the application returned the error. Which component actually chose the status and message in our test? Follow the exception handler. The proxy created both. The application never received that external request during the fault round.",
+    "fr": "La responsable demande si l’application a produit l’erreur. Quel composant choisit vraiment le code et le message dans notre test ? Suivez la gestion de l’exception. Le proxy crée les deux. L’application ne reçoit jamais cette requête extérieure pendant le tour de panne."
+  },
+  {
+    "kind": "detective",
+    "title": "A tempting fix that changes too much",
+    "items": [
+      "Restart everything and try again?"
+    ],
+    "take": "Preserve the experiment long enough to learn from it",
+    "en": "A colleague suggests restarting the server, replacing the proxy and correcting the setting together. Imagine everything works afterward. Which action deserved credit? Keep that question in mind as we design a repair that changes exactly one meaningful input.",
+    "fr": "Un collègue propose de redémarrer le serveur, remplacer la passerelle et corriger le réglage en même temps. Imaginez que tout fonctionne ensuite. Quelle action mérite le crédit ? Gardez cette question pour concevoir une correction modifiant un seul paramètre utile."
+  },
+  {
+    "kind": "compare",
+    "title": "Choose the one value worth restoring",
+    "items": [
+      "Known listener | The application still serves on 8180",
+      "Proxy destination | The active target is 8181"
+    ],
+    "take": "Correct the destination while keeping the server fixed",
+    "en": "The estimate handler is still answering its direct client. Moving the application would disturb that working path. Instead, we can restore the gateway destination to the original listening port and observe both entrances again. Write down what you expect each to return.",
+    "fr": "Le serveur de dates répond toujours au client direct. Déplacer l’application perturberait cette entrée fonctionnelle. Nous pouvons plutôt rétablir la destination initiale de la passerelle puis examiner les deux entrées. Notez le résultat que vous prévoyez de chaque côté."
+  },
+  {
+    "kind": "steps",
+    "title": "Keep the comparison fair",
+    "items": [
+      "Restore the original intended port",
+      "Use the same update mechanism",
+      "Repeat both requests without changing the app"
+    ],
+    "take": "Only the proxy destination controls the experiment",
+    "en": "We restore the requested port using the same update mechanism as before. This keeps the configuration comparison meaningful. The running proxy reads its destination for every request in this exercise. Real proxies may reload settings differently, so verify their active behavior separately.",
+    "fr": "Nous rétablissons le port prévu avec le même mécanisme de mise à jour. La comparaison garde ainsi son sens. Notre proxy relit sa destination pour chaque requête. D’autres passerelles peuvent recharger leurs réglages autrement. Il faut donc vérifier leur comportement actif séparément."
+  },
+  {
+    "kind": "timeline",
+    "title": "Inspect the restoration timeline",
+    "items": [
+      "Apply | Requested and active ports return to 8180",
+      "Direct | Friday pickup remains available",
+      "Gateway | The same marker returns through the proxy"
+    ],
+    "take": "The failed entrance recovered while the control stayed stable",
+    "en": "The restoration round produces two successful responses. The internal client receives the same marker as before. The gateway now returns that marker as well. If the direct result had changed, we would need to investigate a second difference before trusting the comparison.",
+    "fr": "Le tour de restauration donne deux réponses correctes. Le client interne obtient la même marque qu’auparavant. La passerelle renvoie maintenant cette marque également. Si le résultat direct avait changé, nous aurions dû examiner une seconde différence avant de nous fier à la comparaison."
+  },
+  {
+    "kind": "terminal",
+    "title": "Recover the missing application entry",
+    "items": [
+      "restore-I    received",
+      "restore-E    received",
+      "proxy        8180 ANSWER"
+    ],
+    "take": "The proxy and application records agree again",
+    "en": "Look for the two restoration labels in the application list. Both are present. The gateway also records an answer from the listening port. That gives the restored customer response a matching observation from the destination that was missing during the failure.",
+    "fr": "Retrouvez les deux références de restauration dans la liste applicative. Toutes deux sont présentes. La passerelle enregistre aussi une réponse du port actif. Le retour reçu par la cliente correspond à une observation de la destination qui manquait pendant la panne."
+  },
+  {
+    "kind": "trace",
+    "title": "Ask what the three rounds tell us",
+    "items": [
+      "Control | Both pass",
+      "Fault | Only direct passes",
+      "Restore | Both pass again"
+    ],
+    "take": "The proxy outcome changes with its destination",
+    "en": "Line up the first three pairs. The direct answer stays fixed. The proxy answer changes when we introduce the unused destination and changes back when we restore the listener. That pattern supports a specific explanation for this controlled failure.",
+    "fr": "Alignez les trois premières paires. La réponse directe reste constante. Celle du proxy change avec la destination inutilisée, puis revient à sa valeur initiale lorsque nous rétablissons le bon port. Ce motif soutient une explication précise de cette panne contrôlée."
+  },
+  {
+    "kind": "code",
+    "title": "Make the claim testable",
+    "items": [
+      "assert all(t['match'] for t in trials[:3])",
+      "ok = [t['passed'] for t in trials[:3]]",
+      "assert ok == [True, False, True]"
+    ],
+    "take": "The two sequences answer different questions",
+    "en": "Here we compare two sequences. The first contains three configuration matches. The second contains a failed pair between two successful pairs. Reading both lines together gives you a compact regression test for the lesson we want our monitoring to remember.",
+    "fr": "Nous comparons deux suites. La première contient trois correspondances de configuration. La seconde contient une paire en échec entre deux réussites. Ensemble, ces lignes forment un petit test de régression pour conserver cette leçon dans nos futurs contrôles de disponibilité."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which result would weaken the explanation?",
+    "items": [
+      "The restored gateway still fails",
+      "The direct result stays stable",
+      "The original marker returns"
+    ],
+    "take": "Challenge the prediction before accepting the repair",
+    "en": "Imagine a repeat experiment where the intended and active ports return to the listener. Which outcome would force you to look beyond the original mismatch? A continuing gateway failure would weaken the explanation. Another condition could be blocking that connection.",
+    "fr": "Imaginez une nouvelle expérience où les deux réglages retrouvent le port d’écoute. Quel résultat vous obligerait à chercher au-delà du premier écart ? Une panne persistante de la passerelle affaiblirait notre explication. Une autre condition pourrait encore bloquer cette connexion."
+  },
+  {
+    "kind": "detective",
+    "title": "Would you deliberately break it again?",
+    "items": [
+      "Only inside the isolated exercise"
+    ],
+    "take": "A second reversal tests whether the pattern repeats",
+    "en": "Three rounds give us a convincing demonstration. We can make it more demanding because our environment is disposable and contains no live traffic. The next two rounds repeat the fault and the recovery. Predict the complete sequence before we reveal it.",
+    "fr": "Trois tours donnent déjà une démonstration convaincante. Nous pouvons aller plus loin dans cet environnement jetable sans trafic réel. Les deux prochains tours reproduisent la panne puis la reprise. Prévoyez la séquence complète avant de consulter les résultats."
+  },
+  {
+    "kind": "terminal",
+    "title": "The fourth trial repeats the destination fault",
+    "items": [
+      "replay-I     200 pickup-Friday",
+      "replay-E     502 gateway-refused",
+      "proxy        8181 REFUSED"
+    ],
+    "take": "The same isolated change produces the same split",
+    "en": "The fourth round moves the gateway back to its silent neighbor. The internal request continues to work and the gateway produces the same error. Find the replay label in the proxy record. The destination and refusal match the first failure.",
+    "fr": "Le quatrième tour renvoie la passerelle vers le port voisin silencieux. L’appel interne fonctionne toujours et la passerelle produit la même erreur. Retrouvez la référence de répétition dans le journal du proxy. La destination et le refus correspondent au premier échec."
+  },
+  {
+    "kind": "compare",
+    "title": "Why repeat a known mistake?",
+    "items": [
+      "One reversal | The recovery could look coincidental",
+      "Repeated reversal | The behavior tracks the deliberate change"
+    ],
+    "take": "A repeated intervention supports the proposed mechanism",
+    "en": "Suppose an unrelated temporary problem had disappeared during our first repair. A second deliberate change lets us challenge that possibility in this controlled environment. The repeated failure strengthens the link to the selected port. It cannot rule out every alternative in a production incident.",
+    "fr": "Imaginez qu’une panne temporaire indépendante ait disparu pendant la première correction. Une deuxième modification permet d’examiner cette possibilité dans notre environnement contrôlé. La répétition renforce le lien avec le port sélectionné. Elle ne permet pas d’écarter toute autre cause en production."
+  },
+  {
+    "kind": "timeline",
+    "title": "Finish in the working condition",
+    "items": [
+      "Final setting | The destination returns to 8180",
+      "Final gateway | A new upstream answer is recorded",
+      "Final client | Friday pickup appears again"
+    ],
+    "take": "Inspect both final results before closing the laboratory",
+    "en": "The fifth round restores the working destination one more time. Both clients receive the right marker and the application records both labels. The exercise finishes with a successful pair before it shuts the servers down. Nothing remains listening after the program exits.",
+    "fr": "Le cinquième tour rétablit une dernière fois la bonne destination. Les deux clients reçoivent la marque prévue et le serveur enregistre les deux références. L’exercice termine sur une paire réussie avant de fermer les serveurs. Aucun port ne reste en écoute après la sortie."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the complete proxy history",
+    "items": [
+      "control-E   8180  ANSWER",
+      "fault-E     8181  REFUSED",
+      "restore-E   8180  ANSWER",
+      "replay-E    8181  REFUSED",
+      "final-E     8180  ANSWER"
+    ],
+    "take": "Read down the port column and then the outcome column",
+    "en": "Cover the outcome column with your hand and read only the five destinations. Predict each response using the listening address you recorded earlier. Reveal the last column. You can now explain every gateway result from one known condition in this laboratory.",
+    "fr": "Cachez les résultats avec la main et lisez seulement les cinq destinations. Prévoyez chaque réponse avec l’adresse d’écoute relevée auparavant. Découvrez la dernière colonne. Vous pouvez expliquer chaque résultat de la passerelle à partir d’une condition connue dans notre laboratoire."
+  },
+  {
+    "kind": "bars",
+    "title": "Reconcile the three series",
+    "items": [
+      "Configuration matches | 5",
+      "Successful direct checks | 5",
+      "Successful paired checks | 3"
+    ],
+    "take": "Two matching configurations still produced failed pairs",
+    "en": "All five configuration comparisons passed. All five direct calls passed. Only three of the five pairs met the full response contract. Imagine looking at the first two bars alone. You could miss both deliberate failures from beginning to end.",
+    "fr": "Les cinq comparaisons de configuration réussissent. Les cinq appels directs réussissent aussi. Seules trois paires respectent le contrat complet. Imaginez que vous consultiez seulement les deux premières barres. Les deux pannes provoquées resteraient invisibles pendant toute la durée de l’exercice."
+  },
+  {
+    "kind": "steps",
+    "title": "Count the visits without opening the log",
+    "items": [
+      "Begin with ten client calls",
+      "Subtract the two refused upstream attempts",
+      "Expect eight visits to the application"
+    ],
+    "take": "The two missing visits belong to the external path",
+    "en": "There were ten original requests across five pairs. Five came through the gateway and five went directly to the server. Two gateway attempts ended before reaching the application. Subtract them from ten. The ledger should contain eight visits if our explanation holds.",
+    "fr": "Nous avons dix demandes initiales réparties en cinq paires. Cinq passent par la passerelle et cinq vont directement au serveur. Deux appels de la passerelle échouent avant d’atteindre l’application. Retirez-les du total. Le journal devrait contenir huit visites si notre explication tient."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which two labels should be absent?",
+    "items": [
+      "control-I and final-I",
+      "fault-E and replay-E",
+      "restore-E and final-E"
+    ],
+    "take": "Use the connection history to predict missing application entries",
+    "en": "Close the results section and recover the two missing application labels from the gateway history. Which pair belongs to the refused connections? The external fault and replay labels are absent. Their internal partners still reached the server and received the Friday estimate.",
+    "fr": "Fermez les résultats et retrouvez les références manquantes à partir de l’historique de la passerelle. Quelle paire correspond aux refus ? Les références extérieures de la panne et de sa répétition sont absentes. Leurs partenaires internes atteignent le serveur et reçoivent la date prévue."
+  },
+  {
+    "kind": "code",
+    "title": "Turn the accounting into a safety check",
+    "items": [
+      "assert len(visits) == 8",
+      "assert 'fault-E' not in visits",
+      "assert 'replay-E' not in visits"
+    ],
+    "take": "Check the identities as well as the total",
+    "en": "Why check the two labels if the count is already correct? A missing direct visit and an unexpected external visit could cancel each other in the total. The identity checks catch a class of mistakes that a single count would hide.",
+    "fr": "Pourquoi vérifier les deux références si le total est correct ? Une visite interne manquante et une visite extérieure inattendue pourraient se compenser. Les contrôles d’identité permettent de détecter certains défauts qui resteraient cachés dans un simple décompte des appels reçus."
+  },
+  {
+    "kind": "detective",
+    "title": "Can the delivery test catch its own blind spot?",
+    "items": [
+      "Five checks miss two faults"
+    ],
+    "take": "Evaluate a monitor against known failures",
+    "en": "Now turn the experiment around. Instead of testing the gateway, test the monitoring strategy. We know precisely which rounds contain a deliberate destination fault. That gives us a small answer key for comparing three ways of deciding whether checkout works.",
+    "fr": "Inversons maintenant l’expérience. Au lieu de tester la passerelle, testons notre stratégie de surveillance. Nous savons quels tours contiennent une destination volontairement erronée. Voilà un petit corrigé pour comparer trois façons de déterminer si le paiement fonctionne dans cet exercice."
+  },
+  {
+    "kind": "compare",
+    "title": "Strategy one only compares settings",
+    "items": [
+      "What it reads | Desired and applied configuration",
+      "Known faults detected | Zero of the two destination faults"
+    ],
+    "take": "The check is useful for detecting differences in state",
+    "en": "A configuration comparison can be valuable for spotting drift between intended and active settings. Here the two always agree. Asking this check to catch our destination fault would be asking it to measure something outside its design. Keep it for its actual purpose.",
+    "fr": "Une comparaison de configuration aide à repérer les écarts entre valeurs prévues et actives. Ici, elles correspondent toujours. Demander à ce contrôle de détecter notre erreur de destination dépasserait sa mission. Conservons-le pour le rôle précis qu’il sait remplir."
+  },
+  {
+    "kind": "trace",
+    "title": "Strategy two calls the application directly",
+    "items": [
+      "Observed path | Server only",
+      "Known failures | Both bypassed",
+      "Useful role | Reference response"
+    ],
+    "take": "A good diagnostic control can be a poor user-facing monitor",
+    "en": "The direct check also misses both destination faults. Yet that same direct result helped us avoid an unnecessary application restart. Think about the distinction. A measurement can be excellent for diagnosis while being insufficient as the only test of a customer experience.",
+    "fr": "Le contrôle direct manque aussi les deux erreurs de destination. Pourtant ce résultat nous évite un redémarrage inutile. Retenez cette différence. Une mesure peut être précieuse pour établir un diagnostic tout en restant insuffisante comme seul test du parcours réel d’une cliente."
+  },
+  {
+    "kind": "bars",
+    "title": "Strategy three includes the proxy path",
+    "items": [
+      "Config only detections | 0",
+      "Direct only detections | 0",
+      "Paired test detections | 2"
+    ],
+    "take": "The two injected proxy faults are the denominator",
+    "en": "Count an alert when a known broken round fails the proposed check. Only the paired strategy detects both faults in this sample. That result reflects the particular failure we designed. Two deliberate cases cannot establish a detection rate for every kind of outage.",
+    "fr": "Comptons une alerte quand un tour défectueux échoue au contrôle proposé. Seule la stratégie combinée détecte les deux pannes dans cet échantillon. Ce résultat dépend du défaut choisi. Deux cas provoqués ne suffisent pas pour prévoir la détection de toutes les pannes possibles."
+  },
+  {
+    "kind": "code",
+    "title": "Reject an attractive but unsafe shortcut",
+    "items": [
+      "# Too weak for this experiment",
+      "passed = direct_ok or proxy_ok",
+      "# Require the complete pair instead",
+      "passed = direct_ok and proxy_ok"
+    ],
+    "take": "Read the logical operator as an operational decision",
+    "en": "Look at the difference between either and both. In the first rule a successful direct response can hide a broken gateway. The second rule keeps the failure visible whenever either required path fails. Choose the decision that matches the actual service requirement.",
+    "fr": "Comparez la condition qui accepte une seule réussite et celle qui exige les deux. Dans la première, le succès direct masque la panne du proxy. La seconde garde chaque échec visible. Choisissez la décision adaptée à l’exigence réelle du service."
+  },
+  {
+    "kind": "steps",
+    "title": "Rehearse a change to the test itself",
+    "items": [
+      "Replace both with either on paper",
+      "Predict the fault round verdict",
+      "Check whether the replay still triggers an alert"
+    ],
+    "take": "A known fault should keep the monitor honest",
+    "en": "Take the deliberately weak rule and apply it to the two broken rows. Both now look successful because the direct client always works. If someone proposed that change in a review, these two stored examples would give you a concrete objection.",
+    "fr": "Appliquez la règle trop permissive aux deux lignes en panne. Les deux semblent maintenant correctes puisque le client interne fonctionne toujours. Si quelqu’un proposait cette modification pendant une revue, ces deux exemples enregistrés fourniraient une objection concrète et facile à reproduire."
+  },
+  {
+    "kind": "quiz",
+    "title": "What happens if either success is enough?",
+    "items": [
+      "The gateway fixes itself",
+      "Both fault rounds trigger alerts",
+      "Both fault rounds look successful"
+    ],
+    "take": "A healthy reference can mask a user-facing failure",
+    "en": "A review changes the combined rule to accept either successful result. With the five recorded pairs, what happens to our two deliberately broken rounds? They both appear successful. The internal client supplies the one success the weakened rule requires.",
+    "fr": "Une revue modifie la règle pour accepter une seule réussite. En reprenant les cinq paires enregistrées, que deviennent nos deux tours volontairement défectueux ? Ils paraissent tous les deux réussis. Le client interne apporte la réussite unique demandée par cette règle trop permissive."
+  },
+  {
+    "kind": "detective",
+    "title": "What happens when the test itself cannot run?",
+    "items": [
+      "A state for missing data"
+    ],
+    "take": "A monitoring failure deserves its own visible status",
+    "en": "Our script stops if it encounters an unexpected failure during measurement. In an operational report, give missing data a visible state of its own. A test that never ran provides no fresh evidence, even if yesterday’s result was a beautiful shade of green.",
+    "fr": "Notre programme s’arrête en cas d’erreur imprévue pendant la mesure. Dans un rapport opérationnel, donnez un état visible aux données absentes. Un contrôle jamais exécuté ne fournit aucune preuve récente, même si le résultat de la veille était d’un vert magnifique."
+  },
+  {
+    "kind": "detective",
+    "title": "Now the symptom is a timeout",
+    "items": [
+      "The delivery team sees Git in sync"
+    ],
+    "take": "A different symptom needs fresh evidence",
+    "en": "A delivery team reports that checkout times out while the application appears synchronized with Git. There is no gateway status in the ticket. Do you have enough evidence to change a port? Start a clean page and resist copying the laboratory diagnosis.",
+    "fr": "Une équipe indique que le paiement dépasse le délai alors que l’application semble synchronisée avec Git. Le ticket ne contient aucun code de passerelle. Pouvez-vous déjà modifier un port ? Prenez une feuille vierge et résistez à l’envie de recopier le diagnostic du laboratoire."
+  },
+  {
+    "kind": "compare",
+    "title": "Refusal and timeout occupy different boxes",
+    "items": [
+      "Local experiment | The upstream connection was explicitly refused",
+      "New report | The caller waited until its deadline"
+    ],
+    "take": "The same visible failure can hide different network events",
+    "en": "Our gateway received a refusal and generated an error response. A timeout report only tells us that some waiting limit was reached. It matters who was waiting. Ask whether the client, the gateway or another component recorded the deadline.",
+    "fr": "Notre passerelle a reçu un refus et produit une réponse d’erreur. Un délai dépassé indique seulement qu’une limite d’attente a été atteinte. Qui attendait ? Demandez si le client, la passerelle ou un autre composant a enregistré cette échéance."
+  },
+  {
+    "kind": "route",
+    "title": "Locate the customer request before the backend",
+    "items": [
+      "Client | Time and reference",
+      "Gateway | Matching arrival?",
+      "Upstream | Recorded attempt?"
+    ],
+    "take": "Each question should name the evidence it needs",
+    "en": "Ask for the time, the approved request reference and the exact operation the customer attempted. Look for a matching arrival at the intended entrance. Then ask whether the gateway recorded an upstream attempt. Mark every unknown explicitly before drawing the next arrow.",
+    "fr": "Demandez l’heure, la référence autorisée et l’opération exacte tentée par la cliente. Cherchez une arrivée correspondante à l’entrée prévue. Vérifiez ensuite si la passerelle enregistre une tentative vers le serveur. Marquez chaque inconnue avant de tracer la flèche suivante."
+  },
+  {
+    "kind": "trace",
+    "title": "Find the actual routing destination",
+    "items": [
+      "HTTP route | Which backend?",
+      "Service | Which port?",
+      "Endpoint | Which listener?"
+    ],
+    "take": "Inspect the deployed route before assuming a network path",
+    "en": "For a Kubernetes web route, identify the selected backend and the Service port it references. Inspect the selected endpoints and the actual listening addresses. Controller implementations can route traffic differently. Verify the destination your gateway actually attempted before assuming a particular intermediate hop.",
+    "fr": "Pour une route web Kubernetes, identifiez le serveur choisi et le port de Service référencé. Examinez les destinations et les adresses d’écoute. Les contrôleurs peuvent acheminer le trafic différemment. Vérifiez la destination réellement contactée avant de supposer un passage intermédiaire particulier."
+  },
+  {
+    "kind": "steps",
+    "title": "Keep the next observation read only",
+    "items": [
+      "Use an approved harmless test request",
+      "Check the affected route and a direct control",
+      "Preserve the exact observed outcomes"
+    ],
+    "take": "Avoid a real purchase while checking availability",
+    "en": "Choose an approved test operation that exercises the relevant entrance without placing a real order. Compare it with a direct control if your environment permits that test. Record any differences in identity, request data and starting location alongside the two outcomes.",
+    "fr": "Choisissez une opération autorisée qui emprunte la bonne entrée sans passer de commande réelle. Comparez avec un témoin direct si votre environnement le permet. Notez les différences d’identité, de données envoyées et de point de départ à côté des deux résultats."
+  },
+  {
+    "kind": "timeline",
+    "title": "How much does one missing record prove?",
+    "items": [
+      "Possible | The request never arrived",
+      "Also possible | The event was never collected",
+      "Check | Use the right time window and instance"
+    ],
+    "take": "Test visibility before interpreting silence",
+    "en": "Suppose you find no matching event at the gateway. Check that you searched the right instance and time range. Confirm the logging behavior with a known observation if possible. Silence in the wrong log can send a careful engineer toward the wrong repair.",
+    "fr": "Vous ne trouvez aucun événement correspondant au proxy. Vérifiez l’instance et la période consultées. Si possible, confirmez la collecte grâce à une observation connue. Le silence du mauvais journal peut orienter même une personne attentive vers une correction sans rapport avec le problème."
+  },
+  {
+    "kind": "quiz",
+    "title": "What should the incident lead hear first?",
+    "items": [
+      "Where the timeout was observed",
+      "A definite port diagnosis",
+      "A promise that sync fixed it"
+    ],
+    "take": "Report the location and quality of the observation",
+    "en": "The lead asks for a quick update. You have a timeout report, a synchronized application and no matching proxy evidence yet. What can you responsibly say first? State where the timeout was observed. If the observer is unknown, make that your first question.",
+    "fr": "La responsable demande un point rapide. Vous disposez d’un délai dépassé, d’une application synchronisée et d’aucune preuve du proxy pour l’instant. Que transmettre en premier ? Précisez où le délai a été observé. Si la source reste inconnue, commencez par cette question."
+  },
+  {
+    "kind": "compare",
+    "title": "Give the next shift a useful boundary",
+    "items": [
+      "Established | A reported timeout and a matching revision",
+      "Still needed | An observed request path and its outcome"
+    ],
+    "take": "Separate observations, assumptions and proposed tests",
+    "en": "Write a short handoff with the customer impact first. Then state the deployment observation separately. Finish with one question about the next unmeasured connection. A teammate can now continue the investigation without treating your working hypothesis as an established cause.",
+    "fr": "Rédigez une transmission courte en commençant par l’impact sur la cliente. Mentionnez ensuite séparément l’état du déploiement. Terminez par une question sur la prochaine connexion non mesurée. Votre collègue pourra poursuivre sans prendre une hypothèse de travail pour une cause établie."
+  },
+  {
+    "kind": "detective",
+    "title": "Explain a failure without saying green",
+    "items": [
+      "You have thirty seconds"
+    ],
+    "take": "Name a condition and the observation that tested it",
+    "en": "Imagine walking into the incident review with only thirty seconds to explain the laboratory result. You cannot use the words green or red. Describe what each check measured. This small restriction forces the difference between state and behavior into the open.",
+    "fr": "Imaginez arriver à la réunion de bilan avec trente secondes pour expliquer le résultat du laboratoire. Les mots vert et rouge sont interdits. Décrivez ce que mesurait chaque contrôle. Cette contrainte met en évidence la différence entre état prévu et comportement observé."
+  },
+  {
+    "kind": "terminal",
+    "title": "Here is one concise version",
+    "items": [
+      "Desired port matched applied port in every trial",
+      "Direct estimates succeeded in all five trials",
+      "Two proxy calls targeted a closed destination",
+      "Restoring the listener port restored service"
+    ],
+    "take": "Four observations tell the laboratory story",
+    "en": "The intended port matched the applied port in every round. The estimate server kept answering its direct client. Two gateway requests attempted the unused destination and failed. Restoring the original destination restored the pickup estimate through the gateway in this exercise.",
+    "fr": "Le port demandé correspond au port appliqué à chaque tour. Le serveur continue de répondre au client direct. Deux demandes par la passerelle visent la destination inutilisée et échouent. Rétablir la destination initiale rétablit aussi la date de retrait dans notre exercice."
+  },
+  {
+    "kind": "code",
+    "title": "Write the regression test for every round",
+    "items": [
+      "pairs = [t['passed'] for t in trials]",
+      "assert pairs == [True, False, True, False, True]",
+      "assert all(t['direct'] == expected for t in trials)"
+    ],
+    "take": "Check the sequence and the unchanged control",
+    "en": "This test preserves two properties of the experiment. The pair changes with each deliberate intervention and the internal control remains successful throughout. If a future edit breaks the direct request too, we want the second assertion to show us that difference.",
+    "fr": "Ce test préserve deux propriétés de l’expérience. Le résultat combiné change à chaque intervention volontaire et le témoin interne reste fonctionnel. Si une future modification casse aussi la requête directe, la seconde vérification doit nous signaler cette différence dès le prochain essai."
+  },
+  {
+    "kind": "steps",
+    "title": "Try a paper exercise with a different result",
+    "items": [
+      "Imagine both paths fail during the fault",
+      "Identify which prediction now breaks",
+      "Ask what the two paths still share"
+    ],
+    "take": "A changed control changes the investigation",
+    "en": "Now imagine both routes fail together. Our previous explanation predicted a healthy direct request. That prediction has broken. Look for a shared dependency or a second problem, and check the test itself before concluding that the application is responsible.",
+    "fr": "Imaginez maintenant que les deux trajets échouent ensemble. Notre explication prévoyait une requête directe en bonne santé. Cette prévision ne tient plus. Cherchez une dépendance commune ou un second problème et vérifiez le test avant de conclure à une panne de l’application."
+  },
+  {
+    "kind": "compare",
+    "title": "Try the opposite surprise",
+    "items": [
+      "Direct check | Fails to obtain the marker",
+      "Through the proxy | Returns the expected estimate"
+    ],
+    "take": "Compare destinations, context and possible cached responses",
+    "en": "What if the gateway returns Friday pickup while the direct test fails? Check whether both clients contacted the same destination under comparable conditions. A different endpoint or a cached response could explain the disagreement. These are candidate explanations that need their own evidence.",
+    "fr": "Et si la passerelle indique vendredi tandis que le test direct échoue ? Vérifiez si les deux clients visaient la même destination dans des conditions comparables. Un autre serveur ou une réponse en cache pourrait expliquer l’écart. Chaque piste demande ses propres indices."
+  },
+  {
+    "kind": "trace",
+    "title": "Keep a durable set of operational questions",
+    "items": [
+      "Configuration | Does it match?",
+      "Application | Can it answer?",
+      "Customer route | Does it deliver?"
+    ],
+    "take": "Three observations make the handoff clearer",
+    "en": "Copy these three questions onto your release checklist. Does the running configuration match the intended one? Can the application answer a known request? Does the customer entrance deliver the required result? Each question deserves a separate observation with a clear scope.",
+    "fr": "Copiez ces trois questions sur votre liste de livraison. La configuration active correspond-elle à celle prévue ? L’application répond-elle à une requête connue ? L’entrée de la cliente fournit-elle le résultat attendu ? Chaque question mérite une observation distincte avec un périmètre clair."
+  },
+  {
+    "kind": "quiz",
+    "title": "What actually clears the gateway path?",
+    "items": [
+      "The repository matches live state",
+      "The direct server returns Friday",
+      "The gateway returns Friday too"
+    ],
+    "take": "Verify the behavior that originally failed",
+    "en": "The corrected configuration has been applied and the internal estimate still works. Which observation finishes the repair check for the specific failure we created? The customer entrance must return the expected estimate too. A direct success alone leaves the gateway question open.",
+    "fr": "La configuration corrigée est appliquée et la date interne reste disponible. Quelle observation termine la vérification pour la panne que nous avons créée ? L’entrée de la cliente doit également fournir la date attendue. Une réussite directe laisse ouverte la question de la passerelle."
+  },
+  {
+    "kind": "timeline",
+    "title": "A final challenge for your next deployment",
+    "items": [
+      "Before | Capture the working request pair",
+      "Change | Record the active configuration",
+      "After | Retest the journey and keep both results"
+    ],
+    "take": "Put a customer observation beside the deployment indicator",
+    "en": "Next time a rollout finishes, imagine the customer waiting for that pickup date. You now have a concrete question to ask beside the deployment indicator. Which request just proved that the intended journey works? Keep the evidence close enough for another engineer to inspect.",
+    "fr": "Au prochain déploiement, pensez à la cliente qui attend sa date de retrait. Vous disposez maintenant d’une question précise à poser devant le tableau. Quelle requête vient de prouver que le trajet prévu fonctionne ? Gardez la preuve accessible à vos collègues."
+  }
+]

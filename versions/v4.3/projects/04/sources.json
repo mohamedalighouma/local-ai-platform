@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "scope": "Follow the client path and compare addresses, endpoints, ports and direct tests."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "scope": "Service selection, ordinary ClusterIP and port mappings."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+    "scope": "Service name resolution from the client namespace."
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/",
+    "scope": "EndpointSlice association, readiness and discovery semantics."
+  }
+]

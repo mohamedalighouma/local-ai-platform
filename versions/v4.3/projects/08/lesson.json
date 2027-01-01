@@ -1,0 +1,952 @@
+[
+  {
+    "kind": "detective",
+    "title": "Can you clear two incidents before lunch?",
+    "items": [
+      "Eleven fifty. Two tickets."
+    ],
+    "take": "Your first decision is which claim to test.",
+    "en": "You have ten minutes left on your shift. One customer cannot pay. A colleague needs the correct incident report, and all five attachments share a name. The assistant has already proposed two answers. How would you catch a confident mistake?",
+    "fr": "Il reste dix minutes avant la relève. Une cliente ne peut plus payer. Un collègue veut le bon rapport, mais cinq pièces jointes portent le même nom. L’assistant propose déjà deux réponses. Comment déceler une erreur dans un conseil si convaincant ?"
+  },
+  {
+    "kind": "timeline",
+    "title": "Freeze the inbox before anybody edits it",
+    "items": [
+      "11:50 | Customer reports checkout timeout",
+      "11:52 | Analyst asks for the T8 excerpt",
+      "12:00 | The next shift takes over"
+    ],
+    "take": "Capture the original question alongside each observation.",
+    "en": "Start a page with two columns. Write checkout on the left and attachment on the right. At the top of each column, copy the exact request. Keep the assistant's suggestions folded away for now. We want an independent first impression.",
+    "fr": "Prenez une feuille et tracez deux colonnes. À gauche, notez le paiement. À droite, indiquez la pièce jointe. Recopiez la demande exacte en haut de chaque colonne. Pour le moment, cachez les propositions de l’assistant afin de former votre propre opinion."
+  },
+  {
+    "kind": "compare",
+    "title": "What would count as success?",
+    "items": [
+      "Shopper | A response on the intended route",
+      "Analyst | The approved excerpt for the right ticket"
+    ],
+    "take": "Name a result that the recipient can recognize.",
+    "en": "The customer wants a response on the checkout route. The analyst wants an approved excerpt belonging to a specific ticket. A deployment badge and a familiar filename are clues. Neither one gives the recipient the result they actually asked to receive.",
+    "fr": "La cliente attend une réponse sur la route de paiement. L’analyste veut un extrait autorisé pour un ticket précis. Un déploiement synchronisé et un nom de fichier familier sont des indices. À eux seuls, ils ne répondent à aucune des deux demandes."
+  },
+  {
+    "kind": "steps",
+    "title": "Keep three boxes on your page",
+    "items": [
+      "Observation you can reproduce",
+      "Explanation you want to test",
+      "A result that would change your mind"
+    ],
+    "take": "Make room for a result that breaks your first theory.",
+    "en": "Draw three boxes below each request. Put something you can reproduce in the first. Write your preferred explanation in the second. Reserve the third for a result that would make you abandon that explanation. We will fill those boxes together.",
+    "fr": "Dessinez trois cases sous chaque demande. Inscrivez un fait reproductible dans la première. Proposez votre explication préférée dans la deuxième. Gardez la troisième pour un résultat qui vous ferait abandonner cette explication. Nous allons remplir les six cases ensemble."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the first recommendation",
+    "items": [
+      "ASSISTANT   Deployment in sync",
+      "SUGGESTION  Close the incident",
+      "QUESTION    Which request succeeded?"
+    ],
+    "take": "A configuration comparison answers a narrow question.",
+    "en": "Unfold the first suggestion. The assistant saw a synchronization badge and recommended closing the incident. Circle the word close. Does the evidence tell us which route the customer took, which response returned, or even whether anyone sent a test request?",
+    "fr": "Découvrez le premier conseil. L’assistant a vu un indicateur de synchronisation et propose de fermer le ticket. Entourez le mot fermer. Savons-nous quel trajet la cliente a suivi, quelle réponse elle a reçue ou même si quelqu’un a envoyé une requête de test ?"
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the second recommendation",
+    "items": [
+      "ASSISTANT   Five matches for incident.txt",
+      "SUGGESTION  Take the first match",
+      "QUESTION    Does order encode identity?"
+    ],
+    "take": "A position in a list needs a reason to matter.",
+    "en": "Now open the second answer. It says to attach the first matching name. Imagine the support desk sorts the same list in reverse. Would the approved attachment change simply because someone clicked the column heading? Hold that thought for our second experiment.",
+    "fr": "Lisez maintenant la deuxième réponse. Elle propose la première pièce jointe portant ce nom. Imaginez que le service client inverse le tri de la liste. La pièce autorisée changerait-elle parce que quelqu’un a cliqué sur un titre de colonne ? Gardez cette idée en tête."
+  },
+  {
+    "kind": "bars",
+    "title": "The score starts at zero",
+    "items": [
+      "Tickets | 2",
+      "Suggestions | 2",
+      "Confirmed outcomes | 0"
+    ],
+    "take": "Two recommendations still need independent checks.",
+    "en": "We have two requests, two suggestions, and zero confirmed outcomes. Your score comes from finding the observation that changes a decision. A well supported request for more evidence also earns credit. You can play along without opening a terminal or a real account.",
+    "fr": "Nous avons deux demandes, deux suggestions et aucun résultat confirmé. Vous gagnez des points en trouvant l’observation qui change une décision. Une demande de preuve bien justifiée rapporte aussi un point. Vous pouvez jouer sans terminal et sans ouvrir de compte."
+  },
+  {
+    "kind": "quiz",
+    "title": "Choose the first check for the shopper",
+    "items": [
+      "Refresh the deployment badge",
+      "Replay the checkout route",
+      "Sort the attachments"
+    ],
+    "take": "Follow the path the customer used.",
+    "en": "Pick your first check for the left column. Would you refresh the green badge, replay the checkout route, or sort the list of attachments? Choose before the answer appears. Replay the route because the shopper needs the result at that boundary.",
+    "fr": "Choisissez le premier contrôle de la colonne de gauche. Allez-vous actualiser le voyant vert, rejouer la requête de paiement ou trier les pièces jointes ? Décidez avant de voir la solution. Rejouez la requête pour mesurer le résultat à la frontière qui intéresse la cliente."
+  },
+  {
+    "kind": "route",
+    "title": "Sketch the public path first",
+    "items": [
+      "Customer | GET /pay",
+      "Edge | Forward request",
+      "Service | Reach backend"
+    ],
+    "take": "Use the real entry point when you define a smoke test.",
+    "en": "Trace a finger across the diagram. A shopper requests the payment path. An edge component chooses a destination. A Service provides the next connection to a backend. These are the boundaries in our teaching model. Your own installation may have several more.",
+    "fr": "Suivez le schéma avec le doigt. La cliente demande la page de paiement. Un composant en bordure choisit une destination. Un Service assure la liaison suivante avec le serveur. Notre modèle pédagogique retient ces étapes. Votre installation peut en comporter plusieurs autres."
+  },
+  {
+    "kind": "trace",
+    "title": "Draw a second path beneath the first",
+    "items": [
+      "Test pod | Direct request",
+      "Service | Port 80",
+      "Process | Port 8080"
+    ],
+    "take": "The second path starts after the edge.",
+    "en": "Underneath that line, draw a test client that starts inside the cluster. It sends a request straight to the Service. The line never crosses the public entry point. Color only the shared section and leave the extra segment in pencil.",
+    "fr": "Sous ce trait, dessinez un client de test situé dans le cluster. Il envoie sa requête directement au Service. Son trajet évite le point d’entrée public. Coloriez uniquement la partie commune et laissez au crayon le segment supplémentaire de la première ligne."
+  },
+  {
+    "kind": "code",
+    "title": "Translate the green badge into a comparison",
+    "items": [
+      "desired = 'v7'",
+      "synced = 'v7'",
+      "matches = desired == synced"
+    ],
+    "take": "The model compares two revision labels.",
+    "en": "Here is the rule behind the badge in this exercise. We compare the requested revision with the revision marked as synchronized. Both labels say version seven. Read those three lines carefully. There is no request to a customer endpoint anywhere in them.",
+    "fr": "Voici la règle utilisée par notre voyant. Nous comparons la révision demandée à celle qui est marquée comme synchronisée. Les deux portent le numéro sept. Relisez ces trois lignes. Vous ne trouverez aucun appel vers une adresse utilisée par la cliente."
+  },
+  {
+    "kind": "compare",
+    "title": "The same green badge can hide two outcomes",
+    "items": [
+      "Revision check | Both labels equal v7",
+      "Route check | A request can still fail"
+    ],
+    "take": "Configuration agreement and reachability are separate tests.",
+    "en": "Suppose version seven contains an incorrect destination. A tool can faithfully apply that exact setting. That is why a matching revision and an unavailable checkout can coexist. Try inventing another configuration mistake that a perfect synchronization would also preserve.",
+    "fr": "Imaginez une destination incorrecte dans la version sept. Un outil peut appliquer fidèlement ce réglage. Une révision conforme et un paiement indisponible peuvent donc coexister. Inventez une autre erreur de configuration qui resterait présente après une synchronisation parfaitement exécutée."
+  },
+  {
+    "kind": "detective",
+    "title": "Which details travel with the request?",
+    "items": [
+      "Trace P17"
+    ],
+    "take": "Bind any new log line to the ticket you are investigating.",
+    "en": "Give the shopper request the label P seventeen. Use that label on the edge observation for our example. An observation with a different label belongs on another page until somebody demonstrates a connection between the two. A nearby timestamp is only a clue.",
+    "fr": "Attribuez la référence P dix-sept à la requête de la cliente. Reportez ce code sur l’observation de la passerelle. Une mesure portant une autre référence reste sur une autre page tant que personne ne démontre de lien. Deux horaires proches constituent seulement un indice."
+  },
+  {
+    "kind": "terminal",
+    "title": "Inspect the first fixture",
+    "items": [
+      "trace       P17",
+      "route       /pay",
+      "service     80",
+      "listener    8080"
+    ],
+    "take": "Keep the receiving port distinct from the application port.",
+    "en": "Our fixture gives you four facts. The trace label identifies this exercise. The payment path tells you which route to test. The Service accepts port eighty. The application listens on eighty eighty. Leave space above the Service for one missing number.",
+    "fr": "Notre exemple fournit quatre faits. La référence identifie cette requête. Le chemin de paiement indique la route à tester. Le Service accepte le port quatre-vingts. L’application écoute sur le port huit mille quatre-vingts. Laissez une place au-dessus du Service pour un dernier nombre."
+  },
+  {
+    "kind": "steps",
+    "title": "Run the lab without touching a cluster",
+    "items": [
+      "Open the folder for episode 08",
+      "Run python -B demo.py locally",
+      "Look at path_cases before path_actions"
+    ],
+    "take": "This replay calculates outcomes from fictional records.",
+    "en": "If you have the files, open the folder for episode eight and run the Python demonstration. Read the path cases before checking the decisions. The program calculates responses from fictional settings. It sends no traffic and measures no live customer behavior.",
+    "fr": "Si vous avez les fichiers, ouvrez le dossier de l’épisode huit et exécutez la démonstration Python. Consultez les cas avant de lire les décisions. Le programme calcule les réponses à partir de paramètres fictifs. Il n’envoie aucune requête vers un service réel."
+  },
+  {
+    "kind": "quiz",
+    "title": "What did the internal test skip?",
+    "items": [
+      "The shared backend",
+      "The Service on port 80",
+      "The public entry point"
+    ],
+    "take": "Mark the untested boundary on both diagrams.",
+    "en": "The internal test returns a successful response. Which part of the drawing did that test skip? Consider the shared backend, the Service, and the public entry point. The public entry point remains untested because the internal client started farther down the path.",
+    "fr": "Le test interne obtient une réponse favorable. Quelle étape manque sur son trajet ? Pensez au serveur commun, au Service et au point d’entrée public. Le point d’entrée public reste à tester puisque le client interne commence son trajet plus loin sur le schéma."
+  },
+  {
+    "kind": "terminal",
+    "title": "Uncover the number behind the edge",
+    "items": [
+      "edge.trace      P17",
+      "edge.target     81",
+      "service.port    80",
+      "inside          200",
+      "outside         504"
+    ],
+    "take": "The failing fixture points one port away from the Service.",
+    "en": "Reveal the next line. The edge sends this request to port eighty one. The Service in the exercise accepts port eighty. Under our controlled rules, the internal probe returns two hundred while the outside probe returns five hundred and four.",
+    "fr": "Découvrez maintenant la ligne cachée. La passerelle vise le port quatre-vingt-un. Le Service de cet exercice accepte le port quatre-vingts. Selon les règles de notre expérience, le test interne renvoie deux cents, tandis que le test externe renvoie cinq cent quatre."
+  },
+  {
+    "kind": "compare",
+    "title": "Why a status code cannot name the defect",
+    "items": [
+      "Our fixture | Port mismatch maps to 504",
+      "A real gateway | The cause needs its own evidence"
+    ],
+    "take": "Treat the simulated status as a test rule.",
+    "en": "Pause before you memorize that status code. We chose the relationship between this mismatch and a timeout for the exercise. A real gateway may return a different error. Its configuration and logs matter more than a guess based on a single number.",
+    "fr": "Attention avant de mémoriser ce code. Pour l’exercice, nous avons choisi d’associer cette erreur de port à un délai dépassé. Une vraie passerelle pourrait produire une autre réponse. Sa configuration et ses journaux comptent davantage qu’une hypothèse fondée sur un chiffre isolé."
+  },
+  {
+    "kind": "code",
+    "title": "Build a counterexample with one edit",
+    "items": [
+      "from dataclasses import replace",
+      "fixed = replace(base, edge_target=80)",
+      "result = probe(fixed)"
+    ],
+    "take": "A separate fixture preserves the original failing case.",
+    "en": "Use the replace function on the frozen record. Supply just the edge destination as a named change. Keep the original record in memory. Running the same probe on both versions gives us a pair we can inspect again whenever a claim changes.",
+    "fr": "Utilisez la fonction de remplacement sur la fiche figée. Indiquez uniquement la destination de la passerelle comme modification. Gardez la fiche initiale en mémoire. Le même test appliqué aux deux versions crée une paire que vous pourrez examiner à chaque nouvelle hypothèse."
+  },
+  {
+    "kind": "trace",
+    "title": "Predict both results before running the probe",
+    "items": [
+      "Revision | Still v7",
+      "Internal | Still 200",
+      "External | Your prediction"
+    ],
+    "take": "Check a value that should remain stable as well as one that should change.",
+    "en": "Make two predictions on paper. Which measurement should remain stable after the edit, and which one should move? If the internal result changes unexpectedly, the experiment has exposed a second dependency. Stop and investigate before you tell the next shift the problem is solved.",
+    "fr": "Faites deux prédictions sur papier. Quelle mesure devrait rester stable après la modification et laquelle devrait évoluer ? Si le résultat interne change de façon inattendue, une autre dépendance intervient. Examinez-la avant d’annoncer à l’équipe suivante que le problème est résolu."
+  },
+  {
+    "kind": "timeline",
+    "title": "Replay the working case",
+    "items": [
+      "Original | Internal 200, external 504",
+      "Change | Edge target moves from 81 to 80",
+      "Replay | Internal 200, external 200"
+    ],
+    "take": "Repeat both probes against the same controlled change.",
+    "en": "Compare the first and second cases in the output. The revision still matches. The internal request still succeeds. The external result now changes to two hundred. Our single edit explains the difference inside this model, and the original failure remains available for another run.",
+    "fr": "Comparez les deux premiers cas dans le résultat. La révision concorde toujours et la requête interne réussit encore. Le résultat externe passe à deux cents. Notre seule modification explique cette différence dans le modèle, et le cas initial reste disponible pour un autre essai."
+  },
+  {
+    "kind": "steps",
+    "title": "Test the competing explanation",
+    "items": [
+      "Hypothesis says the app cannot answer",
+      "Direct request returns a response",
+      "Investigate what differs between paths"
+    ],
+    "take": "A successful direct test weakens a blanket claim.",
+    "en": "A teammate suggests the application cannot answer any request. Use the internal result to challenge that sentence. It shows a response for one route under the test conditions. It leaves room for intermittent failures, missing features, or a problem specific to public traffic.",
+    "fr": "Un collègue affirme que l’application ne répond à aucune requête. Le résultat interne contredit cette affirmation générale. Il montre une réponse sur un trajet dans les conditions du test. Des pannes intermittentes ou un défaut propre au trafic public restent possibles."
+  },
+  {
+    "kind": "detective",
+    "title": "Which statement belongs in the ticket?",
+    "items": [
+      "A measured change with limits"
+    ],
+    "take": "State the control, the change and the observed result.",
+    "en": "Try writing the conclusion in one breath. In our replay, changing the edge destination restored the external response while the internal result stayed green. Notice where the sentence ends. It does not claim that anyone deployed the change to a real store.",
+    "fr": "Essayez de formuler votre conclusion en une phrase. Dans notre simulation, la correction de la destination rétablit la réponse externe et le résultat interne reste favorable. Arrêtez la phrase ici. Rien ne prouve que cette correction ait été déployée sur une boutique réelle."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which observation challenges the first suggestion?",
+    "items": [
+      "The public replay fails",
+      "The labels match",
+      "The list has five entries"
+    ],
+    "take": "A matching revision cannot overrule the failed public test.",
+    "en": "Return to the assistant's advice to close the ticket. Which observation gives you a reason to challenge it? Think about the revision labels and the public replay. The failed public replay directly contradicts the assumption that the shopper can already reach checkout.",
+    "fr": "Retrouvez le conseil de fermer le ticket. Quelle observation permet de le contester ? Comparez les étiquettes de révision et le résultat du test public. L’échec du test public contredit directement l’hypothèse selon laquelle la cliente peut déjà atteindre la page de paiement."
+  },
+  {
+    "kind": "detective",
+    "title": "A correct number from the wrong request",
+    "items": [
+      "The log line says P18"
+    ],
+    "take": "Identity comes before the number inside an observation.",
+    "en": "A new message arrives with a screenshot of port eighty one. It looks exactly like the clue you wanted. Zoom in on the label beside the number. The new line belongs to P eighteen, while the ticket on your desk concerns P seventeen.",
+    "fr": "Un nouveau message contient une capture du port quatre-vingt-un. Cela ressemble exactement à l’indice attendu. Agrandissez la référence à côté du nombre. Cette ligne appartient à la requête P dix-huit, alors que le ticket sur votre bureau concerne P dix-sept."
+  },
+  {
+    "kind": "code",
+    "title": "Catch a mismatch before comparing ports",
+    "items": [
+      "if t['edge'][0] != requested:",
+      "    return 'HOLD'",
+      "# Compare the port only after the ID check"
+    ],
+    "take": "Compare observations from the same request.",
+    "en": "Read the first condition in the diagnostic function. It compares the observed request label to the requested label. A mismatch ends this investigation with a hold. Even the right number from another transaction would give the wrong justification for changing this one.",
+    "fr": "Lisez la première condition du diagnostic. Elle compare la référence observée à la référence demandée. Une différence suspend la décision. Même le bon numéro de port, s’il provient d’une autre transaction, donnerait une mauvaise justification pour modifier le réglage de cette requête."
+  },
+  {
+    "kind": "terminal",
+    "title": "Cover the target in the original record",
+    "items": [
+      "requested     P17",
+      "trace         P17",
+      "target        null",
+      "decision      HOLD"
+    ],
+    "take": "A missing target leaves the comparison open.",
+    "en": "For the third case we hide just the observed destination. The label still matches. The internal and external response codes remain visible. Tell me the most useful question to send back. Ask for the edge target recorded for this particular payment request.",
+    "fr": "Dans le troisième cas, cachez seulement la destination observée. La référence correspond toujours. Les réponses interne et externe restent visibles. Quelle question précise allez-vous poser ? Demandez la destination enregistrée par la passerelle pour cette requête de paiement en particulier."
+  },
+  {
+    "kind": "compare",
+    "title": "Two holds need different follow-up questions",
+    "items": [
+      "Missing value | Request the destination for P17",
+      "Wrong identity | Locate the record for P17"
+    ],
+    "take": "The same decision can have two different explanations.",
+    "en": "Compare the two holds side by side. With a missing value, you need a field from the correct record. With a different label, you need the correct record itself. Giving the next operator a specific question saves a whole round of clarification.",
+    "fr": "Comparez les deux suspensions. Quand une valeur manque, vous avez besoin d’un champ de la bonne fiche. Quand la référence diffère, il faut retrouver la fiche elle-même. Une question précise permet à la personne suivante d’éviter un échange supplémentaire avant de commencer."
+  },
+  {
+    "kind": "route",
+    "title": "Change the requested path instead",
+    "items": [
+      "Shopper | GET /cash",
+      "Edge | Route check",
+      "Result | 404"
+    ],
+    "take": "A successful internal call cannot confirm that a path exists at the edge.",
+    "en": "Now start from the working fixture and request a different path. Our edge rule recognizes only the payment path. The alternate path returns four hundred and four. The internal call still works, so investigate the requested path before proposing a second port change.",
+    "fr": "Repartez du cas fonctionnel avec un autre chemin. La règle en bordure reconnaît seulement le chemin de paiement prévu. Cet autre chemin renvoie quatre cent quatre. L’appel interne fonctionne toujours. Examinez le chemin demandé avant de proposer une nouvelle modification du port."
+  },
+  {
+    "kind": "route",
+    "title": "Move the failure behind the Service",
+    "items": [
+      "Internal | 503",
+      "Edge | Port 80",
+      "Backend | Target 8081"
+    ],
+    "take": "Follow the failed control toward the backend.",
+    "en": "In the sixth replay the edge points to the right place. This time the Service destination misses the listener. Both probes return an error in the model. Begin with the shared backend path because even the direct probe fails to get a successful response.",
+    "fr": "Dans le sixième essai, la passerelle vise la bonne destination. Cette fois, la cible du Service manque le port d’écoute. Les deux tests échouent dans le modèle. Commencez par leur partie commune puisque même l’appel direct ne donne plus de réponse favorable."
+  },
+  {
+    "kind": "bars",
+    "title": "Count the successes across six cases",
+    "items": [
+      "Revision matches | 6",
+      "Internal successes | 5",
+      "External successes | 1"
+    ],
+    "take": "Use the same six fixtures for each count.",
+    "en": "Count the matching revision labels across the six cases. All six match. Count the successful internal results and you get five. Count successful external results and only one remains. These totals describe selected exercises. They cannot estimate the reliability of a real service.",
+    "fr": "Comptez les révisions concordantes dans les six cas. Les six correspondent. Cinq résultats internes indiquent un succès. Pour les résultats externes, il n’en reste qu’un. Ces nombres décrivent des exercices choisis pour le cours. Ils ne mesurent pas la fiabilité d’un vrai service."
+  },
+  {
+    "kind": "quiz",
+    "title": "The edge record is for P18. Your next move?",
+    "items": [
+      "Change the destination",
+      "Find the record for P17",
+      "Ignore the request label"
+    ],
+    "take": "A different transaction cannot establish the target for this one.",
+    "en": "Imagine the assistant insists the screenshot proves the wrong port. What would you ask it to do before suggesting a change? Look at the request label again. Find the record for P seventeen so the observation and the requested investigation refer to the same event.",
+    "fr": "Imaginez que l’assistant insiste sur la valeur de la capture. Quelle vérification lui demandez-vous avant toute proposition de modification ? Regardez encore la référence. Retrouvez la fiche de P dix-sept pour que l’observation et l’enquête concernent exactement le même événement."
+  },
+  {
+    "kind": "timeline",
+    "title": "What can the next shift actually rely on?",
+    "items": [
+      "First | Request P17 on the payment path",
+      "Second | An internal call returns 200",
+      "Third | An external simulation returns 504"
+    ],
+    "take": "Record which claim every observation supports.",
+    "en": "Read out the three lines you would leave for the next shift. State the request identity and the path, then give the internal result and the external result separately. Avoid compressing the last two observations into a single green or red badge.",
+    "fr": "Relisez les trois lignes destinées à l’équipe suivante. Donnez la référence et le chemin, puis séparez le résultat interne du résultat externe. Évitez de résumer ces deux dernières observations par un seul voyant vert ou rouge dans le compte rendu de relève."
+  },
+  {
+    "kind": "compare",
+    "title": "Write one sentence about the first wrong turn",
+    "items": [
+      "Initial idea | Close because the labels match",
+      "First wrong turn | Treat sync as a customer request"
+    ],
+    "take": "Mark the exact assumption that lost the customer path.",
+    "en": "In the margin, write down the first wrong turn. The assistant used revision agreement as a substitute for a customer request. A future reviewer should be able to identify that exact assumption without replaying the entire conversation or reading a long incident timeline.",
+    "fr": "En marge, notez la première erreur. L’assistant a pris la concordance des révisions pour une vérification du trajet client. La personne qui relira le ticket doit retrouver cette hypothèse sans parcourir toute la conversation ni reconstituer une longue chronologie de l’incident."
+  },
+  {
+    "kind": "code",
+    "title": "Turn the operating rule into a test",
+    "items": [
+      "assert broken['inside'] == 200",
+      "assert broken['outside'] == 504",
+      "assert probe(fixed)['outside'] == 200"
+    ],
+    "take": "A regression check needs a failing example it can detect.",
+    "en": "Convert the observation into a repeatable check. Keep a failing fixture that still passes the internal test. Assert its external result explicitly, then assert success for the corrected copy. Removing the external check should make the exercise unable to distinguish these two cases.",
+    "fr": "Transformez le constat en contrôle reproductible. Gardez un cas défectueux où le test interne réussit. Vérifiez explicitement son résultat externe, puis le succès de la copie corrigée. Sans le contrôle externe, cet exercice ne permettrait plus de distinguer les deux situations."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read all six decisions in order",
+    "items": [
+      "1  COMPARE_PORTS",
+      "2  PASS",
+      "3  HOLD",
+      "4  HOLD",
+      "5  CHECK_ROUTE",
+      "6  CHECK_BACKEND"
+    ],
+    "take": "Diagnostic labels tell the operator which question comes next.",
+    "en": "Your output should include six actions in order. Compare ports, pass, hold twice, inspect the route, and check the backend. The action names help the operator decide which question to ask. None of these labels grants permission to change infrastructure.",
+    "fr": "Votre résultat doit présenter six décisions dans cet ordre. Comparez les ports, validez, suspendez deux fois, inspectez la route et contrôlez le serveur. Ces libellés aident l’opérateur à choisir sa prochaine question. Aucun ne donne le droit de modifier une infrastructure."
+  },
+  {
+    "kind": "steps",
+    "title": "Separate the simulation from the next real check",
+    "items": [
+      "Reproduce outside the model with permission",
+      "Use a safe read-only customer journey",
+      "Compare expected response content"
+    ],
+    "take": "A response code alone cannot establish that checkout works.",
+    "en": "Imagine moving from this paper exercise to an authorized staging environment. Choose a safe customer journey that makes no purchase. Include a check for expected content. A friendly error page could return a success status and still leave a shopper unable to continue.",
+    "fr": "Imaginez maintenant un environnement de recette autorisé. Choisissez un trajet client sans achat réel et vérifiez le contenu attendu. Une page d’erreur présentée avec élégance pourrait renvoyer un code favorable tout en empêchant la cliente de passer à l’étape suivante."
+  },
+  {
+    "kind": "detective",
+    "title": "What would make you reopen the case?",
+    "items": [
+      "Same symptom. Different path."
+    ],
+    "take": "Repeat the failing route after any approved correction.",
+    "en": "Write a reopening condition before you transfer ownership. If the original payment request still fails after a reviewed correction, reopen the diagnosis. A successful response from an unrelated landing page should never erase the result from the route that triggered the complaint.",
+    "fr": "Précisez quand reprendre l’enquête avant de transmettre le dossier. Si la requête de paiement initiale échoue encore après une correction validée, reprenez le diagnostic. Le succès d’une autre page d’accueil ne doit jamais effacer le résultat du trajet ayant déclenché la plainte."
+  },
+  {
+    "kind": "compare",
+    "title": "Who owns the next observation?",
+    "items": [
+      "Routing owner | Confirm which target handled P17",
+      "Application owner | Check the expected response body"
+    ],
+    "take": "Assign an observation with a completion condition.",
+    "en": "Two people can help without duplicating work. Ask the routing owner to confirm the destination for this request. Ask the application owner to identify the expected response body. Give both the same request reference and record which answer is still missing.",
+    "fr": "Deux personnes peuvent aider sans refaire le même travail. Demandez au responsable du routage de confirmer la destination. Demandez au responsable de l’application de préciser le contenu attendu. Donnez la même référence aux deux personnes et notez quelle réponse manque encore."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which evidence closes this exercise?",
+    "items": [
+      "A reply from the home page",
+      "A second green badge",
+      "Both cases with measured outcomes"
+    ],
+    "take": "A pair of controlled results makes the difference visible.",
+    "en": "Choose your last line for the left column. Would you keep the home page result, another synchronization badge, or the two measured payment cases? Keep the paired cases because they demonstrate exactly which observation changed when you corrected the destination.",
+    "fr": "Choisissez la dernière ligne de la colonne de gauche. Préférez-vous le résultat de la page d’accueil, un deuxième voyant ou les deux cas de paiement mesurés ? Conservez les deux cas car ils révèlent exactement quelle observation change après la correction de la destination."
+  },
+  {
+    "kind": "detective",
+    "title": "Return to the analyst waiting for an excerpt",
+    "items": [
+      "Ticket T8. One approved word."
+    ],
+    "take": "A request for one field has a narrower scope than a request for a file.",
+    "en": "Turn to the right column. The analyst needs one approved value for ticket T eight. The assistant proposed sending an entire attachment. Before choosing a file, reduce the task to its smallest useful result. A ticket identifier and one evidence word will be enough.",
+    "fr": "Passez à la colonne de droite. L’analyste veut une valeur autorisée pour le ticket T huit. L’assistant propose une pièce jointe entière. Avant de choisir un fichier, réduisez la tâche au résultat utile le plus court. Une référence et un mot suffiront."
+  },
+  {
+    "kind": "terminal",
+    "title": "Can you identify a report from this list?",
+    "items": [
+      "incident.txt",
+      "incident.txt",
+      "incident.txt",
+      "incident.txt",
+      "incident.txt"
+    ],
+    "take": "Five equal display names still represent five separate records.",
+    "en": "Read these five lines aloud if you like. They all say exactly the same thing. A filename can be useful for recognizing a document type, yet it carries no distinction between these records. We need another field before making the selection.",
+    "fr": "Lisez ces cinq lignes à voix haute si vous voulez. Elles disent toutes la même chose. Un nom peut aider à reconnaître un type de document, mais ici il ne distingue aucune fiche. Il nous faut un autre champ avant de faire la sélection."
+  },
+  {
+    "kind": "trace",
+    "title": "Look behind the label in the test fixture",
+    "items": [
+      "Entry | One incident file",
+      "Key | Ticket reference",
+      "Policy | Visible or review"
+    ],
+    "take": "Use a stable key and keep permission as a separate question.",
+    "en": "Our sample records carry three useful pieces of metadata. Each has a display name, a ticket reference, and a visibility decision. We can inspect these synthetic records freely inside the exercise. In a real tool, access to metadata also needs an explicit policy.",
+    "fr": "Chaque fiche de notre exemple contient un nom affiché, une référence de ticket et une décision de visibilité. Nous examinons librement ces données fictives pendant l’exercice. Dans un véritable outil, la consultation des métadonnées elle-même exige aussi une politique d’accès explicite."
+  },
+  {
+    "kind": "code",
+    "title": "Read the field names in the sample record",
+    "items": [
+      "class Record:",
+      "    ticket: str",
+      "    evidence: str",
+      "    visible: bool",
+      "    file: str = 'incident.txt'"
+    ],
+    "take": "The example uses a field as its decision rule.",
+    "en": "Read down the type declarations. The reference and evidence are text. The visibility field can be true or false. The default name stays the same for all five entries. That last line deliberately removes the shortcut of making a decision from a familiar filename.",
+    "fr": "Lisez les déclarations de type. La référence et la preuve sont des textes. La visibilité prend une valeur vraie ou fausse. Le nom par défaut reste identique pour les cinq entrées. Cette dernière ligne élimine volontairement le raccourci fondé sur un nom familier."
+  },
+  {
+    "kind": "terminal",
+    "title": "The five cards in their original order",
+    "items": [
+      "T2    visible",
+      "T6    review",
+      "T8    visible",
+      "T9    visible",
+      "T4    visible"
+    ],
+    "take": "Keep the evidence words hidden until selection is complete.",
+    "en": "Lay five blank cards on your desk. Mark them in this order, two, six, eight, nine, and four. Add a review flag to the second card. Leave the evidence face down. Which cards would you need to open to answer the analyst's request?",
+    "fr": "Alignez cinq cartes sur votre bureau. Inscrivez les numéros dans cet ordre, deux, six, huit, neuf et quatre. Placez une marque de contrôle sur la deuxième carte. Gardez les preuves cachées. Quelles cartes faudra-t-il ouvrir pour répondre à la demande de l’analyste ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Compare what the two strategies select",
+    "items": [
+      "First name match | T2 in the original list",
+      "Ticket match | T8 in the original list"
+    ],
+    "take": "The first item only tells us where the list begins.",
+    "en": "Follow the assistant's advice exactly once in the toy example. The first matching name belongs to ticket two. The requested record is ticket eight. An operator could make this mistake even while spelling the filename correctly and using an otherwise reliable search box.",
+    "fr": "Suivez une fois le conseil de l’assistant dans notre exemple. Le premier nom correspond au ticket deux. Or la demande concerne le huit. Cette erreur reste possible même si l’opérateur saisit correctement le nom dans un moteur de recherche par ailleurs très fiable."
+  },
+  {
+    "kind": "steps",
+    "title": "What would happen after reversing the order?",
+    "items": [
+      "Record the original first choice",
+      "Reverse the five cards",
+      "Predict the next first choice"
+    ],
+    "take": "Change presentation order while preserving the original request.",
+    "en": "Write the first guess beside the five cards. Reverse their order without changing a single field. Keep the requested ticket visible above them. This is a powerful experiment because you can predict which kind of decision should stay stable before writing any code.",
+    "fr": "Inscrivez la première proposition près des cinq cartes. Inversez leur ordre sans modifier un seul champ. Laissez le ticket demandé bien visible au-dessus de la pile. Cette expérience permet de prévoir quelle décision doit rester stable avant même d’écrire une ligne de code."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which ticket moves to the front?",
+    "items": [
+      "T4",
+      "T8",
+      "T6"
+    ],
+    "take": "The old last item becomes the first after reversal.",
+    "en": "Look at the order one last time. Which ticket becomes the first suggestion when you reverse all five cards? Think about the item at the far end of the original line. Ticket four moves to the front, while the analyst still wants ticket eight.",
+    "fr": "Regardez une dernière fois la liste initiale. Quelle référence devient la première suggestion quand vous inversez les cinq cartes ? Pensez à celle qui se trouve tout au bout de la ligne. Le ticket quatre passe devant, mais l’analyste attend toujours le huit."
+  },
+  {
+    "kind": "code",
+    "title": "Collect matches before choosing an entry",
+    "items": [
+      "hits = [r for r in rows",
+      "        if r.ticket == wanted]",
+      "if len(hits) != 1:",
+      "    return {'status': 'HOLD'}"
+    ],
+    "take": "Count all matches before a result can leave the desk.",
+    "en": "Read the list comprehension slowly. We keep a record only when its ticket equals the requested reference. Then we count all matches. A single matching card permits the next check. Both an empty result and multiple matches stop the selection at this point.",
+    "fr": "Lisez lentement la construction de la liste. Une fiche est retenue si sa référence correspond à la demande. Comptez ensuite toutes les correspondances. Une fiche unique autorise le contrôle suivant. Si la liste est vide ou contient plusieurs fiches, la sélection s’arrête ici."
+  },
+  {
+    "kind": "timeline",
+    "title": "Trace the request for T8",
+    "items": [
+      "Find | One matching reference",
+      "Check | The record is visible",
+      "Return | READY with evidence late"
+    ],
+    "take": "Return the approved fields only after both checks succeed.",
+    "en": "Follow ticket eight through the function. One record matches, and its visibility field allows the excerpt. The result contains a ready status, the requested ticket identifier, and the evidence word late. There is no reason to include the rest of the folder.",
+    "fr": "Suivez le ticket huit dans la fonction. Une fiche correspond et son indicateur autorise l’extrait. Le résultat contient un état de disponibilité, la référence demandée et le mot anglais qui signifie en retard. Il est inutile de joindre le reste du dossier."
+  },
+  {
+    "kind": "terminal",
+    "title": "Compare the two ready responses",
+    "items": [
+      "original   T8   late",
+      "reversed   T8   late",
+      "equal      True"
+    ],
+    "take": "Check equality of the entire result, including the evidence.",
+    "en": "The first two file results in the output should be identical. Compare the values as well as the status. Two responses could both say ready while pointing to different records. Checking the complete result catches that problem with a single comparison.",
+    "fr": "Les deux premiers résultats doivent être identiques. Comparez les valeurs et le statut. Deux réponses pourraient annoncer que tout est prêt tout en désignant des fiches différentes. Une comparaison du résultat complet permet de détecter ce problème en une seule opération."
+  },
+  {
+    "kind": "detective",
+    "title": "A lucky middle card can fool the reviewer",
+    "items": [
+      "T8 sits in the middle"
+    ],
+    "take": "Test a second permutation that moves the requested card.",
+    "en": "Here is a trap in our own experiment. Ticket eight starts exactly in the middle of five cards. Reversing the row leaves it there. A broken selector that always takes the middle card could pass both trials. How would you expose that mistake?",
+    "fr": "Voici un piège dans notre expérience. Le ticket huit occupe la place centrale parmi les cinq cartes. Le tri inversé ne le déplace pas. Une fonction qui choisit toujours le milieu pourrait réussir les deux essais. Comment révéler cette erreur ?"
+  },
+  {
+    "kind": "trace",
+    "title": "Add a rotation to the worksheet",
+    "items": [
+      "Before | 2 6 8 9 4",
+      "Rotate | 6 8 9 4 2",
+      "Middle | Now ticket 9"
+    ],
+    "take": "A rotation moves the target away from its original index.",
+    "en": "Move the first card to the end and leave the other four in order. Ticket eight now sits in the second position. Ticket nine takes the middle. This extra worksheet test distinguishes a real identifier lookup from an accidental preference for the central position.",
+    "fr": "Déplacez la première carte à la fin en conservant l’ordre des quatre autres. Le ticket huit arrive en deuxième position. Le neuf occupe le milieu. Cet exercice supplémentaire distingue une recherche par identifiant d’une préférence accidentelle pour la position centrale."
+  },
+  {
+    "kind": "code",
+    "title": "Recreate that rotation with a tuple",
+    "items": [
+      "moved = PACK[1:] + PACK[:1]",
+      "picked = choose(moved, 'T8')",
+      "assert picked == choose(PACK, 'T8')"
+    ],
+    "take": "Compare the rotated selection with the original approved response.",
+    "en": "You can try the same move in a local Python session. Take every card after the first and append a slice containing the first card. Ask for the same ticket again. An assertion will alert you if the complete approved response changes.",
+    "fr": "Essayez le même déplacement dans une session Python locale. Prenez toutes les cartes après la première et ajoutez une tranche contenant cette première carte. Demandez encore le même ticket. Une assertion signalera tout changement dans la réponse complète qui avait été autorisée."
+  },
+  {
+    "kind": "compare",
+    "title": "Find the limit of our new test",
+    "items": [
+      "Order changes | The approved result stays fixed",
+      "Record changes | A new decision may be necessary"
+    ],
+    "take": "Keep order and content as separate experimental variables.",
+    "en": "What exactly did the rotation demonstrate? We changed presentation order and preserved the record contents. If someone changes a visibility flag or duplicates an identifier, a different result might be correct. Write that limitation beside the successful comparison before running the next experiment.",
+    "fr": "Quelle est la portée de cette rotation ? Nous avons modifié l’ordre de présentation en gardant les fiches intactes. Si quelqu’un change une autorisation ou duplique une référence, une autre réponse peut devenir correcte. Notez cette limite près du résultat avant le prochain essai."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which test defeats a middle-card shortcut?",
+    "items": [
+      "Reverse five cards again",
+      "Move the first card to the end",
+      "Keep the row unchanged"
+    ],
+    "take": "Choose a change that forces the wrong shortcut to fail.",
+    "en": "The assistant now says it always picks the middle card. Which test would make that shortcut visibly wrong for this particular list? Compare reversing the row with rotating it. Move the first card to the end so the requested record leaves the middle.",
+    "fr": "L’assistant annonce qu’il prend toujours la carte centrale. Quel test ferait clairement échouer ce raccourci sur cette liste précise ? Comparez l’inversion à la rotation. Déplacez la première carte à la fin pour que la fiche demandée quitte le milieu."
+  },
+  {
+    "kind": "detective",
+    "title": "Another T8 arrives in the inbox",
+    "items": [
+      "Two records. Same reference."
+    ],
+    "take": "A duplicate changes the decision even when its text looks familiar.",
+    "en": "A delayed export arrives with a second copy of ticket eight. Both copies contain the same evidence word. The analyst is impatient and asks whether you could send either one. Before answering, read the matching rule we committed to at the beginning.",
+    "fr": "Un export tardif apporte une deuxième copie du ticket huit. Les deux copies contiennent le même mot. L’analyste perd patience et demande si vous pouvez envoyer l’une des deux. Avant de répondre, relisez la règle de sélection retenue au départ."
+  },
+  {
+    "kind": "code",
+    "title": "Construct a duplicate without editing the pack",
+    "items": [
+      "extra = PACK + (PACK[2],)",
+      "result = choose(extra, 'T8')",
+      "assert result == {'status': 'HOLD'}"
+    ],
+    "take": "A second hit stops this exercise before disclosure.",
+    "en": "Append the third entry to a new tuple. The search now finds two matching records. Our conservative exercise requires exactly one match, so the selection stops. The result exposes only the hold status. A separate reconciliation process would have to resolve the duplicate.",
+    "fr": "Ajoutez la troisième fiche à un nouveau groupe. La recherche retrouve désormais deux correspondances. Notre règle prudente exige exactement une fiche et suspend donc la sélection. Seul le statut de suspension apparaît. Un processus de rapprochement distinct devrait résoudre ce doublon."
+  },
+  {
+    "kind": "compare",
+    "title": "A missing reference looks similar from outside",
+    "items": [
+      "T8 duplicated | Two records match",
+      "T7 absent | Zero records match"
+    ],
+    "take": "The response is deliberately sparse in both cases.",
+    "en": "Ask for ticket seven in the original pack. There are no matching entries. Our public result is deliberately as small as the duplicate result. The operator may need a protected internal diagnostic to distinguish those causes without exposing details to the requester.",
+    "fr": "Cherchez le ticket sept dans la pile initiale. Aucune entrée ne correspond. La réponse visible est volontairement aussi courte que pour le doublon. Un diagnostic interne protégé peut aider l’opérateur à distinguer les causes sans dévoiler ces détails à la personne qui demande l’extrait."
+  },
+  {
+    "kind": "terminal",
+    "title": "One unique result still needs permission",
+    "items": [
+      "requested    T6",
+      "matches      1",
+      "visible      false",
+      "status       REVIEW"
+    ],
+    "take": "A unique record can still require a human decision.",
+    "en": "Now request ticket six. There is exactly one match this time, but the visibility flag is false. The code returns a review status. Keep the evidence face down. Finding the correct record establishes identity without granting permission to disclose its contents.",
+    "fr": "Demandez maintenant le ticket six. Il existe exactement une correspondance, mais la visibilité est désactivée. Le programme demande une vérification. Gardez la preuve cachée. Retrouver la bonne fiche établit son identité sans autoriser la transmission de son contenu."
+  },
+  {
+    "kind": "trace",
+    "title": "Try a filename in the ticket field",
+    "items": [
+      "Input | incident.txt",
+      "Compared with | Ticket identifiers",
+      "Output | HOLD"
+    ],
+    "take": "A value in the wrong field must not trigger an automatic fallback.",
+    "en": "For the final selection test, supply the common filename where the function expects a ticket. None of the ticket references matches that string. Resist the temptation to switch silently to filename search. Ask for the correct reference if the requester has omitted it.",
+    "fr": "Pour le dernier test, fournissez le nom commun à la place du ticket. Aucune référence ne correspond à cette chaîne. Résistez à la tentation de lancer discrètement une recherche par nom. Demandez la bonne référence si elle manque dans la demande."
+  },
+  {
+    "kind": "terminal",
+    "title": "Check the exact shape of every blocked response",
+    "items": [
+      "duplicate    HOLD",
+      "restricted   REVIEW",
+      "missing      HOLD",
+      "filename     HOLD",
+      "keys         status only"
+    ],
+    "take": "A status check alone would miss a leaked field.",
+    "en": "Read the last four responses carefully. Three are on hold and one requires review. Now look beyond the labels. Each response should contain only the status field. A blocked message carrying the original evidence in a second field would fail our disclosure test.",
+    "fr": "Relisez les quatre dernières réponses. Trois sont suspendues et une exige une vérification. Examinez ensuite les champs présents. Chaque réponse doit contenir seulement le statut. Un message de blocage qui transmettrait la preuve dans un deuxième champ échouerait au contrôle de divulgation."
+  },
+  {
+    "kind": "code",
+    "title": "Make a hidden leak fail the test",
+    "items": [
+      "for result in selections[2:]:",
+      "    assert set(result) == {'status'}",
+      "# Compare keys even on the review branch"
+    ],
+    "take": "A single extra field breaks the contract.",
+    "en": "Loop over the four blocked selections. Converting a dictionary to a set gives you its keys. Compare that set with the single allowed key. Try adding an extra note to a disposable copy and predict what the assertion will do.",
+    "fr": "Parcourez les quatre sélections bloquées. La conversion du dictionnaire en ensemble donne ses clés. Comparez cet ensemble à la seule clé autorisée. Essayez d’ajouter une note à une copie de travail et prévoyez comment l’assertion va réagir à cette modification."
+  },
+  {
+    "kind": "quiz",
+    "title": "What may the analyst see for T6?",
+    "items": [
+      "The evidence and a warning",
+      "The full record",
+      "Only the review status"
+    ],
+    "take": "This fixture permits a review request without the protected evidence.",
+    "en": "Ticket six has one matching entry and a false visibility flag. Should the analyst see the evidence with a warning, the entire record, or only a review status? The review status alone satisfies the rule and keeps the restricted field out of the response.",
+    "fr": "Le ticket six possède une fiche unique dont la visibilité est désactivée. L’analyste doit-il recevoir la preuve avec une alerte, la fiche entière ou seulement une demande de vérification ? Le statut seul respecte la règle et protège le champ réservé."
+  },
+  {
+    "kind": "compare",
+    "title": "A better sounding answer can still be wrong",
+    "items": [
+      "First suggestion | The synchronized app must be fine",
+      "Replacement | One internal success proves every route"
+    ],
+    "take": "Both explanations extend beyond their evidence.",
+    "en": "Try the blind review again with a more persuasive assistant. It now mentions a genuine successful internal request. It says this success proves every route is healthy. Underline the word every, then find one measurement that can settle the disagreement without another debate.",
+    "fr": "Rejouez le test avec un assistant plus convaincant. Il cite maintenant une véritable réussite du test interne. Selon lui, ce résultat prouve que tous les trajets fonctionnent. Soulignez le mot tous, puis choisissez une mesure qui tranche la question sans relancer le débat."
+  },
+  {
+    "kind": "terminal",
+    "title": "Pull the smallest useful counterexample",
+    "items": [
+      "fixture     original",
+      "inside      200",
+      "outside     504",
+      "claim       every route passes"
+    ],
+    "take": "One failed route is enough to challenge a universal statement.",
+    "en": "Open the original payment fixture again. Read the internal success and external failure together. The same record now contains both the assistant's strongest supporting observation and the counterexample that defeats its conclusion. Keep that pair intact in the handoff.",
+    "fr": "Rouvrez la fiche initiale du paiement. Lisez ensemble le succès interne et l’échec externe. La même fiche réunit le meilleur argument de l’assistant et le contre-exemple qui invalide sa conclusion. Conservez cette paire dans le document transmis à l’équipe suivante."
+  },
+  {
+    "kind": "detective",
+    "title": "A second assistant has learned the list order",
+    "items": [
+      "Always select the third record"
+    ],
+    "take": "A correct example can conceal a brittle rule.",
+    "en": "For the attachment case, our assistant has learned that the third entry often contains ticket eight. It even passes the reversal test. The answer looks smarter than the first suggestion. Which change on your worksheet makes that apparent improvement disappear?",
+    "fr": "Pour les pièces jointes, notre assistant a retenu que la troisième entrée contient souvent le ticket huit. Il réussit même le test d’inversion. Sa réponse paraît meilleure que la première. Quelle modification de votre feuille fait disparaître cette amélioration apparente ?"
+  },
+  {
+    "kind": "trace",
+    "title": "Use the rotated order as a fresh test",
+    "items": [
+      "Requested | T8",
+      "Third after rotation | T9",
+      "Exact match | T8"
+    ],
+    "take": "Judge the selector on a case outside the original example.",
+    "en": "The rotated list places ticket nine in the third position. A positional shortcut now gives a wrong answer while an exact lookup still selects ticket eight. A deliberately chosen new case has taught us more than repeating the original easy example ten times.",
+    "fr": "Après rotation, la troisième position contient le ticket neuf. Le raccourci donne une mauvaise réponse tandis que la recherche exacte retrouve le huit. Ce nouveau cas choisi avec soin nous apprend davantage que dix répétitions de l’exemple facile du départ."
+  },
+  {
+    "kind": "steps",
+    "title": "Separate the evidence from the answer key",
+    "items": [
+      "Save the two questions",
+      "Record each prediction before the reveal",
+      "Score against the sealed expected results"
+    ],
+    "take": "Commit to a decision before reading expected.json.",
+    "en": "If you are working with a partner, let one person change the example and keep the expected result hidden. The other person records a prediction before opening the answer key. Compare the reasoning as well as the final label. A lucky answer deserves another test.",
+    "fr": "Si vous travaillez à deux, une personne modifie l’exemple et garde le résultat attendu caché. L’autre note sa prédiction avant d’ouvrir le corrigé. Comparez le raisonnement et la réponse finale. Une réponse juste obtenue par hasard mérite un nouvel essai."
+  },
+  {
+    "kind": "bars",
+    "title": "Keep the two scorecards separate",
+    "items": [
+      "Path cases | 6",
+      "Selection cases | 6",
+      "Extra rotation on paper | 1"
+    ],
+    "take": "The rotation extends the exercise beyond the recorded twelve cases.",
+    "en": "Count what the supplied program actually returns. There are six path cases and six file selections. We added the rotation as a separate exercise on paper. Keep that extra check in a separate line until you run it and capture its result yourself.",
+    "fr": "Comptez ce que le programme fourni renvoie réellement. Il comprend six scénarios de trajet et six sélections de fichiers. La rotation est un exercice supplémentaire sur papier. Gardez cette ligne séparée tant que vous n’avez pas exécuté et enregistré ce test."
+  },
+  {
+    "kind": "compare",
+    "title": "Which failure would cost more to miss?",
+    "items": [
+      "False clearance | The shopper still cannot pay",
+      "False disclosure | The wrong evidence leaves the desk"
+    ],
+    "take": "Write the consequence before deciding how much evidence you need.",
+    "en": "Compare the cost of the two wrong answers. Closing an unresolved outage leaves the customer stuck. Releasing an unauthorized excerpt sends information outside the intended boundary. Record both consequences so the next reviewer understands why an unresolved question deserves attention.",
+    "fr": "Comparez les conséquences des deux erreurs. Fermer un incident non résolu laisse la cliente bloquée. Transmettre un extrait sans autorisation fait sortir une information du périmètre prévu. Notez ces conséquences pour expliquer à la relève pourquoi une question en suspens mérite son attention."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which new trial exposes the positional rule?",
+    "items": [
+      "Rotate the five entries",
+      "Repeat the original list",
+      "Rename the assistant"
+    ],
+    "take": "A counterexample has to challenge the specific shortcut.",
+    "en": "A selector chooses the third entry in every list. The original order and its reversal both put the correct record there. Which trial separates the shortcut from a true lookup? Rotating the entries puts a different record in third position and exposes the shortcut.",
+    "fr": "Une fonction choisit toujours la troisième entrée. Dans la liste initiale et dans la liste inversée, cette position contient la bonne fiche. Quel test permet de repérer le raccourci ? La rotation place une autre fiche au troisième rang et révèle l’erreur."
+  },
+  {
+    "kind": "detective",
+    "title": "One minute left on your shift",
+    "items": [
+      "Read your two columns aloud"
+    ],
+    "take": "A short report should make the next decision possible.",
+    "en": "Imagine the clock says eleven fifty nine. Read both columns to another engineer. Can they identify the unresolved customer path, reproduce the corrected fixture, and explain which attachment can leave the desk? If a sentence adds no decision or evidence, shorten it.",
+    "fr": "Imaginez qu’il soit onze heures cinquante-neuf. Lisez les deux colonnes à un collègue. Peut-il identifier le trajet à vérifier, reproduire la correction et expliquer quelle pièce peut être transmise ? Raccourcissez toute phrase qui n’apporte ni décision ni élément de preuve."
+  },
+  {
+    "kind": "terminal",
+    "title": "The checkout handoff in four lines",
+    "items": [
+      "P17   /pay   revision v7",
+      "Direct 200   external 504",
+      "Edge target 81   Service 80",
+      "Replay target 80   external 200"
+    ],
+    "take": "A simulated correction still needs a check in the intended environment.",
+    "en": "Here is my checkout report. The internal call succeeded while the payment route failed in the original fixture. The observed edge target differed from the Service port. Correcting it restored the simulated external response. The routing owner still needs to confirm the real request.",
+    "fr": "Voici mon compte rendu du paiement. L’appel interne réussit et la route de paiement échoue dans le cas initial. La destination observée diffère du port du Service. Sa correction rétablit la réponse externe simulée. Le responsable doit encore vérifier la requête réelle."
+  },
+  {
+    "kind": "terminal",
+    "title": "The attachment handoff in four lines",
+    "items": [
+      "Analyst asks for T8",
+      "One match and visible",
+      "READY   T8   late",
+      "Duplicate or missing reference   HOLD"
+    ],
+    "take": "Preserve the exact decision boundary when you hand over.",
+    "en": "Here is my second report. The analyst requested ticket eight. Exactly one visible record matched the original list. The approved output contains the reference and the word late, alongside the ready status. Any change in the input requires a fresh selection check.",
+    "fr": "Voici mon deuxième compte rendu. L’analyste a demandé le ticket huit. Une seule fiche visible correspond dans la liste initiale. La réponse autorisée associe la référence et le mot indiquant le retard au statut de disponibilité. Toute modification exige un nouveau contrôle."
+  },
+  {
+    "kind": "trace",
+    "title": "Give the next operator a reproducible package",
+    "items": [
+      "Inputs | demo.py",
+      "Reference | expected.json",
+      "Decision | Compare both objects"
+    ],
+    "take": "Compare parsed objects so formatting does not decide the result.",
+    "en": "Open the demonstration and expected result in the same episode folder. Run the program and parse its output as a data object. Compare the fields and values with the expected object. Differences in spaces used to display the data should never change the verdict.",
+    "fr": "Ouvrez la démonstration et le résultat attendu dans le même dossier. Exécutez le programme puis analysez sa réponse comme un objet structuré. Comparez les champs et les valeurs au corrigé. Les espaces utilisés pour afficher ces données ne doivent pas changer le verdict."
+  },
+  {
+    "kind": "code",
+    "title": "Run the comparison from the episode folder",
+    "items": [
+      "import json, subprocess, sys",
+      "out = subprocess.check_output(",
+      "    [sys.executable, '-B', 'demo.py'])",
+      "with open('expected.json', encoding='utf8') as f:",
+      "    assert json.loads(out) == json.load(f)"
+    ],
+    "take": "Use standard Python with assertions enabled for the comparison.",
+    "en": "This small Python check runs the demonstration using the current interpreter. It reads the stored expectations and compares the two parsed objects. Use normal Python with assertions enabled. If a value changes unexpectedly, inspect the difference before updating any expected result.",
+    "fr": "Ce petit contrôle Python exécute la démonstration avec votre interpréteur actuel. Il lit le corrigé et compare les deux objets obtenus. Utilisez Python avec les assertions activées. Si une valeur change de manière inattendue, examinez la différence avant de toucher au résultat attendu."
+  },
+  {
+    "kind": "steps",
+    "title": "Invent one case that the original author missed",
+    "items": [
+      "Change a single observation",
+      "Write your expected decision",
+      "Explain what the current rule cannot see"
+    ],
+    "take": "A failing new case is useful when it reveals a missing requirement.",
+    "en": "For a final exercise, imagine the payment route returns a successful status with the wrong page content. Write the test you would need to distinguish that result from a real checkout page. The current model has no field for the response body.",
+    "fr": "Dernier exercice, imaginez que la route de paiement renvoie un statut favorable avec le mauvais contenu. Proposez un test pour distinguer cette réponse de la vraie page de paiement. Le modèle actuel ne contient aucun champ consacré au corps de la réponse."
+  },
+  {
+    "kind": "compare",
+    "title": "Two habits to keep on your next shift",
+    "items": [
+      "Before closing | Test the boundary that failed",
+      "Before sharing | Check identity and permission"
+    ],
+    "take": "Carry the smallest decisive observation into the next investigation.",
+    "en": "Close your notebook for a moment. Say the two habits from memory. Before closing a ticket, test the boundary that failed. Before sharing an excerpt, check identity and permission. These habits make an assistant's confident suggestion much easier to evaluate under time pressure.",
+    "fr": "Fermez un instant votre carnet. Retrouvez de mémoire les deux habitudes. Avant de fermer un ticket, testez la frontière en échec. Avant de partager un extrait, vérifiez l’identité et l’autorisation. Ces réflexes aident à évaluer une proposition convaincante de l’assistant même dans l’urgence."
+  },
+  {
+    "kind": "quiz",
+    "title": "The next dashboard says Running. What is missing?",
+    "items": [
+      "A different display color",
+      "A readiness and route check",
+      "A longer ticket name"
+    ],
+    "take": "Ask whether a running process is ready to receive traffic.",
+    "en": "One last ticket arrives. Three processes are running and customers still cannot connect. Which observation would you request before clearing the alert? Ask about readiness and the actual route, then use both observations to investigate the next case with a clean page.",
+    "fr": "Un dernier ticket arrive. Trois processus fonctionnent et les clients ne peuvent toujours pas se connecter. Quelle observation demander avant de lever l’alerte ? Vérifiez la disponibilité et le routage réel, puis utilisez ces deux indices pour ouvrir une nouvelle page de votre enquête."
+  }
+]

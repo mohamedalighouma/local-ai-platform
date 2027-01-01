@@ -1,0 +1,954 @@
+[
+  {
+    "kind": "detective",
+    "title": "The search that never ends",
+    "items": [
+      "Three readers. Three timeouts."
+    ],
+    "take": "Can one observation separate three failures?",
+    "en": "Three readers search a library catalog. Each screen spins for a while, then announces a timeout. The librarians want to restart everything before the next class arrives. You get three clues and one chance to stop them. Which clue would you collect first?",
+    "fr": "Trois lecteurs consultent le catalogue. Chaque écran tourne un moment puis signale un délai dépassé. Le personnel veut tout redémarrer avant le prochain cours. Vous avez trois indices et une chance de les arrêter. Quel indice allez-vous chercher en premier ?"
+  },
+  {
+    "kind": "timeline",
+    "title": "The morning shift",
+    "items": [
+      "08:41 | Atlas reports a missing search result",
+      "08:44 | Birch sees the same banner",
+      "08:52 | Cedar sends a screenshot"
+    ],
+    "take": "Ticket names protect the fictional readers",
+    "en": "Call the first report Atlas, the second Birch, and the third Cedar. These are separate practice incidents. Their timestamps tell us when someone filed a ticket. They tell us nothing yet about how long an individual connection actually took.",
+    "fr": "Appelons le premier signalement Atlas, le deuxième Birch, et le troisième Cedar. Ce sont trois incidents distincts pour notre exercice. Les horaires indiquent le dépôt des tickets. Ils ne mesurent en aucun cas la durée réelle de chaque connexion."
+  },
+  {
+    "kind": "compare",
+    "title": "A banner can hide the useful part",
+    "items": [
+      "Reader | The page says TIMEOUT",
+      "Operator | Which operation actually failed?"
+    ],
+    "take": "Ask for the underlying operation",
+    "en": "Our fictional interface turns several different errors into the same message. A name lookup might fail immediately. A server could refuse a connection just as quickly. The reader still sees that spinning icon because the interface waits before showing an error.",
+    "fr": "Notre interface fictive affiche le même message pour plusieurs erreurs. Une recherche de nom peut échouer immédiatement. Un serveur peut refuser une connexion aussi vite. Le lecteur voit pourtant la même animation, car notre interface attend avant de signaler le problème."
+  },
+  {
+    "kind": "route",
+    "title": "Sketch the request before testing",
+    "items": [
+      "Search app | Ask for a title",
+      "Service | Locate a backend",
+      "Catalog | Return a record"
+    ],
+    "take": "Draw the logical path in the direction of the request",
+    "en": "Draw a small search box on the left. Add a Kubernetes Service in the middle and a catalog application on the right. The Service gives clients a stable destination. The application still has to receive the question and return the right book.",
+    "fr": "Dessinez un champ de recherche à gauche. Placez un Service Kubernetes au centre et le catalogue à droite. Le Service offre une destination stable aux clients. Encore faut-il que le catalogue reçoive la demande et renvoie le bon ouvrage."
+  },
+  {
+    "kind": "terminal",
+    "title": "Run a model you can inspect",
+    "items": [
+      "python -B demo.py",
+      "INPUT     Three fictional variants",
+      "NETWORK   No live cluster required",
+      "OUTPUT    One JSON document"
+    ],
+    "take": "The script evaluates fixtures entirely offline",
+    "en": "Open the accompanying Python file. Running it gives you a document with a control, three tickets and a final challenge. The program evaluates synthetic observations locally. It never contacts a cluster. You can inspect precisely how each answer was produced.",
+    "fr": "Ouvrez le fichier Python fourni. Son exécution produit un document avec un témoin, trois tickets et un défi final. Le programme évalue des observations simulées sur votre ordinateur. Il ne contacte aucun cluster. Vous pouvez vérifier chaque étape du calcul."
+  },
+  {
+    "kind": "steps",
+    "title": "Give the notebook three columns",
+    "items": [
+      "What did the reader see?",
+      "What did the test measure?",
+      "Which step remains unknown?"
+    ],
+    "take": "Keep complaints and measurements separate",
+    "en": "Split a page into three columns. Write the complaint first, the actual observation second, and the remaining uncertainty last. Leave enough room for a correction. That last column will save you from promising the librarian a fix you cannot yet justify.",
+    "fr": "Tracez trois colonnes sur une feuille. Notez le signalement, puis la mesure réelle, puis les points encore inconnus. Gardez assez de place pour une correction. Cette dernière colonne évitera de promettre au personnel une solution que vous ne pouvez pas encore justifier."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which fact survives all three tickets?",
+    "items": [
+      "The catalog crashed",
+      "The same banner appeared",
+      "Every request reached a Pod"
+    ],
+    "take": "Only the displayed symptom is common so far",
+    "en": "You have three screenshots and no detailed logs. Has the catalog crashed? Did every request reach a Pod? Or did every reader simply see the same warning? Only the shared warning is established. We need another observation to explain anything deeper.",
+    "fr": "Vous avez trois captures et aucun journal détaillé. Le catalogue est-il tombé en panne ? Chaque requête a-t-elle atteint un pod ? Ou tous les lecteurs ont-ils vu le même avertissement ? Seul ce dernier point est confirmé. Il nous faut un autre indice."
+  },
+  {
+    "kind": "trace",
+    "title": "A useful order for the next tests",
+    "items": [
+      "Resolve | Find the Service",
+      "Select | Find destinations",
+      "Connect | Test the port"
+    ],
+    "take": "Stop at the first missing observation",
+    "en": "Our first pass asks whether the client found the intended Service. Then we inspect potential destinations. Finally we check the connection to the expected application port. This is a diagnostic order. Kubernetes does not query its control plane afresh for every request.",
+    "fr": "Vérifions d’abord si le client trouve le Service prévu. Examinons ensuite les destinations possibles. Enfin, testons la connexion au port attendu. Cet ordre sert à organiser le diagnostic. Kubernetes ne consulte pas son plan de contrôle à chaque requête."
+  },
+  {
+    "kind": "detective",
+    "title": "Borrow a result that already works",
+    "items": [
+      "Search for the blue atlas"
+    ],
+    "take": "Choose a known record before changing anything",
+    "en": "Imagine a book whose shelf location you already know. Ask both clients to search for that same book. A working search should return a record you recognize. This turns a vague promise about availability into a check you can actually repeat.",
+    "fr": "Prenez un ouvrage dont vous connaissez déjà la cote. Demandez aux deux clients de rechercher ce même livre. Une recherche réussie doit renvoyer une fiche reconnaissable. Vous transformez ainsi une promesse assez vague de disponibilité en vérification concrète et reproductible."
+  },
+  {
+    "kind": "code",
+    "title": "The three inputs in our fixture",
+    "items": [
+      "class Case:",
+      "    query = 'catalog.library'",
+      "    selector = 'catalog'",
+      "    target = 8080"
+    ],
+    "take": "The short code panel shows the default field values",
+    "en": "The control contains three settings. Its lookup includes the Service name and its namespace. Its selector identifies catalog backends. Its numeric target matches the application listener. We will change a single setting per incident so another operator can reproduce the comparison.",
+    "fr": "Le témoin contient trois paramètres. La recherche précise le nom du Service et son espace de noms. Le sélecteur identifie les serveurs du catalogue. Le port cible correspond au port d’écoute. Nous modifierons un seul paramètre par incident pour pouvoir comparer les résultats."
+  },
+  {
+    "kind": "bars",
+    "title": "Count the destinations before breaking anything",
+    "items": [
+      "Fixture backends | 2",
+      "Matching labels | 2",
+      "Matching listeners | 2"
+    ],
+    "take": "Two simulated backends share one port",
+    "en": "There are two simulated backends. Both carry the catalog label and both listen on port 8080. The exercise deliberately checks both listeners together. A single real request would usually reach one chosen backend, so this control is stricter than one lucky response.",
+    "fr": "Deux serveurs simulés portent la même étiquette et écoutent sur le port 8080. Notre exercice vérifie volontairement les deux ports d’écoute. Une requête réelle atteint généralement une seule destination. Ce témoin exige donc davantage qu’une réponse réussie par chance."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the control in its logical order",
+    "items": [
+      "name         OK",
+      "addresses    2",
+      "connection   OK",
+      "body         FOUND"
+    ],
+    "take": "The expected record is part of the success condition",
+    "en": "Find the control object in the output. The name resolved, two addresses qualified, the connection succeeded and the expected marker appeared. The marker stands for the known record. A connection alone would leave open the possibility of reaching the wrong application.",
+    "fr": "Retrouvez le témoin dans le résultat. Le nom est résolu, deux adresses conviennent, la connexion fonctionne et le marqueur attendu apparaît. Ce marqueur représente la fiche connue. Une connexion réussie pourrait encore mener à une application différente de celle attendue."
+  },
+  {
+    "kind": "compare",
+    "title": "A healthy socket can serve the wrong book",
+    "items": [
+      "Connection | A process accepted traffic",
+      "Content | The expected record appeared"
+    ],
+    "take": "Check a stable piece of application content",
+    "en": "Suppose a maintenance page answers successfully while the catalog is offline. A crude connection check would pass. A content check would notice the missing record immediately. Pick a stable detail of the response so a change in formatting cannot break the test.",
+    "fr": "Imaginez une page de maintenance qui répond alors que le catalogue est indisponible. Un simple contrôle de connexion passerait. La vérification du contenu détecterait immédiatement la fiche absente. Choisissez un détail stable qui résiste aux changements de mise en page."
+  },
+  {
+    "kind": "timeline",
+    "title": "Freeze the setup",
+    "items": [
+      "Before | Record the reference settings",
+      "During | Change just one input",
+      "After | Replay the reference"
+    ],
+    "take": "A control should work on both sides of the comparison",
+    "en": "Run the control before opening a ticket. Change the suspect setting, capture the outcome, then restore the control and run again. If that final control fails too, stop comparing. Your environment may have changed during the experiment.",
+    "fr": "Exécutez le témoin avant d’ouvrir un dossier. Modifiez le paramètre suspect, relevez le résultat, puis rétablissez le témoin et relancez le test. Si ce dernier échoue aussi, interrompez la comparaison. L’environnement a peut-être changé pendant votre expérience."
+  },
+  {
+    "kind": "quiz",
+    "title": "What proves the search returned the right item?",
+    "items": [
+      "A successful connection",
+      "Two endpoint addresses",
+      "The expected record marker"
+    ],
+    "take": "Use the field that represents the requested content",
+    "en": "The catalog has two destinations and a working port. Which observation specifically checks the result of the search? Choose an address count, a connection, or the expected record marker. Pick the marker. Only that last check examines the response content in our exercise.",
+    "fr": "Le catalogue a deux destinations et un port accessible. Quelle observation vérifie précisément le résultat de la recherche ? Choisissez entre le nombre d’adresses, la connexion et le marqueur attendu. Prenez le marqueur. Lui seul contrôle ici le contenu de la réponse."
+  },
+  {
+    "kind": "steps",
+    "title": "Turn the control into a test card",
+    "items": [
+      "Keep the same client and book",
+      "Record the exact query and expected result",
+      "Save the control alongside the failure"
+    ],
+    "take": "A different operator should be able to repeat your comparison",
+    "en": "Write the client, the search phrase and the expected marker at the top of your page. Keep them visible while reading each ticket. When a colleague asks what changed, pointing at one field should be easier than reconstructing your whole morning.",
+    "fr": "Inscrivez en haut de la feuille le client, le titre recherché et le marqueur attendu. Gardez ces renseignements visibles en parcourant les dossiers. Quand un collègue demandera ce qui a changé, vous pourrez montrer un champ précis sans reconstituer toute la matinée."
+  },
+  {
+    "kind": "compare",
+    "title": "Can you spot the missing character?",
+    "items": [
+      "Control | catalog.library",
+      "Atlas | catalog.libray"
+    ],
+    "take": "Read both sides from the final character backwards",
+    "en": "Atlas arrives with two strings that almost match. Read them from right to left. The ticket dropped one letter from the namespace. Before touching the application, compare the actual name requested by the client with the one in your working control.",
+    "fr": "Atlas contient deux chaînes presque identiques. Lisez-les de droite à gauche. Une lettre manque dans le nom de l’espace demandé. Avant de toucher à l’application, comparez le nom réellement demandé par le client avec celui de votre référence qui fonctionne."
+  },
+  {
+    "kind": "trace",
+    "title": "A lookup belongs to its caller",
+    "items": [
+      "Pod | Client settings",
+      "Name | Search context",
+      "Answer | Service address"
+    ],
+    "take": "Capture the lookup from the affected environment",
+    "en": "A lookup from your laptop can use a different resolver and search list. Even two Pods may run with different settings. For useful evidence, reproduce the lookup in the affected environment. Note the namespace and the exact spelling alongside the answer.",
+    "fr": "Votre ordinateur peut utiliser un autre résolveur et une autre liste de recherche. Deux pods peuvent aussi avoir des réglages différents. Pour obtenir un indice pertinent, reproduisez la recherche dans l’environnement concerné. Notez le nom exact, son espace et la réponse."
+  },
+  {
+    "kind": "code",
+    "title": "How a short name changes meaning",
+    "items": [
+      "# Illustrative client names",
+      "catalog",
+      "catalog.library",
+      "catalog.library.svc.cluster.local"
+    ],
+    "take": "The full example assumes the usual cluster.local domain",
+    "en": "A short Service name often works within its own namespace. From another namespace, including the namespace in the query can remove ambiguity. The full example adds the cluster domain. Verify the actual domain and resolver settings before copying that longer form.",
+    "fr": "Le nom court d’un Service fonctionne souvent dans son propre espace. Depuis un autre espace, le préciser dans la requête peut lever une ambiguïté. La forme longue ajoute le domaine du cluster. Vérifiez le domaine réel et les réglages avant de la recopier."
+  },
+  {
+    "kind": "terminal",
+    "title": "Atlas stops at the lookup",
+    "items": [
+      "name         MISS",
+      "addresses    UNKNOWN",
+      "connection   UNKNOWN",
+      "body         UNKNOWN"
+    ],
+    "take": "A lookup miss tells us nothing about an untested listener",
+    "en": "The first field says the lookup missed. Every remaining field is unknown. That distinction matters. We did not observe zero backend addresses, and we did not see a refused connection. The model stopped before it could ask either question.",
+    "fr": "Le premier champ indique un échec de résolution. Toutes les valeurs suivantes restent inconnues. La nuance est importante. Nous n’avons observé ni liste vide ni refus de connexion. Le modèle a interrompu le parcours avant de pouvoir effectuer ces deux vérifications."
+  },
+  {
+    "kind": "route",
+    "title": "A successful address test can skip the fault",
+    "items": [
+      "Client | Supply known address",
+      "Service | Skip the lookup",
+      "Backend | Receive a query"
+    ],
+    "take": "An address can isolate name resolution under controlled conditions",
+    "en": "Imagine sending a request to a known Service address instead. If that works, the test has skipped the suspect lookup. Preserve any required host information and transport settings. Otherwise you may accidentally test another route while trying to isolate the original fault.",
+    "fr": "Imaginez une requête qui utilise directement une adresse connue du Service. Si elle aboutit, elle a contourné la résolution suspecte. Conservez les informations d’hôte et les paramètres de transport requis. Sinon, vous risquez de tester un trajet différent sans le vouloir."
+  },
+  {
+    "kind": "quiz",
+    "title": "Choose the cheapest useful check for Atlas",
+    "items": [
+      "Compare the two names",
+      "Replace both backends",
+      "Increase every timeout"
+    ],
+    "take": "Check the observed mismatch before changing the system",
+    "en": "The operator suggests waiting twice as long. A teammate offers fresh backends. You still have the original query and the control on screen. Which action costs least and tests the visible discrepancy? Compare the names first. The typo survives both other proposals.",
+    "fr": "Une personne propose de doubler le délai. Une autre veut remplacer les serveurs. La requête et la référence restent visibles. Quelle action permet de vérifier rapidement l’écart observé ? Comparez d’abord les noms. Les deux autres mesures laisseraient la faute de frappe intacte."
+  },
+  {
+    "kind": "timeline",
+    "title": "Repair the spelling in the exercise",
+    "items": [
+      "Input | Restore the missing letter",
+      "Replay | Compare with the original control",
+      "Result | PASS with the expected record"
+    ],
+    "take": "The replay changes one field",
+    "en": "Restore the missing letter in the local case. The replay now reaches the expected record. In this controlled example we can explain the change because the other inputs stayed fixed. On a real incident, preserve evidence of the original query before correcting it.",
+    "fr": "Rétablissez la lettre manquante dans le dossier local. La nouvelle exécution retrouve la fiche prévue. Ici, les autres valeurs restent fixes, ce qui explique la différence. Lors d’un véritable incident, conservez la requête originale avant de la corriger."
+  },
+  {
+    "kind": "steps",
+    "title": "Write a narrow finding",
+    "items": [
+      "Atlas requested a different namespace",
+      "The model stopped before selection",
+      "Corrected query returned FOUND"
+    ],
+    "take": "A single miss cannot diagnose an entire DNS service",
+    "en": "Finish the Atlas entry with a precise statement. An incorrect namespace produced a miss in our model. A corrected query returned the book. We have no reason to say the whole naming system failed. That broader claim would require entirely different evidence.",
+    "fr": "Terminez la fiche Atlas par une constatation précise. Le mauvais espace de noms a provoqué un échec dans notre modèle. La requête corrigée retrouve le livre. Rien ne permet d’accuser tout le système de résolution. Une telle affirmation exigerait d’autres preuves."
+  },
+  {
+    "kind": "detective",
+    "title": "Birch finds the Service",
+    "items": [
+      "Name found. Nobody selected."
+    ],
+    "take": "An ordinary Service can resolve with no matching backends",
+    "en": "Birch sends the correct query. This time the name resolves, yet no catalog record appears. If you stopped at that first result, you might declare victory. Look one field further. The address count is zero, and this zero was actually measured.",
+    "fr": "Birch utilise la bonne requête. Cette fois le nom est résolu, mais aucune fiche ne s’affiche. En vous arrêtant au premier résultat, vous pourriez annoncer une victoire. Regardez le champ suivant. Le nombre d’adresses vaut zéro, et cette valeur est bien mesurée."
+  },
+  {
+    "kind": "compare",
+    "title": "Two kinds of address",
+    "items": [
+      "Service address | A stable destination for clients",
+      "Backend address | A potential server behind the Service"
+    ],
+    "take": "Our example uses a normal ClusterIP Service",
+    "en": "The Service address is the destination a client can discover. The backend addresses represent possible destinations behind it. In this exercise we assume an ordinary Service with a cluster address. Headless Services have different discovery behavior, so keep that boundary visible.",
+    "fr": "L’adresse du Service est la destination que le client peut découvrir. Les autres adresses représentent les serveurs possibles derrière lui. Ici, le Service possède une adresse de cluster. La découverte fonctionne autrement pour un Service sans adresse virtuelle. Gardez cette limite en tête."
+  },
+  {
+    "kind": "code",
+    "title": "Compare selector and labels",
+    "items": [
+      "# Birch fixture",
+      "selector = 'catalog-v2'",
+      "book_1_label = 'catalog'",
+      "book_2_label = 'catalog'"
+    ],
+    "take": "Both available values fail the equality check",
+    "en": "Our local selector asks for the second version of the catalog. Both backends still carry the original value. The comparison uses exact equality. Those two extra characters and the separator are enough to leave the selection empty, even with both applications running.",
+    "fr": "Le sélecteur local demande la deuxième version du catalogue. Les deux serveurs portent encore la valeur initiale. La comparaison exige une égalité exacte. Le suffixe ajouté suffit à vider la sélection, même si les deux applications sont en cours d’exécution."
+  },
+  {
+    "kind": "bars",
+    "title": "Count matches instead of guessing",
+    "items": [
+      "Available backends | 2",
+      "Control matches | 2",
+      "Birch matches | 0"
+    ],
+    "take": "An empty selection can coexist with running applications",
+    "en": "Count the candidates by hand. The first label fails our comparison. The second fails it too. We have two available applications and zero selected destinations. Adding another copy with the same label would increase the first count while leaving the second unchanged.",
+    "fr": "Comptons les candidats à la main. La première étiquette échoue à la comparaison. La seconde aussi. Nous avons deux applications disponibles et zéro destination sélectionnée. Ajouter une copie portant la même étiquette augmenterait le premier nombre sans modifier le second."
+  },
+  {
+    "kind": "terminal",
+    "title": "Find every slice for one Service",
+    "items": [
+      "kubectl get endpointslices -n library \\",
+      "  -l kubernetes.io/service-name=catalog \\",
+      "  -o yaml"
+    ],
+    "take": "Read across all slices for the intended Service",
+    "en": "For an authorized cluster, the example lists endpoint slices in the library namespace using the Service name label. Read every matching slice. Addresses, ports and conditions may span several objects. The command illustrates a read operation and is separate from the offline replay.",
+    "fr": "Dans un cluster autorisé, cette commande liste les tranches de points de terminaison associées au Service dans le bon espace. Parcourez toutes les réponses. Adresses, ports et conditions peuvent se répartir entre plusieurs objets. Cette lecture reste distincte de la simulation locale."
+  },
+  {
+    "kind": "trace",
+    "title": "What an address count leaves out",
+    "items": [
+      "Address | Candidate exists",
+      "Readiness | Check conditions",
+      "Traffic | Verify separately"
+    ],
+    "take": "Inspect readiness before counting eligible destinations",
+    "en": "A recorded address can belong to a backend that is not ready for ordinary traffic. Inspect the endpoint conditions and the Service settings. Our simple fixture deliberately counts label matches only. A real traffic decision requires more information than this exercise stores.",
+    "fr": "Une adresse enregistrée peut appartenir à un serveur encore indisponible pour le trafic normal. Examinez ses conditions et les paramètres du Service. Notre modèle compte seulement les correspondances d’étiquettes. Une décision réelle de routage demande davantage d’informations que cet exercice."
+  },
+  {
+    "kind": "quiz",
+    "title": "What should you compare next?",
+    "items": [
+      "Pod memory and image size",
+      "Client font and theme",
+      "Service selector and Pod labels"
+    ],
+    "take": "Check the matching rule before editing it",
+    "en": "Birch has zero matches, while the control has two. Which pair of fields will explain that difference in our model? Pick the pair that the selection function actually reads. Compare the Service selector with the Pod labels. Both original values miss the requested suffix.",
+    "fr": "Birch ne trouve rien, le témoin trouve deux serveurs. Quelle paire de champs peut expliquer cet écart ? Choisissez les valeurs utilisées par la fonction de sélection. Comparez le sélecteur du Service aux étiquettes des pods. Il manque le suffixe demandé sur les deux serveurs."
+  },
+  {
+    "kind": "timeline",
+    "title": "A repair depends on intended ownership",
+    "items": [
+      "Observed | The selector asks for another version",
+      "Decide | Which release should serve traffic?",
+      "Exercise | Restore catalog and replay successfully"
+    ],
+    "take": "Never widen a live selector just to get a positive count",
+    "en": "In our fixture the intended release is the original catalog. Restoring its selector gives a successful replay. During a real rollout, the newer release might actually be required. Confirm ownership and intended traffic before proposing a change that could expose the wrong version.",
+    "fr": "Dans notre exercice, la version initiale est bien celle attendue. Rétablir son sélecteur permet de retrouver la fiche. En production, la nouvelle version pourrait être obligatoire. Confirmez la responsabilité du service et la destination prévue avant de proposer un changement de routage."
+  },
+  {
+    "kind": "route",
+    "title": "The first two checks are green",
+    "items": [
+      "Name | OK",
+      "Addresses | Two selected",
+      "Connection | REFUSED"
+    ],
+    "take": "The next useful clue is at the receiving end",
+    "en": "Cedar presents a stronger illusion. The name resolves and two destinations appear. Yet the connection fails at the very next step. Put a finger on that last arrow. What would have to be listening there for this particular request to succeed?",
+    "fr": "Cedar nous réserve une illusion plus convaincante. Le nom est résolu et deux destinations apparaissent. Pourtant, la connexion échoue juste après. Posez le doigt sur cette dernière flèche. Quel programme devrait écouter à cet endroit pour que la requête aboutisse ?"
+  },
+  {
+    "kind": "code",
+    "title": "Expose the numeric mapping",
+    "items": [
+      "ports:",
+      "  - protocol: TCP",
+      "    port: 80",
+      "    targetPort: 8081"
+    ],
+    "take": "This Service fragment represents the Cedar variant",
+    "en": "Read the Service fragment in two parts. Clients still contact port 80. The numeric target now directs traffic to port 8081 on the backend. Those numbers can legitimately differ. The important comparison is between the target and the actual application listener.",
+    "fr": "Lisez cet extrait en deux temps. Les clients utilisent toujours le port 80. Le port cible dirige maintenant le trafic vers le port 8081 du serveur. Ces nombres peuvent être différents. Comparez surtout le port cible au véritable port d’écoute de l’application."
+  },
+  {
+    "kind": "compare",
+    "title": "Compare both sides of the final connection",
+    "items": [
+      "Cedar target | Send traffic to 8081",
+      "Both listeners | Accept traffic on 8080"
+    ],
+    "take": "The last digit changes the destination",
+    "en": "The two servers in our fixture accept connections on port 8080. Neither listens on the destination selected by Cedar. A one digit difference explains the failure in the model. The number of selected addresses would look exactly the same after the repair.",
+    "fr": "Les deux serveurs simulés acceptent les connexions sur le port 8080. Aucun n’écoute sur la destination choisie par Cedar. Un seul chiffre explique cet échec dans notre modèle. Le nombre d’adresses sélectionnées sera exactement le même après la correction."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the refusal carefully",
+    "items": [
+      "Cedar    addresses     2",
+      "Cedar    connection    REFUSED",
+      "Cedar    body          UNKNOWN"
+    ],
+    "take": "A refused connection and a dropped request differ",
+    "en": "Our model labels a closed destination as refused. A real timeout may instead involve dropped packets, policy or another delay. Keep the actual client error alongside the generic banner. A refusal is useful evidence, but it does not identify the responsible component alone.",
+    "fr": "Le modèle traduit ici un port fermé par un refus. Un délai réel peut aussi venir de paquets perdus, d’une règle ou d’une autre attente. Conservez l’erreur précise du client avec le message général. Un refus ne désigne pas le responsable à lui seul."
+  },
+  {
+    "kind": "steps",
+    "title": "What would you measure outside the fixture?",
+    "items": [
+      "Compare the endpoint port and protocol",
+      "Verify the actual listening socket",
+      "Retest through the original Service"
+    ],
+    "take": "A declared port alone cannot prove a listener exists",
+    "en": "Find the endpoint port and check the transport protocol. Then obtain evidence of a listening process on the intended address, using approved diagnostics. A port listed in a container specification does not open a socket. Finish with the original Service request.",
+    "fr": "Relevez le port de destination et vérifiez le protocole de transport. Confirmez ensuite, avec les outils autorisés, qu’un processus écoute sur la bonne adresse. Déclarer un port dans une configuration ne crée pas de port d’écoute. Terminez par la requête initiale via le Service."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which number changes in the Cedar repair?",
+    "items": [
+      "The client port",
+      "The numeric target",
+      "The number of selected Pods"
+    ],
+    "take": "Keep the client on 80 and restore targetPort to 8080",
+    "en": "Both servers must keep their current listener. The client contract also stays fixed. Which setting can we change to bring the two ends together? Change the numeric target to 8080. The selector and the client port already match the control.",
+    "fr": "Les deux serveurs doivent conserver leur port d’écoute actuel. Le contrat du client reste également fixe. Quel réglage permet de réunir les deux extrémités ? Rétablissez le port cible 8080. Le sélecteur et le port client correspondent déjà au témoin."
+  },
+  {
+    "kind": "trace",
+    "title": "Verify the response after repair",
+    "items": [
+      "Addresses | Still two",
+      "Connection | Accepted",
+      "Content | FOUND"
+    ],
+    "take": "A repair should restore the expected application response",
+    "en": "Replay Cedar with the target restored. You still see two addresses, but the connection now passes and the expected marker returns. The matching address counts make this a useful counterexample. An address count alone would have missed the entire incident.",
+    "fr": "Rejouez Cedar avec le port cible corrigé. Les deux adresses restent présentes, mais la connexion réussit et le marqueur attendu revient. Cette stabilité des adresses fournit un contre-exemple utile. Un simple comptage aurait laissé passer tout l’incident."
+  },
+  {
+    "kind": "timeline",
+    "title": "What if only one replica moved?",
+    "items": [
+      "Replica one | Listening on the expected port",
+      "Replica two | Listening elsewhere",
+      "Next test | Record each result separately"
+    ],
+    "take": "Mixed results require individual observations",
+    "en": "Change the thought experiment. Only one replica now uses a different port. Our script requires both listeners to match, so the combined check would fail. In practice one successful request could hide a broken replica. Record separate observations before generalizing either result.",
+    "fr": "Modifions mentalement l’expérience. Une seule réplique utilise maintenant un port différent. Notre programme exige deux correspondances, donc le bilan serait négatif. En pratique, une requête réussie pourrait masquer une réplique défaillante. Relevez les résultats séparément avant de les généraliser."
+  },
+  {
+    "kind": "timeline",
+    "title": "Align the tickets by the first divergence",
+    "items": [
+      "Atlas | Name lookup differs",
+      "Birch | Number of selected addresses differs",
+      "Cedar | Connection result differs"
+    ],
+    "take": "Compare each ticket with the same control",
+    "en": "Line up the three reports next to the control. Underline the first observed difference in each row. Atlas diverges at lookup, Birch at selection, and Cedar at connection. That gives three separate investigation starting points from three nearly identical screenshots.",
+    "fr": "Alignez les trois rapports à côté du témoin. Soulignez la première différence observée dans chaque ligne. Atlas diverge à la résolution, Birch à la sélection, Cedar à la connexion. Trois captures presque identiques nous donnent ainsi trois points de départ différents."
+  },
+  {
+    "kind": "bars",
+    "title": "How much can the lookup separate?",
+    "items": [
+      "Lookup attempted | 3",
+      "Found Service | 2",
+      "Missed Service | 1"
+    ],
+    "take": "A successful lookup still leaves two competing explanations",
+    "en": "Start with the lookup alone. All three tickets contain that measurement. One missed, while the other two found the Service. We have isolated Atlas, but we have learned nothing that separates Birch from Cedar. Ask for the next field only where needed.",
+    "fr": "Commençons par la résolution seule. Les trois dossiers contiennent cette mesure. Un seul a échoué, les deux autres ont trouvé le Service. Nous avons isolé Atlas, sans pouvoir distinguer Birch de Cedar. Demandons le champ suivant uniquement pour ces derniers."
+  },
+  {
+    "kind": "compare",
+    "title": "Birch versus Cedar",
+    "items": [
+      "Birch | Zero selected addresses",
+      "Cedar | Two selected addresses"
+    ],
+    "take": "One observation separates these two recorded cases",
+    "en": "Look at the number of selected destinations for the two remaining tickets. Birch has none. Cedar has two. That count separates these particular examples immediately. It still cannot tell you whether Cedar has a port error, a policy issue or a slow server.",
+    "fr": "Regardez le nombre de destinations retenues pour les deux dossiers restants. Birch n’en a aucune. Cedar en a deux. Ce nombre distingue immédiatement nos exemples. Il ne révèle pourtant pas si Cedar souffre d’une erreur de port, d’une règle ou d’une lenteur."
+  },
+  {
+    "kind": "code",
+    "title": "Turn the reasoning into a small rule",
+    "items": [
+      "if observed == 'UNKNOWN':",
+      "    return 'HOLD'",
+      "if observed != expected:",
+      "    return 'CHECK'"
+    ],
+    "take": "Evaluate missing evidence before testing equality",
+    "en": "Turn this into a rule for a support assistant. First ask whether the observation is available. If it is missing, request evidence. Otherwise compare it with the expectation for that step. This tiny rule prevents the assistant from treating missing information as a confirmed fault.",
+    "fr": "Transformez ce raisonnement en règle pour un assistant. Demandez d’abord si l’observation est disponible. Si elle manque, réclamez une preuve. Sinon, comparez la mesure au résultat attendu pour cette étape. Cette règle évite de transformer une information manquante en panne confirmée."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the first field in the result",
+    "items": [
+      "Atlas    first    name",
+      "Birch    first    addresses",
+      "Cedar    first    connection"
+    ],
+    "take": "The program names the first check that needs attention",
+    "en": "The output gives each ticket a field called first. Read its value as a place to investigate. The program knows the first failed check because it follows an explicit order. It does not infer a production root cause from a screenshot.",
+    "fr": "Le résultat fournit un champ qui désigne la première vérification en échec. Utilisez sa valeur pour orienter l’enquête. Le programme suit un ordre explicite pour trouver cette étape. Il ne devine jamais la cause d’une panne réelle à partir d’une capture."
+  },
+  {
+    "kind": "quiz",
+    "title": "Choose the next field for two resolved names",
+    "items": [
+      "Selected address count",
+      "Number of search terms",
+      "Age of the web page"
+    ],
+    "take": "The two tickets differ at selection",
+    "en": "You already know both names resolved. One ticket has an empty selection and the other points at a closed port. Which single field separates them without testing a connection? Read the selected address count. The empty selection becomes visible immediately.",
+    "fr": "Les deux noms ont été résolus. Une sélection est vide et l’autre demande un port fermé. Quel champ permet de les distinguer sans tenter de connexion ? Lisez le nombre d’adresses retenues. La sélection vide devient immédiatement visible dans le résultat."
+  },
+  {
+    "kind": "steps",
+    "title": "Picking a check under pressure",
+    "items": [
+      "Use evidence you already have",
+      "Prefer a read that separates candidate causes",
+      "State what each result would change"
+    ],
+    "take": "A useful test changes the next decision",
+    "en": "The cheapest check depends on access and context. If the endpoint report is already attached, read it before opening another session. Before requesting a new measurement, write down how each possible answer would change your next decision. Skip tests with no consequence.",
+    "fr": "La vérification la moins coûteuse dépend des accès disponibles. Si le rapport des destinations est déjà joint, lisez-le avant d’ouvrir une session. Pour toute nouvelle mesure, précisez quelle décision changerait selon chaque réponse possible. Écartez les tests qui ne changent rien."
+  },
+  {
+    "kind": "detective",
+    "title": "A dangerous blank in the spreadsheet",
+    "items": [
+      "What if one cell vanishes?"
+    ],
+    "take": "Make the fourth case by hiding one measurement",
+    "en": "Now cover the address count on the Birch report. Everything else stays exactly as printed. A colleague says the blank obviously means zero because no connection succeeded. Keep the paper over that cell. We are about to test the colleague’s reasoning.",
+    "fr": "Masquez maintenant le nombre d’adresses du dossier Birch. Toutes les autres valeurs restent identiques. Un collègue pense que la case vide signifie forcément zéro, puisque la connexion n’a pas réussi. Gardez cette case masquée. Nous allons vérifier son raisonnement."
+  },
+  {
+    "kind": "compare",
+    "title": "Zero and unknown tell different stories",
+    "items": [
+      "Zero | Someone counted an empty set",
+      "Unknown | No usable count is available"
+    ],
+    "take": "An empty measurement needs a source",
+    "en": "A zero tells you somebody looked and counted no matching addresses. Unknown tells you the count is unavailable. The same blank screen can represent either situation. Make the data collector preserve that distinction before you let an assistant summarize the ticket.",
+    "fr": "Zéro signifie que quelqu’un a vérifié et compté les adresses sans trouver de correspondance. Inconnu indique que ce nombre manque. Le même écran vide peut cacher les deux situations. Préservez cette distinction dès la collecte avant de demander un résumé à un assistant."
+  },
+  {
+    "kind": "code",
+    "title": "Create a copy without changing the ticket",
+    "items": [
+      "masked = dict(",
+      "    tickets['Birch']['observed'],",
+      "    addresses='UNKNOWN'",
+      ")"
+    ],
+    "take": "Keep the original observation available for comparison",
+    "en": "The Python example copies the observed fields from Birch and replaces the address count with the word unknown. The original observation remains intact. That lets us compare two evaluations of the same ticket while controlling exactly which information the reviewer sees.",
+    "fr": "Le programme Python copie les champs observés pour Birch et remplace le nombre d’adresses par la valeur inconnue. La mesure d’origine reste intacte. Nous pouvons comparer deux évaluations du même ticket en contrôlant précisément les informations accessibles à la personne chargée du diagnostic."
+  },
+  {
+    "kind": "terminal",
+    "title": "The masked replay stops",
+    "items": [
+      "name         OK",
+      "addresses    UNKNOWN",
+      "connection   UNKNOWN",
+      "masked       HOLD"
+    ],
+    "take": "Request the missing address observation",
+    "en": "Read the masked case aloud. The name resolved. We cannot see how many destinations matched. The connection is also unknown. The program returns a hold, which means our next useful action is to obtain a reliable destination count for the same Service.",
+    "fr": "Lisons le cas masqué. Le nom est résolu. Nous ignorons combien de destinations correspondent. La connexion reste également inconnue. Le programme suspend la décision. Notre prochaine action utile consiste à obtenir un comptage fiable des destinations pour ce même Service."
+  },
+  {
+    "kind": "timeline",
+    "title": "Why might a measurement be absent?",
+    "items": [
+      "Collection | The export omitted the field",
+      "Access | The observer could not read it",
+      "Timing | The sample came from a different run"
+    ],
+    "take": "Capture the reason for an unknown whenever possible",
+    "en": "A collector might omit an optional field. An operator might lack permission to read the object. A sample might belong to another test entirely. These situations lead to different follow-up requests. Add a reason whenever you store an unknown value.",
+    "fr": "Un outil peut omettre un champ facultatif. Une personne peut manquer des droits nécessaires pour consulter un objet. Un relevé peut provenir d’un autre essai. Ces situations appellent des demandes différentes. Ajoutez la raison connue chaque fois qu’une valeur manque."
+  },
+  {
+    "kind": "steps",
+    "title": "Make the evidence request specific",
+    "items": [
+      "Name the Service and namespace",
+      "Ask for all relevant endpoint slices",
+      "Request a timestamp and collection status"
+    ],
+    "take": "A useful handoff says exactly what is missing",
+    "en": "Try phrasing the handoff yourself. Please capture every slice associated with the catalog Service in the library namespace. Include collection time and any read error. A colleague receiving that request knows where to look and when to report that collection failed.",
+    "fr": "Essayez de formuler la demande. Merci de relever toutes les tranches associées au Service du catalogue dans son espace de noms. Précisez l’heure et toute erreur de lecture. Votre collègue saura où chercher et comment signaler un éventuel échec de collecte."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which verdict survives a missing count?",
+    "items": [
+      "No destinations exist",
+      "The port is wrong",
+      "Request more evidence"
+    ],
+    "take": "Return HOLD until the count is known",
+    "en": "The name resolved, and the next two fields are unavailable. Can you certify an empty selection? Can you blame a closed port? Choose the response you can defend with the evidence on screen. Request more evidence. Both explanations remain possible.",
+    "fr": "Le nom est résolu, mais les deux champs suivants manquent. Pouvez-vous certifier une sélection vide ? Pouvez-vous accuser un port fermé ? Choisissez la réponse défendable avec les seuls indices visibles. Demandez des informations supplémentaires. Les deux explications restent possibles pour l’instant."
+  },
+  {
+    "kind": "bars",
+    "title": "Check what happened to the decision",
+    "items": [
+      "Original count available | 1",
+      "Masked count available | 0",
+      "New measurements made | 0"
+    ],
+    "take": "These bars count observations, never destinations",
+    "en": "These bars count available observations, which is a different quantity from backend addresses. We had one count, then hid it. We made no new network measurement. Our confidence changed because the information changed, even though the underlying fixture remained identical.",
+    "fr": "Ces barres comptent les observations disponibles, une grandeur différente du nombre d’adresses. Nous avions une mesure puis nous l’avons masquée. Nous n’avons effectué aucun nouveau test réseau. Notre confiance change parce que l’information change, alors que le scénario reste identique."
+  },
+  {
+    "kind": "trace",
+    "title": "Restore the original and audit your reasoning",
+    "items": [
+      "Hide | HOLD",
+      "Restore | Zero measured",
+      "Resume | Check selection"
+    ],
+    "take": "Recover the evidence before resuming the decision",
+    "en": "Remove the paper from your notebook. The measured zero is back, and selection becomes the next investigation step again. You have just tested a safety property of your assistant. It must change its conclusion when the supporting observation disappears or returns.",
+    "fr": "Retirez le papier de votre feuille. Le zéro mesuré réapparaît et la sélection redevient la prochaine étape de l’enquête. Vous venez de tester une propriété importante de votre assistant. Sa conclusion doit évoluer lorsque la preuve disparaît ou revient."
+  },
+  {
+    "kind": "detective",
+    "title": "The librarian can search. The student cannot.",
+    "items": [
+      "Same book, different entrance"
+    ],
+    "take": "A successful internal request may skip the failing hop",
+    "en": "A student walks over with a new complaint. The librarian finds the blue atlas instantly, but the public kiosk fails. Both users searched for the same title. Draw two lines on your page this time. The difference lies before the lines meet.",
+    "fr": "Une étudiante apporte un nouveau signalement. Le personnel retrouve immédiatement l’atlas bleu, mais la borne publique échoue. Les deux personnes recherchent le même titre. Tracez cette fois deux lignes sur votre feuille. La différence se trouve avant leur point de rencontre."
+  },
+  {
+    "kind": "route",
+    "title": "Trace the staff request",
+    "items": [
+      "Staff app | Internal search",
+      "Catalog Service | Standard mapping",
+      "Catalog | FOUND"
+    ],
+    "take": "Staff enter directly at the Service",
+    "en": "The staff application enters directly at the internal catalog Service. In the challenge, that path uses our working control. The application receives the known record. Mark the staff line in green only from its own starting point through the catalog response.",
+    "fr": "L’application du personnel accède directement au Service interne du catalogue. Dans ce défi, ce chemin utilise notre référence fonctionnelle. L’application reçoit la fiche connue. Coloriez en vert uniquement le trajet du personnel, depuis son point de départ jusqu’à la réponse du catalogue."
+  },
+  {
+    "kind": "route",
+    "title": "Trace the kiosk request",
+    "items": [
+      "Kiosk | Public search",
+      "HTTP route | Match the path",
+      "Catalog Service | Shared destination"
+    ],
+    "take": "The public path adds a routing decision",
+    "en": "The kiosk enters through an extra routing decision. In our simplified model, a path must match an expected value before the request can continue to the Service. Circle that decision. No amount of repeating the staff search will directly exercise it.",
+    "fr": "La borne ajoute une décision de routage. Dans ce modèle simplifié, le chemin doit correspondre à une valeur attendue avant de poursuivre vers le Service. Entourez cette décision. Même en répétant la recherche du personnel, vous ne la testerez jamais directement."
+  },
+  {
+    "kind": "terminal",
+    "title": "Record the untested route honestly",
+    "items": [
+      "routes[0]",
+      "internal    PASS",
+      "external    UNKNOWN"
+    ],
+    "take": "An internal success cannot supply an external result",
+    "en": "Look at the first route entry. The script runs only the internal check. It deliberately skips the external attempt. You should now recognize the second field immediately. The kiosk result is unknown, even though the staff demonstration looked completely convincing.",
+    "fr": "Observez le premier résultat de routage. Le programme effectue uniquement le contrôle interne. Il ignore volontairement la tentative externe. Vous devriez reconnaître immédiatement le deuxième champ. Le résultat de la borne reste inconnu malgré la démonstration convaincante du personnel."
+  },
+  {
+    "kind": "compare",
+    "title": "Compare the two path strings",
+    "items": [
+      "Kiosk submits | /search",
+      "Model expects | /find"
+    ],
+    "take": "This exercise uses exact path equality",
+    "en": "Our sample kiosk submits a path called search. The routing rule expects a path called find. The model compares the two strings exactly. A deployed gateway might support prefixes or rewriting, so inspect its actual rules before applying this explanation elsewhere.",
+    "fr": "Notre borne demande le chemin anglais correspondant à chercher. La règle en attend un autre, qui signifie trouver. Le modèle compare exactement les deux chaînes affichées. Une passerelle réelle pourrait gérer des préfixes ou des réécritures. Vérifiez donc ses règles avant de conclure."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which decision did the staff request skip?",
+    "items": [
+      "Catalog record lookup",
+      "Public path matching",
+      "Every application check"
+    ],
+    "take": "The internal route begins after the public match",
+    "en": "The staff screen shows the correct book. Which step still has no direct evidence from that request? Did the application skip the entire catalog, or did the request simply enter later? The staff path skipped the public routing decision.",
+    "fr": "L’écran du personnel affiche le bon livre. Quelle étape reste sans preuve directe pour cette requête ? L’application a-t-elle évité tout le catalogue, ou la requête est-elle simplement entrée plus loin ? Le trajet interne a évité la décision de routage public."
+  },
+  {
+    "kind": "timeline",
+    "title": "Run both paths before and after the edit",
+    "items": [
+      "Before | Internal PASS and external FAIL",
+      "Change | Use the expected path in the fixture",
+      "After | Internal PASS and external PASS"
+    ],
+    "take": "The internal control stays stable",
+    "en": "Now run both checks with the original kiosk path. Internal passes and external fails. Restore the expected path in the simulated input and repeat both. The external result changes while the internal control stays green, exactly as the diagram predicted.",
+    "fr": "Lancez les deux contrôles avec le chemin initial de la borne. Le contrôle interne réussit, le contrôle externe échoue. Rétablissez le chemin attendu dans le scénario et recommencez. Le résultat externe change, tandis que le témoin interne reste positif, conformément au schéma."
+  },
+  {
+    "kind": "steps",
+    "title": "Which side owns the correction?",
+    "items": [
+      "Check the published public path",
+      "Compare the current client and route",
+      "Agree on the contract before changing either"
+    ],
+    "take": "The fixture fixes the input because its contract is known",
+    "en": "Our fixture states which path is correct. A real team might discover that customers were promised the other path. Check the published contract first. The repair might belong to the client or to the routing layer, and that decision needs ownership evidence.",
+    "fr": "Notre scénario indique le bon chemin. Dans une équipe réelle, le chemin promis aux clients pourrait être l’autre. Consultez d’abord le contrat publié. La correction peut relever du client ou de la couche de routage. Il faut identifier le responsable avant de décider."
+  },
+  {
+    "kind": "code",
+    "title": "Two verdicts travel together",
+    "items": [
+      "return {",
+      "    'internal': internal,",
+      "    'external': external",
+      "}"
+    ],
+    "take": "Preserve both fields even when one path was skipped",
+    "en": "Open the smoke function near the bottom of the script. Its return value contains two named fields. Keep them separate when displaying a summary. Collapsing both into a single green badge would hide the exact difference that solved our kiosk mystery.",
+    "fr": "Ouvrez la fonction de contrôle vers la fin du programme. Elle renvoie deux champs nommés. Gardez-les séparés dans votre résumé. Les fusionner en un seul voyant vert ferait disparaître précisément la différence qui nous a permis de résoudre le mystère de la borne."
+  },
+  {
+    "kind": "terminal",
+    "title": "Replay all three route combinations",
+    "items": [
+      "Run       Staff     Kiosk",
+      "One       PASS      UNKNOWN",
+      "Two       PASS      FAIL",
+      "Three     PASS      PASS"
+    ],
+    "take": "A complete smoke test needs both attempts",
+    "en": "Copy the three route entries into a table. Read down the staff column first. Every row looks healthy. Now uncover the kiosk column. You can distinguish a skipped check, an actual model failure and a successful replay without reading any code.",
+    "fr": "Recopiez les trois résultats dans un tableau. Lisez d’abord la colonne du personnel. Chaque ligne paraît saine. Découvrez maintenant la colonne de la borne. Vous distinguez un test ignoré, un échec du modèle et une réussite sans lire une seule ligne de code."
+  },
+  {
+    "kind": "compare",
+    "title": "Compare explicit failure with missing evidence",
+    "items": [
+      "FAIL | The attempted check disagreed",
+      "UNKNOWN | This path was never attempted"
+    ],
+    "take": "Both prevent a full pass for different reasons",
+    "en": "A failure tells the operator to inspect a tested discrepancy. An unknown tells the operator to collect a missing observation. Both should prevent a claim that the complete journey passed. Only one of them supplies evidence that the route actually failed the check.",
+    "fr": "Un échec invite à examiner un écart constaté. Une valeur inconnue demande de compléter les observations. Dans les deux cas, impossible de valider le parcours complet. Seul le premier fournit une preuve que la route a effectivement échoué au contrôle."
+  },
+  {
+    "kind": "steps",
+    "title": "Give the second operator a clean handoff",
+    "items": [
+      "Send the input and the command",
+      "Keep your interpretation separate",
+      "Ask for each first difference"
+    ],
+    "take": "Another person should be able to reproduce the result",
+    "en": "Give a colleague the Python file and the search scenario. Keep your conclusions on a separate page. Ask for the first divergence in each ticket, then the three kiosk outcomes in order. Compare answers only after both of you finish the exercise.",
+    "fr": "Donnez à un collègue le fichier Python et le scénario de recherche. Gardez vos conclusions sur une feuille distincte. Demandez la première divergence de chaque ticket puis les trois résultats de la borne dans l’ordre. Comparez vos réponses une fois l’exercice terminé."
+  },
+  {
+    "kind": "code",
+    "title": "Run the assertions on every replay",
+    "items": [
+      "python -B demo.py",
+      "# Optional readable output on Linux",
+      "python -B demo.py | python -m json.tool"
+    ],
+    "take": "Use a normal Python run with assertions enabled",
+    "en": "Run the script using a standard Python interpreter with assertions enabled. It checks which fields failed, whether corrected cases pass and how the masked input behaves. The optional formatting command makes the document easier to inspect without editing the original test file.",
+    "fr": "Exécutez le programme avec Python en laissant les assertions actives. Il vérifie les champs en échec, les corrections et le comportement du cas masqué. La commande facultative met le document en forme pour faciliter la lecture sans modifier le fichier de test original."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which result earns a complete pass?",
+    "items": [
+      "Both paths pass",
+      "Staff passes and kiosk is unknown",
+      "Staff passes and kiosk fails"
+    ],
+    "take": "The final run is the only complete success",
+    "en": "A manager wants one sentence for the status board. Which row allows you to say that both tested paths returned the expected result? Think about the skipped attempt before answering. Only the final row qualifies. The other rows need different follow-up actions.",
+    "fr": "Une responsable veut une phrase pour le tableau de suivi. Quelle ligne permet d’affirmer que les deux chemins donnent le résultat attendu ? Pensez au test ignoré avant de répondre. Seule la dernière ligne convient. Les deux autres demandent des actions différentes."
+  },
+  {
+    "kind": "bars",
+    "title": "How much did the second path reveal?",
+    "items": [
+      "Internal passes | 3",
+      "External attempts | 2",
+      "Complete passes | 1"
+    ],
+    "take": "Three internal successes yield one complete success",
+    "en": "Count across the three simulated runs. The staff check passed three times. We attempted the external route twice, and both routes passed together only once. The counts measure our tiny exercise. They would be a poor estimate of real library availability.",
+    "fr": "Comptez les trois simulations. Le contrôle interne a réussi trois fois. Nous avons tenté deux fois le trajet externe et obtenu une seule réussite commune. Ces nombres décrivent notre petit exercice. Ils ne permettent pas d’estimer sérieusement la disponibilité réelle de la bibliothèque."
+  },
+  {
+    "kind": "trace",
+    "title": "Store what a replay needs",
+    "items": [
+      "Input | Named case",
+      "Observation | Both path results",
+      "Decision | Next useful test"
+    ],
+    "take": "Include test version and collection time in a real record",
+    "en": "Finish your test card with a case name, both observed results and the next useful check. On a real incident include the test version and collection time. Tomorrow’s operator should be able to tell exactly which evidence belongs to which attempt.",
+    "fr": "Terminez la fiche avec le nom du cas, les deux résultats et la prochaine vérification utile. Pour un incident réel, ajoutez la version du test et l’heure de collecte. La personne de permanence demain pourra rattacher chaque indice à la bonne tentative."
+  },
+  {
+    "kind": "detective",
+    "title": "Take the on-call chair",
+    "items": [
+      "Three reports and one blank cell"
+    ],
+    "take": "Explain the next check before seeing the solution",
+    "en": "Your shift begins now. Cover the names of the three tickets and leave only their measurements visible. For each one, say the first question you would ask an operator. Resist the urge to name a repair until you have identified the supporting evidence.",
+    "fr": "Votre permanence commence maintenant. Masquez les noms des trois dossiers et gardez seulement les mesures visibles. Pour chacun, formulez la première question à poser à un collègue. Attendez d’avoir identifié la preuve correspondante avant de proposer une correction."
+  },
+  {
+    "kind": "terminal",
+    "title": "Blind case one",
+    "items": [
+      "name         OK",
+      "addresses    2",
+      "connection   REFUSED",
+      "body         UNKNOWN"
+    ],
+    "take": "Compare the target with the listener and protocol",
+    "en": "The first hidden ticket found two addresses and received a refusal. Ask which port the backend actually accepts and compare it with the requested target. This is Cedar. Its incorrect destination was visible only after we looked beyond the successful selection.",
+    "fr": "Le premier dossier masqué contient deux adresses et un refus. Demandez sur quel port le serveur accepte les connexions et comparez-le à la cible demandée. C’est Cedar. Sa mauvaise destination apparaît seulement quand on dépasse la sélection réussie."
+  },
+  {
+    "kind": "terminal",
+    "title": "Blind case two",
+    "items": [
+      "name         MISS",
+      "addresses    UNKNOWN",
+      "connection   UNKNOWN",
+      "body         UNKNOWN"
+    ],
+    "take": "Repeat the exact lookup in the same context",
+    "en": "The next ticket never found the intended name. Ask for the exact query from the affected client and its namespace. You have uncovered Atlas. A backend restart would have supplied no information about the missing letter in the original request.",
+    "fr": "Le dossier suivant n’a jamais trouvé le nom attendu. Demandez la requête exacte du client concerné et son espace de noms. Vous avez retrouvé Atlas. Un redémarrage du serveur n’aurait fourni aucun renseignement sur la lettre manquante de la requête originale."
+  },
+  {
+    "kind": "compare",
+    "title": "Blind case three has a hidden twin",
+    "items": [
+      "Left | Name resolved and count is zero",
+      "Right | Name resolved and count is missing"
+    ],
+    "take": "The first case permits a selection check",
+    "en": "On the left, the measured count is zero. Ask for the selector and labels, just as we did for Birch. On the right, the count is hidden. Ask for the measurement itself before deciding whether the same investigation makes sense.",
+    "fr": "À gauche, le nombre mesuré vaut zéro. Demandez le sélecteur et les étiquettes comme pour Birch. À droite, la mesure est masquée. Demandez d’abord cette information avant de décider si la même piste mérite réellement d’être explorée dans ce second cas."
+  },
+  {
+    "kind": "quiz",
+    "title": "Final challenge at the library desk",
+    "items": [
+      "Restart the catalog",
+      "Test the kiosk path separately",
+      "Certify the public route"
+    ],
+    "take": "An internal pass leaves the public route unverified",
+    "en": "The staff application works again. Nobody has touched the kiosk since the last change. What would let you close that remaining gap in the report? Test the kiosk path separately and verify the actual book. The staff check cannot cover the public entrance.",
+    "fr": "L’application interne fonctionne de nouveau. Personne n’a utilisé la borne depuis le dernier changement. Comment combler ce dernier manque dans le rapport ? Testez séparément le trajet de la borne et vérifiez le livre obtenu. Le contrôle interne ne couvre pas l’entrée publique."
+  },
+  {
+    "kind": "timeline",
+    "title": "A handoff that another team can use",
+    "items": [
+      "Observation | Staff PASS and kiosk FAIL",
+      "Difference | Public request adds a path match",
+      "Next check | Compare the path to the agreed contract"
+    ],
+    "take": "State the discrepancy before suggesting a fix",
+    "en": "Here is a handoff you can adapt. The staff request returned our reference record. The kiosk request failed the public path check in the replay. Please compare the submitted path with the documented route and run both checks after any approved correction.",
+    "fr": "Voici une transmission à adapter. La requête interne a retrouvé la fiche de référence. Dans la simulation, la borne échoue au contrôle du chemin public. Merci de comparer le chemin demandé à la route documentée puis de refaire les deux tests après toute correction autorisée."
+  },
+  {
+    "kind": "steps",
+    "title": "A practice variation for tomorrow",
+    "items": [
+      "Keep the fixture read-only",
+      "Hide a different observation",
+      "Explain which conclusion becomes unsafe"
+    ],
+    "take": "Practice withdrawing a claim when evidence disappears",
+    "en": "Try another round without changing the saved program. Cover the connection field on Cedar and keep its two selected addresses visible. You can still discuss selection. You can no longer claim a refusal from those two addresses alone. That is your new decision boundary.",
+    "fr": "Refaites l’exercice sans modifier le programme enregistré. Masquez la connexion de Cedar en laissant visibles ses deux adresses. Vous pouvez encore parler de sélection. Vous ne pouvez plus affirmer un refus à partir de ces seules adresses. Votre conclusion doit s’arrêter à cette limite."
+  },
+  {
+    "kind": "trace",
+    "title": "Three timeouts become three useful questions",
+    "items": [
+      "Atlas | Which name?",
+      "Birch | Which backends?",
+      "Cedar | Which port?"
+    ],
+    "take": "Preserve the complaint, the measurement and the unknown",
+    "en": "The three tickets began with identical warnings. They end with three precise questions about a name, a selection and a listener. Keep your annotated map and the two separate path results. Next time you see a spinner, start by finding the first missing observation.",
+    "fr": "Les trois dossiers affichaient le même avertissement. Ils aboutissent à trois questions précises sur un nom, une sélection et un port d’écoute. Gardez votre schéma annoté et les deux résultats distincts. Devant le prochain écran bloqué, cherchez d’abord la première observation manquante."
+  }
+]

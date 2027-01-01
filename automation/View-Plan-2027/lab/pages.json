@@ -1,0 +1,20 @@
+[
+  {
+    "page": 1,
+    "mode": "volume",
+    "topic": "update",
+    "passage": "A full ConfigMap volume eventually receives the changed value. The running application must read the file again to pick it up."
+  },
+  {
+    "page": 2,
+    "mode": "env",
+    "topic": "update",
+    "passage": "A ConfigMap edit leaves the existing process environment unchanged. A replacement Pod can start with the new value."
+  },
+  {
+    "page": 3,
+    "mode": "subPath",
+    "topic": "update",
+    "passage": "A ConfigMap file mounted using subPath does not receive updates from the source ConfigMap."
+  }
+]

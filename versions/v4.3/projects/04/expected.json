@@ -1,0 +1,61 @@
+{
+  "control": {
+    "addresses": 2,
+    "body": "FOUND",
+    "connection": "OK",
+    "name": "OK"
+  },
+  "masked": "HOLD",
+  "routes": [
+    {
+      "external": "UNKNOWN",
+      "internal": "PASS"
+    },
+    {
+      "external": "FAIL",
+      "internal": "PASS"
+    },
+    {
+      "external": "PASS",
+      "internal": "PASS"
+    }
+  ],
+  "tickets": {
+    "Atlas": {
+      "changed": "query",
+      "display": "TIMEOUT",
+      "first": "name",
+      "observed": {
+        "addresses": "UNKNOWN",
+        "body": "UNKNOWN",
+        "connection": "UNKNOWN",
+        "name": "MISS"
+      },
+      "replay": "PASS"
+    },
+    "Birch": {
+      "changed": "selector",
+      "display": "TIMEOUT",
+      "first": "addresses",
+      "observed": {
+        "addresses": 0,
+        "body": "UNKNOWN",
+        "connection": "UNKNOWN",
+        "name": "OK"
+      },
+      "replay": "PASS"
+    },
+    "Cedar": {
+      "changed": "target",
+      "display": "TIMEOUT",
+      "first": "connection",
+      "observed": {
+        "addresses": 2,
+        "body": "UNKNOWN",
+        "connection": "REFUSED",
+        "name": "OK"
+      },
+      "replay": "PASS"
+    }
+  }
+}

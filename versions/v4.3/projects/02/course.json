@@ -1,0 +1,112 @@
+{
+  "name": "The Missing Book",
+  "subtitle": "Trace one request through a bookstore and catch the skipped connection",
+  "tagline": "CASE 02 / BOOKSTORE",
+  "creator": "Mohamed Ali Ghouma",
+  "duration": 1800,
+  "story": "lesson.json",
+  "chapters": [
+    [
+      1,
+      "Two doors, one book",
+      "Deux portes pour un livre"
+    ],
+    [
+      9,
+      "A receipt for each request",
+      "Un reçu pour chaque requête"
+    ],
+    [
+      17,
+      "Build the little bookstore",
+      "Construire la petite librairie"
+    ],
+    [
+      25,
+      "Follow the staff request",
+      "Suivre la recherche interne"
+    ],
+    [
+      33,
+      "The kiosk hits a wall",
+      "La borne rencontre un obstacle"
+    ],
+    [
+      41,
+      "A request makes it through",
+      "Une requête passe enfin"
+    ],
+    [
+      49,
+      "Two checks on one page",
+      "Deux contrôles sur une page"
+    ],
+    [
+      57,
+      "Two identical error numbers",
+      "Deux codes d’erreur identiques"
+    ],
+    [
+      65,
+      "Move the case to a campus library",
+      "Transposer le cas à une bibliothèque"
+    ],
+    [
+      73,
+      "Reconstruct the five requests",
+      "Reconstituer les cinq requêtes"
+    ]
+  ],
+  "quiz": {
+    "7": [
+      0,
+      3,
+      3
+    ],
+    "15": [
+      2,
+      3,
+      3
+    ],
+    "23": [
+      1,
+      2,
+      2
+    ],
+    "31": [
+      2,
+      3,
+      3
+    ],
+    "39": [
+      1,
+      2,
+      2
+    ],
+    "47": [
+      0,
+      3,
+      3
+    ],
+    "55": [
+      2,
+      3,
+      3
+    ],
+    "63": [
+      1,
+      3,
+      3
+    ],
+    "71": [
+      0,
+      2,
+      2
+    ],
+    "79": [
+      1,
+      3,
+      3
+    ]
+  }
+}

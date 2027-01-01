@@ -1,0 +1,127 @@
+{
+  "name": "Stop a Release Before the First Failed Request",
+  "subtitle": "On-Call Lab • 011",
+  "creator": "Mohamed Ali Ghouma",
+  "slot": "class-2027-01-11",
+  "duration": 1800,
+  "story": "lesson.json",
+  "quiz": {
+    "4": [
+      1,
+      3,
+      3
+    ],
+    "23": [
+      2,
+      2,
+      2
+    ],
+    "30": [
+      1,
+      3,
+      3
+    ],
+    "38": [
+      2,
+      2,
+      2
+    ],
+    "44": [
+      0,
+      3,
+      3
+    ],
+    "54": [
+      1,
+      6,
+      6
+    ],
+    "61": [
+      1,
+      4,
+      4
+    ],
+    "67": [
+      1,
+      1,
+      1
+    ]
+  },
+  "chapters": [
+    [
+      1,
+      "Would you ship it?",
+      "On déploie ?"
+    ],
+    [
+      6,
+      "Two snapshots, one Pod",
+      "Deux instantanés, un seul Pod"
+    ],
+    [
+      11,
+      "Why the gate stops",
+      "Pourquoi la validation bloque"
+    ],
+    [
+      16,
+      "The first passing preview",
+      "Le premier aperçu conforme"
+    ],
+    [
+      21,
+      "The price contract",
+      "Le contrat sur le montant"
+    ],
+    [
+      26,
+      "Waiting is not readiness",
+      "Attendre ne garantit rien"
+    ],
+    [
+      31,
+      "The free cart",
+      "Le panier gratuit"
+    ],
+    [
+      36,
+      "A decimal trap",
+      "Le piège de la virgule"
+    ],
+    [
+      41,
+      "The wrong release",
+      "La mauvaise version"
+    ],
+    [
+      46,
+      "The missing receipt",
+      "La preuve manquante"
+    ],
+    [
+      51,
+      "Who really answered?",
+      "Qui a vraiment répondu ?"
+    ],
+    [
+      56,
+      "Change the currency",
+      "Changer de devise"
+    ],
+    [
+      61,
+      "Your prediction",
+      "Votre pronostic"
+    ],
+    [
+      66,
+      "Test the checker",
+      "Tester le contrôle"
+    ],
+    [
+      71,
+      "Would you ship it now?",
+      "Et maintenant, on déploie ?"
+    ]
+  ]
+}

@@ -2,7 +2,23 @@
 
 **Mohamed Ali Ghouma · DevOps & AI Platform Engineer**
 
-A Windows workstation produces two kinds of educational media. Kubernetes Motion 2027 prepares a year of technical posts. Motion Studio V6.0 renders interactive English and Arabic episodes. The engineering challenge is to keep expensive rendering, local model review and network delivery independent so a failed upload cannot silently trigger a second post.
+This archive follows eight Motion Studio versions and a separate AI-assisted publishing system on one Windows workstation. Kubernetes Motion 2027 prepares a year of technical posts. Motion Studio V6.0 renders interactive English and Arabic episodes. The engineering challenge is to keep expensive rendering, local model review and network delivery independent so a failed upload cannot silently trigger a second post.
+
+[Engineering timeline and comparison](docs/version-history/README.md) · [Architecture](docs/architecture/README.md) · [Multilingual evidence](docs/multilingual-production/README.md) · [Operations](docs/runbooks/README.md) · [French CV](docs/CV-FR.md)
+
+![Production process](docs/infographics/platform.svg)
+
+## Explore the engineering history
+
+| Stage | What changed |
+|---|---|
+| [V3](versions/v3/README.md) → [V4](versions/v4/README.md) | A shared English and French scene clock became a way to animate real loopback observations |
+| [V4.3](versions/v4.3/README.md) | Ten projects acquired independent inputs, restartable chapters and release seals |
+| [V4.5.1](versions/v4.5.1/README.md) → [V4.6](versions/v4.6/README.md) → [V4.7](versions/v4.7/README.md) | Speech shaping, directed cues and a replayable gateway lab refined one checkout lesson |
+| [V5.0](versions/v5.0/README.md) | French screen localization and [batch workers](versions/v5.0/batches) for two delivery layouts |
+| [V6.0](versions/v6.0/README.md) | Character animation, English and Arabic season queues and interactive playback |
+
+The [automation inventory](automation/README.md) covers planning, n8n and analytics. The [publishing guide](publishing/README.md) covers account boundaries, resumable uploads and playlist reconciliation. See the [changelog](CHANGELOG.md) for what was recovered.
 
 ![Two production paths, their quality gates and delivery boundaries](docs/architecture.svg)
 
@@ -16,11 +32,14 @@ Evidence inspected on 1 January 2027. These are production records, independent 
 
 | Workload | Observed result | Evidence and limits |
 |---|---:|---|
+| V4.3 collection | 10 bilingual films, 5 hours | One timeline per film, including two narration tracks |
+| V5 mini tutorials | 800 five-minute exports | 200 topics × English and French × two layouts. 400 sidecar captions |
+| Integrity | 842 matching prior digests | Fresh SHA-256 comparison of 800 batch files, 13 V4 releases and 29 V6 masters |
 | Calendar | 260 distinct slots | Offline planner, 30 Dec 2026 through 28 Dec 2027 |
 | AI review | 260 pass records | Local state/ollama-review JSON grouped by version 3, qwen3:8b and status. Historical verdicts, no fresh inference |
 | Bilingual season | 30 × 1,800 seconds = 15 hours | 14 English and 15 Arabic QA-PASS reports with successful interaction checks. [English module 03](motion-studio-v6/Learning-Specials/QA.md) has a separate media report |
 
-These figures measure prepared content. They do not establish upload counts, audience reach or uptime. The original masters were not rehashed for this review.
+These figures measure prepared content. They do not establish upload counts, audience reach or uptime. The [media manifest](docs/multilingual-production/media.csv) records the exact files rehashed during recovery.
 
 ## Reproduce the offline deployment
 
@@ -59,6 +78,8 @@ flowchart TD
     R --> P[Versioned review proof]
     P --> G{Writer checks proof and media}
     G -->|Changed or missing| H[Hold for review]
+    N[n8n schedule] --> A[Audit service and PostgreSQL lock]
+    A --> G
     G -->|Approved| S[SQLite jobs]
     S --> B[Buffer API]
     B --> L[LinkedIn]
@@ -70,7 +91,7 @@ flowchart TD
 | Layer | Implementation |
 |---|---|
 | Host and scheduling | Windows, PowerShell, Docker and Compose. Sequential season queues limit contention with inference and uploads |
-| Workflow automation | A separate n8n installation runs alongside audit, insights and crosspost services. Its workflow definitions and credentials are outside this export. The Python writer owns Buffer reservations |
+| Workflow automation | n8n invokes the audit service, which acquires a PostgreSQL lock and calls the Python writer logic. The standalone loop was stopped at inspection. The export includes 23 disabled workflow templates |
 | Local inference | [Review worker](kubernetes-motion-2027/review_v3.py), Ollama HTTP chat, Qwen3, JSON evidence and source cache |
 | Media | Node.js CommonJS, @napi-rs/canvas, Python, Piper speech tools, ReportLab, PyMuPDF, FFmpeg and FFprobe |
 | State and delivery | SQLite, JSON proofs, SHA-256, [Buffer adapter](kubernetes-motion-2027/buffer_api.py), LinkedIn reporting and [YouTube OAuth and resumable uploads](kubernetes-motion-2027/youtube/yt_direct.py) |
@@ -109,8 +130,10 @@ stateDiagram-v2
 
 The nested [writer Compose file](kubernetes-motion-2027/compose.yaml) targets a persistent installation and defaults to a loop. Keep it separate from the sandbox. Its [.env.example](kubernetes-motion-2027/.env.example) starts in preview mode. Store Buffer credentials in a private environment file and mount YouTube secrets separately under /ytsecrets. Restrict host file access. Never share credentials with renderers or CI. Verify channel ownership, existing queues and explicit approval before enabling live delivery.
 
-[GitHub Actions](.github/workflows/checks.yml) runs sequentially with read-only repository access. It scans Git history with Gitleaks, checks Python with Ruff and JavaScript with Node, exercises recovery and duplicate prevention, validates both Compose files, builds and tests the writer, audits both npm lockfiles and runs Trivy on the tree and image. The image gate targets fixable high and critical findings. No image push, social publication or cluster deployment runs in CI.
+[GitHub Actions](.github/workflows/checks.yml) runs sequentially with read-only repository access. It scans Git history with Gitleaks, checks Python with Ruff and JavaScript with Node, exercises recovery and duplicate prevention, validates both Compose files, builds and tests the writer, audits both npm lockfiles and runs Trivy on the tree and both CI images. The image gate targets fixable high and critical findings. No image push, social publication or cluster deployment runs in CI.
 
-**Future work** — Package the remaining renderer dependencies, lock Python transitive versions, export sanitized n8n workflows and exercise a full disposable render with licensed fixtures. The offline deployment covers planning and simulated delivery.
+**New recovery checks** — The [test runner](tests/history.sh) executes 90 historical tests in an offline container. The [archive validator](tests/test_archive.py) checks five engine locks, media counts, documentation and inactive workflows. CI also validates the historical Compose variants.
+
+**Future work** — Package the remaining renderer dependencies, lock Python transitive versions, verify isolated n8n imports and exercise a full disposable render with licensed fixtures. The offline deployment covers planning and simulated delivery.
 
 **Author** — [Mohamed Ali Ghouma](https://github.com/mohamedalighouma)

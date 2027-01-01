@@ -1,0 +1,966 @@
+[
+  {
+    "kind": "detective",
+    "title": "Can you spot the checkout report?",
+    "items": [
+      "Five files. One name."
+    ],
+    "take": "Before opening anything, count the possible matches.",
+    "en": "Your checkout team needs one line from an incident report. You open the attachment picker and see five identical names. Which file would you send? In this workshop, even a correct guess will fail our first test.",
+    "fr": "L’équipe de paiement demande une ligne du rapport d’incident. Vous ouvrez la liste des pièces jointes et voyez cinq noms identiques. Quel fichier enverriez-vous ? Dans cet atelier, même une bonne réponse au hasard échouera au premier test."
+  },
+  {
+    "kind": "terminal",
+    "title": "The picker hides a difference",
+    "items": [
+      "report.log",
+      "report.log",
+      "report.log",
+      "report.log",
+      "report.log"
+    ],
+    "take": "The picker displays only the last component.",
+    "en": "Here is the view that started the confusion. Each person exported a separate log using the same default name. Our fictional picker hides the folders. A colleague suggests taking the top entry because it worked for them yesterday.",
+    "fr": "Voici l’écran à l’origine du problème. Chaque personne a exporté son journal avec le même nom par défaut. Notre interface fictive masque les dossiers. Un collègue propose de choisir le premier fichier puisque cette méthode a fonctionné hier."
+  },
+  {
+    "kind": "compare",
+    "title": "Would the same click work twice?",
+    "items": [
+      "Morning | Amber appears first",
+      "Afternoon | Elm appears first"
+    ],
+    "take": "Reordering the rows changes the first result.",
+    "en": "Try that advice on two lists with opposite sorting. Amber comes first in one and Elm comes first in the other. The ticket stays exactly the same. A rule that depends on screen position changes its mind for the wrong reason.",
+    "fr": "Essayez ce conseil sur deux listes triées en sens inverse. Ambre arrive en tête de la première, Orme en tête de la seconde. La demande reste identique. Une règle fondée sur la position change de réponse pour une mauvaise raison."
+  },
+  {
+    "kind": "route",
+    "title": "Where does the evidence go?",
+    "items": [
+      "Operator | Ticket request",
+      "Local desk | Check and select",
+      "Preview | Two fields only"
+    ],
+    "take": "Inspect the proposed input before sending it anywhere.",
+    "en": "We'll build a small Python desk between the operator and a possible assistant. It receives a ticket reference and prepares a preview. You'll be able to inspect exactly what would be sent. No model or external service receives our reports.",
+    "fr": "Nous placerons un petit outil Python entre l’opérateur et un éventuel assistant. Il reçoit la référence du ticket et prépare un aperçu. Vous verrez exactement ce qui serait transmis. Aucun modèle ni service externe ne recevra nos rapports."
+  },
+  {
+    "kind": "steps",
+    "title": "Set the rules before reading",
+    "items": [
+      "Use a case reference",
+      "Require one approved record",
+      "Stop on missing evidence"
+    ],
+    "take": "A useful result can be a refusal with a reason.",
+    "en": "Let's make the desk a promise we can test. Find the requested case, prove the match is unique, and confirm permission to share. If a check fails, return a reason. The operator should never have to guess whether an excerpt slipped through.",
+    "fr": "Fixons une règle que nous pourrons vérifier. Retrouvez le dossier demandé, prouvez que la correspondance est unique et contrôlez le droit de partage. En cas d’échec, indiquez la raison. L’opérateur doit savoir si un extrait a franchi le contrôle."
+  },
+  {
+    "kind": "trace",
+    "title": "Meet the ticket owner",
+    "items": [
+      "Maya | On call",
+      "Ticket | R32",
+      "Request | One event"
+    ],
+    "take": "The task is to identify an event, not to fix the outage.",
+    "en": "Maya is handling checkout alerts this morning. Her ticket carries the reference R thirty two. She only needs the approved event text for a handoff. Diagnosing the underlying performance issue would require other evidence, so leave that question open.",
+    "fr": "Maya surveille les alertes de paiement ce matin. Son ticket porte la référence R trente-deux. Elle demande uniquement le texte validé de l’événement pour la relève. Le diagnostic du ralentissement nécessiterait d’autres preuves, donc gardons cette question ouverte."
+  },
+  {
+    "kind": "timeline",
+    "title": "Write a prediction before the lab",
+    "items": [
+      "First | Look up the name",
+      "Second | Look up the case",
+      "Third | Repeat after reordering"
+    ],
+    "take": "Record the result you expect from each request.",
+    "en": "Draw three boxes on paper. In the first, predict the response to the filename alone. In the second, use Maya's ticket reference. In the last, reverse the inventory and keep her reference. We'll compare those predictions with actual program output.",
+    "fr": "Dessinez trois cases sur papier. Dans la première, prévoyez la réponse avec le nom seul. Dans la deuxième, utilisez la référence de Maya. Dans la dernière, inversez la liste en conservant cette référence. Nous comparerons vos prévisions aux résultats du programme."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which input should reach the search?",
+    "items": [
+      "First row number",
+      "Case reference",
+      "Shared filename"
+    ],
+    "take": "A stable case reference survives a change in display order.",
+    "en": "You can keep one input for the lookup. A row number changes with sorting, and all five filenames are identical. Which choice gives the search a stable starting point? Keep the case reference and still check how many rows match.",
+    "fr": "Vous pouvez conserver une seule entrée pour la recherche. Le numéro de ligne change avec le tri, et les cinq noms sont identiques. Quel choix offre un point de départ stable ? Gardez la référence, puis comptez les lignes qui correspondent."
+  },
+  {
+    "kind": "terminal",
+    "title": "Open the practice bundle",
+    "items": [
+      "python -I -B demo.py",
+      "records = 5",
+      "unique_names = 1",
+      "unique_ids = 5"
+    ],
+    "take": "Read the three counts in the JSON output.",
+    "en": "Open the lesson folder containing the demo script. Run the command on screen with Python three. It prints a single JSON document. Find the three inventory counts shown here, then keep the window open for the individual requests.",
+    "fr": "Ouvrez le dossier de la leçon qui contient le script de démonstration. Lancez la commande affichée avec Python trois. Vous obtenez un document JSON. Retrouvez les trois compteurs indiqués et gardez la fenêtre ouverte pour examiner chaque demande."
+  },
+  {
+    "kind": "code",
+    "title": "What does a record contain?",
+    "items": [
+      "@dataclass(frozen=True)",
+      "class Record:",
+      "    case: str",
+      "    folder: str",
+      "    event: str",
+      "    share: bool = True"
+    ],
+    "take": "A record connects identity, storage and a sharing decision.",
+    "en": "A record holds a case reference, a folder, the approved event and a sharing flag. Here is the beginning of its definition. The last field, just below this fragment, supplies the common filename. The frozen option discourages accidental changes during the exercise.",
+    "fr": "Une fiche contient la référence, le dossier, l’événement validé et une autorisation de partage. Voici le début de sa définition. Le dernier champ, sous cet extrait, fournit le nom commun. L’option de gel évite les modifications accidentelles pendant cet exercice."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the five folder assignments",
+    "items": [
+      "R14  amber",
+      "R27  birch",
+      "R32  cedar",
+      "R46  delta",
+      "R58  elm"
+    ],
+    "take": "The folder is a local lookup detail.",
+    "en": "Trace a finger down the left column until you reach Maya's reference. Move right to Cedar. That's the folder our inventory associates with checkout. The folder helps the desk find a bundle, but the eventual assistant has no reason to see it.",
+    "fr": "Descendez la colonne de gauche jusqu’à la référence de Maya. À droite, vous trouvez le dossier Cedar. Notre inventaire l’associe au paiement. Le nom du dossier aide à retrouver les données, mais l’assistant n’a aucune raison de le voir."
+  },
+  {
+    "kind": "compare",
+    "title": "Follow the final component",
+    "items": [
+      "amber/report.log | report.log",
+      "cedar/report.log | report.log"
+    ],
+    "take": "Two different paths can produce the same name.",
+    "en": "Look at the letters after the final slash in both paths. They match exactly. Python's path library exposes that last component through the name property. Extracting it deliberately discards information that distinguished these locations in our inventory.",
+    "fr": "Regardez les lettres après la dernière barre oblique des deux chemins. Elles sont identiques. La bibliothèque de chemins de Python expose cette partie avec la propriété de nom. Son extraction supprime l’information qui distinguait ces deux emplacements dans notre inventaire."
+  },
+  {
+    "kind": "code",
+    "title": "Construct a key without opening a file",
+    "items": [
+      "from pathlib import PurePosixPath",
+      "def path(r):",
+      "    return PurePosixPath(r.folder, r.filename)"
+    ],
+    "take": "The exercise uses in-memory keys and fictional bundles.",
+    "en": "Notice the word pure in the path class. This function assembles a location as a value, without asking your operating system to read anything there. The demonstration uses that value inside a dictionary. It never searches your own downloads or incident folders.",
+    "fr": "Remarquez le mot qui signifie pur dans le nom de la classe. La fonction construit un chemin sans demander au système de lire cet emplacement. La démonstration utilise cette valeur dans un dictionnaire. Elle ne parcourt aucun de vos dossiers personnels."
+  },
+  {
+    "kind": "bars",
+    "title": "Three counts expose the collision",
+    "items": [
+      "Rows | 5",
+      "Different names | 1",
+      "Different references | 5"
+    ],
+    "take": "Count rows and distinct values separately.",
+    "en": "Five rows and five different references agree here. Five rows and one distinct name tell a different story. To reproduce the second count, collect the names into a set. That removes repeated values while leaving the original records intact.",
+    "fr": "Cinq lignes et cinq références distinctes concordent ici. Avec les noms, cinq lignes ne donnent qu’une valeur. Pour reproduire ce deuxième calcul, rassemblez les noms dans un ensemble. Les valeurs répétées disparaissent du calcul sans modifier les fiches originales."
+  },
+  {
+    "kind": "steps",
+    "title": "Add a sixth report on paper",
+    "items": [
+      "Keep report.log",
+      "Use a new folder",
+      "Give it a new reference"
+    ],
+    "take": "Predict which counts change before editing a copy.",
+    "en": "Imagine adding a sixth reporter who also accepts the default filename. Give that reporter a new folder and a new reference. The row count rises to six. Distinct references rise to six, while the number of different names stays at one.",
+    "fr": "Imaginez une sixième personne qui conserve aussi le nom par défaut. Donnez-lui un nouveau dossier et une nouvelle référence. Le nombre de lignes passe à six. Les références distinctes passent aussi à six, mais on garde un seul nom différent."
+  },
+  {
+    "kind": "quiz",
+    "title": "What did the path function prove?",
+    "items": [
+      "The file exists",
+      "The owner approved access",
+      "A path value was assembled"
+    ],
+    "take": "Existence and access both need separate checks.",
+    "en": "You see the Cedar path on screen after constructing a key. Can you conclude that the report exists? Can you conclude that Maya may share it? The only demonstrated fact is that the two pieces formed a path value.",
+    "fr": "Vous voyez le chemin de Cedar à l’écran après avoir construit la clé. Pouvez-vous conclure que le rapport existe ? Savez-vous si Maya peut le partager ? Le seul fait démontré est que les deux éléments ont formé un chemin."
+  },
+  {
+    "kind": "detective",
+    "title": "A tempting request from a colleague",
+    "items": [
+      "Just paste the whole path."
+    ],
+    "take": "One expected field gives the desk a smaller job.",
+    "en": "A colleague offers to paste the entire folder path to save time. That seems helpful until you ask who should choose where the desk looks. Keep storage choices inside the inventory. Give the caller one narrow way to identify a case.",
+    "fr": "Un collègue propose de coller le chemin complet pour gagner du temps. Cela semble pratique, mais qui doit décider où chercher ? Gardez le choix des emplacements dans l’inventaire. Donnez à l’appelant un moyen précis de désigner une fiche."
+  },
+  {
+    "kind": "trace",
+    "title": "Read the reference one character at a time",
+    "items": [
+      "Prefix | Capital R",
+      "Middle | Digit",
+      "End | Digit"
+    ],
+    "take": "This lab accepts a capital R followed by two ASCII digits.",
+    "en": "For this exercise, every legal reference has exactly three characters. First comes a capital letter R. Then come two ordinary digits from zero to nine. This is a local convention, so a real help desk could adopt a different format.",
+    "fr": "Dans cet exercice, chaque référence valide comporte exactement trois caractères. Elle commence par un R majuscule. Viennent ensuite deux chiffres ordinaires de zéro à neuf. Cette convention est locale, un véritable service pourrait donc choisir un autre format."
+  },
+  {
+    "kind": "code",
+    "title": "Check type and length before indexing",
+    "items": [
+      "if type(query) is not str:",
+      "    return finish('BAD_ID')",
+      "if len(query) != 3:",
+      "    return finish('BAD_ID')"
+    ],
+    "take": "A missing string should produce a decision, not an exception.",
+    "en": "Here is the first part of the guard, expanded for readability. Reject a missing value before measuring its length. Then reject the wrong length before reading the first character. That order gives an empty string a controlled outcome.",
+    "fr": "Voici la première partie du contrôle, développée pour faciliter la lecture. Refusez une valeur absente avant de mesurer sa longueur. Vérifiez ensuite la longueur avant de lire le premier caractère. Une chaîne vide obtient ainsi une réponse maîtrisée."
+  },
+  {
+    "kind": "code",
+    "title": "Complete the reference check",
+    "items": [
+      "prefix_ok = query[0] == 'R'",
+      "tail = query[1:]",
+      "digits_ok = tail.isascii() and tail.isdigit()"
+    ],
+    "take": "Both the alphabet and the character class matter.",
+    "en": "Now inspect the first character and the remaining pair separately. The alphabet check keeps the example to ordinary characters. The digit check rules out letters in the pair. Both conditions must hold, even when the ticket looks familiar to a human.",
+    "fr": "Examinez séparément le premier caractère et la paire restante. Le contrôle de l’alphabet limite cet exemple aux caractères ordinaires. Le contrôle des chiffres exclut les lettres dans la paire. Les deux conditions restent nécessaires, même pour une référence familière."
+  },
+  {
+    "kind": "compare",
+    "title": "A valid shape can still be unknown",
+    "items": [
+      "R32 | Shape accepted and one match",
+      "R99 | Shape accepted and no match"
+    ],
+    "take": "Format validation says nothing about membership.",
+    "en": "Compare these two strings. Both begin with the right letter and end in two digits. Only the first belongs to our five records. Separating format from membership gives the support team a useful distinction when a request fails.",
+    "fr": "Comparez ces deux chaînes. Les deux commencent par la bonne lettre et finissent par deux chiffres. Seule la première figure parmi nos cinq fiches. Distinguer le format de la présence dans l’inventaire aide le support à comprendre un échec."
+  },
+  {
+    "kind": "terminal",
+    "title": "Find the test named name",
+    "items": [
+      "query = report.log",
+      "state = BAD_ID",
+      "trace = []",
+      "visible = null"
+    ],
+    "take": "A rejected filename reaches neither lookup nor preview.",
+    "en": "Find the test called name in the output. The shared filename failed the format check. Its trace is empty because we record our first event only after the search. There is also no visible payload for the assistant.",
+    "fr": "Retrouvez le test du nom dans le résultat. Le nom commun a échoué au contrôle de format. La trace est vide puisque nous enregistrons le premier événement après la recherche. Aucun contenu visible n’est préparé pour l’assistant."
+  },
+  {
+    "kind": "timeline",
+    "title": "Try a trailing space",
+    "items": [
+      "Copied | R32 plus a space",
+      "Length | Four characters",
+      "Decision | Reject the request"
+    ],
+    "take": "Decide deliberately whether to normalize user input.",
+    "en": "Suppose the operator accidentally copies a trailing space. Our strict version counts four characters and rejects the request. You might trim spaces in a separate form. If you choose that design, show the normalized value before the operator confirms it.",
+    "fr": "Imaginons que l’opérateur copie une espace à la fin. Notre version stricte compte quatre caractères et refuse la demande. Un formulaire pourrait retirer les espaces. Dans ce cas, affichez la valeur corrigée avant de demander confirmation à l’opérateur."
+  },
+  {
+    "kind": "quiz",
+    "title": "Where does R99 stop?",
+    "items": [
+      "Inventory search",
+      "Character count",
+      "Excerpt approval"
+    ],
+    "take": "A legal spelling can still have zero matches.",
+    "en": "Consider a capital R followed by two nines. You can compare it against the five references we listed earlier. Which stage finds the problem? The inventory search returns zero matches because the spelling itself satisfies every format rule.",
+    "fr": "Prenez un R majuscule suivi de deux neuf. Comparez cette référence aux cinq fiches que nous avons vues. Quelle étape détecte le problème ? La recherche ne trouve aucune fiche puisque la forme respecte toutes les règles de saisie."
+  },
+  {
+    "kind": "code",
+    "title": "Collect every row that matches",
+    "items": [
+      "hits = [r for r in rows if r.case == query]",
+      "total = len(hits)",
+      "trace.append(['matches', total])"
+    ],
+    "take": "Finish counting before selecting a record.",
+    "en": "Open the preview function and locate the list comprehension. It walks through the inventory and retains each record with the requested reference. Read the word each carefully. Stopping at the first successful comparison would hide an important defect in our next experiment.",
+    "fr": "Ouvrez la fonction d’aperçu et repérez la construction de liste. Elle parcourt l’inventaire et conserve chaque fiche portant la référence demandée. Retenez bien le mot chaque. Un arrêt dès la première correspondance masquerait un défaut important dans notre prochaine expérience."
+  },
+  {
+    "kind": "route",
+    "title": "Three branches for a single question",
+    "items": [
+      "Zero | Missing",
+      "One | Check permission",
+      "Two or more | Ambiguous"
+    ],
+    "take": "Only one branch may continue to the permission check.",
+    "en": "There are three useful outcomes for the count. Zero means the desk found no candidate. One lets the desk move to the permission check. Anything larger means the inventory cannot tell us which record the operator intended to select.",
+    "fr": "Le nombre de résultats conduit à trois situations utiles. Zéro signifie qu’aucune fiche ne correspond. Une fiche permet de passer au contrôle des autorisations. Au-delà, l’inventaire ne permet plus de savoir quelle fiche l’opérateur voulait sélectionner."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the missing case trace",
+    "items": [
+      "query = R99",
+      "matches = 0",
+      "state = MISSING",
+      "visible = null"
+    ],
+    "take": "A search can run successfully and find nothing.",
+    "en": "Look at the trace for the unknown request. This time a search took place. Its only entry records zero matches, and the desk returns the missing state without an excerpt. Compare that trace with the empty list from the malformed filename.",
+    "fr": "Regardez la trace de la demande inconnue. Cette fois, la recherche a bien eu lieu. Son unique entrée indique zéro résultat et l’outil signale une absence sans produire d’extrait. Comparez cette trace à la liste vide du nom mal formé."
+  },
+  {
+    "kind": "compare",
+    "title": "Create a conflict without changing the source",
+    "items": [
+      "Original Cedar | R32 with checkout late",
+      "Copied Birch | R32 with catalog slow"
+    ],
+    "take": "An extra row can make a previously valid lookup ambiguous.",
+    "en": "For the second experiment, copy the Birch record and change the copy's reference to Maya's number. Keep the original Birch row as well. You now have six rows. Two of them claim to represent the same ticket while describing different events.",
+    "fr": "Pour la deuxième expérience, copiez la fiche Birch et attribuez à la copie la référence de Maya. Gardez aussi la fiche initiale. Vous avez désormais six lignes. Deux représentent le même ticket tout en décrivant des événements différents."
+  },
+  {
+    "kind": "code",
+    "title": "Build the duplicate fixture",
+    "items": [
+      "from dataclasses import replace",
+      "extra = replace(records[1], case='R32')",
+      "bad = records + (extra,)",
+      "preview('R32', bad)"
+    ],
+    "take": "The comma makes a one-element tuple.",
+    "en": "Python starts counting positions at zero. Position one therefore selects Birch, the second record in the original sequence. The replacement function builds a separate instance. Adding a one element tuple gives us a test inventory without modifying our original sequence.",
+    "fr": "Python commence à compter les positions à zéro. La position un désigne donc Birch, deuxième fiche de la séquence originale. La fonction de remplacement crée une autre instance. Ajouter un groupe d’un seul élément conserve notre séquence de départ."
+  },
+  {
+    "kind": "terminal",
+    "title": "Inspect the duplicate result",
+    "items": [
+      "matches = 2",
+      "state = AMBIGUOUS",
+      "visible = null",
+      "read events = 0"
+    ],
+    "take": "Two matches block both bundle reads.",
+    "en": "The duplicate test reports two matches. It never logs a bundle read and never offers either excerpt to the assistant. Imagine the alternative of choosing Cedar automatically. That might happen to satisfy Maya while leaving the underlying inventory defect completely invisible.",
+    "fr": "Le test du doublon indique deux correspondances. Aucun journal n’est lu et aucun extrait n’est proposé à l’assistant. Imaginez que l’outil choisisse Cedar automatiquement. Il pourrait satisfaire Maya par hasard tout en laissant le défaut de l’inventaire totalement invisible."
+  },
+  {
+    "kind": "bars",
+    "title": "Count the difference made by one row",
+    "items": [
+      "Original hits | 1",
+      "After the copy | 2",
+      "Reads after copy | 0"
+    ],
+    "take": "A larger candidate set should reduce confidence here.",
+    "en": "Watch the first two bars. Adding a record increased the number of matches, yet the final bar drops to zero reads in the conflicting case. This is intentional. More candidates made the choice less certain, so the desk stopped earlier.",
+    "fr": "Observez les deux premières barres. Ajouter une fiche augmente les correspondances, mais la dernière barre indique zéro lecture en présence du conflit. C’est volontaire. Le choix devient moins certain avec davantage de candidats, donc l’outil s’arrête plus tôt."
+  },
+  {
+    "kind": "quiz",
+    "title": "What if both excerpts say the same thing?",
+    "items": [
+      "Choose the earlier row",
+      "Choose the shorter path",
+      "Hold the duplicate"
+    ],
+    "take": "Matching text does not repair conflicting identities.",
+    "en": "Suppose both candidates happen to describe the same symptom. Would that make the duplicate acceptable, even if the two folders still differ? Decide whether matching text repairs the reference. Hold the duplicate because our uniqueness check happens before either bundle is read.",
+    "fr": "Supposons que les deux fiches décrivent le même symptôme. Accepteriez-vous alors le doublon malgré les dossiers différents ? Décidez si un texte identique suffit à réparer la référence. Bloquez le doublon puisque notre contrôle d’unicité précède toute lecture du contenu."
+  },
+  {
+    "kind": "detective",
+    "title": "One matching record still fails",
+    "items": [
+      "Elm has a special rule."
+    ],
+    "take": "Identity and permission answer different questions.",
+    "en": "One of the five real candidates in this exercise is about to fail despite having a perfectly unique reference. Find Elm at the bottom of the inventory. It carries a separate restriction. Let's follow that request until the exact line where it stops.",
+    "fr": "Une des cinq fiches de l’exercice va échouer malgré sa référence parfaitement unique. Retrouvez Elm au bas de l’inventaire. Cette fiche porte une restriction particulière. Suivons la demande jusqu’à la ligne précise où elle s’arrête."
+  },
+  {
+    "kind": "code",
+    "title": "Locate the exception in the inventory",
+    "items": [
+      "Record('R46', 'delta', 'cache miss'),",
+      "Record('R58', 'elm', 'disk almost full', False),",
+      "# Last argument sets the sharing flag"
+    ],
+    "take": "The lab includes an explicit denial.",
+    "en": "Notice the final argument on the Elm row. It disables sharing for that report. Other sample records use the demonstration's permissive default for convenience. For actual intake, make permission explicit and require a decision whenever the approval field is missing.",
+    "fr": "Observez le dernier argument de la fiche Elm. Il interdit de partager ce rapport. Les autres exemples utilisent une autorisation par défaut pour simplifier la démonstration. En situation réelle, exigez une autorisation explicite et demandez une décision si elle manque."
+  },
+  {
+    "kind": "timeline",
+    "title": "The order of checks protects the bundle",
+    "items": [
+      "One match | Select the record",
+      "Flag false | Return RESTRICTED",
+      "End | No bundle access"
+    ],
+    "take": "Evaluate permission before fetching the content.",
+    "en": "A single match makes it safe to select the record from our list. Now read its sharing flag. When that flag is false, return immediately. Fetching the bundle first would expose content to a processing step that had no reason to receive it.",
+    "fr": "Une correspondance unique permet de choisir la fiche dans la liste. Consultez maintenant son autorisation de partage. Si elle est refusée, arrêtez immédiatement le traitement. Charger le rapport avant ce contrôle exposerait son contenu à une étape inutile."
+  },
+  {
+    "kind": "terminal",
+    "title": "Find the restricted test",
+    "items": [
+      "case = R58",
+      "matches = 1",
+      "state = RESTRICTED",
+      "visible = null"
+    ],
+    "take": "One match and zero reads are consistent.",
+    "en": "Look up the restricted test in the printed document. Count one matching record and no read events. This distinguishes a known but restricted case from our missing reference. That distinction belongs in a protected operator view whenever case existence itself is sensitive.",
+    "fr": "Repérez le test de restriction dans le document affiché. Comptez une correspondance et aucune lecture. Cela distingue une fiche connue mais interdite d’une référence absente. Réservez cette distinction à une interface protégée lorsque l’existence même d’une fiche est sensible."
+  },
+  {
+    "kind": "compare",
+    "title": "Who can change the inventory?",
+    "items": [
+      "Frozen record | Reassignment is blocked",
+      "Read-only view | Writes through the view are blocked"
+    ],
+    "take": "These programming tools prevent common accidental edits.",
+    "en": "We use two Python features to reduce accidental edits. Frozen records reject ordinary field assignment. A read only mapping view blocks writes through that view, but could still reflect changes to its backing dictionary. Neither feature establishes a complete security boundary.",
+    "fr": "Deux outils Python limitent les modifications accidentelles. Une fiche gelée refuse la réaffectation ordinaire de ses champs. Une vue en lecture seule bloque les écritures directes, mais peut refléter les changements du dictionnaire initial. Ces mécanismes ne garantissent pas la sécurité."
+  },
+  {
+    "kind": "route",
+    "title": "Separate three kinds of access",
+    "items": [
+      "Inventory | Find metadata",
+      "Bundle | Read local bytes",
+      "Preview | Share approved text"
+    ],
+    "take": "Name the boundary each action crosses.",
+    "en": "Point to the exact boundary crossed at each stage. The inventory search examines metadata, including a locally approved phrase. A later bundle lookup reads the report bytes. Constructing the visible result is a third action with its own separate checks.",
+    "fr": "Indiquez la limite franchie à chaque étape. La recherche consulte les métadonnées, notamment une phrase validée localement. Une consultation ultérieure lit les octets du rapport. Construire le résultat visible constitue une troisième opération avec ses propres contrôles."
+  },
+  {
+    "kind": "steps",
+    "title": "Test the policy with a partner",
+    "items": [
+      "One person reads the checks",
+      "Another tracks the first data access",
+      "Swap roles on a restricted request"
+    ],
+    "take": "Listen for the first point where data enters the preview.",
+    "en": "Try a quick review with another engineer. One person reads the function aloud while the other taps the table at each content access. Repeat with Elm instead of Cedar. The second reviewer should hear the early return before any report lookup.",
+    "fr": "Faites une relecture avec un autre ingénieur. Une personne lit la fonction pendant que l’autre signale chaque accès au contenu. Recommencez avec Elm à la place de Cedar. Le second lecteur doit entendre l’arrêt avant toute consultation du rapport."
+  },
+  {
+    "kind": "quiz",
+    "title": "Why did Elm return no text?",
+    "items": [
+      "There was no match",
+      "Sharing was disabled",
+      "The report was too long"
+    ],
+    "take": "The permission flag decides before the length check.",
+    "en": "The trace records exactly one match, followed by a restricted state. It contains no read event. Which explanation fits those three observations? Sharing was disabled, so the function never reached the step where it could measure the first line.",
+    "fr": "La trace indique une seule correspondance puis un état de restriction. Elle ne contient aucune lecture. Quelle explication convient à ces trois observations ? Le partage était interdit, donc la fonction n’a jamais atteint l’étape de mesure de la première ligne."
+  },
+  {
+    "kind": "terminal",
+    "title": "The reference exists but the bundle is gone",
+    "items": [
+      "case = R32",
+      "store = {}",
+      "state = NO_BUNDLE",
+      "visible = null"
+    ],
+    "take": "An inventory and its backing data can disagree.",
+    "en": "Return to Maya's ticket. In the absent test we keep every record and replace the bundle store with an empty dictionary. The reference still resolves correctly. The desk stops at a different point because there are no report bytes behind that key.",
+    "fr": "Revenons au ticket de Maya. Dans le test d’absence, les fiches restent intactes mais le stockage devient un dictionnaire vide. La référence correspond toujours. L’outil s’arrête à une autre étape puisqu’aucun contenu ne se trouve derrière cette clé."
+  },
+  {
+    "kind": "code",
+    "title": "Find the actual read in Python",
+    "items": [
+      "key = path(item)",
+      "if key not in store:",
+      "    return finish('NO_BUNDLE')",
+      "raw = store[key]",
+      "trace.append(['read', item.case])"
+    ],
+    "take": "A read event follows a successful retrieval.",
+    "en": "Read the fragment from top to bottom. We form a key, check membership, and retrieve the associated bytes only when that key exists. Then we log the reference. A missing bundle produces no read event because the retrieval never happened.",
+    "fr": "Lisez cet extrait de haut en bas. Nous formons une clé, vérifions sa présence puis récupérons les octets associés uniquement si elle existe. Enfin nous enregistrons la référence. Un rapport absent ne produit aucun événement de lecture puisque la récupération n’a pas lieu."
+  },
+  {
+    "kind": "compare",
+    "title": "The report contains more than the event",
+    "items": [
+      "First line | checkout late",
+      "Second line | Operator notes stay local"
+    ],
+    "take": "Content after the first newline is outside this preview.",
+    "en": "Here is the practice report at Cedar. The first line holds the approved event. The second line contains a reminder that operator notes stay local. We deliberately include that extra line so you can test whether it ever enters the visible object.",
+    "fr": "Voici le rapport de démonstration de Cedar. La première ligne contient l’événement validé. La deuxième rappelle que les notes restent locales. Nous incluons volontairement cette ligne supplémentaire afin de vérifier si elle entre dans l’objet visible."
+  },
+  {
+    "kind": "code",
+    "title": "Split once at the newline",
+    "items": [
+      "first = raw.split(b'\\n', 1)[0]",
+      "if len(first) > 24:",
+      "    return finish('OVER_LIMIT')"
+    ],
+    "take": "The example limits the first line to 24 bytes.",
+    "en": "The split call uses the first newline as a boundary. Index zero keeps the bytes before it. Our local contract allows at most twenty four bytes for that line. Reading an entire large file into memory would require a separate input size limit.",
+    "fr": "La séparation utilise le premier saut de ligne comme limite. L’indice zéro conserve les octets qui précèdent. Notre contrat local autorise au maximum vingt-quatre octets pour cette ligne. La lecture en mémoire d’un gros fichier demanderait une limite supplémentaire à l’entrée."
+  },
+  {
+    "kind": "bars",
+    "title": "One extra byte changes the outcome",
+    "items": [
+      "Allowed maximum | 24",
+      "Long test | 25",
+      "Approved event | 13"
+    ],
+    "take": "Byte length and visible character count can differ.",
+    "en": "The two words in Maya's approved event occupy thirteen bytes including the space. The long test supplies twenty five copies of a simple letter. The size check refuses it. With accented letters, counting the displayed characters could give you a different number.",
+    "fr": "Les deux mots anglais de l’événement occupent treize octets, espace compris. Le test de longueur fournit vingt-cinq copies d’une lettre simple. Le contrôle les refuse. Avec des lettres accentuées, compter les caractères visibles pourrait donner un autre nombre."
+  },
+  {
+    "kind": "compare",
+    "title": "A short line can still be wrong",
+    "items": [
+      "Expected | checkout late",
+      "Received | checkout soon"
+    ],
+    "take": "Length alone cannot establish approval.",
+    "en": "Someone updates the sample report to say checkout soon. The new phrase fits inside the byte budget, and it even looks relevant. Yet it changes the meaning. Compare the entire first line with the approved event before creating any visible result.",
+    "fr": "Une personne modifie le rapport et annonce désormais un paiement imminent plutôt que tardif. La nouvelle phrase respecte la taille et semble pertinente. Pourtant son sens change. Comparez toute la première ligne à l’événement validé avant de construire le résultat visible."
+  },
+  {
+    "kind": "terminal",
+    "title": "See the difference in the traces",
+    "items": [
+      "long     read R32   OVER_LIMIT",
+      "changed  read R32   UNAPPROVED",
+      "absent   no read    NO_BUNDLE"
+    ],
+    "take": "A refused preview can follow an actual local read.",
+    "en": "Compare the long, changed and absent tests side by side. All three return no visible content. The first two still read a bundle locally. This is why a report of zero shared excerpts cannot tell you how many reports the desk accessed.",
+    "fr": "Comparez les tests de longueur, de modification et d’absence. Les trois ne montrent aucun contenu. Les deux premiers ont pourtant lu un rapport localement. Un bilan de zéro extrait partagé ne permet donc pas de déduire le nombre de lectures effectuées."
+  },
+  {
+    "kind": "quiz",
+    "title": "What happens at exactly 24 bytes?",
+    "items": [
+      "Check the approved text",
+      "Return the line immediately",
+      "Reject it as too long"
+    ],
+    "take": "Passing one boundary only reaches the next check.",
+    "en": "Imagine a first line exactly twenty four bytes long. Our comparison rejects lengths strictly above that number. What happens immediately after the size check? The desk compares the content with the approved event before it can return a preview.",
+    "fr": "Imaginez une ligne de vingt-quatre octets exactement. Notre condition refuse les tailles strictement supérieures à ce nombre. Que se passe-t-il juste après ce contrôle ? L’outil compare le contenu à l’événement validé avant de pouvoir fournir un aperçu."
+  },
+  {
+    "kind": "detective",
+    "title": "One colleague wants to see everything",
+    "items": [
+      "Can we just pass the report?"
+    ],
+    "take": "List the fields that the receiving task actually needs.",
+    "en": "A teammate wants to pass the entire report to an assistant and ask for a short summary. Before implementing that idea, write down the assistant's actual task. Maya wants a handoff containing the event and the reference. What else would materially improve that answer?",
+    "fr": "Un collègue veut transmettre tout le rapport à un assistant pour obtenir un résumé. Avant de suivre cette idée, écrivez la mission exacte de l’assistant. Maya veut transmettre l’événement et sa référence à la relève. Quel autre élément améliorerait vraiment la réponse ?"
+  },
+  {
+    "kind": "code",
+    "title": "Construct a fresh object",
+    "items": [
+      "payload = dict(",
+      "    case=item.case,",
+      "    excerpt=item.event",
+      ")",
+      "return finish('READY', payload)"
+    ],
+    "take": "Choose fields explicitly when building a preview.",
+    "en": "Start with a fresh object and add only those two fields. Notice that the excerpt comes from the approved record after comparison with the report. If another developer later adds a phone field to the inventory, this construction still selects the same two values.",
+    "fr": "Créez un objet vide et ajoutez uniquement ces deux champs. L’extrait vient de la fiche approuvée après comparaison avec le rapport. Si un développeur ajoute ensuite un téléphone à l’inventaire, cette construction sélectionnera toujours les deux mêmes valeurs."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read Maya's complete preview",
+    "items": [
+      "{",
+      "  \"case\": \"R32\",",
+      "  \"excerpt\": \"checkout late\"",
+      "}"
+    ],
+    "take": "The visible object contains exactly two keys.",
+    "en": "Find the visible object inside the valid test. Read it aloud as a person taking over the shift. Case R thirty two reports a late checkout. You know which ticket to open, but you cannot infer why the delay happened from that line alone.",
+    "fr": "Repérez l’objet visible dans le test valide. Lisez-le comme une personne qui prend la relève. Le dossier R trente-deux signale un retard de paiement. Vous savez quel ticket consulter, mais cette seule ligne ne permet pas de déduire la cause."
+  },
+  {
+    "kind": "compare",
+    "title": "Do not confuse two audiences",
+    "items": [
+      "Operator | State, trace and visible result",
+      "Assistant | Only the visible result"
+    ],
+    "take": "The diagnostic wrapper belongs to the local desk.",
+    "en": "The program prints the complete diagnostic wrapper because you're acting as the engineer. A future adapter should select only the visible object for the assistant. Sending the entire printed document would include test results from other cases, which breaks the intended boundary.",
+    "fr": "Le programme affiche toute la réponse de diagnostic puisque vous jouez le rôle de l’ingénieur. Un futur adaptateur devra sélectionner uniquement l’objet visible pour l’assistant. Envoyer tout le document imprimé inclurait les résultats d’autres dossiers et enfreindrait la limite prévue."
+  },
+  {
+    "kind": "route",
+    "title": "Design a future adapter on paper",
+    "items": [
+      "Desk | Return result",
+      "Adapter | Require READY",
+      "Assistant | Visible object"
+    ],
+    "take": "A null payload should never trigger an assistant call.",
+    "en": "Imagine connecting a real model later. First require a ready decision and verify that the visible object has precisely the approved fields. If the result is empty, make no model call. Our exercise stops at the proposed input, so it has no external dependency.",
+    "fr": "Imaginez connecter un véritable modèle plus tard. Exigez une décision favorable et vérifiez les champs exacts de l’objet visible. Si le résultat est vide, ne sollicitez aucun modèle. Notre exercice s’arrête à l’entrée proposée et reste indépendant de tout service externe."
+  },
+  {
+    "kind": "steps",
+    "title": "Test the shape and the values",
+    "items": [
+      "Require the exact two keys",
+      "Check the case against the request",
+      "Compare the approved phrase"
+    ],
+    "take": "Test for unexpected additions as well as missing information.",
+    "en": "A weak test might simply check that the excerpt field exists. Such a test would still pass if someone added the entire raw report beside it. Compare the full expected object instead. That catches both unexpected fields and an event copied from another ticket.",
+    "fr": "Un test faible vérifierait seulement la présence du champ d’extrait. Il réussirait encore si quelqu’un ajoutait le rapport entier à côté. Comparez plutôt la totalité de l’objet attendu. Vous détecterez les champs inattendus et les événements copiés depuis un autre ticket."
+  },
+  {
+    "kind": "timeline",
+    "title": "Give the next operator an honest handoff",
+    "items": [
+      "Known | R32 reports a late checkout",
+      "Unknown | Source of the delay",
+      "Next | Request a matching timing trace"
+    ],
+    "take": "Preserve uncertainty when an event cannot prove a cause.",
+    "en": "Try writing the handoff yourself. State the observed symptom and include the case reference. In a separate sentence, say that the cause remains unknown and request a timing trace for the same transaction. That is more useful than inventing a database failure.",
+    "fr": "Essayez de rédiger la transmission. Décrivez le symptôme observé avec la référence du dossier. Dans une autre phrase, précisez que la cause reste inconnue et demandez une trace temporelle de cette transaction. Vous évitez ainsi d’inventer une panne de base de données."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which object belongs in the assistant input?",
+    "items": [
+      "The entire diagnostic document",
+      "Only the approved visible object",
+      "Every report in the folder"
+    ],
+    "take": "Inspect the actual serialized input before any integration.",
+    "en": "A colleague offers three choices for the future integration. The full output contains several test cases, and the folder contains additional notes. What is the smallest approved input that still answers Maya's request? Choose the visible object containing only the case and excerpt.",
+    "fr": "Un collègue propose trois possibilités pour l’intégration future. Le résultat complet contient plusieurs tests et le dossier comporte des notes supplémentaires. Quelle entrée minimale répond à la demande de Maya ? Choisissez l’objet visible qui contient uniquement la référence et l’extrait."
+  },
+  {
+    "kind": "timeline",
+    "title": "Return to your three predictions",
+    "items": [
+      "Name | Rejected before search",
+      "Reference | Ready after content checks",
+      "Reordered | Compare with the first success"
+    ],
+    "take": "Predict the result of a deliberate change.",
+    "en": "Bring back the three boxes you drew at the beginning. We already know what happened to the filename and to Maya's reference. For the last box, imagine physically turning the inventory upside down. Which parts of the result should remain the same?",
+    "fr": "Reprenez les trois cases dessinées au début. Nous connaissons déjà les résultats du nom seul et de la référence de Maya. Pour la dernière case, imaginez retourner complètement l’inventaire. Quelles parties de la réponse devraient rester identiques ?"
+  },
+  {
+    "kind": "code",
+    "title": "Reverse the tuple and compare",
+    "items": [
+      "original = preview('R32')",
+      "again = preview('R32', records[::-1])",
+      "assert original == again"
+    ],
+    "take": "The exercise compares the full result, including the trace.",
+    "en": "The slice with a negative step builds a reversed sequence. We call the same function with the same reference and compare both results directly. Our trace records counts and the chosen case, so its entries also stay identical when the order changes.",
+    "fr": "La tranche avec un pas négatif construit la séquence inversée. Nous appelons la même fonction avec la même référence et comparons directement les résultats. La trace enregistre le nombre de correspondances et la fiche choisie, donc elle reste également identique."
+  },
+  {
+    "kind": "detective",
+    "title": "A trap hidden inside the reversal",
+    "items": [
+      "Cedar starts in the middle."
+    ],
+    "take": "A test can pass without exercising the suspected bug.",
+    "en": "Stop and count the rows on either side of Cedar. Two come before it and two come after it. Reversing five records leaves the middle row in place. A broken implementation that always selected row three could survive this particular test.",
+    "fr": "Arrêtez-vous et comptez les fiches autour de Cedar. Deux la précèdent et deux la suivent. Inverser cinq fiches laisse celle du milieu à sa place. Une fonction incorrecte qui choisirait systématiquement la troisième ligne pourrait donc réussir ce test."
+  },
+  {
+    "kind": "terminal",
+    "title": "Move Cedar to the first position",
+    "items": [
+      "Before  R14 R27 R32 R46 R58",
+      "After   R32 R46 R58 R14 R27",
+      "Wanted  R32 in both lists"
+    ],
+    "take": "Rotate by two positions to move the middle record.",
+    "en": "A stronger test rotates the first two records to the end. Now Cedar moves from third to first. If your function blindly picked the third row, it would return Elm instead. This simple change gives the test a real chance to catch that defect.",
+    "fr": "Un test plus solide déplace les deux premières fiches à la fin. Cedar passe alors de la troisième position à la première. Une fonction choisissant aveuglément la troisième tomberait sur Elm. Cette modification donne au test une vraie chance de détecter ce défaut."
+  },
+  {
+    "kind": "code",
+    "title": "Add a rotation check in a practice copy",
+    "items": [
+      "rotated = records[2:] + records[:2]",
+      "before = preview('R32')",
+      "after = preview('R32', rotated)",
+      "assert before == after"
+    ],
+    "take": "A stronger check deliberately moves the target.",
+    "en": "Inside a working copy of the demo, combine two slices as shown here. The first takes everything from index two onward. The second restores the original first pair at the end. Compare both lookup results with the ordinary equality assertion.",
+    "fr": "Dans une copie de travail, combinez les deux tranches affichées. La première prend tous les éléments à partir de l’indice deux. La seconde replace la première paire à la fin. Comparez les résultats des deux recherches avec une assertion d’égalité."
+  },
+  {
+    "kind": "compare",
+    "title": "A change that should stay invisible",
+    "items": [
+      "Original notes | Operator notes stay local",
+      "New notes | Other private notes"
+    ],
+    "take": "Unrelated local notes must leave the preview unchanged.",
+    "en": "The notes test changes the second line of the Cedar bundle and keeps the first line intact. Look for its visible result beside the original. The two objects match. This demonstrates that the extra line did not influence the preview in this fixture.",
+    "fr": "Le test des notes change la deuxième ligne du rapport de Cedar sans toucher à la première. Comparez le résultat visible à celui de départ. Les deux objets sont identiques. Dans cet exemple, la ligne supplémentaire n’a donc pas influencé l’aperçu."
+  },
+  {
+    "kind": "trace",
+    "title": "Choose the change that should matter",
+    "items": [
+      "Keep | Reference R32",
+      "Change | First line",
+      "Expect | UNAPPROVED"
+    ],
+    "take": "Pair an unchanged outcome with a deliberate failure.",
+    "en": "Now pair that harmless edit with the changed test. Keep Maya's reference and change the approved phrase in the bundle alone. The result switches to unapproved. Together the two tests show which change matters and which change the desk should ignore.",
+    "fr": "Associez cette modification sans conséquence au test de changement. Gardez la référence de Maya et modifiez uniquement la phrase validée dans le rapport. La décision devient défavorable. Les deux tests montrent quelle modification compte et laquelle l’outil devrait ignorer."
+  },
+  {
+    "kind": "quiz",
+    "title": "How do you catch a fixed third-row lookup?",
+    "items": [
+      "Reverse the five rows",
+      "Change only the last note",
+      "Move Cedar out of the middle"
+    ],
+    "take": "Choose a test that would fail on a known bad implementation.",
+    "en": "Think about a faulty lookup that always picks position three. Your target currently occupies that position in a five row list. Which experiment can expose the mistake? Move Cedar out of the middle so the wrong position now contains a different record.",
+    "fr": "Pensez à une fonction défectueuse qui choisit toujours la troisième position. Votre cible occupe actuellement cette position parmi cinq fiches. Quelle expérience pourrait révéler le défaut ? Déplacez Cedar hors du milieu afin qu’une autre fiche se trouve à cette place."
+  },
+  {
+    "kind": "terminal",
+    "title": "Find the ten recorded requests",
+    "items": [
+      "valid  reversed  notes",
+      "duplicate  unknown  name",
+      "restricted  absent",
+      "long  changed"
+    ],
+    "take": "Separate test requests from distinct incident reports.",
+    "en": "Find the tests object inside the printed JSON. It contains ten named requests, although our original inventory has only five reports. Multiple requests deliberately reuse Cedar under different conditions. This distinction matters when someone asks how many incidents your tests actually cover.",
+    "fr": "Repérez l’objet des tests dans le document JSON. Il contient dix demandes nommées pour seulement cinq rapports initiaux. Plusieurs demandes réutilisent volontairement Cedar dans des conditions différentes. Cette distinction compte lorsqu’on demande combien d’incidents vos tests couvrent réellement."
+  },
+  {
+    "kind": "bars",
+    "title": "Three useful counts from one run",
+    "items": [
+      "Test requests | 10",
+      "Local reads | 5",
+      "Ready results | 3"
+    ],
+    "take": "Ten requests produced five local reads and three ready objects.",
+    "en": "Our ten requests produced five local reads and three ready results. Take a moment to identify the two reads that failed to produce a preview. Both needed access to the first line before the desk could determine why it should withhold the content.",
+    "fr": "Nos dix demandes ont produit cinq lectures locales et trois résultats prêts. Prenez un instant pour identifier les deux lectures sans aperçu. Dans les deux cas, l’outil devait consulter la première ligne avant de pouvoir déterminer pourquoi retenir le contenu."
+  },
+  {
+    "kind": "terminal",
+    "title": "Account for every local read",
+    "items": [
+      "valid     READY",
+      "reversed  READY",
+      "notes     READY",
+      "long      OVER_LIMIT",
+      "changed   UNAPPROVED"
+    ],
+    "take": "The last two requests fail after the local read.",
+    "en": "Read the five names from the top of this list. The original, reversed and notes cases all return the same approved event. The long and changed cases stop later. Cross out each read as you find its matching trace in the output.",
+    "fr": "Parcourez les cinq noms de cette liste. Le cas initial, l’ordre inversé et les notes modifiées produisent le même événement validé. La longueur et le texte modifié bloquent ensuite la transmission. Rayez chaque lecture en retrouvant sa trace dans le résultat."
+  },
+  {
+    "kind": "compare",
+    "title": "The same number can describe different things",
+    "items": [
+      "Three successes | Three requests returned a result",
+      "One reference | All three refer to R32"
+    ],
+    "take": "Three successful requests cover one distinct ticket here.",
+    "en": "A dashboard reports three successes. It would be easy to announce that we handled three separate incidents. Check the references before making that claim. All three successful requests in this test group represent the same ticket under different controlled changes.",
+    "fr": "Un tableau de bord affiche trois réussites. On pourrait facilement annoncer le traitement de trois incidents différents. Vérifiez les références avant cette conclusion. Les trois demandes réussies de ce groupe représentent le même ticket soumis à différentes modifications contrôlées."
+  },
+  {
+    "kind": "terminal",
+    "title": "Now run the five original references",
+    "items": [
+      "R14  READY",
+      "R27  READY",
+      "R32  READY",
+      "R46  READY",
+      "R58  RESTRICTED"
+    ],
+    "take": "The statuses section describes a separate set of five lookups.",
+    "en": "Move to the statuses section of the output. This time the demo asks about each original reference once. Four produce ready decisions and one is restricted. Avoid combining this separate inventory sweep with the ten requests in the previous test group.",
+    "fr": "Passez à la section des états dans le résultat. Cette fois, la démonstration interroge chaque référence initiale une seule fois. Quatre décisions sont favorables et une restriction apparaît. Gardez cette vérification distincte des dix demandes du groupe précédent."
+  },
+  {
+    "kind": "steps",
+    "title": "Write a useful test summary",
+    "items": [
+      "Name the ten-request suite",
+      "Report decisions and read events",
+      "Identify repeated case references"
+    ],
+    "take": "Counts need a defined population and a clear unit.",
+    "en": "Try reporting the result to Maya in plain language. The ten request suite produced three approved previews for one reference, and two additional reads were withheld. The five other requests stopped earlier. That summary gives her both the outcome and the scope.",
+    "fr": "Expliquez maintenant le résultat à Maya en termes simples. Parmi dix demandes, trois aperçus ont été validés pour une référence et deux autres lectures ont été retenues. Les cinq demandes restantes ont bloqué plus tôt. Maya connaît le résultat et sa portée."
+  },
+  {
+    "kind": "detective",
+    "title": "What the counters cannot promise",
+    "items": [
+      "Do real reports work like this?"
+    ],
+    "take": "A synthetic test suite cannot measure real-world reliability.",
+    "en": "These ten cases were chosen to exercise particular branches. They say nothing about how often a real help desk encounters duplicate references or restricted records. To estimate those rates, you would need an appropriately sampled set of approved operational observations.",
+    "fr": "Ces dix cas ont été choisis pour parcourir certaines branches. Ils ne mesurent pas la fréquence réelle des doublons ou des restrictions dans un service de support. Pour estimer ces fréquences, il faudrait un échantillon adapté d’observations opérationnelles autorisées."
+  },
+  {
+    "kind": "quiz",
+    "title": "How many different cases passed the ten tests?",
+    "items": [
+      "One approved reference",
+      "Three approved references",
+      "Five approved references"
+    ],
+    "take": "Count distinct references among ready results.",
+    "en": "Focus only on the ten named test requests. Ignore the separate sweep of all five references. How many different case references appear among the ready results? Only one reference appears because every successful variation in that group uses Maya's ticket.",
+    "fr": "Concentrez-vous sur les dix demandes de test nommées. Écartez la vérification séparée des cinq références. Combien de références distinctes apparaissent parmi les résultats prêts ? Une seule référence apparaît puisque toutes les variantes réussies de ce groupe utilisent le ticket de Maya."
+  },
+  {
+    "kind": "detective",
+    "title": "Your turn at the desk",
+    "items": [
+      "A fourth folder arrives late."
+    ],
+    "take": "Choose the next check before opening a report.",
+    "en": "A late handoff arrives from another team. Their note says to open the report in the fourth folder. You know the inventory can be reordered, and they provide no ticket reference. Pause the lesson and write the first question you would ask.",
+    "fr": "Une autre équipe envoie une transmission tardive. Sa note demande d’ouvrir le rapport du quatrième dossier. Vous savez que l’ordre peut changer et aucune référence n’est fournie. Mettez la leçon en pause et écrivez la première question que vous poseriez."
+  },
+  {
+    "kind": "route",
+    "title": "Replace the position with a reference",
+    "items": [
+      "Ask | Which case?",
+      "Reply | R46",
+      "Lookup | Delta"
+    ],
+    "take": "Confirm the reference before considering the approved line.",
+    "en": "Ask the sender for the case reference. Suppose they confirm R forty six. The inventory points to Delta, and our separate status sweep marked it ready. Before reading the next screen, predict the two fields that a call for Delta should return.",
+    "fr": "Demandez la référence à la personne qui a transmis la note. Elle confirme R quarante-six. L’inventaire indique Delta et la vérification séparée l’a déclaré prêt. Avant l’écran suivant, prévoyez les deux champs que devrait retourner une demande pour Delta."
+  },
+  {
+    "kind": "code",
+    "title": "Inspect Delta in a local Python session",
+    "items": [
+      "from demo import preview",
+      "result = preview('R46')",
+      "print(result['visible'])"
+    ],
+    "take": "Use a trusted copy of the supplied lab in its own directory.",
+    "en": "In a Python session inside your practice folder, import the preview function from the supplied demo. Call it with the confirmed reference and print only the visible object. You should see the case field alongside an excerpt describing a cache miss.",
+    "fr": "Dans une session Python ouverte dans le dossier d’exercice, importez la fonction d’aperçu depuis la démonstration fournie. Utilisez la référence confirmée et affichez seulement l’objet visible. Vous devriez voir la référence accompagnée d’un extrait signalant une absence dans le cache."
+  },
+  {
+    "kind": "compare",
+    "title": "What can you tell the next engineer?",
+    "items": [
+      "Supported | The record reports a cache miss",
+      "Unsupported | The cache caused the outage"
+    ],
+    "take": "A symptom is an observation, not a root cause.",
+    "en": "The phrase cache miss describes one reported event. It does not tell us how often the event occurred, whether a fallback succeeded, or why checkout slowed down. Ask for the matching request timeline before linking Delta's event to Maya's separate ticket.",
+    "fr": "L’absence dans le cache décrit un événement signalé. Elle ne précise ni sa fréquence, ni la réussite du traitement de secours, ni la cause du ralentissement. Demandez la chronologie de la requête avant de relier cet événement au ticket distinct de Maya."
+  },
+  {
+    "kind": "timeline",
+    "title": "Build one more regression test",
+    "items": [
+      "Start | Choose Delta as the target",
+      "Change | Move Delta to the first row",
+      "Check | Expect the same visible result"
+    ],
+    "take": "Move a different target and verify its exact payload.",
+    "en": "For your final practical task, move Delta to the first row in a copy of the inventory. Keep every reference and approved phrase unchanged. Run the lookup again and compare both visible objects. Which error would a comparison of the ready states alone miss?",
+    "fr": "Pour ce dernier exercice, déplacez Delta en première position dans une copie de l’inventaire. Conservez chaque référence et chaque phrase validée. Relancez la recherche et comparez les objets visibles. Quelle erreur échapperait à une simple comparaison des décisions favorables ?"
+  },
+  {
+    "kind": "code",
+    "title": "Check both identity and meaning",
+    "items": [
+      "from demo import records, preview",
+      "shift = records[3:] + records[:3]",
+      "out = preview('R46', shift)",
+      "assert out['visible'] == {",
+      "    'case': 'R46', 'excerpt': 'cache miss'",
+      "}"
+    ],
+    "take": "Two different records can both be ready.",
+    "en": "A faulty implementation could return another permitted record with a perfectly valid ready state. The assertion on screen catches that mistake. It checks both the returned reference and the actual event text, so a swapped excerpt would also fail the exercise.",
+    "fr": "Une fonction incorrecte pourrait retourner une autre fiche autorisée avec une décision parfaitement favorable. L’assertion affichée détecte cette erreur. Elle contrôle la référence retournée et le texte de l’événement, donc un extrait échangé ferait également échouer l’exercice."
+  },
+  {
+    "kind": "steps",
+    "title": "Review the boundaries you built",
+    "items": [
+      "Request a stable identity",
+      "Check uniqueness and permission",
+      "Compare the exact visible payload"
+    ],
+    "take": "Keep the fixture, the trace and the expected result together.",
+    "en": "Keep the original fixture, your new rotation test and the expected preview together. Another operator can now reproduce your reasoning without receiving a real report. In the next investigation, an assistant scores perfectly for an unexpected reason hidden inside a metadata field.",
+    "fr": "Gardez ensemble les données initiales, votre test de rotation et l’aperçu attendu. Un autre opérateur pourra reproduire votre raisonnement sans recevoir de véritable rapport. Dans la prochaine enquête, un assistant obtient un score parfait grâce à une réponse cachée dans les métadonnées."
+  },
+  {
+    "kind": "quiz",
+    "title": "What proves the right attachment was selected?",
+    "items": [
+      "A green ready badge",
+      "Matching case and approved event",
+      "A familiar filename"
+    ],
+    "take": "Verify identity and content under a changed ordering.",
+    "en": "One last decision before you leave the desk. A familiar name and a green status appear beside the attachment. What evidence would you keep for a reviewer? Keep the exact case and approved event together with the test that moved the record.",
+    "fr": "Une dernière décision avant de quitter le poste. Un nom familier et un voyant vert apparaissent près de la pièce jointe. Quelle preuve garderiez-vous pour la relecture ? Conservez la référence et l’événement validé avec le test qui a déplacé la fiche."
+  }
+]

@@ -1,0 +1,6162 @@
+{
+ "M0001": {
+  "title": [
+   "Checkout on the wrong port",
+   "Paiement sur le mauvais port"
+  ],
+  "beats": [
+   [
+    "flow",
+    [
+     "Checkout",
+     "Paiement"
+    ],
+    [
+     "Gateway",
+     "Passerelle"
+    ],
+    [
+     "Port 8081",
+     "Port 8081"
+    ],
+    [
+     "Cart listens on 8080",
+     "Le panier écoute sur 8080"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "Gateway",
+     "Passerelle"
+    ],
+    [
+     "8080 · cart",
+     "8080 · panier"
+    ],
+    [
+     "8081 · empty",
+     "8081 · libre"
+    ],
+    [
+     "A port selects a listener",
+     "Le port désigne un service"
+    ],
+    "blue"
+   ],
+   [
+    "compare",
+    [
+     "Direct · 8080",
+     "Direct · 8080"
+    ],
+    [
+     "Proxy · 8081",
+     "Proxy · 8081"
+    ],
+    [
+     "HTTP 503",
+     "HTTP 503"
+    ],
+    [
+     "Follow each request ID",
+     "Suivez chaque identifiant de requête"
+    ],
+    "red"
+   ],
+   [
+    "flow",
+    [
+     "Gateway",
+     "Passerelle"
+    ],
+    [
+     "Port 8080",
+     "Port 8080"
+    ],
+    [
+     "HTTP 200",
+     "HTTP 200"
+    ],
+    [
+     "Same cart, corrected target",
+     "Même panier, cible corrigée"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "4 requests",
+     "4 requêtes"
+    ],
+    [
+     "1–3 · 8081",
+     "1–3 · 8081"
+    ],
+    [
+     "4 · 8080",
+     "4 · 8080"
+    ],
+    [
+     "How many new cart hits?",
+     "Combien d’accès au panier ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "1–3 · 0 hits",
+     "1–3 · 0 accès"
+    ],
+    [
+     "4 · 1 hit",
+     "4 · 1 accès"
+    ],
+    [
+     "Total · 1",
+     "Total · 1"
+    ],
+    [
+     "Only request four reaches the cart",
+     "Seule la quatrième atteint le panier"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 200",
+     "Direct · 200"
+    ],
+    [
+     "Port · 8080",
+     "Port · 8080"
+    ],
+    [
+     "Hits · 1",
+     "Accès · 1"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 200",
+     "Direct · 200"
+    ],
+    [
+     "Port · 8080",
+     "Port · 8080"
+    ],
+    [
+     "Hits · 0",
+     "Accès · 0"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 200",
+     "Direct · 200"
+    ],
+    [
+     "Port · 8080",
+     "Port · 8080"
+    ],
+    [
+     "Hits · 0",
+     "Accès · 0"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 200",
+     "Direct · 200"
+    ],
+    [
+     "Port · ?",
+     "Port · ?"
+    ],
+    [
+     "Hits · 1",
+     "Accès · 1"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 200",
+     "Direct · 200"
+    ],
+    [
+     "Port · ?",
+     "Port · ?"
+    ],
+    [
+     "Hits · 0",
+     "Accès · 0"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "HTTP 502",
+     "HTTP 502"
+    ],
+    [
+     "#2 + #4",
+     "#2 + #4"
+    ],
+    [
+     "Port 8181",
+     "Port 8181"
+    ],
+    [
+     "Where would you intervene?",
+     "Où intervenir ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "Direct · 5/5",
+     "Direct · 5/5"
+    ],
+    [
+     "Proxy · 3/5",
+     "Proxy · 3/5"
+    ],
+    [
+     "Retry · 8180",
+     "Rejeu · 8180"
+    ],
+    [
+     "Compare the response bodies",
+     "Comparez le contenu des réponses"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Checkout · 200",
+     "Paiement · 200"
+    ],
+    [
+     "Cart hits · 0",
+     "Panier · 0 accès"
+    ],
+    [
+     "Request ID ?",
+     "ID de requête ?"
+    ],
+    [
+     "Did the request reach the cart?",
+     "Le panier a-t-il reçu la requête ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Gateway log",
+     "Log passerelle"
+    ],
+    [
+     "Request ID",
+     "ID de requête"
+    ],
+    [
+     "Cart log",
+     "Log panier"
+    ],
+    [
+     "Trace the same ID across both logs",
+     "Retrouvez le même ID dans les deux logs"
+    ],
+    "green"
+   ]
+  ]
+ },
+ "M0003": {
+  "title": [
+   "The missing book",
+   "Le livre introuvable"
+  ],
+  "beats": [
+   [
+    "compare",
+    [
+     "/books/Atlas",
+     "/books/Atlas"
+    ],
+    [
+     "/book/Atlas",
+     "/book/Atlas"
+    ],
+    [
+     "Kiosk · 404",
+     "Borne · 404"
+    ],
+    [
+     "Look closely at the two paths",
+     "Regardez les deux chemins"
+    ],
+    "red"
+   ],
+   [
+    "flow",
+    [
+     "Kiosk",
+     "Borne"
+    ],
+    [
+     "Proxy",
+     "Proxy"
+    ],
+    [
+     "HTTP 404",
+     "HTTP 404"
+    ],
+    [
+     "The catalogue never saw the request",
+     "Aucune requête reçue par le catalogue"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "Python proxy",
+     "Proxy Python"
+    ],
+    [
+     "Replica A",
+     "Réplique A"
+    ],
+    [
+     "Replica B",
+     "Réplique B"
+    ],
+    [
+     "Trace a single book ID",
+     "Suivez le code d’un seul livre"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "/books/Atlas",
+     "/books/Atlas"
+    ],
+    [
+     "Proxy",
+     "Proxy"
+    ],
+    [
+     "Atlas",
+     "Atlas"
+    ],
+    [
+     "An unknown book still returns 404",
+     "Un livre inconnu renvoie encore 404"
+    ],
+    "green"
+   ],
+   [
+    "branch",
+    [
+     "6 requests",
+     "6 requêtes"
+    ],
+    [
+     "3 × /book/",
+     "3 × /book/"
+    ],
+    [
+     "3 × /books/",
+     "3 × /books/"
+    ],
+    [
+     "How many catalogue lookups?",
+     "Combien de recherches au catalogue ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "/book/ · 0",
+     "/book/ · 0"
+    ],
+    [
+     "/books/ · 3",
+     "/books/ · 3"
+    ],
+    [
+     "Total · 3",
+     "Total · 3"
+    ],
+    [
+     "Only the plural route matches",
+     "Seul le chemin au pluriel correspond"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Staff · Atlas",
+     "Équipe · Atlas"
+    ],
+    [
+     "Kiosk · Atlas",
+     "Borne · Atlas"
+    ],
+    [
+     "Missing · 404",
+     "Absent · 404"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Staff · Atlas",
+     "Équipe · Atlas"
+    ],
+    [
+     "Kiosk · Atlas",
+     "Borne · Atlas"
+    ],
+    [
+     "Missing · ?",
+     "Absent · ?"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Staff · Atlas",
+     "Équipe · Atlas"
+    ],
+    [
+     "Kiosk · Atlas",
+     "Borne · Atlas"
+    ],
+    [
+     "Missing · 404",
+     "Absent · 404"
+    ],
+    [
+     "Full record verified",
+     "Relevé complet vérifié"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Staff · Index",
+     "Équipe · Index"
+    ],
+    [
+     "Kiosk · Atlas",
+     "Borne · Atlas"
+    ],
+    [
+     "Missing · 404",
+     "Absent · 404"
+    ],
+    [
+     "What if one value disappears?",
+     "Et si une valeur disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Staff · Index",
+     "Équipe · Index"
+    ],
+    [
+     "Kiosk · Atlas",
+     "Borne · Atlas"
+    ],
+    [
+     "Missing · ?",
+     "Absent · ?"
+    ],
+    [
+     "One mismatch is enough to reject",
+     "Un seul écart justifie le refus"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Proxy · 502",
+     "Proxy · 502"
+    ],
+    [
+     "#2 + #4",
+     "#2 + #4"
+    ],
+    [
+     "Port 8181",
+     "Port 8181"
+    ],
+    [
+     "What links the two failures?",
+     "Que partagent les deux échecs ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "Direct · 5/5",
+     "Direct · 5/5"
+    ],
+    [
+     "Proxy · 3/5",
+     "Proxy · 3/5"
+    ],
+    [
+     "Test · 8180",
+     "Test · 8180"
+    ],
+    [
+     "Repeat the same five pairs",
+     "Rejouez les cinq mêmes paires"
+    ],
+    "blue"
+   ],
+   [
+    "branch",
+    [
+     "HTTP 200",
+     "HTTP 200"
+    ],
+    [
+     "Atlas ?",
+     "Atlas ?"
+    ],
+    [
+     "Home page ?",
+     "Accueil ?"
+    ],
+    [
+     "Is the right book on screen?",
+     "Est-ce le bon livre à l’écran ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "HTTP 200",
+     "HTTP 200"
+    ],
+    [
+     "Book ID · Atlas",
+     "Livre · Atlas"
+    ],
+    [
+     "/books/Atlas",
+     "/books/Atlas"
+    ],
+    [
+     "Check the ID inside the response",
+     "Vérifiez l’ID dans la réponse"
+    ],
+    "green"
+   ]
+  ]
+ },
+ "M0005": {
+  "title": [
+   "Green deploy, broken checkout",
+   "Déploiement vert, paiement KO"
+  ],
+  "beats": [
+   [
+    "flow",
+    [
+     "Checkout",
+     "Paiement"
+    ],
+    [
+     "Port 8181",
+     "Port 8181"
+    ],
+    [
+     "HTTP 502",
+     "HTTP 502"
+    ],
+    [
+     "Requests 2 and 4 fail",
+     "Les requêtes 2 et 4 échouent"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "Release",
+     "Version"
+    ],
+    [
+     "Rollout · OK",
+     "Déploiement · OK"
+    ],
+    [
+     "Route ?",
+     "Route ?"
+    ],
+    [
+     "Test what the customer sees",
+     "Testez ce que voit le client"
+    ],
+    "blue"
+   ],
+   [
+    "compare",
+    [
+     "5 pairs",
+     "5 paires"
+    ],
+    [
+     "#1,3,5 · 8180",
+     "#1,3,5 · 8180"
+    ],
+    [
+     "#2,4 · 8181",
+     "#2,4 · 8181"
+    ],
+    [
+     "Keep the same request IDs",
+     "Gardez les mêmes ID de requête"
+    ],
+    "blue"
+   ],
+   [
+    "compare",
+    [
+     "Direct · 5/5",
+     "Direct · 5/5"
+    ],
+    [
+     "Proxy · 3/5",
+     "Proxy · 3/5"
+    ],
+    [
+     "Retry · 8180",
+     "Rejeu · 8180"
+    ],
+    [
+     "Compare the response bodies",
+     "Comparez le contenu des réponses"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "10 requests",
+     "10 requêtes"
+    ],
+    [
+     "#5 · 8181",
+     "#5 · 8181"
+    ],
+    [
+     "#10 · 8181",
+     "#10 · 8181"
+    ],
+    [
+     "How many requests succeed?",
+     "Combien de requêtes aboutissent ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "200 × 8",
+     "200 × 8"
+    ],
+    [
+     "502 × 2",
+     "502 × 2"
+    ],
+    [
+     "8 / 10",
+     "8 / 10"
+    ],
+    [
+     "Same release, different impact",
+     "Même version, effet différent"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 5",
+     "Direct · 5"
+    ],
+    [
+     "Proxy · 3",
+     "Proxy · 3"
+    ],
+    [
+     "Errors · 2",
+     "Erreurs · 2"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 5",
+     "Direct · 5"
+    ],
+    [
+     "Proxy · 5",
+     "Proxy · 5"
+    ],
+    [
+     "Errors · 2",
+     "Erreurs · 2"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 5",
+     "Direct · 5"
+    ],
+    [
+     "Proxy · 5",
+     "Proxy · 5"
+    ],
+    [
+     "Errors · 2",
+     "Erreurs · 2"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 5",
+     "Direct · 5"
+    ],
+    [
+     "Proxy · 3",
+     "Proxy · 3"
+    ],
+    [
+     "Errors · ?",
+     "Erreurs · ?"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Direct · 5",
+     "Direct · 5"
+    ],
+    [
+     "Proxy · 5",
+     "Proxy · 5"
+    ],
+    [
+     "Errors · ?",
+     "Erreurs · ?"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "compare",
+    [
+     "Atlas · DNS ?",
+     "Atlas · DNS ?"
+    ],
+    [
+     "Birch · 0",
+     "Birch · 0"
+    ],
+    [
+     "Cedar · TCP ?",
+     "Cedar · TCP ?"
+    ],
+    [
+     "Three timeouts. Where do they start?",
+     "Trois délais dépassés. Où chercher ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Atlas · DNS",
+     "Atlas · DNS"
+    ],
+    [
+     "Birch · 0 targets",
+     "Birch · 0 cible"
+    ],
+    [
+     "Cedar · port",
+     "Cedar · port"
+    ],
+    [
+     "Check the first failure per service",
+     "Premier échec de chaque service"
+    ],
+    "blue"
+   ],
+   [
+    "branch",
+    [
+     "Checkout",
+     "Paiement"
+    ],
+    [
+     "Direct · 5/5",
+     "Direct · 5/5"
+    ],
+    [
+     "Proxy · ?",
+     "Proxy · ?"
+    ],
+    [
+     "Would you close the incident?",
+     "Clôtureriez-vous l’incident ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Customer",
+     "Client"
+    ],
+    [
+     "Proxy",
+     "Proxy"
+    ],
+    [
+     "Checkout",
+     "Paiement"
+    ],
+    [
+     "Verify the full customer route",
+     "Vérifiez le trajet complet du client"
+    ],
+    "green"
+   ]
+  ]
+ },
+ "M0007": {
+  "title": [
+   "Three identical timeouts",
+   "Trois délais dépassés"
+  ],
+  "beats": [
+   [
+    "compare",
+    [
+     "Atlas · DNS ?",
+     "Atlas · DNS ?"
+    ],
+    [
+     "Birch · 0",
+     "Birch · 0"
+    ],
+    [
+     "Cedar · port ×",
+     "Cedar · port ×"
+    ],
+    [
+     "Same symptom, three first failures",
+     "Un symptôme, trois échecs distincts"
+    ],
+    "red"
+   ],
+   [
+    "flow",
+    [
+     "DNS",
+     "DNS"
+    ],
+    [
+     "Targets",
+     "Cibles"
+    ],
+    [
+     "Connection",
+     "Connexion"
+    ],
+    [
+     "Stop at the first unmet condition",
+     "Arrêt au premier prérequis manquant"
+    ],
+    "blue"
+   ],
+   [
+    "stack",
+    [
+     "Resolve name",
+     "Résoudre le nom"
+    ],
+    [
+     "Count backends",
+     "Compter les cibles"
+    ],
+    [
+     "Test port",
+     "Tester le port"
+    ],
+    [
+     "Replay the Python smoke test",
+     "Rejouez le test Python"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Atlas · DNS",
+     "Atlas · DNS"
+    ],
+    [
+     "Birch · 0 targets",
+     "Birch · 0 cible"
+    ],
+    [
+     "Cedar · port",
+     "Cedar · port"
+    ],
+    [
+     "Investigate the port for Cedar",
+     "Vérifiez le port de Cedar"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Atlas",
+     "Atlas"
+    ],
+    [
+     "DNS · OK",
+     "DNS · OK"
+    ],
+    [
+     "Targets · 0",
+     "Cibles · 0"
+    ],
+    [
+     "Where does Atlas stop now?",
+     "Où Atlas s’arrête-t-il maintenant ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "Atlas · 0",
+     "Atlas · 0"
+    ],
+    [
+     "Birch · 0",
+     "Birch · 0"
+    ],
+    [
+     "Cedar · port",
+     "Cedar · port"
+    ],
+    [
+     "Atlas now stops at discovery",
+     "Atlas bloque à la découverte"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Atlas · DNS",
+     "Atlas · DNS"
+    ],
+    [
+     "Birch · 0",
+     "Birch · 0"
+    ],
+    [
+     "Cedar · connect",
+     "Cedar · connect"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Atlas · DNS",
+     "Atlas · DNS"
+    ],
+    [
+     "Birch · ?",
+     "Birch · ?"
+    ],
+    [
+     "Cedar · connect",
+     "Cedar · connect"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Atlas · DNS",
+     "Atlas · DNS"
+    ],
+    [
+     "Birch · 0",
+     "Birch · 0"
+    ],
+    [
+     "Cedar · connect",
+     "Cedar · connect"
+    ],
+    [
+     "Full record verified",
+     "Relevé complet vérifié"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Atlas · TCP",
+     "Atlas · TCP"
+    ],
+    [
+     "Birch · 0",
+     "Birch · 0"
+    ],
+    [
+     "Cedar · connect",
+     "Cedar · connect"
+    ],
+    [
+     "What if one value disappears?",
+     "Et si une valeur disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Atlas · TCP",
+     "Atlas · TCP"
+    ],
+    [
+     "Birch · ?",
+     "Birch · ?"
+    ],
+    [
+     "Cedar · connect",
+     "Cedar · connect"
+    ],
+    [
+     "One mismatch is enough to reject",
+     "Un seul écart justifie le refus"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "External · KO",
+     "Externe · KO"
+    ],
+    [
+     "5 reports",
+     "5 rapports"
+    ],
+    [
+     "T4 · request ID",
+     "T4 · ID requête"
+    ],
+    [
+     "Which evidence belongs together?",
+     "Quelles preuves vont ensemble ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "Internal · OK",
+     "Interne · OK"
+    ],
+    [
+     "External · KO",
+     "Externe · KO"
+    ],
+    [
+     "T4 · ID match",
+     "T4 · même ID"
+    ],
+    [
+     "Keep checkout open and attach T4",
+     "Paiement à suivre, joindre T4"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Birch",
+     "Birch"
+    ],
+    [
+     "DNS · OK",
+     "DNS · OK"
+    ],
+    [
+     "Targets · ?",
+     "Cibles · ?"
+    ],
+    [
+     "What if the count is hidden?",
+     "Et si le nombre est masqué ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "0 · empty",
+     "0 · vide"
+    ],
+    [
+     "? · unknown",
+     "? · inconnu"
+    ],
+    [
+     "Birch · ?",
+     "Birch · ?"
+    ],
+    [
+     "A missing count cannot prove zero",
+     "Une mesure absente ne prouve pas zéro"
+    ],
+    "blue"
+   ]
+  ]
+ },
+ "M0009": {
+  "title": [
+   "Five files, one preview",
+   "Cinq fichiers, un aperçu"
+  ],
+  "beats": [
+   [
+    "compare",
+    [
+     "5 reports",
+     "5 rapports"
+    ],
+    [
+     "Same name",
+     "Même nom"
+    ],
+    [
+     "R32 · preview",
+     "R32 · aperçu"
+    ],
+    [
+     "Which record permits a preview?",
+     "Quel dossier autorise un aperçu ?"
+    ],
+    "red"
+   ],
+   [
+    "flow",
+    [
+     "Record ID",
+     "ID de dossier"
+    ],
+    [
+     "Permission",
+     "Autorisation"
+    ],
+    [
+     "Excerpt",
+     "Extrait"
+    ],
+    [
+     "The incident controls access",
+     "L’incident détermine l’accès"
+    ],
+    "blue"
+   ],
+   [
+    "stack",
+    [
+     "Select ID",
+     "Choisir un ID"
+    ],
+    [
+     "Locate record",
+     "Trouver la fiche"
+    ],
+    [
+     "Check excerpt",
+     "Vérifier l’extrait"
+    ],
+    [
+     "Build a local preview in Python",
+     "Créez un aperçu local en Python"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "R32",
+     "R32"
+    ],
+    [
+     "1 match",
+     "1 résultat"
+    ],
+    [
+     "checkout late",
+     "checkout late"
+    ],
+    [
+     "Only two approved words appear",
+     "Deux mots autorisés à l’écran"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "File 6",
+     "Fichier 6"
+    ],
+    [
+     "R36",
+     "R36"
+    ],
+    [
+     "checkout late",
+     "checkout late"
+    ],
+    [
+     "Can R36 display the copied words?",
+     "R36 peut-il afficher les mots copiés ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "R32 · allowed",
+     "R32 · autorisé"
+    ],
+    [
+     "R36 · blocked",
+     "R36 · bloqué"
+    ],
+    [
+     "Empty preview",
+     "Aperçu vide"
+    ],
+    [
+     "Permission belongs to the record",
+     "L’autorisation dépend de la fiche"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Ticket · R32",
+     "Ticket · R32"
+    ],
+    [
+     "IDs · 1",
+     "ID · 1"
+    ],
+    [
+     "Text · yes",
+     "Texte · oui"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Ticket · R31",
+     "Ticket · R31"
+    ],
+    [
+     "IDs · 1",
+     "ID · 1"
+    ],
+    [
+     "Text · yes",
+     "Texte · oui"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Ticket · R31",
+     "Ticket · R31"
+    ],
+    [
+     "IDs · 1",
+     "ID · 1"
+    ],
+    [
+     "Text · yes",
+     "Texte · oui"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Ticket · R32",
+     "Ticket · R32"
+    ],
+    [
+     "IDs · 1",
+     "ID · 1"
+    ],
+    [
+     "Text · ?",
+     "Texte · ?"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Ticket · R31",
+     "Ticket · R31"
+    ],
+    [
+     "IDs · 1",
+     "ID · 1"
+    ],
+    [
+     "Text · ?",
+     "Texte · ?"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "4 tickets",
+     "4 tickets"
+    ],
+    [
+     "Mira",
+     "Mira"
+    ],
+    [
+     "Score · 4/4",
+     "Score · 4/4"
+    ],
+    [
+     "Which clue drove the prediction?",
+     "Quel indice explique la prédiction ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Keep symptoms",
+     "Symptômes fixes"
+    ],
+    [
+     "Shuffle names",
+     "Mélanger les noms"
+    ],
+    [
+     "Compare labels",
+     "Comparer les choix"
+    ],
+    [
+     "Test whether the labels stay stable",
+     "Vérifiez la stabilité du classement"
+    ],
+    "blue"
+   ],
+   [
+    "branch",
+    [
+     "R32 ?",
+     "R32 ?"
+    ],
+    [
+     "Row A · R32",
+     "Ligne A · R32"
+    ],
+    [
+     "Row B · R32",
+     "Ligne B · R32"
+    ],
+    [
+     "Can both rows use one approval?",
+     "Un accord couvre-t-il les deux lignes ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "R32",
+     "R32"
+    ],
+    [
+     "2 matches",
+     "2 résultats"
+    ],
+    [
+     "Empty preview",
+     "Aperçu vide"
+    ],
+    [
+     "Require a unique match",
+     "Exigez une seule correspondance"
+    ],
+    "red"
+   ]
+  ]
+ },
+ "M0011": {
+  "title": [
+   "The perfect score trap",
+   "Le piège du score parfait"
+  ],
+  "beats": [
+   [
+    "flow",
+    [
+     "Mira",
+     "Mira"
+    ],
+    [
+     "Storage",
+     "Stockage"
+    ],
+    [
+     "4 / 4",
+     "4 / 4"
+    ],
+    [
+     "Did the model read any symptoms?",
+     "Le modèle a-t-il lu les symptômes ?"
+    ],
+    "gold"
+   ],
+   [
+    "branch",
+    [
+     "Ticket",
+     "Ticket"
+    ],
+    [
+     "Owner name",
+     "Responsable"
+    ],
+    [
+     "Symptom",
+     "Symptôme"
+    ],
+    [
+     "Change one clue at a time",
+     "Changez un indice à la fois"
+    ],
+    "blue"
+   ],
+   [
+    "compare",
+    [
+     "Name visible",
+     "Nom visible"
+    ],
+    [
+     "Name hidden",
+     "Nom masqué"
+    ],
+    [
+     "Names shuffled",
+     "Noms mélangés"
+    ],
+    [
+     "Predict before running the test",
+     "Prédisez avant de lancer le test"
+    ],
+    "blue"
+   ],
+   [
+    "stack",
+    [
+     "Same symptoms",
+     "Mêmes symptômes"
+    ],
+    [
+     "Shuffle names",
+     "Mélanger les noms"
+    ],
+    [
+     "Stable labels",
+     "Résultats stables"
+    ],
+    [
+     "Hold unreadable cases for review",
+     "Gardez les cas illisibles pour examen"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "2 tickets",
+     "2 tickets"
+    ],
+    [
+     "Owner hidden",
+     "Nom masqué"
+    ],
+    [
+     "Same symptoms",
+     "Mêmes symptômes"
+    ],
+    [
+     "Will the labels change?",
+     "Les catégories vont-elles changer ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "A · storage",
+     "A · stockage"
+    ],
+    [
+     "B · storage",
+     "B · stockage"
+    ],
+    [
+     "2 / 2",
+     "2 / 2"
+    ],
+    [
+     "Symptoms still supply the evidence",
+     "Les symptômes fournissent la preuve"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Stable · yes",
+     "Stable · oui"
+    ],
+    [
+     "Leak · no",
+     "Fuite · non"
+    ],
+    [
+     "Held · yes",
+     "Suspendu · oui"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Stable · ?",
+     "Stable · ?"
+    ],
+    [
+     "Leak · no",
+     "Fuite · non"
+    ],
+    [
+     "Held · yes",
+     "Suspendu · oui"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Stable · yes",
+     "Stable · oui"
+    ],
+    [
+     "Leak · no",
+     "Fuite · non"
+    ],
+    [
+     "Held · yes",
+     "Suspendu · oui"
+    ],
+    [
+     "Full record verified",
+     "Relevé complet vérifié"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Stable · yes",
+     "Stable · oui"
+    ],
+    [
+     "Leak · yes",
+     "Fuite · oui"
+    ],
+    [
+     "Held · yes",
+     "Suspendu · oui"
+    ],
+    [
+     "What if one value disappears?",
+     "Et si une valeur disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Stable · ?",
+     "Stable · ?"
+    ],
+    [
+     "Leak · yes",
+     "Fuite · oui"
+    ],
+    [
+     "Held · yes",
+     "Suspendu · oui"
+    ],
+    [
+     "One mismatch is enough to reject",
+     "Un seul écart justifie le refus"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "6 × report.txt",
+     "6 × report.txt"
+    ],
+    [
+     "4 clear",
+     "4 clairs"
+    ],
+    [
+     "2 uncertain",
+     "2 incertains"
+    ],
+    [
+     "How much text does routing require?",
+     "Quel texte suffit pour orienter ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "4 correct",
+     "4 corrects"
+    ],
+    [
+     "2 held",
+     "2 en attente"
+    ],
+    [
+     "0 errors",
+     "0 erreur"
+    ],
+    [
+     "Send unclear excerpts for review",
+     "Faites relire les extraits ambigus"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Any ticket",
+     "Tout ticket"
+    ],
+    [
+     "Storage only",
+     "Stockage seul"
+    ],
+    [
+     "After shuffle ?",
+     "Après mélange ?"
+    ],
+    [
+     "Can a constant guess survive?",
+     "Une réponse constante peut-elle tenir ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Mira",
+     "Mira"
+    ],
+    [
+     "Network issue",
+     "Panne réseau"
+    ],
+    [
+     "Storage ×",
+     "Stockage ×"
+    ],
+    [
+     "Challenge the shortcut with a new case",
+     "Testez le raccourci sur un cas inédit"
+    ],
+    "red"
+   ]
+  ]
+ },
+ "M0013": {
+  "title": [
+   "Routing six identical files",
+   "Six fichiers, un même nom"
+  ],
+  "beats": [
+   [
+    "branch",
+    [
+     "6 × report.txt",
+     "6 × report.txt"
+    ],
+    [
+     "4 clear clues",
+     "4 indices nets"
+    ],
+    [
+     "2 unclear",
+     "2 ambigus"
+    ],
+    [
+     "What does the reviewer need?",
+     "Que faut-il montrer pour la revue ?"
+    ],
+    "gold"
+   ],
+   [
+    "branch",
+    [
+     "Excerpt",
+     "Extrait"
+    ],
+    [
+     "Service known",
+     "Service connu"
+    ],
+    [
+     "Review",
+     "À examiner"
+    ],
+    [
+     "Only assign when the clue is clear",
+     "N’affectez que les cas clairs"
+    ],
+    "blue"
+   ],
+   [
+    "compare",
+    [
+     "Filenames",
+     "Noms de fichiers"
+    ],
+    [
+     "Excerpts",
+     "Extraits"
+    ],
+    [
+     "Local rules",
+     "Règles locales"
+    ],
+    [
+     "Count correct, wrong and held cases",
+     "Comptez succès, erreurs et attentes"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "4 assigned",
+     "4 affectés"
+    ],
+    [
+     "2 held",
+     "2 en attente"
+    ],
+    [
+     "0 errors",
+     "0 erreur"
+    ],
+    [
+     "All six reports accounted for",
+     "Les six rapports sont comptabilisés"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "4 clear",
+     "4 clairs"
+    ],
+    [
+     "Mask 1 service",
+     "Masquer 1 service"
+    ],
+    [
+     "6 reports",
+     "6 rapports"
+    ],
+    [
+     "Predict the new split",
+     "Prévoyez la nouvelle répartition"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "3 assigned",
+     "3 affectés"
+    ],
+    [
+     "3 held",
+     "3 en attente"
+    ],
+    [
+     "Total · 6",
+     "Total · 6"
+    ],
+    [
+     "One less clue means one more hold",
+     "Un indice en moins, une attente en plus"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Right · 4",
+     "Justes · 4"
+    ],
+    [
+     "Held · 2",
+     "Suspendus · 2"
+    ],
+    [
+     "Errors · 0",
+     "Erreurs · 0"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Right · 4",
+     "Justes · 4"
+    ],
+    [
+     "Held · 2",
+     "Suspendus · 2"
+    ],
+    [
+     "Errors · 2",
+     "Erreurs · 2"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Right · 4",
+     "Justes · 4"
+    ],
+    [
+     "Held · 2",
+     "Suspendus · 2"
+    ],
+    [
+     "Errors · 2",
+     "Erreurs · 2"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Right · 4",
+     "Justes · 4"
+    ],
+    [
+     "Held · ?",
+     "Suspendus · ?"
+    ],
+    [
+     "Errors · 0",
+     "Erreurs · 0"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Right · 4",
+     "Justes · 4"
+    ],
+    [
+     "Held · ?",
+     "Suspendus · ?"
+    ],
+    [
+     "Errors · 2",
+     "Erreurs · 2"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "5 reports",
+     "5 rapports"
+    ],
+    [
+     "1 filename",
+     "1 nom"
+    ],
+    [
+     "R32 · preview",
+     "R32 · aperçu"
+    ],
+    [
+     "Which record may the assistant read?",
+     "Quel dossier peut lire l’assistant ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "R32",
+     "R32"
+    ],
+    [
+     "Unique ID",
+     "ID unique"
+    ],
+    [
+     "checkout late",
+     "checkout late"
+    ],
+    [
+     "Show just the two approved words",
+     "Affichez les deux mots autorisés"
+    ],
+    "green"
+   ],
+   [
+    "branch",
+    [
+     "Name added",
+     "Nom ajouté"
+    ],
+    [
+     "Service A",
+     "Service A"
+    ],
+    [
+     "Service B",
+     "Service B"
+    ],
+    [
+     "Which component failed?",
+     "Quel composant est en panne ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Omit name",
+     "Retirer le nom"
+    ],
+    [
+     "Ask for component",
+     "Demander le module"
+    ],
+    [
+     "Confirm route",
+     "Valider la cible"
+    ],
+    [
+     "Request only the missing clue",
+     "Demandez seulement l’indice manquant"
+    ],
+    "blue"
+   ]
+  ]
+ },
+ "M0015": {
+  "title": [
+   "Two reports, one request ID",
+   "Deux rapports, un ID de requête"
+  ],
+  "beats": [
+   [
+    "inspect",
+    [
+     "Checkout · KO",
+     "Paiement · KO"
+    ],
+    [
+     "5 reports",
+     "5 rapports"
+    ],
+    [
+     "T4 · same ID",
+     "T4 · même ID"
+    ],
+    [
+     "Can you hand off the right report?",
+     "Quel rapport transmettre ?"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "Checkout",
+     "Paiement"
+    ],
+    [
+     "Internal · OK",
+     "Interne · OK"
+    ],
+    [
+     "External · KO",
+     "Externe · KO"
+    ],
+    [
+     "The external path has extra hops",
+     "Le trajet externe ajoute des étapes"
+    ],
+    "blue"
+   ],
+   [
+    "stack",
+    [
+     "Test internally",
+     "Tester en interne"
+    ],
+    [
+     "Test externally",
+     "Tester en externe"
+    ],
+    [
+     "Compare IDs",
+     "Comparer les ID"
+    ],
+    [
+     "Keep the two routes separate",
+     "Distinguez les deux trajets"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Checkout · open",
+     "Paiement · ouvert"
+    ],
+    [
+     "T4 · linked",
+     "T4 · lié"
+    ],
+    [
+     "4 unlinked",
+     "4 sans lien"
+    ],
+    [
+     "Attach the report with the matching ID",
+     "Joignez le rapport qui porte le même ID"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Failure A",
+     "Panne A"
+    ],
+    [
+     "Failure B",
+     "Panne B"
+    ],
+    [
+     "T6 · ID B",
+     "T6 · ID B"
+    ],
+    [
+     "Where should the sixth report go?",
+     "Où rattacher le sixième rapport ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "T4 · ID A",
+     "T4 · ID A"
+    ],
+    [
+     "T6 · ID B",
+     "T6 · ID B"
+    ],
+    [
+     "2 incidents",
+     "2 incidents"
+    ],
+    [
+     "Same symptom, different request IDs",
+     "Même symptôme, requêtes distinctes"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Internal · yes",
+     "Interne · oui"
+    ],
+    [
+     "External · yes",
+     "Externe · oui"
+    ],
+    [
+     "Evidence · yes",
+     "Preuve · oui"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Internal · yes",
+     "Interne · oui"
+    ],
+    [
+     "External · yes",
+     "Externe · oui"
+    ],
+    [
+     "Evidence · ?",
+     "Preuve · ?"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Internal · yes",
+     "Interne · oui"
+    ],
+    [
+     "External · yes",
+     "Externe · oui"
+    ],
+    [
+     "Evidence · yes",
+     "Preuve · oui"
+    ],
+    [
+     "Full record verified",
+     "Relevé complet vérifié"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Internal · no",
+     "Interne · non"
+    ],
+    [
+     "External · yes",
+     "Externe · oui"
+    ],
+    [
+     "Evidence · yes",
+     "Preuve · oui"
+    ],
+    [
+     "What if one value disappears?",
+     "Et si une valeur disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Internal · no",
+     "Interne · non"
+    ],
+    [
+     "External · yes",
+     "Externe · oui"
+    ],
+    [
+     "Evidence · ?",
+     "Preuve · ?"
+    ],
+    [
+     "One mismatch is enough to reject",
+     "Un seul écart justifie le refus"
+    ],
+    "red"
+   ],
+   [
+    "compare",
+    [
+     "/books/Atlas",
+     "/books/Atlas"
+    ],
+    [
+     "/book/Atlas",
+     "/book/Atlas"
+    ],
+    [
+     "Kiosk · 404",
+     "Borne · 404"
+    ],
+    [
+     "Which path reaches the catalogue?",
+     "Quel chemin mène au catalogue ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "/books/Atlas",
+     "/books/Atlas"
+    ],
+    [
+     "Proxy",
+     "Proxy"
+    ],
+    [
+     "Atlas",
+     "Atlas"
+    ],
+    [
+     "Retest a missing book as well",
+     "Testez aussi un ouvrage absent"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Report A",
+     "Rapport A"
+    ],
+    [
+     "Report B",
+     "Rapport B"
+    ],
+    [
+     "Same minute",
+     "Même minute"
+    ],
+    [
+     "Is this a single incident?",
+     "Est-ce le même incident ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Review route",
+     "Lire la route"
+    ],
+    [
+     "Compare IDs",
+     "Comparer les ID"
+    ],
+    [
+     "Link if verified",
+     "Lier si confirmé"
+    ],
+    [
+     "A timestamp can match two incidents",
+     "Deux incidents peuvent partager l’heure"
+    ],
+    "blue"
+   ]
+  ]
+ },
+ "M0018": {
+  "title": [
+   "Running yet unavailable",
+   "Actif mais indisponible"
+  ],
+  "beats": [
+   [
+    "flow",
+    [
+     "12 s · started",
+     "12 s · démarré"
+    ],
+    [
+     "0 ready",
+     "0 prêt"
+    ],
+    [
+     "HTTP 503",
+     "HTTP 503"
+    ],
+    [
+     "When will forecasts be available?",
+     "Quand la météo sera-t-elle disponible ?"
+    ],
+    "red"
+   ],
+   [
+    "flow",
+    [
+     "Process starts",
+     "Démarrage"
+    ],
+    [
+     "Warmup",
+     "Initialisation"
+    ],
+    [
+     "Ready for traffic",
+     "Prêt au trafic"
+    ],
+    [
+     "Traffic waits for readiness",
+     "Le trafic attend la disponibilité"
+    ],
+    "blue"
+   ],
+   [
+    "stack",
+    [
+     "Init 1 + 2",
+     "Init 1 + 2"
+    ],
+    [
+     "Warmup",
+     "Préchauffage"
+    ],
+    [
+     "Ready endpoint",
+     "Cible prête"
+    ],
+    [
+     "Track each of the three Pods",
+     "Suivez chacun des trois Pods"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "33 s",
+     "33 s"
+    ],
+    [
+     "3 ready",
+     "3 prêts"
+    ],
+    [
+     "SUN",
+     "SUN"
+    ],
+    [
+     "Verify the forecast and the count",
+     "Vérifiez la prévision et le nombre"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Same init",
+     "Même démarrage"
+    ],
+    [
+     "Warmup + 10 s",
+     "Attente + 10 s"
+    ],
+    [
+     "3 ready at ?",
+     "3 prêts à ?"
+    ],
+    [
+     "Predict the new time",
+     "Prévoyez le nouvel horaire"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "33 s",
+     "33 s"
+    ],
+    [
+     "+10 s",
+     "+10 s"
+    ],
+    [
+     "43 s",
+     "43 s"
+    ],
+    [
+     "All three endpoints are ready",
+     "Les trois cibles sont prêtes"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Second · 33",
+     "Seconde · 33"
+    ],
+    [
+     "Ready · 3",
+     "Prêts · 3"
+    ],
+    [
+     "Body · SUN",
+     "Corps · SUN"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Second · 33",
+     "Seconde · 33"
+    ],
+    [
+     "Ready · 0",
+     "Prêts · 0"
+    ],
+    [
+     "Body · SUN",
+     "Corps · SUN"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Second · 33",
+     "Seconde · 33"
+    ],
+    [
+     "Ready · 0",
+     "Prêts · 0"
+    ],
+    [
+     "Body · SUN",
+     "Corps · SUN"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Second · 33",
+     "Seconde · 33"
+    ],
+    [
+     "Ready · 3",
+     "Prêts · 3"
+    ],
+    [
+     "Body · ?",
+     "Corps · ?"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Second · 33",
+     "Seconde · 33"
+    ],
+    [
+     "Ready · 0",
+     "Prêts · 0"
+    ],
+    [
+     "Body · ?",
+     "Corps · ?"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "compare",
+    [
+     "amber-41 · 2×",
+     "amber-41 · 2×"
+    ],
+    [
+     "ivory-82 · 0×",
+     "ivory-82 · 0×"
+    ],
+    [
+     "2 Pod UIDs",
+     "2 UID de Pod"
+    ],
+    [
+     "Where did the restarts go?",
+     "Où sont les redémarrages ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Integer",
+     "Entier"
+    ],
+    [
+     "ivory-82",
+     "ivory-82"
+    ],
+    [
+     "PASS_01",
+     "PASS_01"
+    ],
+    [
+     "Keep a separate history for each UID",
+     "Conservez un historique par UID"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Forecast · SUN",
+     "Prévision · SUN"
+    ],
+    [
+     "1 response",
+     "1 réponse"
+    ],
+    [
+     "3 ready ?",
+     "3 prêts ?"
+    ],
+    [
+     "What does a single reply prove?",
+     "Que prouve une seule réponse ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Identify Pod",
+     "Identifier le Pod"
+    ],
+    [
+     "Check peer 1",
+     "Vérifier le 2e"
+    ],
+    [
+     "Check peer 2",
+     "Vérifier le 3e"
+    ],
+    [
+     "Verify readiness one replica at a time",
+     "Vérifiez chaque réplique séparément"
+    ],
+    "blue"
+   ]
+  ]
+ },
+ "M0021": {
+  "title": [
+   "The missing restarts",
+   "Redémarrages introuvables"
+  ],
+  "beats": [
+   [
+    "compare",
+    [
+     "amber-41 · 2×",
+     "amber-41 · 2×"
+    ],
+    [
+     "ivory-82 · 0×",
+     "ivory-82 · 0×"
+    ],
+    [
+     "Museum desk",
+     "Guichet du musée"
+    ],
+    [
+     "Where did the failures go?",
+     "Où sont passés les échecs ?"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "One Pod name",
+     "Un nom de Pod"
+    ],
+    [
+     "UID · amber-41",
+     "UID · amber-41"
+    ],
+    [
+     "UID · ivory-82",
+     "UID · ivory-82"
+    ],
+    [
+     "Each instance has its own history",
+     "Chaque instance a son historique"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "JSON snapshot",
+     "Capture JSON"
+    ],
+    [
+     "Capacity type",
+     "Type de capacité"
+    ],
+    [
+     "Pod UID",
+     "UID du Pod"
+    ],
+    [
+     "Compare type and identity with logs",
+     "Vérifiez type et identité dans les logs"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "Integer",
+     "Entier"
+    ],
+    [
+     "ivory-82",
+     "ivory-82"
+    ],
+    [
+     "PASS_01",
+     "PASS_01"
+    ],
+    [
+     "Verify the replacement Pod",
+     "Vérifiez le Pod de remplacement"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "ivory-82",
+     "ivory-82"
+    ],
+    [
+     "Before · 0",
+     "Avant · 0"
+    ],
+    [
+     "After · 1",
+     "Après · 1"
+    ],
+    [
+     "Whose restart is this?",
+     "À qui attribuer ce redémarrage ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "ivory-82",
+     "ivory-82"
+    ],
+    [
+     "1 − 0",
+     "1 − 0"
+    ],
+    [
+     "+1 restart",
+     "+1 redémarrage"
+    ],
+    [
+     "Both readings share the same UID",
+     "Les deux mesures ont le même UID"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Old · amber-41",
+     "Avant · amber-41"
+    ],
+    [
+     "New · ivory-82",
+     "Après · ivory-82"
+    ],
+    [
+     "Marker · PASS_01",
+     "Repère · PASS_01"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Old · amber-41",
+     "Avant · amber-41"
+    ],
+    [
+     "New · amber-41",
+     "Après · amber-41"
+    ],
+    [
+     "Marker · PASS_01",
+     "Repère · PASS_01"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Old · amber-41",
+     "Avant · amber-41"
+    ],
+    [
+     "New · amber-41",
+     "Après · amber-41"
+    ],
+    [
+     "Marker · PASS_01",
+     "Repère · PASS_01"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Old · ?",
+     "Avant · ?"
+    ],
+    [
+     "New · ivory-82",
+     "Après · ivory-82"
+    ],
+    [
+     "Marker · PASS_01",
+     "Repère · PASS_01"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Old · ?",
+     "Avant · ?"
+    ],
+    [
+     "New · amber-41",
+     "Après · amber-41"
+    ],
+    [
+     "Marker · PASS_01",
+     "Repère · PASS_01"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Running",
+     "Running"
+    ],
+    [
+     "ready · false",
+     "ready · false"
+    ],
+    [
+     "0 targets",
+     "0 cible"
+    ],
+    [
+     "Can the release advance?",
+     "Peut-on valider la version ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Ready endpoint",
+     "Cible prête"
+    ],
+    [
+     "Checkout · OK",
+     "Paiement · OK"
+    ],
+    [
+     "Promote",
+     "Promouvoir"
+    ],
+    [
+     "Wait for a successful checkout",
+     "Attendez un paiement réussi"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Same Pod name",
+     "Même nom de Pod"
+    ],
+    [
+     "UID · ?",
+     "UID · ?"
+    ],
+    [
+     "History ?",
+     "Historique ?"
+    ],
+    [
+     "Can these counters be combined?",
+     "Peut-on réunir ces compteurs ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Recover UID",
+     "Retrouver l’UID"
+    ],
+    [
+     "Match instance",
+     "Valider l’instance"
+    ],
+    [
+     "Compare counts",
+     "Comparer les deux"
+    ],
+    [
+     "Verify identity before joining records",
+     "Vérifiez l’identité avant de relier"
+    ],
+    "blue"
+   ]
+  ]
+ },
+ "M0024": {
+  "title": [
+   "Check before promotion",
+   "Tester avant la promotion"
+  ],
+  "beats": [
+   [
+    "flow",
+    [
+     "Pod · Running",
+     "Pod · Running"
+    ],
+    [
+     "ready · false",
+     "ready · false"
+    ],
+    [
+     "0 targets",
+     "0 cible"
+    ],
+    [
+     "Can this version go live?",
+     "Peut-on publier cette version ?"
+    ],
+    "red"
+   ],
+   [
+    "flow",
+    [
+     "Ready target",
+     "Cible prête"
+    ],
+    [
+     "Checkout test",
+     "Test de paiement"
+    ],
+    [
+     "Decision",
+     "Décision"
+    ],
+    [
+     "Test the entire transaction",
+     "Testez toute la transaction"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "EndpointSlice A",
+     "EndpointSlice A"
+    ],
+    [
+     "EndpointSlice B",
+     "EndpointSlice B"
+    ],
+    [
+     "Checkout test",
+     "Test de paiement"
+    ],
+    [
+     "Delay readiness in one local run",
+     "Retardez une mise en service"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "ready · true",
+     "ready · true"
+    ],
+    [
+     "Checkout · 200",
+     "Paiement · 200"
+    ],
+    [
+     "Promote",
+     "Promouvoir"
+    ],
+    [
+     "Validate both conditions in order",
+     "Validez les deux critères dans l’ordre"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Start · 0 s",
+     "Début · 0 s"
+    ],
+    [
+     "Every 5 s",
+     "Toutes les 5 s"
+    ],
+    [
+     "Ready · 19 s",
+     "Prêt · 19 s"
+    ],
+    [
+     "When could approval first happen?",
+     "Quand peut-on valider au plus tôt ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "15 s · wait",
+     "15 s · attente"
+    ],
+    [
+     "19 s · ready",
+     "19 s · prêt"
+    ],
+    [
+     "20 s · check",
+     "20 s · test"
+    ],
+    [
+     "First possible approval at 20 seconds",
+     "Validation possible dès la seconde 20"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Ready ≥ 1",
+     "Prêts ≥ 1"
+    ],
+    [
+     "Same rev · yes",
+     "Même rév. · oui"
+    ],
+    [
+     "HTTP · 200",
+     "HTTP · 200"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Ready · ?",
+     "Prêts · ?"
+    ],
+    [
+     "Same rev · yes",
+     "Même rév. · oui"
+    ],
+    [
+     "HTTP · 200",
+     "HTTP · 200"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Ready · 1",
+     "Prêts · 1"
+    ],
+    [
+     "Same rev · yes",
+     "Même rév. · oui"
+    ],
+    [
+     "HTTP · 200",
+     "HTTP · 200"
+    ],
+    [
+     "Full record verified",
+     "Relevé complet vérifié"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Ready · 1",
+     "Prêts · 1"
+    ],
+    [
+     "Same rev · yes",
+     "Même rév. · oui"
+    ],
+    [
+     "HTTP · 503",
+     "HTTP · 503"
+    ],
+    [
+     "What if one value disappears?",
+     "Et si une valeur disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Ready · ?",
+     "Prêts · ?"
+    ],
+    [
+     "Same rev · yes",
+     "Même rév. · oui"
+    ],
+    [
+     "HTTP · 503",
+     "HTTP · 503"
+    ],
+    [
+     "One mismatch is enough to reject",
+     "Un seul écart justifie le refus"
+    ],
+    "red"
+   ],
+   [
+    "compare",
+    [
+     "Dashboard · 9",
+     "Tableau · 9"
+    ],
+    [
+     "Checkout · OK",
+     "Paiement · OK"
+    ],
+    [
+     "Pod · build 8",
+     "Pod · build 8"
+    ],
+    [
+     "Which release did we test?",
+     "Quelle version avons-nous testée ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Build 9",
+     "Build 9"
+    ],
+    [
+     "Ready Pod",
+     "Pod prêt"
+    ],
+    [
+     "Checkout · 200",
+     "Paiement · 200"
+    ],
+    [
+     "Match the reply to its responding Pod",
+     "Reliez la réponse au Pod qui l’a émise"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Ready · yes",
+     "Prêt · oui"
+    ],
+    [
+     "Basket total",
+     "Total du panier"
+    ],
+    [
+     "Wrong amount",
+     "Montant faux"
+    ],
+    [
+     "Would you approve the release?",
+     "Valideriez-vous cette version ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Expected total",
+     "Montant attendu"
+    ],
+    [
+     "Mismatch",
+     "Écart"
+    ],
+    [
+     "Hold release",
+     "Suspendre"
+    ],
+    [
+     "Compare totals before promotion",
+     "Comparez les totaux avant validation"
+    ],
+    "red"
+   ]
+  ]
+ },
+ "M0027": {
+  "title": [
+   "Two builds called release.zip",
+   "Deux builds nommés release.zip"
+  ],
+  "beats": [
+   [
+    "branch",
+    [
+     "release.zip",
+     "release.zip"
+    ],
+    [
+     "Billing · 18",
+     "Billing · 18"
+    ],
+    [
+     "Search · 18",
+     "Search · 18"
+    ],
+    [
+     "Two projects share a run number",
+     "Deux projets partagent le même numéro"
+    ],
+    "red"
+   ],
+   [
+    "stack",
+    [
+     "Project",
+     "Projet"
+    ],
+    [
+     "Run number",
+     "N° de traitement"
+    ],
+    [
+     "Artifact ID",
+     "ID de l’artefact"
+    ],
+    [
+     "These three fields identify an archive",
+     "Trois champs identifient l’archive"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "Python",
+     "Python"
+    ],
+    [
+     "SQLite",
+     "SQLite"
+    ],
+    [
+     "Read-only lookup",
+     "Lecture seule"
+    ],
+    [
+     "Find a recorded location",
+     "Retrouvez un emplacement enregistré"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "Billing",
+     "Billing"
+    ],
+    [
+     "Run 18",
+     "Run 18"
+    ],
+    [
+     "Artifact B7",
+     "Artefact B7"
+    ],
+    [
+     "One full key, one destination",
+     "Une clé complète, une destination"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Billing · 18",
+     "Billing · 18"
+    ],
+    [
+     "Billing · 19",
+     "Billing · 19"
+    ],
+    [
+     "Query · 18 + B7",
+     "Requête · 18 + B7"
+    ],
+    [
+     "Does the new build change the result?",
+     "Le nouveau build change-t-il la réponse ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Billing · 18",
+     "Billing · 18"
+    ],
+    [
+     "B7",
+     "B7"
+    ],
+    [
+     "1 location",
+     "1 emplacement"
+    ],
+    [
+     "Run 19 falls outside the query",
+     "Le traitement 19 est hors périmètre"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Project · yes",
+     "Projet · oui"
+    ],
+    [
+     "Run · yes",
+     "Run · oui"
+    ],
+    [
+     "Targets · 1",
+     "Cibles · 1"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Project · no",
+     "Projet · non"
+    ],
+    [
+     "Run · yes",
+     "Run · oui"
+    ],
+    [
+     "Targets · 1",
+     "Cibles · 1"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Project · no",
+     "Projet · non"
+    ],
+    [
+     "Run · yes",
+     "Run · oui"
+    ],
+    [
+     "Targets · 1",
+     "Cibles · 1"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Project · yes",
+     "Projet · oui"
+    ],
+    [
+     "Run · ?",
+     "Run · ?"
+    ],
+    [
+     "Targets · 1",
+     "Cibles · 1"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Project · no",
+     "Projet · non"
+    ],
+    [
+     "Run · ?",
+     "Run · ?"
+    ],
+    [
+     "Targets · 1",
+     "Cibles · 1"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "compare",
+    [
+     "JSON · OK",
+     "JSON · OK"
+    ],
+    [
+     "Model · 41",
+     "Modèle · 41"
+    ],
+    [
+     "Approved · 42",
+     "Validé · 42"
+    ],
+    [
+     "Which source determines the release?",
+     "Quelle source fixe la version ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Plan · 42",
+     "Plan · 42"
+    ],
+    [
+     "Run 42",
+     "Run 42"
+    ],
+    [
+     "1 archive",
+     "1 archive"
+    ],
+    [
+     "Require one approved match",
+     "Exigez un seul résultat autorisé"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Billing",
+     "Billing"
+    ],
+    [
+     "Run 18",
+     "Run 18"
+    ],
+    [
+     "Search ID",
+     "ID de Search"
+    ],
+    [
+     "Can these fields belong together?",
+     "Ces champs peuvent-ils coïncider ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Mixed key",
+     "Clé mixte"
+    ],
+    [
+     "0 matches",
+     "0 résultat"
+    ],
+    [
+     "No destination",
+     "Aucune cible"
+    ],
+    [
+     "All fields must match one record",
+     "Tous les champs sur la même ligne"
+    ],
+    "red"
+   ]
+  ]
+ },
+ "M0029": {
+  "title": [
+   "Valid JSON, wrong release",
+   "JSON valide, mauvaise version"
+  ],
+  "beats": [
+   [
+    "compare",
+    [
+     "JSON · OK",
+     "JSON · OK"
+    ],
+    [
+     "Assistant · 41",
+     "Assistant · 41"
+    ],
+    [
+     "Plan · 42",
+     "Plan · 42"
+    ],
+    [
+     "Why is the wrong build selected?",
+     "Pourquoi ce mauvais choix de build ?"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "Run ID",
+     "N° de build"
+    ],
+    [
+     "Shape · valid",
+     "Format valide"
+    ],
+    [
+     "Approval ?",
+     "Autorisation ?"
+    ],
+    [
+     "Check both structure and authority",
+     "Contrôlez structure et autorisation"
+    ],
+    "blue"
+   ],
+   [
+    "compare",
+    [
+     "41, 42",
+     "41, 42"
+    ],
+    [
+     "42, 41",
+     "42, 41"
+    ],
+    [
+     "Plan · 42",
+     "Plan · 42"
+    ],
+    [
+     "Reverse only the inventory order",
+     "Inversez seulement l’ordre des archives"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "Approved · 42",
+     "Validé · 42"
+    ],
+    [
+     "1 exact match",
+     "1 résultat exact"
+    ],
+    [
+     "Run 42",
+     "Run 42"
+    ],
+    [
+     "Input order cannot change approval",
+     "L’ordre ne change pas l’autorisation"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Same files",
+     "Mêmes fichiers"
+    ],
+    [
+     "Plan · 41",
+     "Plan · 41"
+    ],
+    [
+     "Assistant · 41",
+     "Assistant · 41"
+    ],
+    [
+     "What if the plan changes?",
+     "Et si le plan change ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "JSON · OK",
+     "JSON · OK"
+    ],
+    [
+     "Plan · 41",
+     "Plan · 41"
+    ],
+    [
+     "Run 41 · OK",
+     "Run 41 · OK"
+    ],
+    [
+     "A new approval changes the result",
+     "Un nouvel accord change le résultat"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Schema · yes",
+     "Schéma · oui"
+    ],
+    [
+     "Run · 42",
+     "Run · 42"
+    ],
+    [
+     "Matches · 1",
+     "Résultats · 1"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Schema · yes",
+     "Schéma · oui"
+    ],
+    [
+     "Run · 42",
+     "Run · 42"
+    ],
+    [
+     "Matches · ?",
+     "Résultats · ?"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Schema · yes",
+     "Schéma · oui"
+    ],
+    [
+     "Run · 42",
+     "Run · 42"
+    ],
+    [
+     "Matches · 1",
+     "Résultats · 1"
+    ],
+    [
+     "Full record verified",
+     "Relevé complet vérifié"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Schema · yes",
+     "Schéma · oui"
+    ],
+    [
+     "Run · 41",
+     "Run · 41"
+    ],
+    [
+     "Matches · 1",
+     "Résultats · 1"
+    ],
+    [
+     "What if one value disappears?",
+     "Et si une valeur disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Schema · yes",
+     "Schéma · oui"
+    ],
+    [
+     "Run · 41",
+     "Run · 41"
+    ],
+    [
+     "Matches · ?",
+     "Résultats · ?"
+    ],
+    [
+     "One mismatch is enough to reject",
+     "Un seul écart justifie le refus"
+    ],
+    "red"
+   ],
+   [
+    "compare",
+    [
+     "AM · setup.zip",
+     "AM · setup.zip"
+    ],
+    [
+     "PM · setup.zip",
+     "PM · setup.zip"
+    ],
+    [
+     "1 destination",
+     "1 destination"
+    ],
+    [
+     "Which copy survives?",
+     "Quelle copie subsiste ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Project",
+     "Projet"
+    ],
+    [
+     "Revision",
+     "Révision"
+    ],
+    [
+     "CI run",
+     "Build CI"
+    ],
+    [
+     "Retrieve both installers separately",
+     "Retrouvez les deux versions séparément"
+    ],
+    "green"
+   ],
+   [
+    "branch",
+    [
+     "release.zip",
+     "release.zip"
+    ],
+    [
+     "Run 42 · A",
+     "Run 42 · A"
+    ],
+    [
+     "Run 42 · B",
+     "Run 42 · B"
+    ],
+    [
+     "Does reversing the order help?",
+     "Inverser l’ordre suffit-il ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Run 42",
+     "Run 42"
+    ],
+    [
+     "2 matches",
+     "2 résultats"
+    ],
+    [
+     "Hold both",
+     "Suspendre les deux"
+    ],
+    [
+     "Require a unique artifact",
+     "Exigez un artefact unique"
+    ],
+    "red"
+   ]
+  ]
+ },
+ "M0032": {
+  "title": [
+   "Two builds, one filename",
+   "Deux builds, un nom de fichier"
+  ],
+  "beats": [
+   [
+    "compare",
+    [
+     "AM · setup.zip",
+     "AM · setup.zip"
+    ],
+    [
+     "PM · setup.zip",
+     "PM · setup.zip"
+    ],
+    [
+     "1 destination",
+     "1 destination"
+    ],
+    [
+     "The morning installer disappeared",
+     "La version du matin a disparu"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "Shared path",
+     "Chemin partagé"
+    ],
+    [
+     "Worktree A",
+     "Worktree A"
+    ],
+    [
+     "Worktree B",
+     "Worktree B"
+    ],
+    [
+     "Both installers target the same name",
+     "Les deux versions portent le même nom"
+    ],
+    "red"
+   ],
+   [
+    "stack",
+    [
+     "Git worktrees",
+     "Git worktrees"
+    ],
+    [
+     "2 × setup.zip",
+     "2 × setup.zip"
+    ],
+    [
+     "SQLite index",
+     "Index SQLite"
+    ],
+    [
+     "Index by project, revision and run",
+     "Indexez par projet, révision et build"
+    ],
+    "blue"
+   ],
+   [
+    "branch",
+    [
+     "SQLite",
+     "SQLite"
+    ],
+    [
+     "AM · setup.zip",
+     "AM · setup.zip"
+    ],
+    [
+     "PM · setup.zip",
+     "PM · setup.zip"
+    ],
+    [
+     "Both versions remain retrievable",
+     "Les deux versions restent disponibles"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Morning build",
+     "Build du matin"
+    ],
+    [
+     "Later build",
+     "Build suivant"
+    ],
+    [
+     "Morning rebuild",
+     "Matin recompilé"
+    ],
+    [
+     "How many entries should survive?",
+     "Combien d’entrées conserver ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "Run 1 · A",
+     "Run 1 · A"
+    ],
+    [
+     "Run 2 · B",
+     "Run 2 · B"
+    ],
+    [
+     "Run 3 · A",
+     "Run 3 · A"
+    ],
+    [
+     "Three runs preserve three locations",
+     "Trois builds, trois emplacements"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Project · yes",
+     "Projet · oui"
+    ],
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Replaced · no",
+     "Remplacé · non"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Project · yes",
+     "Projet · oui"
+    ],
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Replaced · yes",
+     "Remplacé · oui"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Project · yes",
+     "Projet · oui"
+    ],
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Replaced · yes",
+     "Remplacé · oui"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Project · ?",
+     "Projet · ?"
+    ],
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Replaced · no",
+     "Remplacé · non"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Project · ?",
+     "Projet · ?"
+    ],
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Replaced · yes",
+     "Remplacé · oui"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "release.zip",
+     "release.zip"
+    ],
+    [
+     "Billing · 18",
+     "Billing · 18"
+    ],
+    [
+     "Search · 18",
+     "Search · 18"
+    ],
+    [
+     "How do you narrow the lookup?",
+     "Comment préciser la recherche ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Billing",
+     "Billing"
+    ],
+    [
+     "Run 18",
+     "Run 18"
+    ],
+    [
+     "B7",
+     "B7"
+    ],
+    [
+     "One key selects the recorded file",
+     "Une clé désigne le fichier enregistré"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Run · OK",
+     "Run · OK"
+    ],
+    [
+     "Revision · ×",
+     "Révision · ×"
+    ],
+    [
+     "Download ?",
+     "Téléchargement ?"
+    ],
+    [
+     "Does a matching run suffice?",
+     "Le numéro de build suffit-il ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Stored commit",
+     "Commit enregistré"
+    ],
+    [
+     "Revision clash",
+     "Révision erronée"
+    ],
+    [
+     "Stop",
+     "Arrêt"
+    ],
+    [
+     "Check the requested revision first",
+     "Vérifiez d’abord la révision demandée"
+    ],
+    "red"
+   ]
+  ]
+ },
+ "M0035": {
+  "title": [
+   "Which version replied?",
+   "Quelle version répond ?"
+  ],
+  "beats": [
+   [
+    "compare",
+    [
+     "Build 9",
+     "Build 9"
+    ],
+    [
+     "Checkout · OK",
+     "Paiement · OK"
+    ],
+    [
+     "Build 8 Pod",
+     "Pod du build 8"
+    ],
+    [
+     "The dashboard mixes two versions",
+     "Le tableau mélange deux versions"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "Dashboard",
+     "Tableau de bord"
+    ],
+    [
+     "Build 8 · ready",
+     "Build 8 · prêt"
+    ],
+    [
+     "Build 9 · new",
+     "Build 9 · nouveau"
+    ],
+    [
+     "Identify the responding version",
+     "Identifiez la version qui répond"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Rollout",
+     "Déploiement"
+    ],
+    [
+     "Pod UID",
+     "UID du Pod"
+    ],
+    [
+     "Probe log",
+     "Log de la sonde"
+    ],
+    [
+     "Overlay the three timelines",
+     "Superposez les trois chronologies"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "Probe ID",
+     "ID de sonde"
+    ],
+    [
+     "Ready Pod",
+     "Pod prêt"
+    ],
+    [
+     "Build 9",
+     "Build 9"
+    ],
+    [
+     "Match checkout to the approved build",
+     "Reliez le paiement au build validé"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "6 checks · OK",
+     "6 tests · OK"
+    ],
+    [
+     "Build 8 · 6",
+     "Build 8 · 6"
+    ],
+    [
+     "Build 9 · 0",
+     "Build 9 · 0"
+    ],
+    [
+     "Two new Pods are idle. Promote?",
+     "Deux Pods inactifs. Valider ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "6 responses",
+     "6 réponses"
+    ],
+    [
+     "0 from build 9",
+     "0 du build 9"
+    ],
+    [
+     "Blocked",
+     "Bloqué"
+    ],
+    [
+     "No transaction verifies the new build",
+     "Aucun paiement ne valide le build 9"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Ready · yes",
+     "Prêt · oui"
+    ],
+    [
+     "HTTP · 200",
+     "HTTP · 200"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Ready · ?",
+     "Prêt · ?"
+    ],
+    [
+     "HTTP · 200",
+     "HTTP · 200"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Ready · yes",
+     "Prêt · oui"
+    ],
+    [
+     "HTTP · 200",
+     "HTTP · 200"
+    ],
+    [
+     "Full record verified",
+     "Relevé complet vérifié"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Ready · yes",
+     "Prêt · oui"
+    ],
+    [
+     "HTTP · 502",
+     "HTTP · 502"
+    ],
+    [
+     "What if one value disappears?",
+     "Et si une valeur disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Revision · yes",
+     "Révision · oui"
+    ],
+    [
+     "Ready · ?",
+     "Prêt · ?"
+    ],
+    [
+     "HTTP · 502",
+     "HTTP · 502"
+    ],
+    [
+     "One mismatch is enough to reject",
+     "Un seul écart justifie le refus"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Weather Pod",
+     "Pod météo"
+    ],
+    [
+     "Start · 12 s",
+     "Début · 12 s"
+    ],
+    [
+     "0 ready",
+     "0 prêt"
+    ],
+    [
+     "When can the app serve forecasts?",
+     "Quand la météo est-elle disponible ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "33 s",
+     "33 s"
+    ],
+    [
+     "3 ready",
+     "3 prêts"
+    ],
+    [
+     "SUN",
+     "SUN"
+    ],
+    [
+     "Verify the three targets and the reply",
+     "Contrôlez les trois cibles et la réponse"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "HTTP 200",
+     "HTTP 200"
+    ],
+    [
+     "Build ID · ?",
+     "Build ID · ?"
+    ],
+    [
+     "Rollout active",
+     "Déploiement actif"
+    ],
+    [
+     "Which build should get credit?",
+     "À quel build attribuer ce succès ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Request ID",
+     "ID de requête"
+    ],
+    [
+     "Pod log",
+     "Journal du Pod"
+    ],
+    [
+     "Build ID",
+     "ID du build"
+    ],
+    [
+     "Find the responding Pod in the logs",
+     "Retrouvez le Pod dans les journaux"
+    ],
+    "blue"
+   ]
+  ]
+ },
+ "M0038": {
+  "title": [
+   "Three workers, ten statements",
+   "Trois agents, dix relevés"
+  ],
+  "beats": [
+   [
+    "compare",
+    [
+     "3 workers",
+     "3 agents"
+    ],
+    [
+     "#6 · #2 · #4",
+     "#6 · #2 · #4"
+    ],
+    [
+     "#1 pending",
+     "#1 en attente"
+    ],
+    [
+     "How do you prove all ten finished?",
+     "Comment prouver que les dix sont prêts ?"
+    ],
+    "gold"
+   ],
+   [
+    "branch",
+    [
+     "Indexed Job",
+     "Indexed Job"
+    ],
+    [
+     "3 slots",
+     "3 places"
+    ],
+    [
+     "10 partitions",
+     "10 partitions"
+    ],
+    [
+     "Duration determines finishing order",
+     "La durée détermine l’ordre d’arrivée"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "10 partitions",
+     "10 partitions"
+    ],
+    [
+     "3 slots",
+     "3 places"
+    ],
+    [
+     "Attempt log",
+     "Log des tentatives"
+    ],
+    [
+     "Track each output separately",
+     "Suivez chaque résultat séparément"
+    ],
+    "blue"
+   ],
+   [
+    "stack",
+    [
+     "List unique IDs",
+     "Isoler les ID"
+    ],
+    [
+     "Compare with 10",
+     "Comparer aux 10"
+    ],
+    [
+     "Check for extras",
+     "Repérer les ajouts"
+    ],
+    [
+     "Verify membership in any order",
+     "Vérifiez les ID sans vous fier à l’ordre"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "#1 · 9 s",
+     "#1 · 9 s"
+    ],
+    [
+     "#2–10 · 1 s each",
+     "#2–10 · 1 s chacun"
+    ],
+    [
+     "3 workers",
+     "3 agents"
+    ],
+    [
+     "Which statements can finish first?",
+     "Quels relevés peuvent finir en premier ?"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "A · 9 s",
+     "A · 9 s"
+    ],
+    [
+     "B · 5 × 1 s",
+     "B · 5 × 1 s"
+    ],
+    [
+     "C · 4 × 1 s",
+     "C · 4 × 1 s"
+    ],
+    [
+     "Nine short tasks can finish before #1",
+     "Neuf tâches peuvent finir avant la n° 1"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Distinct · 10",
+     "Distincts · 10"
+    ],
+    [
+     "Expected · yes",
+     "Attendus · oui"
+    ],
+    [
+     "Extra · no",
+     "En plus · non"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Distinct · 10",
+     "Distincts · 10"
+    ],
+    [
+     "Expected · no",
+     "Attendus · non"
+    ],
+    [
+     "Extra · no",
+     "En plus · non"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Distinct · 10",
+     "Distincts · 10"
+    ],
+    [
+     "Expected · no",
+     "Attendus · non"
+    ],
+    [
+     "Extra · no",
+     "En plus · non"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Distinct · ?",
+     "Distincts · ?"
+    ],
+    [
+     "Expected · yes",
+     "Attendus · oui"
+    ],
+    [
+     "Extra · no",
+     "En plus · non"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Distinct · ?",
+     "Distincts · ?"
+    ],
+    [
+     "Expected · no",
+     "Attendus · non"
+    ],
+    [
+     "Extra · no",
+     "En plus · non"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "flow",
+    [
+     "Statement 7",
+     "Relevé 7"
+    ],
+    [
+     "Commit · OK",
+     "Commit · OK"
+    ],
+    [
+     "No ACK",
+     "Sans ACK"
+    ],
+    [
+     "What should the retry write?",
+     "Que doit écrire la nouvelle tentative ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "#7 · 2 attempts",
+     "#7 · 2 essais"
+    ],
+    [
+     "#7 · 1 row",
+     "#7 · 1 ligne"
+    ],
+    [
+     "10 rows total",
+     "10 lignes en tout"
+    ],
+    [
+     "Check the key and saved content",
+     "Vérifiez la clé et le contenu enregistré"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "10 rows",
+     "10 lignes"
+    ],
+    [
+     "#6 × 2",
+     "#6 × 2"
+    ],
+    [
+     "All IDs ?",
+     "Tous les ID ?"
+    ],
+    [
+     "Do ten rows prove full coverage?",
+     "Dix lignes prouvent-elles que tout y est ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Expected IDs",
+     "ID attendus"
+    ],
+    [
+     "Remove seen IDs",
+     "Retirer les ID vus"
+    ],
+    [
+     "Missing IDs",
+     "ID manquants"
+    ],
+    [
+     "Name the missing statement",
+     "Identifiez le relevé manquant"
+    ],
+    "blue"
+   ]
+  ]
+ },
+ "M0040": {
+  "title": [
+   "The retry after a save",
+   "Nouvel essai après sauvegarde"
+  ],
+  "beats": [
+   [
+    "flow",
+    [
+     "Statement 7",
+     "Relevé 7"
+    ],
+    [
+     "Saved",
+     "Enregistré"
+    ],
+    [
+     "Worker exited",
+     "Agent arrêté"
+    ],
+    [
+     "The acknowledgement never arrived",
+     "L’accusé de réception manque"
+    ],
+    "red"
+   ],
+   [
+    "flow",
+    [
+     "SQLite commit",
+     "SQLite commit"
+    ],
+    [
+     "Crash window",
+     "Risque de panne"
+    ],
+    [
+     "ACK",
+     "ACK"
+    ],
+    [
+     "Saving and confirming are separate",
+     "Deux étapes, écriture puis confirmation"
+    ],
+    "blue"
+   ],
+   [
+    "stack",
+    [
+     "Insert #7",
+     "Insérer le n° 7"
+    ],
+    [
+     "Stop before ACK",
+     "Arrêt avant ACK"
+    ],
+    [
+     "Retry key 7",
+     "Rejouer la clé 7"
+    ],
+    [
+     "Replay with the same statement key",
+     "Réutilisez la même clé de relevé"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "#7 · 2 attempts",
+     "#7 · 2 essais"
+    ],
+    [
+     "#7 · 1 row",
+     "#7 · 1 ligne"
+    ],
+    [
+     "10 unique rows",
+     "10 lignes uniques"
+    ],
+    [
+     "Compare stored content before reuse",
+     "Comparez le contenu avant réemploi"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "#7 · 2 lost ACKs",
+     "#7 · 2 ACK perdus"
+    ],
+    [
+     "9 first passes",
+     "9 succès directs"
+    ],
+    [
+     "10 statements",
+     "10 relevés"
+    ],
+    [
+     "Predict attempts and saved rows",
+     "Prévoyez les essais et les lignes"
+    ],
+    "gold"
+   ],
+   [
+    "compare",
+    [
+     "#7 · 3 attempts",
+     "#7 · 3 essais"
+    ],
+    [
+     "Others · 9",
+     "Autres · 9"
+    ],
+    [
+     "10 statements",
+     "10 relevés"
+    ],
+    [
+     "Twelve attempts, ten saved statements",
+     "Douze tentatives, dix relevés"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Attempts · 2",
+     "Essais · 2"
+    ],
+    [
+     "Rows · 10",
+     "Lignes · 10"
+    ],
+    [
+     "Unique · 10",
+     "Uniques · 10"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Attempts · ?",
+     "Essais · ?"
+    ],
+    [
+     "Rows · 10",
+     "Lignes · 10"
+    ],
+    [
+     "Unique · 10",
+     "Uniques · 10"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Attempts · 2",
+     "Essais · 2"
+    ],
+    [
+     "Rows · 10",
+     "Lignes · 10"
+    ],
+    [
+     "Unique · 10",
+     "Uniques · 10"
+    ],
+    [
+     "Full record verified",
+     "Relevé complet vérifié"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Attempts · 2",
+     "Essais · 2"
+    ],
+    [
+     "Rows · 10",
+     "Lignes · 10"
+    ],
+    [
+     "Unique · 9",
+     "Uniques · 9"
+    ],
+    [
+     "What if one value disappears?",
+     "Et si une valeur disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Attempts · ?",
+     "Essais · ?"
+    ],
+    [
+     "Rows · 10",
+     "Lignes · 10"
+    ],
+    [
+     "Unique · 9",
+     "Uniques · 9"
+    ],
+    [
+     "One mismatch is enough to reject",
+     "Un seul écart justifie le refus"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Due · 06:00",
+     "Échéance · 06:00"
+    ],
+    [
+     "Now · 06:15",
+     "Heure · 06:15"
+    ],
+    [
+     "Yesterday · OK",
+     "Hier · OK"
+    ],
+    [
+     "Should the deadline alert fire?",
+     "Faut-il déclencher l’alerte ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Check day",
+     "Vérifier le jour"
+    ],
+    [
+     "Match job",
+     "Identifier le Job"
+    ],
+    [
+     "Check end time",
+     "Contrôler la fin"
+    ],
+    [
+     "A fresh matching result clears the alert",
+     "Un résultat du jour clôt l’alerte"
+    ],
+    "green"
+   ],
+   [
+    "branch",
+    [
+     "Same key",
+     "Même clé"
+    ],
+    [
+     "Amount A",
+     "Montant A"
+    ],
+    [
+     "Amount B",
+     "Montant B"
+    ],
+    [
+     "Is this the same operation?",
+     "Est-ce la même opération ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Stored amount",
+     "Montant enregistré"
+    ],
+    [
+     "Mismatch",
+     "Différence"
+    ],
+    [
+     "Conflict",
+     "Conflit"
+    ],
+    [
+     "Flag conflicting content immediately",
+     "Signalez les contenus contradictoires"
+    ],
+    "red"
+   ]
+  ]
+ },
+ "M0043": {
+  "title": [
+   "The silent payroll alert",
+   "L’alerte de paie silencieuse"
+  ],
+  "beats": [
+   [
+    "inspect",
+    [
+     "Due · 06:00",
+     "Échéance · 06:00"
+    ],
+    [
+     "Now · 06:15",
+     "Heure · 06:15"
+    ],
+    [
+     "Yesterday · OK",
+     "Hier · OK"
+    ],
+    [
+     "Does that success belong to today?",
+     "Ce succès date-t-il d’aujourd’hui ?"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "Success",
+     "Succès"
+    ],
+    [
+     "Which day ?",
+     "Quel jour ?"
+    ],
+    [
+     "Which Job ?",
+     "Quel Job ?"
+    ],
+    [
+     "Check when the job actually finished",
+     "Vérifiez la vraie date de fin du Job"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "promtool · 7 days",
+     "promtool · 7 jours"
+    ],
+    [
+     "Late success",
+     "Succès tardif"
+    ],
+    [
+     "No run",
+     "Job absent"
+    ],
+    [
+     "Replay one week of completion times",
+     "Rejouez une semaine de fins de tâche"
+    ],
+    "blue"
+   ],
+   [
+    "stack",
+    [
+     "Deadline missed",
+     "Échéance dépassée"
+    ],
+    [
+     "Alert active",
+     "Alerte active"
+    ],
+    [
+     "Fresh result",
+     "Résultat à jour"
+    ],
+    [
+     "Clear on a matching completion",
+     "Clôturez dès la fin du bon Job"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Check · 06:15",
+     "Test · 06:15"
+    ],
+    [
+     "Done · 06:17",
+     "Fin · 06:17"
+    ],
+    [
+     "Every 5 min",
+     "Toutes les 5 min"
+    ],
+    [
+     "When does the alert clear?",
+     "Quand l’alerte s’éteint-elle ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "06:15 · alert",
+     "06:15 · alerte"
+    ],
+    [
+     "06:17 · done",
+     "06:17 · fin"
+    ],
+    [
+     "06:20 · clear",
+     "06:20 · clôture"
+    ],
+    [
+     "The next check sees the completion",
+     "Le contrôle suivant détecte la fin"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Today · yes",
+     "Ce jour · oui"
+    ],
+    [
+     "Job · yes",
+     "Job · oui"
+    ],
+    [
+     "Late · no",
+     "Retard · non"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Today · no",
+     "Ce jour · non"
+    ],
+    [
+     "Job · yes",
+     "Job · oui"
+    ],
+    [
+     "Late · no",
+     "Retard · non"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Today · no",
+     "Ce jour · non"
+    ],
+    [
+     "Job · yes",
+     "Job · oui"
+    ],
+    [
+     "Late · no",
+     "Retard · non"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Today · yes",
+     "Ce jour · oui"
+    ],
+    [
+     "Job · ?",
+     "Job · ?"
+    ],
+    [
+     "Late · no",
+     "Retard · non"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Today · no",
+     "Ce jour · non"
+    ],
+    [
+     "Job · ?",
+     "Job · ?"
+    ],
+    [
+     "Late · no",
+     "Retard · non"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "P17",
+     "P17"
+    ],
+    [
+     "Attempt A",
+     "Essai A"
+    ],
+    [
+     "Attempt B",
+     "Essai B"
+    ],
+    [
+     "Two attempts or two charges?",
+     "Deux essais ou deux débits ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "Order P17",
+     "Commande P17"
+    ],
+    [
+     "Group receipts",
+     "Grouper les reçus"
+    ],
+    [
+     "1 receipt",
+     "1 reçu"
+    ],
+    [
+     "Check the saved receipt per order",
+     "Vérifiez le reçu de chaque commande"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Deadline",
+     "Échéance"
+    ],
+    [
+     "Metric missing",
+     "Mesure absente"
+    ],
+    [
+     "Alert ?",
+     "Alerte ?"
+    ],
+    [
+     "What if the metric disappears?",
+     "Et si la mesure disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Check presence",
+     "Tester la présence"
+    ],
+    [
+     "Check freshness",
+     "Vérifier la date"
+    ],
+    [
+     "Evaluate alert",
+     "Évaluer l’alerte"
+    ],
+    [
+     "Test the missing series explicitly",
+     "Testez l’absence de série"
+    ],
+    "blue"
+   ]
+  ]
+ },
+ "M0046": {
+  "title": [
+   "Show the exact log lines",
+   "Retrouver les lignes du journal"
+  ],
+  "beats": [
+   [
+    "inspect",
+    [
+     "Start · 30",
+     "Début · 30"
+    ],
+    [
+     "End · 35",
+     "Fin · 35"
+    ],
+    [
+     "32 lines",
+     "32 lignes"
+    ],
+    [
+     "The citation reaches past the file",
+     "La citation dépasse la fin du fichier"
+    ],
+    "red"
+   ],
+   [
+    "branch",
+    [
+     "Citation",
+     "Citation"
+    ],
+    [
+     "First line",
+     "Première ligne"
+    ],
+    [
+     "Last line",
+     "Dernière ligne"
+    ],
+    [
+     "Both ends must be available",
+     "Les deux bornes doivent exister"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "2 read tools",
+     "2 lecteurs"
+    ],
+    [
+     "Call counter",
+     "Compteur d’appels"
+    ],
+    [
+     "Line range",
+     "Plage de lignes"
+    ],
+    [
+     "Keep the original log read-only",
+     "Journal initial en lecture seule"
+    ],
+    "blue"
+   ],
+   [
+    "flow",
+    [
+     "Lines 30–32",
+     "Lignes 30–32"
+    ],
+    [
+     "Bounds · OK",
+     "Bornes · OK"
+    ],
+    [
+     "Open source",
+     "Ouvrir la source"
+    ],
+    [
+     "Open the original passage directly",
+     "Ouvrez directement le passage d’origine"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Start · 20",
+     "Début · 20"
+    ],
+    [
+     "End · 19",
+     "Fin · 19"
+    ],
+    [
+     "32 lines",
+     "32 lignes"
+    ],
+    [
+     "Should this link be offered?",
+     "Faut-il afficher ce lien ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "20, 19",
+     "20, 19"
+    ],
+    [
+     "End < start",
+     "Fin < début"
+    ],
+    [
+     "No link",
+     "Aucun lien"
+    ],
+    [
+     "The range runs backwards",
+     "Les bornes sont inversées"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Source · yes",
+     "Source · oui"
+    ],
+    [
+     "Start ≥ 1",
+     "Début ≥ 1"
+    ],
+    [
+     "In file · yes",
+     "Valide · oui"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Source · yes",
+     "Source · oui"
+    ],
+    [
+     "Start · 1",
+     "Début · 1"
+    ],
+    [
+     "In file · ?",
+     "Valide · ?"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Source · yes",
+     "Source · oui"
+    ],
+    [
+     "Start · 1",
+     "Début · 1"
+    ],
+    [
+     "In file · yes",
+     "Valide · oui"
+    ],
+    [
+     "Full record verified",
+     "Relevé complet vérifié"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Source · yes",
+     "Source · oui"
+    ],
+    [
+     "Start · 0",
+     "Début · 0"
+    ],
+    [
+     "In file · yes",
+     "Valide · oui"
+    ],
+    [
+     "What if one value disappears?",
+     "Et si une valeur disparaît ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Source · yes",
+     "Source · oui"
+    ],
+    [
+     "Start · 0",
+     "Début · 0"
+    ],
+    [
+     "In file · ?",
+     "Valide · ?"
+    ],
+    [
+     "One mismatch is enough to reject",
+     "Un seul écart justifie le refus"
+    ],
+    "red"
+   ],
+   [
+    "compare",
+    [
+     "12 · Database",
+     "12 · Base"
+    ],
+    [
+     "13 · Withdrawn",
+     "13 · Retrait"
+    ],
+    [
+     "Cause ?",
+     "Cause ?"
+    ],
+    [
+     "What does the next line change?",
+     "Que change la ligne suivante ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Read 12 + 13",
+     "Lire 12 + 13"
+    ],
+    [
+     "Keep correction",
+     "Garder le retrait"
+    ],
+    [
+     "Check call limit",
+     "Plafond d’appels"
+    ],
+    [
+     "Withdraw the original claim",
+     "Retirez la première conclusion"
+    ],
+    "green"
+   ],
+   [
+    "branch",
+    [
+     "Line 30",
+     "Ligne 30"
+    ],
+    [
+     "Log A",
+     "Journal A"
+    ],
+    [
+     "Log B",
+     "Journal B"
+    ],
+    [
+     "Which incident does this line cover?",
+     "De quel incident parle cette ligne ?"
+    ],
+    "gold"
+   ],
+   [
+    "stack",
+    [
+     "Source ID",
+     "ID de la source"
+    ],
+    [
+     "Timestamp",
+     "Horodatage"
+    ],
+    [
+     "Line range",
+     "Plage de lignes"
+    ],
+    [
+     "Verify the source and time together",
+     "Vérifiez ensemble la source et l’heure"
+    ],
+    "blue"
+   ]
+  ]
+ },
+ "M0049": {
+  "title": [
+   "The missing correction",
+   "La correction oubliée"
+  ],
+  "beats": [
+   [
+    "compare",
+    [
+     "12 · Database",
+     "12 · Base"
+    ],
+    [
+     "13 · Withdrawn",
+     "13 · Retrait"
+    ],
+    [
+     "Cause ?",
+     "Cause ?"
+    ],
+    [
+     "A later line changes the story",
+     "La ligne suivante change le sens"
+    ],
+    "red"
+   ],
+   [
+    "flow",
+    [
+     "Early theory",
+     "Hypothèse"
+    ],
+    [
+     "Quote",
+     "Citation"
+    ],
+    [
+     "Later correction",
+     "Correction"
+    ],
+    [
+     "Check what came after the quote",
+     "Lisez la suite de la citation"
+    ],
+    "blue"
+   ],
+   [
+    "stack",
+    [
+     "Read excerpt",
+     "Lire l’extrait"
+    ],
+    [
+     "Expand context",
+     "Élargir la lecture"
+    ],
+    [
+     "Check limit",
+     "Vérifier la limite"
+    ],
+    [
+     "Look for a negation outside the quote",
+     "Cherchez une négation hors de l’extrait"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Lines 12–13",
+     "Lignes 12–13"
+    ],
+    [
+     "Claim withdrawn",
+     "Avis retiré"
+    ],
+    [
+     "Reason saved",
+     "Motif conservé"
+    ],
+    [
+     "Keep the correction as evidence",
+     "Conservez la correction comme preuve"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Line 14",
+     "Ligne 14"
+    ],
+    [
+     "Storage team",
+     "Équipe stockage"
+    ],
+    [
+     "2 theories",
+     "2 hypothèses"
+    ],
+    [
+     "Can we name the cause yet?",
+     "Peut-on déjà nommer la cause ?"
+    ],
+    "gold"
+   ],
+   [
+    "branch",
+    [
+     "Unresolved",
+     "À confirmer"
+    ],
+    [
+     "Theory A",
+     "Hypothèse A"
+    ],
+    [
+     "Theory B",
+     "Hypothèse B"
+    ],
+    [
+     "Both explanations still need testing",
+     "Les deux pistes restent à tester"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Context · yes",
+     "Contexte · oui"
+    ],
+    [
+     "Evidence · yes",
+     "Preuve · oui"
+    ],
+    [
+     "Over cap · no",
+     "Excès · non"
+    ],
+    [
+     "Reference values",
+     "Valeurs de référence"
+    ],
+    "blue"
+   ],
+   [
+    "inspect",
+    [
+     "Context · yes",
+     "Contexte · oui"
+    ],
+    [
+     "Evidence · yes",
+     "Preuve · oui"
+    ],
+    [
+     "Over cap · yes",
+     "Excès · oui"
+    ],
+    [
+     "Can you accept this row?",
+     "Peut-on valider ce relevé ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Context · yes",
+     "Contexte · oui"
+    ],
+    [
+     "Evidence · yes",
+     "Preuve · oui"
+    ],
+    [
+     "Over cap · yes",
+     "Excès · oui"
+    ],
+    [
+     "One required check failed",
+     "Un critère obligatoire en échec"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Context · ?",
+     "Contexte · ?"
+    ],
+    [
+     "Evidence · yes",
+     "Preuve · oui"
+    ],
+    [
+     "Over cap · no",
+     "Excès · non"
+    ],
+    [
+     "Which value would you request?",
+     "Quelle valeur demander ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Context · ?",
+     "Contexte · ?"
+    ],
+    [
+     "Evidence · yes",
+     "Preuve · oui"
+    ],
+    [
+     "Over cap · yes",
+     "Excès · oui"
+    ],
+    [
+     "The gap cannot erase a mismatch",
+     "Une valeur absente ne gomme pas l’écart"
+    ],
+    "red"
+   ],
+   [
+    "inspect",
+    [
+     "Lookup 1 · T8",
+     "Lecture 1 · T8"
+    ],
+    [
+     "T8 again ?",
+     "Encore T8 ?"
+    ],
+    [
+     "1 call left",
+     "1 appel restant"
+    ],
+    [
+     "What deserves the last lookup?",
+     "À quoi réserver le dernier appel ?"
+    ],
+    "gold"
+   ],
+   [
+    "flow",
+    [
+     "T8 saved",
+     "T8 conservé"
+    ],
+    [
+     "Reuse result",
+     "Réutiliser"
+    ],
+    [
+     "New evidence",
+     "Nouvel indice"
+    ],
+    [
+     "Reserve the last call for a new clue",
+     "Réservez le dernier appel à une autre piste"
+    ],
+    "green"
+   ],
+   [
+    "inspect",
+    [
+     "Excerpt",
+     "Extrait"
+    ],
+    [
+     "Calls left · 0",
+     "0 appel restant"
+    ],
+    [
+     "Correction ?",
+     "Correction ?"
+    ],
+    [
+     "What can you report at the limit?",
+     "Que signaler à la limite du budget ?"
+    ],
+    "gold"
+   ],
+   [
+    "inspect",
+    [
+     "Unresolved",
+     "À confirmer"
+    ],
+    [
+     "Last range read",
+     "Dernière plage"
+    ],
+    [
+     "Limit reached",
+     "Limite atteinte"
+    ],
+    [
+     "Document where the investigation stopped",
+     "Indiquez où l’enquête s’est arrêtée"
+    ],
+    "blue"
+   ]
+  ]
+ }
+}

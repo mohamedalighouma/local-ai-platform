@@ -1,0 +1,7 @@
+[
+  {"case": "A", "mode": "volume", "topic": "update", "question": "Will the running application pick up the changed ConfigMap value?"},
+  {"case": "B", "mode": "env", "topic": "update", "question": "Will the running application pick up the changed ConfigMap value?"},
+  {"case": "C", "mode": "subPath", "topic": "update", "question": "Will the running application pick up the changed ConfigMap value?"},
+  {"case": "D", "mode": "volume", "topic": "deadline", "question": "How many seconds until the running application receives the new ConfigMap value?"},
+  {"case": "E", "mode": null, "topic": "update", "question": "Will the running application pick up the changed ConfigMap value?"}
+]

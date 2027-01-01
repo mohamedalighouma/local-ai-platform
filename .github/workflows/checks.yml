@@ -30,6 +30,21 @@ jobs:
           python -m pip install ruff==0.14.10
           ruff check --select E9,F63,F7,F82
           git ls-files -z '*.js' '*.cjs' | xargs -0 -n1 node --check
+      - name: Check documentation, artifact manifests and disabled workflows
+        run: python -B tests/test_archive.py
+      - name: Validate historical Compose variants without resolving private files
+        env:
+          PG: fixture
+          KEY: fixture
+          INSIGHTSPW: fixture
+        working-directory: automation/linkedin
+        run: |
+          for f in compose.yaml postgres16.yaml compose260.yaml; do
+            docker compose -f "$f" config --no-env-resolution -q
+          done
+          for f in compose.override.yaml production.yaml; do
+            docker compose -f compose.yaml -f "$f" config --no-env-resolution -q
+          done
       - name: Simulate season and blocked paths
         working-directory: motion-studio-v6/Season-01-AR
         run: node test-queue.cjs
@@ -40,11 +55,15 @@ jobs:
           docker compose build planner
           docker compose run --rm planner
           docker compose run --rm --entrypoint python planner -m unittest -v test_motion
+      - name: Test historical engines in a disposable offline container
+        run: |
+          docker build -t archive-tests -f tests/Dockerfile tests
+          docker run --rm --network none --read-only --cap-drop ALL --tmpfs /tmp:rw,size=128m --memory 512m --cpus 1 -v "$PWD/versions:/archive:ro" archive-tests
       - name: Audit npm lockfiles
         run: |
           npm --prefix motion-studio-v6 audit --audit-level=high
           npm --prefix motion-studio-v6/Learning-Specials audit --audit-level=high
-      - name: Scan dependencies and writer image
+      - name: Scan dependencies and both test images
         if: always() && !cancelled()
         run: |
           docker save lap-sandbox-planner:latest -o "$RUNNER_TEMP/writer.tar"
@@ -54,5 +73,7 @@ jobs:
           }
           result=0
           scan fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /project || result=1
+          scan image --input /writer.tar --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 || result=1
+          docker save archive-tests:latest -o "$RUNNER_TEMP/writer.tar"
           scan image --input /writer.tar --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 || result=1
           exit "$result"

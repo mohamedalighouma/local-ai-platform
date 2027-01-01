@@ -2,7 +2,7 @@
 
 ## What was inspected
 
-On DESKTOP-593UI27, V5.0 lives in the AI-Agents-365 folder. Inspection sampled START-HERE.md, studio.cjs, voice.py and render.py and indexed functions in align.py, motion.py, quality.py, picture.py and complete.py. This was a targeted source audit. No V5 export or unrelated job was edited. V5 was not rerun.
+On the original workstation, V5.0 lives in the AI-Agents-365 folder. Inspection sampled START-HERE.md, studio.cjs, voice.py and render.py and indexed functions in align.py, motion.py, quality.py, picture.py and complete.py. This was a targeted source audit. No V5 export or unrelated job was edited. V5 was not rerun.
 
 | V5 observation | V6 decision |
 | --- | --- |

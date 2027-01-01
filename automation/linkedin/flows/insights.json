@@ -1,0 +1,143 @@
+[
+  {
+    "id": "Motion2027Flow14",
+    "name": "Motion 2027 / Buffer daily follower counts",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "name": "Daily at 07:15 Paris",
+        "id": "deb1379f-28d3-4b7e-b837-b629ae2f2ea0",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "15 7 * * *"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Buffer follower history",
+        "id": "2bd844ba-d5e9-48ee-bb2e-a8a77b6e5cf8",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          250,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://insights:8070/collect",
+          "options": {
+            "timeout": 150000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Daily at 07:15 Paris": {
+        "main": [
+          [
+            {
+              "node": "Buffer follower history",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "MotionBufferTest",
+    "name": "Motion 2027 / Buffer test with saved history",
+    "active": false,
+    "settings": {
+      "timezone": "Europe/Paris",
+      "executionOrder": "v1"
+    },
+    "nodes": [
+      {
+        "name": "Start",
+        "id": "bce18459-d681-450c-888f-907642eb0424",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {}
+      },
+      {
+        "name": "Buffer follower history",
+        "id": "6359d54a-56c3-4355-91a2-324e815cb3af",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          250,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://insights:8070/test",
+          "options": {
+            "timeout": 150000
+          }
+        }
+      },
+      {
+        "name": "Weekly report from saved samples",
+        "id": "35ec4af3-0b27-4b39-b3a9-3477831ee29e",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          500,
+          0
+        ],
+        "parameters": {
+          "method": "POST",
+          "url": "http://audit:8090/weekly",
+          "options": {
+            "timeout": 60000
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Start": {
+        "main": [
+          [
+            {
+              "node": "Buffer follower history",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Buffer follower history": {
+        "main": [
+          [
+            {
+              "node": "Weekly report from saved samples",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    }
+  }
+]

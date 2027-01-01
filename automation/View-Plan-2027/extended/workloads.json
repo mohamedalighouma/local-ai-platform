@@ -1,0 +1,32 @@
+{
+  "store-folder":{
+    "containers":[{"name":"web","volumeMounts":[{"name":"paint","mountPath":"/etc/palette"}]}],
+    "volumes":[{"name":"paint","configMap":{"name":"theme"}}]
+  },
+  "store-single":{
+    "containers":[{"name":"web","volumeMounts":[{"name":"paint","mountPath":"/etc/palette/COLOR","subPath":"COLOR"}]}],
+    "volumes":[{"name":"paint","configMap":{"name":"theme"}}]
+  },
+  "store-env":{
+    "containers":[{"name":"web","env":[{"name":"COLOR","valueFrom":{"configMapKeyRef":{"name":"theme","key":"COLOR"}}}]}]
+  },
+  "store-unknown":{
+    "containers":[{"name":"web","image":"illustrative-only"}]
+  },
+  "store-double":{
+    "containers":[{"name":"web","env":[{"name":"COLOR","valueFrom":{"configMapKeyRef":{"name":"theme","key":"COLOR"}}}],
+       "volumeMounts":[{"name":"paint","mountPath":"/etc/palette"}]}],
+    "volumes":[{"name":"paint","configMap":{"name":"theme"}}]
+  },
+  "store-helper":{
+    "containers":[
+      {"name":"metrics","env":[{"name":"COLOR","valueFrom":{"configMapKeyRef":{"name":"theme","key":"COLOR"}}}]},
+      {"name":"web","volumeMounts":[{"name":"paint","mountPath":"/etc/palette"}]}
+    ],
+    "volumes":[{"name":"paint","configMap":{"name":"theme"}}]
+  },
+  "store-other":{
+    "containers":[{"name":"web","volumeMounts":[{"name":"paint","mountPath":"/etc/palette"}]}],
+    "volumes":[{"name":"paint","configMap":{"name":"other-theme"}}]
+  }
+}

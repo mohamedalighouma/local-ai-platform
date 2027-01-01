@@ -1,0 +1,977 @@
+[
+  {
+    "kind": "story",
+    "title": "Would you ship this release?",
+    "items": [
+      "Pod phase = Running",
+      "Ready destinations = 0",
+      "Checkout waiting"
+    ],
+    "take": "Pick a verdict before reading the receipt",
+    "en": "Would you ship this? One running Pod. Zero ready destinations. Your teammate points to a successful preview from another snapshot and reaches for the release button. Hold on. Which version answered that request? By the end of this investigation, you'll be able to catch a convincing success that belongs to somebody else's code.",
+    "fr": "Vous déployez maintenant ? Un Pod en marche. Aucune destination prête. Votre collègue vous montre un aperçu réussi sur un autre instantané et veut lancer la mise en production. Une seconde. Quelle version a répondu ? À la fin de cette enquête, vous saurez reconnaître un succès trompeur, obtenu avec une autre version.",
+    "case": "early"
+  },
+  {
+    "kind": "receipt",
+    "title": "One cart, no real charge",
+    "items": [
+      "Cart 17",
+      "Preview only",
+      "Expected total €12.99"
+    ],
+    "take": "Agree on the correct answer before the test",
+    "en": "Meet our first customer. It's a fictional test cart with a very modest budget. Twelve euros and ninety-nine cents. We want the shop to show the price before anyone pays. If a preview puts the wrong number on that screen, how much comfort would you take from a green server icon?",
+    "fr": "Voici notre premier client. Un panier de test fictif au budget vraiment très modeste. Douze euros et quatre-vingt-dix-neuf centimes. La boutique doit afficher le prix avant le paiement. Si l'aperçu indique un montant erroné, est-ce que la petite icône verte du serveur vous rassure vraiment ?",
+    "case": "early"
+  },
+  {
+    "kind": "map",
+    "title": "Draw a line before production",
+    "items": [
+      "Recorded inputs",
+      "Python decision",
+      "No traffic switch"
+    ],
+    "take": "The gate makes a recommendation offline",
+    "en": "On your pipeline diagram, draw a line right before the step that would send customers to a new version. That's where our release check belongs. Today we'll run the actual Python check against invented recordings. Everything happens on your computer. Even if you get the answer spectacularly wrong, the shop is quite safe.",
+    "fr": "Sur votre schéma, tracez un trait juste avant l'étape qui enverrait les clients vers la nouvelle version. Notre contrôle intervient ici. Aujourd'hui, on exécute le vrai programme Python sur des données fictives enregistrées. Tout se passe sur votre ordinateur. Même en cas d'erreur monumentale, la boutique ne risque rien.",
+    "case": "early"
+  },
+  {
+    "kind": "quiz",
+    "title": "Your vote at five seconds",
+    "items": [
+      "A   Promote now",
+      "B   Hold for evidence",
+      "C   Restart the Pod"
+    ],
+    "take": "B   Hold while the destination is unready",
+    "en": "Five seconds into the rollout, what's your vote? Promote the version, hold for more evidence, or restart the Pod? Pick one of those three before we open the file. I'd hold. A Pod might simply be warming up. Starting over could send it straight back to the beginning of that same wait.",
+    "fr": "Cinq secondes après le début du déploiement, que choisissez-vous ? Valider, attendre des preuves ou redémarrer le Pod ? Faites votre choix avant d'ouvrir le fichier. Moi, j'attendrais. Le Pod est peut-être en train de démarrer. Le relancer maintenant risquerait de nous faire perdre les secondes déjà écoulées.",
+    "case": "early"
+  },
+  {
+    "kind": "inspect",
+    "title": "Open the two recordings",
+    "items": [
+      "replay.json",
+      "early   run17-t05",
+      "late    run17-t20"
+    ],
+    "take": "Compare two frames from the same run",
+    "en": "Open the replay file in your favorite text editor. Collapse the two big blocks until you see just their names, early and late. Think of them as two photographs from the same security camera. One catches the shop five seconds into the rollout. The other catches it at twenty seconds.",
+    "fr": "Ouvrez le fichier de simulation dans votre éditeur de texte. Repliez les deux grands blocs pour ne garder que leurs noms. Imaginez deux photos prises par la même caméra de surveillance. La première montre la boutique après cinq secondes de déploiement. La seconde, au bout de vingt secondes.",
+    "case": "early"
+  },
+  {
+    "kind": "clock",
+    "title": "What happened between frames?",
+    "items": [
+      "5 s   First observation",
+      "15 s  Unobserved interval",
+      "20 s  Second observation"
+    ],
+    "take": "A pair of snapshots is not a continuous trace",
+    "en": "A quick trap for anyone on the team writing the incident report. Fifteen seconds separate these pictures. Can we say exactly when the shop became available? We can't. Whatever happened in that gap, the camera missed it. Keep a little blank space on your timeline. We'll fill in only what we actually observe.",
+    "fr": "Premier piège pour la personne qui rédige le rapport d'incident. Quinze secondes séparent ces photos. Peut-on dater précisément la mise en service de la boutique ? Impossible. Ce qui s'est passé entre les deux a échappé à la caméra. Gardons un espace vide sur notre chronologie.",
+    "case": "early"
+  },
+  {
+    "kind": "map",
+    "title": "Find the right checkout",
+    "items": [
+      "Namespace   shop",
+      "Service     checkout",
+      "Kind        EndpointSlice"
+    ],
+    "take": "Scope the evidence to a Service and namespace",
+    "en": "Go ahead and expand the first picture in the file. Find the namespace called shop. Inside the slice metadata, the service name label points to checkout. Imagine the staging team also runs a service called checkout. Just searching for that word could land us in the right department of entirely the wrong shop.",
+    "fr": "Dépliez la première photo dans le fichier. Repérez l’espace de noms appelé shop. Dans les métadonnées, l’étiquette du service indique checkout. Imaginez que l'équipe de préparation exploite un service du même nom. Chercher ce seul mot pourrait nous conduire au bon rayon dans le mauvais magasin.",
+    "case": "early"
+  },
+  {
+    "kind": "inspect",
+    "title": "A destination has an identity",
+    "items": [
+      "Address   192.0.2.7",
+      "Pod name  checkout-7",
+      "Pod UID   pod-7"
+    ],
+    "take": "Trace the unique identifier in the target reference",
+    "en": "The endpoint slice gives us a small directory of destinations. In this little example there's just one entry. Follow its target reference to the Pod. You'll find a name and a unique identifier. Pencil a circle around the identifier ending in seven. That's the detail we'll carry into our second photograph.",
+    "fr": "Ici, la liste des destinations tient sur une seule ligne. Suivez la référence de cette entrée jusqu'au Pod. Vous trouvez un nom et un identifiant unique. Entourez l'identifiant qui se termine par sept. C'est lui qui va nous servir de repère quand on ouvrira la seconde photo.",
+    "case": "early"
+  },
+  {
+    "kind": "compare",
+    "title": "Same Pod, different moment",
+    "items": [
+      "5 s    pod-7   Running",
+      "20 s   pod-7   Running",
+      "Compare endpoint conditions"
+    ],
+    "take": "Both pictures refer to the same Pod identity",
+    "en": "Put the two pictures side by side. Same Pod identifier in both. That supports a story about one Pod at two moments. A replacement could reuse a familiar name and still have a different identity. Can we also rule out a container restart inside that Pod? These pictures don't tell us.",
+    "fr": "Placez les deux photos côte à côte. On retrouve le même identifiant, donc on suit le même Pod. Son remplaçant pourrait reprendre le même nom avec une autre identité. Peut-on aussi exclure un redémarrage de conteneur à l'intérieur du Pod ? Ces images ne permettent pas de le dire.",
+    "case": "early"
+  },
+  {
+    "kind": "inspect",
+    "title": "Find the bit that changed",
+    "items": [
+      "5 s    ready = false",
+      "20 s   ready = true",
+      "Both   terminating = false"
+    ],
+    "take": "Readiness changes while the phase stays Running",
+    "en": "Look closely at the two endpoint conditions here. At five seconds, ready is false. At twenty, ready is true. The flag for termination stays false in both pictures. Now cover those three lines with your hand. Could you pick the later picture from the Pod phase alone? Both still say running.",
+    "fr": "Regardez bien les conditions de la destination. À cinq secondes, elle n'est pas prête. À vingt secondes, elle l'est. Aucun des deux clichés n'indique un arrêt en cours. Cachez ces lignes avec la main. Pouvez-vous retrouver la dernière photo grâce à la phase du Pod ? Elle est identique.",
+    "case": "early"
+  },
+  {
+    "kind": "terminal",
+    "title": "Run the early check",
+    "items": [
+      "python -B gate.py early",
+      "HOLD   No ready backend",
+      "no replay"
+    ],
+    "take": "The first unsafe condition stops the check",
+    "en": "Open a terminal in the lab folder. Run the command ending in early. There's our first hold. Read the last two words carefully. No replay. If you're about to tell the application team that checkout returned an error, wait a moment. We haven't even reached the part that examines their response.",
+    "fr": "Ouvrez un terminal dans le dossier du labo. Lancez la première commande avec l’option de langue française. Premier blocage. Regardez la fin de la ligne. Test non rejoué. Avant de signaler une erreur de paiement à l'équipe applicative, attention. Le programme n'a même pas atteint l'examen de la réponse.",
+    "case": "early"
+  },
+  {
+    "kind": "map",
+    "title": "Trace the first return",
+    "items": [
+      "Frame and Service match",
+      "One target in shop",
+      "Stop at the ready flag"
+    ],
+    "take": "Identify the first failed condition in Python",
+    "en": "Let's retrace the decision in the Python file together. Find the function that inspects a frame. The sample and service checks succeed. The program finds a single destination and verifies its reference. Now follow the readiness condition down to the return statement. That's where our trip ends for the early picture.",
+    "fr": "Retraçons la décision dans le fichier Python. Cherchez la fonction qui examine un instantané. Le contrôle de l'échantillon et du service réussit. Le programme trouve une seule destination et vérifie sa référence. Suivez la condition de disponibilité jusqu'à l'instruction de retour. Pour la première photo, le parcours s'arrête ici.",
+    "case": "early"
+  },
+  {
+    "kind": "inspect",
+    "title": "Would a missing flag pass?",
+    "items": [
+      "ready must be true",
+      "terminating must be false",
+      "Absent flag   HOLD"
+    ],
+    "take": "This lab requires two explicit conditions",
+    "en": "There's a subtle choice in that line. The check insists on an explicit yes for readiness and an explicit no for termination. Erase either flag and the lab still holds. That's a deliberately cautious rule for this exercise. Real routing behavior depends on the system you're using and how it's configured.",
+    "fr": "Cette ligne cache un choix important. Le contrôle exige une confirmation de disponibilité et une indication explicite qu'aucun arrêt n'est en cours. Supprimez l'une des deux et le blocage persiste. C'est une précaution propre à l'exercice. Le routage réel dépend du système et de sa configuration.",
+    "case": "early"
+  },
+  {
+    "kind": "compare",
+    "title": "Empty list or unready target?",
+    "items": [
+      "No entries   HOLD",
+      "One unready entry   HOLD",
+      "More than one   Invalid here"
+    ],
+    "take": "The same message can have different causes",
+    "en": "Here's a useful detail for the person carrying the pager. An empty destination list produces the very same warning as our single unready entry. Look at the list before choosing a repair. And if you find two entries? This tiny exercise refuses to guess which one represents the whole release.",
+    "fr": "Voici un détail utile si vous êtes d'astreinte. Une liste vide provoque le même avertissement que notre unique destination indisponible. Examinez la liste avant de choisir une correction. Et avec deux entrées ? Ce petit exercice refuse de deviner laquelle permettrait de juger l'ensemble du déploiement.",
+    "case": "early"
+  },
+  {
+    "kind": "terminal",
+    "title": "Read the exit code",
+    "items": [
+      "PowerShell   $LASTEXITCODE",
+      "1   Hold this candidate",
+      "0   Check passed"
+    ],
+    "take": "Let the pipeline read the process result",
+    "en": "In PowerShell, inspect the last exit code immediately after the command. You should see one. A pipeline can use that number to stop promotion even when someone translates the message on screen. Run the French version if you like. Different words, same decision. Zero is reserved for a successful check.",
+    "fr": "Dans PowerShell, consultez le code de sortie juste après la commande. Vous devriez lire un. Ce nombre permet de bloquer la mise en production même si le message est traduit. Essayez la version française. Les mots changent, la décision reste. Zéro indique un contrôle réussi.",
+    "case": "early"
+  },
+  {
+    "kind": "story",
+    "title": "Write the handoff",
+    "items": [
+      "Observed   one unready target",
+      "Unknown    checkout response",
+      "Action     collect a new sample"
+    ],
+    "take": "Separate a blocked release from a proven outage",
+    "en": "Suppose a colleague takes over the shift right now. Give them one clear sentence they can act on. We saw one destination marked unready at five seconds, so we held the release and need a newer observation. That sentence saves them a hunt for a failed payment nobody ever attempted.",
+    "fr": "Un collègue prend la relève maintenant. Laissez-lui une phrase utile. À cinq secondes, la seule destination était marquée comme non prête. Nous avons donc bloqué la mise en production en attendant une nouvelle observation. Vous lui épargnez ainsi la recherche d'un paiement en échec que personne n'a jamais tenté.",
+    "case": "early"
+  },
+  {
+    "kind": "terminal",
+    "title": "Try the later observation",
+    "items": [
+      "python -B gate.py late",
+      "PASS   Checkout verified for r42",
+      "probe replayed"
+    ],
+    "take": "Unpack the pass before relying on it",
+    "en": "Now go ahead and run the command ending in late. We get a pass for revision forty-two. Look at the final words again. This time the program replayed the probe. Where did the response come from? Open the later picture and look just beyond the list of destinations. There's a whole new section.",
+    "fr": "Lancez maintenant la commande du second scénario. Feu vert pour la version quarante-deux. Relisez la fin du message. Cette fois, le programme a rejoué le test. D'où vient la réponse ? Ouvrez la seconde photo et regardez juste après la liste des destinations. Une nouvelle section apparaît.",
+    "case": "late"
+  },
+  {
+    "kind": "inspect",
+    "title": "Open the canary record",
+    "items": [
+      "canary.sample   run17-t20",
+      "request   What we asked",
+      "response  What came back"
+    ],
+    "take": "Match the recorded check to its frame",
+    "en": "The section called canary contains the details of a small checkout test. Start with its sample label. It matches the label at the top of the later picture. Think of two halves of a luggage tag. They belong together on paper. We'll check the contents of the suitcase before we take it home.",
+    "fr": "La partie réservée au test contient une simulation de commande. Son identifiant d'échantillon correspond à celui de la seconde photo. Imaginez les deux moitiés d'une étiquette de bagage. Sur le papier, elles vont ensemble. On va quand même vérifier le contenu de la valise avant de repartir.",
+    "case": "late"
+  },
+  {
+    "kind": "map",
+    "title": "Which question did we ask?",
+    "items": [
+      "GET /checkout/preview",
+      "Cart   cart-17",
+      "Recorded read only"
+    ],
+    "take": "Check the request before trusting its answer",
+    "en": "Read the recorded request first. We're asking for a preview of cart seventeen. The method is a read, and the path goes to the checkout preview. A perfect answer to a different question would be useless here. For instance, a working home page tells us very little about calculating that cart.",
+    "fr": "Lisons d'abord la requête enregistrée. On demande un aperçu du panier dix-sept. C'est une lecture sur le chemin prévu pour cet aperçu. Une réponse parfaite à une autre question serait inutile. Une page d'accueil qui fonctionne, par exemple, nous apprend peu de choses sur le calcul du panier.",
+    "case": "late"
+  },
+  {
+    "kind": "compare",
+    "title": "Who answered the preview?",
+    "items": [
+      "Ready target    pod-7",
+      "Recorded reply  pod-7",
+      "Expected build  r42"
+    ],
+    "take": "Check the responder and the intended revision",
+    "en": "Turn the receipt over. Two important details tell us who answered. The Pod identifier matches the destination we circled. The revision matches the version we meant to release. Notice where that second expectation lives. It's written separately in the Python file, before we read a single word of the recorded answer.",
+    "fr": "Retournez le ticket. Deux indices identifient la réponse. L'identifiant du Pod correspond à la destination entourée. La version correspond à celle qu'on voulait déployer. Où trouve-t-on cette seconde référence ? Elle est inscrite séparément dans le fichier Python, avant même la lecture du premier mot de la réponse enregistrée.",
+    "case": "late"
+  },
+  {
+    "kind": "receipt",
+    "title": "Count every cent",
+    "items": [
+      "Status   200",
+      "Body     cart-17 / EUR",
+      "Total    1299 cents"
+    ],
+    "take": "The preview must match the expected cart and price",
+    "en": "We have a successful status code. Now read the amount aloud. One thousand two hundred and ninety-nine cents. Move the decimal point two places and there are our twelve euros and ninety-nine cents. Check the currency and cart number too. A cashier would be very surprised if you paid for the next person's basket.",
+    "fr": "Le statut indique un succès. Lisez maintenant le montant. Mille deux cent quatre-vingt-dix-neuf centimes. Déplacez la virgule de deux rangs. On retrouve douze euros et quatre-vingt-dix-neuf centimes. Vérifiez la devise et le numéro du panier. À la caisse, vous seriez surpris de payer les courses de votre voisin.",
+    "case": "late"
+  },
+  {
+    "kind": "inspect",
+    "title": "An exact contract",
+    "items": [
+      "Expected total   integer",
+      "1299     accepted type",
+      "1299.0   rejected type"
+    ],
+    "take": "This particular contract requires integer cents",
+    "en": "There's a tiny decimal trap in our test data. Write the same number of cents with a decimal point and a trailing zero. Python can compare those two numbers as equal. This check also looks at their type. Our contract calls for whole cents represented by an integer, so the distinction matters.",
+    "fr": "Attention à la virgule. Écrivez le même nombre de centimes avec un point décimal suivi d'un zéro. Python peut considérer ces nombres comme égaux. Le programme vérifie aussi leur type. Notre contrat impose de représenter les centimes par un entier. Cette nuance peut donc changer le verdict.",
+    "case": "late"
+  },
+  {
+    "kind": "quiz",
+    "title": "What earned the green light?",
+    "items": [
+      "A   Fifteen more seconds",
+      "B   Running phase alone",
+      "C   Ready target and valid preview"
+    ],
+    "take": "C   Both the destination and the preview checked out",
+    "en": "Time for a quick vote. Did we pass because fifteen more seconds went by, because the Pod was running, or because a ready destination and a matching preview both checked out? I'd choose the third answer. But the first explanation sounds awfully tempting when you're writing a deployment script in a hurry.",
+    "fr": "À vous de voter. Le test réussit grâce aux quinze secondes supplémentaires, à la phase du Pod ou à la destination prête accompagnée d'un aperçu conforme ? Je choisis la troisième réponse. Pourtant, la première est bien tentante quand on doit écrire un script de déploiement dans l'urgence.",
+    "case": "late"
+  },
+  {
+    "kind": "clock",
+    "title": "A tempting shortcut",
+    "items": [
+      "Start a timer",
+      "Wait until second 20",
+      "Skip the evidence check?"
+    ],
+    "take": "Test the timer against a slower startup",
+    "en": "Picture this little shortcut in a code review. Wait twenty seconds, then let the release through. It's beautifully short. You could probably fit the entire proposal on a coffee mug. Before we order the mugs, let's try a slower startup with the very same clock and see what the timer can distinguish.",
+    "fr": "Imaginez le raccourci pendant une revue de code en équipe. Attendre vingt secondes, puis lancer la mise en production. C'est tellement court qu'on pourrait imprimer la proposition sur une tasse à café. Avant de commander les tasses, essayons un démarrage plus lent avec exactement la même horloge.",
+    "case": "delayed"
+  },
+  {
+    "kind": "story",
+    "title": "Same time, one hidden change",
+    "items": [
+      "Case   delayed",
+      "Clock  20 seconds",
+      "Receipt still present"
+    ],
+    "take": "Predict the first return before running the case",
+    "en": "Here's the puzzle. I've kept the later photograph, including that lovely receipt for the right amount. The clock still reads twenty seconds. I've changed one small piece of evidence in memory. Can you name a change that would stop our check before it ever opened the receipt? Keep your guess handy.",
+    "fr": "Voici l'énigme. J'ai gardé la seconde photo avec ce beau ticket au montant exact. Le chronomètre indique toujours vingt secondes. J'ai modifié un seul petit élément en mémoire. Quel changement pourrait interrompre le contrôle avant même la lecture du ticket ? Gardez votre réponse en tête.",
+    "case": "delayed"
+  },
+  {
+    "kind": "terminal",
+    "title": "The clock just lost its vote",
+    "case": "delayed",
+    "items": [
+      "20 s on the clock",
+      "ready = false",
+      "No ready backend"
+    ],
+    "take": "A timer can wake the check. It cannot pass it.",
+    "en": "Hold the release. Look at those last two words on the screen. No replay. At twenty seconds the cart still has a beautiful receipt sitting right there in memory. The program refuses even to read the price. Can you find the single switch that made all that lovely evidence disappear from consideration?",
+    "fr": "On bloque la mise en ligne. Regardez la dernière partie du message à l’écran. Test non rejoué. À vingt secondes, le panier conserve pourtant un magnifique ticket en mémoire. Le programme refuse même de lire le prix. Quel petit changement a suffi pour écarter toutes ces preuves ?"
+  },
+  {
+    "kind": "inspect",
+    "title": "One edit, same clock",
+    "case": "delayed",
+    "items": [
+      "Start with the late frame",
+      "Set ready to false",
+      "Keep the receipt intact"
+    ],
+    "take": "Only readiness changed between the two runs",
+    "en": "Open the part of the Python file that builds the scenario. It starts with the later snapshot. We follow the first endpoint down to its conditions and flip readiness to false. Leave everything else alone. If you ran the original late case again, which value would you expect to see there?",
+    "fr": "Dans le fichier Python, ouvrez la fonction qui prépare le scénario. Elle part du second instantané. Dans les conditions de la première destination, on passe la disponibilité à faux. Rien d’autre ne change. Si vous relancez le scénario initial à vingt secondes, quelle valeur pensez-vous retrouver ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Can one run spoil another?",
+    "case": "late",
+    "items": [
+      "First run  •  delayed",
+      "Reload from disk",
+      "Second run  •  late"
+    ],
+    "take": "A fresh read keeps the experiments independent",
+    "en": "True again. Each evaluation reads the original file from disk. Our change lives only in the working copy. That gives us a practical way to challenge our own explanation. Run the pair in reverse order. A result that depends on which experiment went first would send me looking for shared state.",
+    "fr": "On retrouve la valeur vraie. Chaque évaluation relit le fichier sur le disque. Notre modification reste en mémoire. Pour vérifier notre explication, inversons l’ordre des deux essais précédents. Si le résultat dépendait de leur ordre, je chercherais une donnée que les deux expériences partagent par erreur."
+  },
+  {
+    "kind": "clock",
+    "title": "What would a longer wait buy?",
+    "case": "delayed",
+    "items": [
+      "Check at 20 s",
+      "Check again with new evidence",
+      "Stop at the agreed deadline"
+    ],
+    "take": "A deadline limits waiting. Readiness is observed.",
+    "en": "Suppose somebody offers to fix this by waiting a whole minute. I like a coffee break as much as anyone. But where is the observation at sixty seconds? We have none. In a real pipeline I would check again with fresh evidence, set a deadline, and stop if the deadline expires.",
+    "fr": "Quelqu’un propose d’attendre une minute entière. J’aime bien les pauses café, moi aussi. Mais de quelle observation disposons-nous réellement à soixante secondes ? Aucune. Dans une vraie chaîne de déploiement, je fixerais une échéance, puis je vérifierais de nouveau avec des données à jour, sans dépasser ce délai."
+  },
+  {
+    "kind": "quiz",
+    "title": "The next check is yours",
+    "case": "delayed",
+    "items": [
+      "A   Wait exactly one minute",
+      "B   Observe the condition again",
+      "C   Reuse the old receipt"
+    ],
+    "take": "B   Get a new observation before deciding",
+    "en": "You have time for one more action. Wait a minute, read the condition again from a new sample, or reuse the receipt we already have. Pick one. I want the new sample. Now suppose that check comes back clean, and checkout answers successfully. How much money should be on the receipt?",
+    "fr": "Il reste le temps pour une action. Attendre une minute, vérifier de nouveau la disponibilité sur un nouvel instantané ou réutiliser le ticket précédent. À vous de choisir. Je prends le nouvel instantané. La destination est prête et la commande répond. Quel montant devrait afficher le ticket ?"
+  },
+  {
+    "kind": "receipt",
+    "title": "A successful response arrives",
+    "case": "bad-checkout",
+    "items": [
+      "Cart   cart-17",
+      "Revision   r42",
+      "HTTP   200"
+    ],
+    "take": "Keep the expected amount beside the response",
+    "en": "Twelve euros and ninety-nine cents. Keep that number in mind. Here comes a new recording for cart seventeen, from the expected revision. The response carries status two hundred. If your deployment check stopped at that line, the next version would be on its way to customers. Let's unfold the rest.",
+    "fr": "Douze euros et quatre-vingt-dix-neuf centimes. Gardez bien ce montant de référence en tête. Voici un nouvel enregistrement du panier dix-sept, fourni par la version attendue. Le code de réponse est deux cents. Avec ce seul contrôle, la version partirait déjà chez les clients. Déplions le reste du ticket."
+  },
+  {
+    "kind": "receipt",
+    "title": "Who made the basket free?",
+    "case": "bad-checkout",
+    "items": [
+      "Expected   EUR 12.99",
+      "Received   EUR 0.00",
+      "Difference   EUR 12.99"
+    ],
+    "take": "HTTP success can carry the wrong amount",
+    "en": "Zero. A pretty generous promotion, considering nobody on the team approved a sale. Before we start calculating imaginary losses, remember what this recording represents. A preview. No payment went through. What we have actually caught is a disagreement between the expected price and the amount shown for this particular cart.",
+    "fr": "Zéro. Belle promotion pour une boutique qui n’avait prévu aucune remise. Avant de calculer des pertes imaginaires, rappelez-vous ce que représente cet enregistrement. Un aperçu. Aucun paiement n’a eu lieu. Nous avons détecté un écart entre le prix attendu et le montant affiché à l’écran pour ce panier."
+  },
+  {
+    "kind": "inspect",
+    "title": "Trace the price to its field",
+    "case": "bad-checkout",
+    "items": [
+      "canary → response",
+      "body → total_cents",
+      "1299 → 0"
+    ],
+    "take": "The fault changes exactly one field",
+    "en": "Follow the chain with me. From the recorded check, open its response, then the body, then the total in cents. That's where our scenario writes zero. The cart reference stays the same. So does the currency. We can now reproduce a pricing error without changing the route, the version, or the destination.",
+    "fr": "Suivez le chemin avec moi. Dans le test enregistré, ouvrez la réponse, puis son contenu, puis le total en centimes. Notre scénario inscrit zéro ici. Le panier et la devise restent identiques. On reproduit donc une erreur de prix sans modifier le chemin, la version ou la destination."
+  },
+  {
+    "kind": "terminal",
+    "title": "Read past the verdict",
+    "case": "bad-checkout",
+    "items": [
+      "bad-checkout",
+      "Checkout response failed",
+      "probe replayed"
+    ],
+    "take": "This time the check reached the response",
+    "en": "Run the bad checkout case. The release is blocked again, but this time the last words tell a different story. Probe replayed. Python got as far as examining the response. If a teammate sends you only a red cross, ask for that line before spending the afternoon debugging startup delays.",
+    "fr": "Lancez le scénario du montant erroné. Nouveau blocage, mais cette fois le message se termine par « test rejoué ». Python a pu examiner la réponse. Si votre collègue vous envoie juste une croix rouge, demandez cette ligne avant de passer l’après-midi à étudier les délais de démarrage."
+  },
+  {
+    "kind": "compare",
+    "title": "Two holds, two investigations",
+    "case": "bad-checkout",
+    "items": [
+      "Delayed   →   readiness",
+      "Bad checkout   →   response",
+      "Both exit with code 1"
+    ],
+    "take": "Use the reason to choose the next investigation",
+    "en": "Here's how I'd separate these tickets on a busy morning. For the delay, ask when the destination became available. For the bad checkout, request the expected and returned bodies together. Both commands return one to the pipeline. That single number can stop a release, but it can't tell us where to look.",
+    "fr": "Un matin chargé, je séparerais ainsi les dossiers. Pour le retard, à quel moment la destination est-elle devenue disponible ? Pour le montant erroné, comparons les contenus attendu et reçu. Les deux commandes renvoient un. Ce chiffre bloque le déploiement sans indiquer où chercher la cause du problème."
+  },
+  {
+    "kind": "story",
+    "title": "What if zero is correct?",
+    "case": "bad-checkout",
+    "items": [
+      "Known basket   EUR 12.99",
+      "Hypothetical gift   EUR 0",
+      "Rule   compare to the fixture"
+    ],
+    "take": "A positive price alone is a weak test",
+    "en": "Could we just reject every total below one cent? Think of a gift covered by a voucher. Zero might be exactly right for that basket. Worse, a price of one cent would slip through our shortcut today. Our shop example has a known basket and an agreed amount. Use both.",
+    "fr": "Pourquoi refuser tout montant inférieur à un centime ? Imaginez un cadeau entièrement couvert par un bon d’achat. Zéro pourrait convenir. Pire, un prix d’un centime passerait aujourd’hui avec ce raccourci. Dans notre boutique, nous connaissons le panier et son prix de référence. Utilisons ces deux informations."
+  },
+  {
+    "kind": "inspect",
+    "title": "The number that looks identical",
+    "case": "bad-checkout",
+    "items": [
+      "1299   integer",
+      "1299.0   floating point",
+      "Expected type   int"
+    ],
+    "take": "This exercise requires whole cents as integers",
+    "en": "Remember the decimal trap? Here’s where you can test it. Open the list of altered samples in the test file. Find the amount with a trailing zero after the decimal point. If somebody removed the integer check tomorrow, that single example would catch the change, even with the correct price.",
+    "fr": "Vous vous souvenez du piège de la virgule ? Ouvrez la liste des données modifiées dans le fichier de tests. Cherchez le montant suivi d’un point et d’un zéro. Si demain on supprimait le contrôle du type entier, cet exemple détecterait le changement malgré le prix correct."
+  },
+  {
+    "kind": "quiz",
+    "title": "Three reasons to look closer",
+    "case": "bad-checkout",
+    "items": [
+      "A   HTTP status only",
+      "B   Any positive price",
+      "C   Known basket and full body"
+    ],
+    "take": "C   Check the expected body alongside the status",
+    "en": "Choose your price check. A successful status alone, any positive total, or the complete expected basket alongside the status. I'd take the last one. Now I'll give you every field in that basket exactly as requested. You can even have the right total in integer cents. Would you approve the release?",
+    "fr": "Quel contrôle choisissez-vous ? Le code de succès seul, un montant positif ou le contenu attendu avec le bon code ? Je prends la dernière option. Maintenant, tous les champs du panier sont corrects, même le total en centimes entiers. Donneriez-vous votre accord pour la mise en ligne ?"
+  },
+  {
+    "kind": "receipt",
+    "title": "The perfect receipt",
+    "case": "wrong-revision",
+    "items": [
+      "Cart   cart-17",
+      "HTTP   200",
+      "Total   EUR 12.99"
+    ],
+    "take": "One question remains. Which build answered?",
+    "en": "I nearly said yes. Then I noticed a tiny label above the receipt. Imagine testing a new kitchen by ordering lunch. The plate arrives hot, the bill is correct, and the chef next door did all the cooking. What exactly have we learned about the kitchen we were trying to open?",
+    "fr": "J’ai failli dire oui. Puis j’ai aperçu une petite étiquette au-dessus du ticket. Imaginez qu’on teste une nouvelle cuisine en commandant le déjeuner. Plat chaud, addition correcte, et tout a été préparé par le voisin. Qu’a-t-on appris sur la qualité de la nouvelle cuisine qu’on voulait ouvrir ?"
+  },
+  {
+    "kind": "compare",
+    "title": "Spot the older revision",
+    "case": "wrong-revision",
+    "items": [
+      "Release target   r42",
+      "Recorded answer   r41",
+      "Same cart and same price"
+    ],
+    "take": "The old version cannot qualify the new one",
+    "en": "The release target says revision forty-two. The recorded answer says forty-one. That's enough to stop. Forty-one might be doing a wonderful job. We simply haven't demonstrated how forty-two handles the request. If I could keep only one more column on our dashboard, it would be the identity of the responding build.",
+    "fr": "La cible annonce la version quarante-deux. La réponse indique la version quarante et un. On s’arrête là. L’ancienne version fonctionne peut-être parfaitement. On ignore encore comment la nouvelle traite cette demande. Si je pouvais ajouter une seule colonne au tableau de bord, j’afficherais la version qui répond."
+  },
+  {
+    "kind": "inspect",
+    "title": "Where did the target come from?",
+    "case": "wrong-revision",
+    "items": [
+      "gate.py   REVISION = r42",
+      "scenario()   reply = r41",
+      "Compare independent values"
+    ],
+    "take": "Set the target before reading the evidence",
+    "en": "Scroll to the top of our Python file. The intended revision is written there before we open the recording. That's a small design choice with a big consequence. If the check learned its target from the same reply it was grading, which version would ever fail for reporting the wrong name?",
+    "fr": "Remontez au début du fichier Python. La version visée y figure avant même la toute première lecture de l’enregistrement. Ce choix discret change tout. Si le contrôle prenait pour référence la réponse qu’il doit évaluer, quelle version pourrait encore échouer en annonçant le mauvais numéro de version ?"
+  },
+  {
+    "kind": "map",
+    "title": "A test that always agrees",
+    "case": "wrong-revision",
+    "items": [
+      "Reply   r41",
+      "Copied target   r41",
+      "Real target   r42"
+    ],
+    "take": "A copied answer makes a useless reference",
+    "en": "Try that broken design on paper. Write forty-one in the answer box. Copy it into the target box. You get two matching numbers and a happy dashboard. Now uncover the release plan. It still says forty-two. For a real build, I'd take the intended identity from the approved release record.",
+    "fr": "Essayez ce mauvais test sur papier. Écrivez quarante et un dans la case réponse. Recopiez ce nombre dans la case cible. Tout concorde. Découvrez maintenant le plan de livraison. On y lit toujours quarante-deux. En pratique, je prendrais la référence dans le dossier de livraison approuvé."
+  },
+  {
+    "kind": "terminal",
+    "title": "What the check saw first",
+    "case": "wrong-revision",
+    "items": [
+      "wrong-revision",
+      "Wrong revision",
+      "probe replayed"
+    ],
+    "take": "The revision check runs before the price check",
+    "en": "Run the wrong revision example. Read the order of the comparisons in the code. The function returns as soon as the revision disagrees. So when I said the basket looked perfect, I was reading the recording myself. The program never reached its price comparison in this particular run. That distinction matters.",
+    "fr": "Lancez le scénario de la mauvaise version. Observez l’ordre des comparaisons. La fonction s’arrête dès que la version diffère. Quand je disais que le panier semblait parfait, je lisais moi-même l’enregistrement. Pendant cet essai, le programme n’a jamais atteint la comparaison du prix. La nuance compte."
+  },
+  {
+    "kind": "quiz",
+    "title": "Two faults in one reply",
+    "case": "wrong-revision",
+    "items": [
+      "A   Wrong revision first",
+      "B   Wrong total first",
+      "C   Both errors together"
+    ],
+    "take": "A   The first failing check returns immediately",
+    "en": "Imagine a second fault in our copy. The older version also returns a zero total. Which message appears first? The version mismatch wins. Fix only that mismatch in the thought experiment and the price error becomes visible. That's why a second failing run after a repair can be genuine progress.",
+    "fr": "Imaginons deux défauts dans la même copie du fichier. L’ancienne version renvoie aussi un total nul. Quel message apparaît en premier ? La mauvaise version. Corrigez seulement cette différence dans notre exemple et l’erreur de prix devient visible. Voilà comment un deuxième échec peut révéler un progrès réel."
+  },
+  {
+    "kind": "story",
+    "title": "Who sent us to the old build?",
+    "case": "wrong-revision",
+    "items": [
+      "Observation   r41 replied",
+      "Hypothesis   old route",
+      "Needed   matching request trace"
+    ],
+    "take": "A mismatch tells us what to investigate",
+    "en": "Did a traffic rule send the request to the older build? Perhaps. Could somebody have attached the wrong recording? Also possible. There's no route history in this file. I'd ask for a trace tied to the same request before changing any routing rules. Now imagine the trace drawer is completely empty.",
+    "fr": "Une règle de routage a-t-elle envoyé la demande à l’ancienne version ? Peut-être. Quelqu’un a aussi pu joindre le mauvais enregistrement. Ce fichier ne contient aucun historique de routage. Je demanderais une trace de cette requête avant toute modification. Imaginez maintenant que le tiroir des preuves soit vide."
+  },
+  {
+    "kind": "terminal",
+    "title": "An empty evidence drawer",
+    "case": "missing-probe",
+    "items": [
+      "missing-probe",
+      "No checkout evidence",
+      "no replay"
+    ],
+    "take": "The endpoint is ready. The preview is absent.",
+    "en": "Run the missing probe example. We start with the good later snapshot, then remove the entire recorded checkout check from our working copy. Readiness survives. The result says no checkout evidence. What would you write in the incident report? Be careful. A missing result and a failed purchase tell very different stories.",
+    "fr": "Lancez le scénario du test absent. Partons du bon instantané, puis retirons de la copie tout le test de commande enregistré. La destination reste prête. Il manque la preuve de commande. Que mettre dans le rapport ? Un résultat absent et un achat échoué racontent deux histoires différentes."
+  },
+  {
+    "kind": "compare",
+    "title": "What can we tell the team?",
+    "case": "missing-probe",
+    "items": [
+      "Known   destination ready",
+      "Unknown   preview outcome",
+      "Action   request new evidence"
+    ],
+    "take": "Record the gap without inventing an outage",
+    "en": "I'd write that we couldn't verify the preview for this sample. That leaves room for a collection problem, a skipped check, or a missing attachment. A real team could request a new, authorized preview and preserve the original gap. Our offline program has no way to recover the missing observation itself.",
+    "fr": "J’écrirais que nous n’avons pas pu vérifier l’aperçu pour cet instantané. Collecte défaillante, contrôle oublié ou pièce manquante, plusieurs causes restent possibles. L’équipe pourrait demander un nouvel aperçu autorisé et conserver la trace du manque initial. Hors ligne, notre programme ne peut récupérer cette observation par lui-même."
+  },
+  {
+    "kind": "clock",
+    "title": "A receipt turns up",
+    "case": "stale-probe",
+    "items": [
+      "Snapshot   run17-t20",
+      "Probe label   run17-t05",
+      "Same run, different sample"
+    ],
+    "take": "Compare the full sample identifiers",
+    "en": "Good news. Somebody found a receipt. The run number matches. Before celebrating, cover the first half of each label with your finger. Read the endings. Twenty on the snapshot, five on the check. Those labels point to different moments in the same exercise. Should we let this receipt fill the gap?",
+    "fr": "Bonne nouvelle. On a retrouvé un ticket. Le numéro d’exécution correspond. Cachez le début des deux étiquettes avec le doigt. Lisez les derniers chiffres à voix haute. Vingt pour l’instantané, cinq pour le test. Ces repères désignent deux instants du même exercice. Ce ticket peut-il combler le manque ?"
+  },
+  {
+    "kind": "inspect",
+    "title": "A label is not a time machine",
+    "case": "stale-probe",
+    "items": [
+      "Copy the late frame",
+      "Change only the probe label",
+      "Early frame still has no probe"
+    ],
+    "take": "This is a deliberately mismatched sample",
+    "en": "Here's the trick. We changed only the label on the check inside the later recording. We didn't discover a real checkout at five seconds. The original early snapshot still has no such record. Our exercise asks whether a perfectly plausible reply can sneak through when somebody attaches it to the wrong sample.",
+    "fr": "Voici l’astuce. Dans le second enregistrement, nous avons seulement changé l’étiquette du test de commande. Nous n’avons découvert aucune nouvelle trace de commande à la cinquième seconde. Le premier instantané du fichier reste sans ticket. L’expérience vérifie si une réponse plausible peut passer quand quelqu’un la rattache au mauvais instantané."
+  },
+  {
+    "kind": "terminal",
+    "title": "The wrong moment",
+    "case": "stale-probe",
+    "items": [
+      "stale-probe",
+      "Probe belongs to another sample",
+      "no replay"
+    ],
+    "take": "Check the moment before trusting the sender",
+    "en": "The program catches the mismatch before replaying checkout. Even matching labels would leave questions about how recently the data was collected and who supplied it. Here's your next puzzle. Give me the right moment, the right version, and the right price. What if the Pod that answered wasn't the one we checked?",
+    "fr": "Le programme repère l’écart avant de rejouer le test. Même des étiquettes identiques laisseraient deux questions. Quand les données ont-elles été recueillies et par qui ? Nouvelle énigme. Bon instant, bonne version, bon prix. Et si le Pod qui a répondu n’était pas celui que nous avions vérifié ?"
+  },
+  {
+    "kind": "story",
+    "title": "A receipt from the right moment",
+    "items": [
+      "Sample matches",
+      "Checkout preview matches",
+      "Who answered?"
+    ],
+    "take": "Ask which instance served the preview",
+    "case": "wrong-backend",
+    "en": "Imagine walking into a hotel with a key that opens the wrong room. Right building, right night, slightly awkward conversation. Our next receipt has the correct time label and the exact request we wanted. Before we trust that receipt, can we tell which copy of the application actually answered our request?",
+    "fr": "Imaginez que votre clé ouvre la mauvaise chambre à l’hôtel. Bon établissement, bonne nuit, conversation un peu gênante. Sur notre prochain ticket, le repère temporel et la requête correspondent. Avant de nous fier au ticket, pouvons-nous déterminer quel exemplaire de l’application a vraiment répondu à notre demande ?"
+  },
+  {
+    "kind": "inspect",
+    "title": "Find the intended destination",
+    "items": [
+      "late → slice → endpoints",
+      "targetRef.kind = Pod",
+      "targetRef.uid = pod-7"
+    ],
+    "take": "The target reference gives us the expected identity",
+    "case": "wrong-backend",
+    "en": "Start with the destination we selected. In the later snapshot, open the list of endpoints. There’s only one entry in this exercise. Inside its target reference, the kind tells us we’re looking at a pod. The unique identifier below it is our first piece of evidence. Circle pod seven in blue.",
+    "fr": "Partons de la destination choisie. Dans le second instantané, ouvrez maintenant la liste des destinations. Cet exercice en contient une seule. La référence indique que la cible est un pod. Son identifiant unique constitue notre premier indice. Entourez en bleu la valeur correspondant au pod sept."
+  },
+  {
+    "kind": "map",
+    "title": "Follow the other end of the line",
+    "items": [
+      "Same request for cart-17",
+      "canary → response",
+      "pod_uid = pod-2"
+    ],
+    "take": "The recorded answer points to a different Pod",
+    "case": "wrong-backend",
+    "en": "Now follow the line backwards from the customer’s preview. The response in this scenario attributes the result to pod two. Watch how the two lines miss each other. We’ve got a ready destination on one side and a perfectly plausible answer on the other. The connection between them is missing.",
+    "fr": "Remontons maintenant depuis l’aperçu du client. Dans ce scénario, la réponse attribue le résultat au pod deux. Regardez ces deux lignes qui ne se rejoignent pas. Nous avons une destination prête d’un côté et une réponse plausible de l’autre. Il manque le lien entre les deux."
+  },
+  {
+    "kind": "quiz",
+    "title": "Which claim survives?",
+    "items": [
+      "A   Both Pods are healthy",
+      "B   The identities disagree",
+      "C   The router is broken"
+    ],
+    "take": "Only the mismatch is established",
+    "case": "wrong-backend",
+    "en": "You’re about to send an incident update. Which sentence could you defend? Both pods are healthy. The identities disagree. Or the router is broken. Pick one before I show you the terminal. I’d send the middle sentence. We have two different identifiers and absolutely no record of the routing decision.",
+    "fr": "Vous préparez un point de situation. Quelle phrase pouvez-vous défendre ? Les deux pods fonctionnent. Les identifiants diffèrent. Ou le routeur est en panne. Choisissez avant de regarder le terminal. Je retiens la deuxième phrase. Les identifiants diffèrent et nous ignorons comment le routage a été décidé."
+  },
+  {
+    "kind": "terminal",
+    "title": "Run the backend mismatch",
+    "items": [
+      "python gate.py wrong-backend",
+      "HOLD · Unmatched Pod UID",
+      "Probe replayed · exit 1"
+    ],
+    "take": "A replayed probe can still block promotion",
+    "case": "wrong-backend",
+    "en": "Run the wrong backend example. The last words of the output matter here. Probe replayed. That means the checker reached the recorded response. Now read the middle of the line. The pod identifier failed to match, so the process returned one. Nothing contacted a running cluster during that whole demonstration.",
+    "fr": "Lancez le scénario de la mauvaise destination. La fin de la ligne est importante. Test rejoué. Le programme a donc atteint la réponse enregistrée. Revenez au milieu. L’identifiant du pod diffère, donc le programme renvoie le code un. Aucun cluster réel n’a été contacté pendant cette démonstration."
+  },
+  {
+    "kind": "compare",
+    "title": "A version is shared by many Pods",
+    "items": [
+      "Release target · r42",
+      "Two copies can run r42",
+      "Identity separates the copies"
+    ],
+    "take": "Version and instance answer different questions",
+    "case": "wrong-backend",
+    "en": "Why check the instance when we already have a version number? Think of two cashiers running the same software. One has a working scanner. The other has a scanner held together with sticky tape. A good transaction at the first till tells you very little about the second cashier’s equipment.",
+    "fr": "Pourquoi vérifier l’instance si nous connaissons déjà la version ? Imaginez deux caisses équipées du même logiciel. Un lecteur fonctionne parfaitement. L’autre tient avec du ruban adhésif. Une transaction réussie à la première caisse nous apprend bien peu de choses sur le matériel installé à la seconde."
+  },
+  {
+    "kind": "map",
+    "title": "Where would identity come from?",
+    "items": [
+      "Lab · recorded pod_uid",
+      "Real system · trusted trace",
+      "Correlate the same request"
+    ],
+    "take": "Verify how the responder was identified",
+    "case": "wrong-backend",
+    "en": "There’s a practical catch. An ordinary checkout response might never mention a pod. Our teaching file supplies that information. In a real investigation, I’d look for a request identifier in trusted service traces and follow it to the responding workload. A customer’s browser needn’t receive the internal details of our infrastructure.",
+    "fr": "Petite difficulté pratique. La réponse à une commande ne mentionne pas forcément le pod. Notre fichier pédagogique fournit cette information. En situation réelle, je chercherais l’identifiant de la requête dans des traces fiables pour retrouver le composant concerné. Ces détails internes peuvent rester invisibles pour le client."
+  },
+  {
+    "kind": "story",
+    "title": "Your turn at the checkout",
+    "items": [
+      "Return to the late example",
+      "Keep the original untouched",
+      "Change just one field"
+    ],
+    "take": "Keep a known working example for comparison",
+    "case": "late",
+    "en": "Your turn to design a failure. We’ll use the same working basket, the same version and the same pod. Make a separate copy of the entire lab folder. Give it a name you’ll recognize in the terminal. Leave the original alone. In a moment it’ll become our most useful debugging tool.",
+    "fr": "À vous de provoquer une panne. Gardons le panier qui fonctionne, la même version et le même pod. Copiez le dossier complet de l’exercice sous un nom facile à reconnaître dans le terminal. Conservez l’original intact. Dans un instant, il va beaucoup nous aider à comprendre le résultat."
+  },
+  {
+    "kind": "inspect",
+    "title": "Find the money in the response",
+    "items": [
+      "replay.json → late → canary",
+      "response → body → currency",
+      "Original value · EUR"
+    ],
+    "take": "Edit the recording in the spare folder only",
+    "case": "late",
+    "en": "Inside your spare folder, open the saved replay file. Find the later observation, then the canary, the response and finally the body. There’s a currency field beside the cart identifier. The three letters stand for euros. Check the name of the folder one more time before you touch the keyboard.",
+    "fr": "Dans le dossier de travail, ouvrez le fichier de simulation. Repérez la seconde observation, puis le test, la réponse et enfin son contenu. La devise figure à côté de l’identifiant du panier. Les trois lettres désignent l’euro. Vérifiez encore le nom du dossier avant toute modification."
+  },
+  {
+    "kind": "compare",
+    "title": "Same digits, different money",
+    "items": [
+      "EUR → USD",
+      "total_cents = 1299",
+      "status = 200"
+    ],
+    "take": "Changing a unit changes the meaning of the number",
+    "case": "currency",
+    "en": "Replace the euro code with the three letters for the United States dollar, exactly as shown. Keep the quotation marks and save the file. Leave the amount at one thousand two hundred and ninety-nine cents. We’re deliberately changing the meaning of the price while keeping every digit on the receipt exactly where it was.",
+    "fr": "Remplacez le code de l’euro par les trois lettres du dollar américain affichées ici. Gardez les guillemets et enregistrez le fichier. Laissez le montant à mille deux cent quatre-vingt-dix-neuf centimes. Nous changeons volontairement le sens du prix en conservant tous les chiffres du ticket à leur place."
+  },
+  {
+    "kind": "quiz",
+    "title": "What will late return now?",
+    "items": [
+      "A   PASS · the amount matches",
+      "B   HOLD · the body differs",
+      "C   HOLD · the Pod is unready"
+    ],
+    "take": "The currency belongs to the expected body",
+    "case": "currency",
+    "en": "Pause here and call the result. Will the program accept the price because the digits match? Will it reject the contents of the response? Or will it stop at readiness? I’d pick the second answer. Watch which comparison makes that decision when we run the command in our edited copy.",
+    "fr": "Faites une pause et donnez votre pronostic. Le programme acceptera-t-il le prix parce que les chiffres correspondent ? Rejettera-t-il le contenu de la réponse ? Ou bloquera-t-il dès le contrôle de disponibilité ? Je choisis la deuxième réponse. Vérifions quelle comparaison décide du résultat dans la copie modifiée."
+  },
+  {
+    "kind": "terminal",
+    "title": "Run late in the edited copy",
+    "items": [
+      "python gate.py late",
+      "HOLD · Checkout response failed",
+      "Probe replayed · exit 1"
+    ],
+    "take": "The edited recording fails the checkout check",
+    "case": "currency",
+    "en": "From the edited folder, run the late example again. Same command. Different result. Checkout response failed. If you got a green light, check which copy of the script you launched. It reads the recording beside the script itself. Having the edited file open in another window won’t change that choice.",
+    "fr": "Dans le dossier modifié, relancez le scénario tardif. Même commande, autre résultat. Réponse de commande incorrecte. Vous obtenez un feu vert ? Vérifiez quelle copie du programme vous avez lancée. Il lit le fichier situé à côté du script. Ouvrir le fichier modifié ailleurs ne changera rien."
+  },
+  {
+    "kind": "inspect",
+    "title": "The line that caught the error",
+    "items": [
+      "reply body vs EXPECTED",
+      "Cart and amount match",
+      "Currency differs"
+    ],
+    "take": "Whole-body equality detects the changed unit",
+    "case": "currency",
+    "en": "Here’s the line I would have picked. Python compares the entire response body with the expected dictionary. The cart matches. The amount matches. Currency breaks the tie. Even if you rearranged the fields in this dictionary, the result would stay the same because the values are compared by their keys.",
+    "fr": "Voici la ligne que j’aurais retenue. Python compare le contenu complet de la réponse au dictionnaire attendu. Le panier et le montant correspondent. La devise fait la différence. Même en réorganisant les champs du dictionnaire, le résultat resterait identique, car chaque valeur est comparée selon sa clé."
+  },
+  {
+    "kind": "compare",
+    "title": "Should an extra field block a sale?",
+    "items": [
+      "Lab · exact body match",
+      "Extra field · different body",
+      "Decide which fields matter"
+    ],
+    "take": "Define the response contract before enforcing it",
+    "case": "currency",
+    "en": "Exact comparison has a cost. Suppose the shop adds a harmless gift message to the response. This exercise would reject the extra field too. For a real service, decide with the team which fields must match exactly and which additions are allowed. Otherwise a birthday greeting could interrupt your release.",
+    "fr": "Une comparaison exacte a un coût. Imaginez que la boutique ajoute un petit message cadeau dans la réponse. Cet exercice rejetterait aussi ce champ supplémentaire. En équipe, définissez les champs obligatoires et les ajouts autorisés. Sinon, un simple souhait d’anniversaire pourrait interrompre votre mise en production."
+  },
+  {
+    "kind": "receipt",
+    "title": "Return to the untouched folder",
+    "items": [
+      "Original replay · EUR",
+      "Run late again",
+      "Expect PASS · exit 0"
+    ],
+    "take": "Recover the original result before testing further",
+    "case": "late",
+    "en": "Go back to the original folder now. Run the late example there. You should see a pass again. That gives us three observations in order. A good result, a rejection after one edit, and a good result when we return to the original. Keep both copies for the next discussion.",
+    "fr": "Retournez maintenant dans le dossier d’origine. Relancez le scénario tardif. Le feu vert devrait revenir. Nous avons donc trois observations successives. Un succès, un rejet après une seule modification, puis un succès avec le fichier initial. Conservez les deux copies pour la suite de notre analyse."
+  },
+  {
+    "kind": "terminal",
+    "title": "Put the checker on trial",
+    "items": [
+      "Original lab folder",
+      "python -B -m unittest -v",
+      "Four test groups"
+    ],
+    "take": "Test the decisions made by the release gate",
+    "case": "tests",
+    "en": "We’ve spent quite a while judging a checkout. Now let’s judge the judge. Stay in the original folder and run the test command on screen. Verbose mode prints the name of each test. You’ll see four groups. One of them deliberately feeds the checker several kinds of evidence that should fail.",
+    "fr": "Cela fait un moment que nous jugeons une commande. Jugeons maintenant le juge. Restez dans le dossier d’origine et lancez la commande affichée. Le mode détaillé indique le nom de chaque test. Vous verrez quatre groupes. L’un présente volontairement au programme plusieurs types de preuves à rejeter."
+  },
+  {
+    "kind": "quiz",
+    "title": "Seven holds. Four passing tests?",
+    "items": [
+      "A · The tests skipped failures",
+      "B · The holds were expected",
+      "C · All releases are safe"
+    ],
+    "take": "B · Correctly refusing bad evidence passes the test",
+    "case": "tests",
+    "en": "How can seven scenarios get stopped while all four test groups finish green? Imagine testing a smoke alarm. When the test produces smoke, silence would be a failure. In our lab, accepting a receipt from the wrong version would be that silence. The correct refusal earns the checker a pass.",
+    "fr": "Comment sept scénarios peuvent-ils être bloqués alors que les quatre groupes de tests réussissent ? Pensez à un détecteur de fumée. Face à la fumée, son silence serait un échec. Ici, accepter le ticket de la mauvaise version serait ce silence. Le refus attendu fait réussir le test."
+  },
+  {
+    "kind": "inspect",
+    "title": "Read the expected pair",
+    "items": [
+      "early → not-ready, False",
+      "wrong-backend → backend, True",
+      "late → ok, True"
+    ],
+    "take": "Check the reason and how far the replay got",
+    "case": "tests",
+    "en": "Open the scenario test and notice the pairs. The first value gives a reason. The second tells us whether the checker reached the recorded checkout step. Early and wrong backend both block promotion. Only the second reaches the response. A single red badge would hide that useful difference from your team.",
+    "fr": "Ouvrez le test des scénarios. Chaque paire contient un motif, puis une indication sur le déroulement du contrôle. Le premier instantané et la mauvaise destination bloquent tous deux la promotion. Seul le second cas atteint la réponse. Un simple voyant rouge masquerait cette différence utile à votre équipe."
+  },
+  {
+    "kind": "compare",
+    "title": "When one is not true",
+    "items": [
+      "ready = true · valid flag",
+      "ready = 1 · rejected",
+      "ready = null · rejected"
+    ],
+    "take": "Require an explicit Boolean for this classroom rule",
+    "case": "tests",
+    "en": "One of my favorite traps is hiding among the modified inputs. Swap the readiness flag for the number one. Python often treats that number as true in a condition. This particular check requires the actual Boolean value. It also rejects a missing answer. That’s a deliberate choice for this classroom policy.",
+    "fr": "Un de mes pièges préférés concerne les données modifiées. Remplacez l’indicateur de disponibilité par le chiffre un. Python le traite souvent comme vrai dans une condition. Ici, le contrôle exige la véritable valeur booléenne. Une réponse absente échoue aussi. C’est un choix délibéré pour cet exercice."
+  },
+  {
+    "kind": "inspect",
+    "title": "A file that ends too soon",
+    "items": [
+      "Missing file",
+      "Incomplete JSON",
+      "HOLD · invalid evidence"
+    ],
+    "take": "An unreadable recording cannot authorize promotion",
+    "case": "tests",
+    "en": "Another test starts with a file that doesn’t exist yet. Then it tries a file containing just an opening brace. Think of a recorder interrupted halfway through saving its work. The checker gives us a reason to stop. It still cannot tell us whether the application itself was healthy at the time.",
+    "fr": "Un autre test commence avec un fichier encore inexistant. Il essaie ensuite un fichier contenant seulement une accolade ouvrante. Imaginez un enregistrement interrompu en pleine sauvegarde. Le programme nous donne une raison de bloquer la suite. La santé de l’application à cet instant reste pourtant inconnue."
+  },
+  {
+    "kind": "terminal",
+    "title": "A decision that travels across languages",
+    "items": [
+      "English · PASS / HOLD",
+      "French · FEU VERT / BLOCAGE",
+      "Exit codes · 0 / 1"
+    ],
+    "take": "Use exit codes for the decision and words for people",
+    "case": "tests",
+    "en": "The command line tests do something a colleague in Paris would appreciate. They run examples in both languages and check the exit codes too. The pipeline can act on zero for success or one for a blocked case. People can read the explanation in their own language without changing that decision.",
+    "fr": "Les tests en ligne de commande font quelque chose qu’un collègue parisien apprécierait. Ils exécutent des exemples dans les deux langues et vérifient les codes de sortie. Zéro indique un succès, un signale un blocage. Chacun peut lire l’explication dans sa langue sans modifier la décision."
+  },
+  {
+    "kind": "map",
+    "title": "One destination is a teaching choice",
+    "items": [
+      "Exercise · one endpoint",
+      "Real Service · several slices",
+      "Inspect the relevant set"
+    ],
+    "take": "A single good response leaves other paths untested",
+    "case": "late",
+    "en": "Let’s take this diagram out of the classroom for a moment. Our checker deliberately accepts one destination in one recorded slice. A real service can have many destinations spread across several slices. If one replica fails every request, a single preview answered by its healthy neighbor could miss the entire problem.",
+    "fr": "Sortons un instant du cadre de cet exercice. Notre programme accepte une seule destination dans une tranche enregistrée. Un vrai service peut en avoir beaucoup, réparties sur plusieurs tranches. Si un réplica échoue systématiquement, un unique aperçu fourni par son voisin en bonne santé pourrait masquer le problème."
+  },
+  {
+    "kind": "clock",
+    "title": "A matching label can still be old",
+    "items": [
+      "Same sample on both records",
+      "Both copied from yesterday?",
+      "Check trusted collection time"
+    ],
+    "take": "Matching identifiers alone cannot prove freshness",
+    "case": "late",
+    "en": "And here’s the second limitation. Copy yesterday’s entire recording, including the matching labels. Nothing inside our little checker tells it that a day has passed. A live release process needs trusted collection times and an explicit limit on the age of its evidence. Who on your team sets that limit?",
+    "fr": "Voici la seconde limite. Copiez tout l’enregistrement d’hier, y compris les identifiants concordants. Notre programme ignore qu’une journée s’est écoulée. En conditions réelles, il faut des heures de collecte fiables et une limite explicite pour l’âge des preuves. Dans votre équipe, qui fixe cette limite ?"
+  },
+  {
+    "kind": "receipt",
+    "title": "Would you release this checkout?",
+    "items": [
+      "5 s · no ready destination",
+      "20 s · original late case",
+      "r42 · cart-17 · EUR 12.99"
+    ],
+    "take": "Only the original late case passes this replay",
+    "case": "late",
+    "en": "Back to that shopper. At five seconds, I’d hold the release. At twenty seconds, the original recording shows the intended pod running revision forty two and returning twelve euros and ninety-nine cents for the right cart. I’d pass this check. The next decision depends on what the rest of the system proves.",
+    "fr": "Revenons au client. À cinq secondes, je bloque la mise en production. À vingt secondes, l’enregistrement initial indique que le pod prévu exécute la version quarante-deux et renvoie douze euros et quatre-vingt-dix-neuf centimes pour le bon panier. Je valide ce contrôle. La suite dépend des autres vérifications."
+  },
+  {
+    "kind": "story",
+    "title": "Two builds. One filename.",
+    "items": [
+      "Pipeline A → release.zip",
+      "Pipeline B → release.zip",
+      "Which file should the agent fetch?"
+    ],
+    "take": "Next episode · Can AI find the right build by filename?",
+    "case": "late",
+    "en": "Take one question back to your next release review. What exactly did the successful test touch? In the next episode, an assistant has to fetch the build we tested. Two pipelines finished in the same minute. Both produced a file with the same name. What would you let the assistant see before it chooses?",
+    "fr": "Gardez cette question pour la prochaine revue. Qu’a réellement testé cet essai réussi ? Dans le prochain épisode, un assistant doit retrouver la version testée. Deux chaînes de compilation terminent presque simultanément. Les deux fichiers portent le même nom. Quels indices donneriez-vous à l’assistant avant son choix ?"
+  }
+]

@@ -1,0 +1,26 @@
+'use strict';
+// Local rendering only. No publisher paths or external model calls.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root=__dirname,base=path.dirname(root),local=process.env.LOCALAPPDATA;
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const image='sha256:30b342957d879e868024616c5b83e73f947e2c3ba8fef649966558dde0a5cc22';
+const docker=(...a)=>cp.execFileSync('docker',a,{encoding:'utf8',timeout:45000,windowsHide:true}).trim();
+const stage=process.argv[2];assert(['start','narrate','mix','render','cuts','probe','check'].includes(stage));
+for(const f of ['work','logs','exports','work/cache','exports/011','exports/013'])fs.mkdirSync(path.join(root,f),{recursive:true});
+const st=fs.statfsSync(root);
+assert(st.bavail*st.bsize>16e9&&os.freemem()>4*1024**3,'host pressure');
+assert.equal(docker('image','inspect','--format','{{.Id}}','mag-kubernetes-youtube:2027'),image);
+assert(!docker('ps','--format','{{.Names}}').split(/\s+/).some(n=>/^mag-(class\d-|kubernetes-youtube-(shorts|render|tutorial-retry))/.test(n)),'busy');
+assert.equal(docker('exec','mag-kubernetes-ollama','ollama','ps').split(/\n/).length,1,'inference busy');
+const env=path.join(local,'Kubernetes-Motion-2027/youtube/state/voices'),fr=path.join(local,'AI-Agents-365/week1-detective-fr');
+const args=['run','--name','mag-class5-production','--rm','--pull=never','--network','none','--read-only','--memory=2300m','--cpus=3','--tmpfs','/tmp:rw,size=192m','-e','OPENBLAS_NUM_THREADS=1','-e','OMP_NUM_THREADS=1','-e','PYTHONPATH=/job:/studio','-v',base+':/studio:ro','-v',root+':/job:ro','-v',path.join(root,'work')+':/work','-v',path.join(root,'exports')+':/out','-v',env+':/en:ro','-v',fr+':/fr:ro','-w','/work','--entrypoint','python',image,'-u','-B'];
+const cmd={start:['/studio/voice.py','/job/first50.json'],narrate:['/studio/voice.py','/job/lesson.json'],mix:['/job/mix.py'],render:['/job/produce.py'],cuts:['/job/cuts.py','/studio/Premiere','/out/011'],probe:['/job/produce.py','check'],check:['/job/verify.py','approved']}[stage];
+const stem=path.join(root,'logs',stage+'-'+Date.now()),log=fs.openSync(stem+'.log','wx');
+const start=new Date();
+console.log('Production',stage,start,stem);
+const asset=path.join(root,'lesson.json');
+const record={stage,start,story:fs.existsSync(asset)?hash(asset):null};
+const res=cp.spawnSync('docker',[...args,...cmd],{windowsHide:true,stdio:['ignore',log,log]});fs.closeSync(log);
+Object.assign(record,{seconds:(Date.now()-start)/1000,exit:res.status,end:new Date()});
+fs.writeFileSync(stem+'.json',JSON.stringify(record,null,2),{flag:'wx'});
+console.log(record);assert.equal(res.status,0,stem);
