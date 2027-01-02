@@ -12,6 +12,10 @@ node production/episode.cjs v4.7
 
 The last line gives the 1080p MP4 path. Select English or French audio and subtitles in your player. Use **v6.0** for English animation or **v6.0-ar** for Arabic. The default assembles verified layers. Add **source** to repaint all body scenes from code. The voices come from the original recordings. V4 uses a new long-form adaptation of the V4.3 lesson.
 
+[![Nine frames from the complete builds with their time positions](production/editions.jpg)](production/WINDOWS.md)
+
+[Download individual 30-minute films](https://github.com/mohamedalighouma/local-ai-platform/releases/tag/full-episodes-1) · [File checksums](production/SHA256SUMS.txt)
+
 ## Short workshop
 
 
@@ -162,6 +166,6 @@ The nested [writer Compose file](kubernetes-motion-2027/compose.yaml) targets a 
 
 **New recovery checks** — The [test runner](tests/history.sh) executes 90 historical tests in an offline container. The [archive validator](tests/test_archive.py) checks five engine locks, media counts, documentation and inactive workflows. CI also validates the historical Compose variants.
 
-**Future work** — Package the remaining renderer dependencies, lock Python transitive versions, verify isolated n8n imports and exercise a full disposable render with licensed fixtures. The planner deployment covers planning and simulated delivery. The workshop renders visual excerpts independently.
+**Future work** — Add new-script speech synthesis with separately licensed voice models, test clean Linux installs and verify isolated n8n imports. The planner deployment covers planning and simulated delivery. The workshop renders visual excerpts independently.
 
 **Author** — [Mohamed Ali Ghouma](https://github.com/mohamedalighouma)

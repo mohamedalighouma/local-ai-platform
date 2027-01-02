@@ -2,6 +2,10 @@
 
 This guide starts from a public clone. Choose one lesson below. The result is a local 1920 × 1080 H.264 MP4 with original AAC narration and selectable subtitles. No cloud account, API key, Python installation or speech model is required. The commands never schedule or publish a video.
 
+[Download a complete film](WINDOWS.md) · [Browse all verified outputs](https://github.com/mohamedalighouma/local-ai-platform/releases/tag/full-episodes-1)
+
+![Frames from each edition](editions.jpg)
+
 ## 1. Prepare a clean Windows workstation
 
 Install [Git](https://git-scm.com/downloads/win), [Node.js 24](https://nodejs.org/en/download) and [FFmpeg with FFprobe](https://ffmpeg.org/download.html). Put the FFmpeg bin directory on PATH and reopen PowerShell. Use [the installation guide](../docs/INSTALLATION.md) if a command below fails. Reserve several GB of free space for downloads and output. Source builds also need room for the Docker image or Canvas modules and intermediate video.

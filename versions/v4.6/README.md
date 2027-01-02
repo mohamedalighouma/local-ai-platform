@@ -4,6 +4,8 @@
 
 The opening, stage, quiz and gateway modules use the recorded cue positions. The audio and captions match V4.5.1 byte for byte. The picture layer is unique to V4.6.
 
+[v4.6-30min.mp4](https://github.com/mohamedalighouma/local-ai-platform/releases/download/full-episodes-1/v4.6-30min.mp4)
+
 1. Install Git, Node.js 24 and FFmpeg with FFprobe using the [full installation guide](../../production/README.md). Clone the repository once and open its root.
 2. Run the default command for a 30-minute 1080p video. It downloads the verified picture, original recorded voices and subtitles. The last line is the finished MP4 path.
 

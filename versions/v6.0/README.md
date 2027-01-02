@@ -4,6 +4,8 @@
 
 Use Season 01 Module 01 for a full story. The 25-second opening precedes 1,775 seconds of Canvas animation. English and Arabic are separate productions, each with its own dialogue and captions.
 
+[v6.0-30min.mp4](https://github.com/mohamedalighouma/local-ai-platform/releases/download/full-episodes-1/v6.0-30min.mp4) · [v6.0-ar-30min.mp4](https://github.com/mohamedalighouma/local-ai-platform/releases/download/full-episodes-1/v6.0-ar-30min.mp4)
+
 1. Install Git, Node.js 24 and FFmpeg with FFprobe using the [full installation guide](../../production/README.md). Clone the repository once and open its root.
 2. Run the default command for a 30-minute 1080p video. It downloads the verified picture, original recorded voices and subtitles. The last line is the finished MP4 path.
 
