@@ -27,6 +27,21 @@ Each file runs 1,800 seconds at 1920 × 1080. The links below are the final MP4s
 - Independent [validation](validate.cjs) of each output. FFmpeg decoded all audio tracks and sought to 0, 900 and 1,799 seconds. Audio and subtitle packet hashes matched their source tracks. Each bilingual film had two audio and two subtitle streams. Each V6 language edition had one of each.
 - The V4 picture was newly rendered from all 80 scenes with the V4 engine at 12 fps in an isolated Linux container on Windows. The production picture cache for the other engines came from the archived masters. Each original master was checked against the [historical media inventory](../docs/multilingual-production/media.csv) before track extraction.
 
+## Separate source-render test
+
+The fresh checkout also ran the full visual timeline independently of the picture cache. The test used the native 12 fps V4 render described above and the one-frame-per-second draft path for the remaining engines. Draft mode covers all 1,800 seconds, including the original V6 opening, while reducing the number of frames. The downloadable files in the table are the full-motion assembly outputs. The drafts are temporary validation files.
+
+To repeat the timeline check after installation, run the following in PowerShell. A successful draft logs PASS, 1,800 seconds and 1,800 frames. Use source in place of draft for a 21,600-frame run. The latter is more expensive.
+
+~~~powershell
+foreach ($version in 'v3','v4.3','v4.5.1','v4.6','v4.7','v5.0','v6.0','v6.0-ar') {
+  node production/episode.cjs $version draft
+  if ($LASTEXITCODE) { throw "Scene test failed for $version" }
+}
+~~~
+
+All 26 distinct release assets returned HTTP 200 without authentication and matched their expected byte counts. The nine complete files also matched their uploaded SHA-256 digests.
+
 The assembly checks do not imply manual review of every frame, synthesis of new dialogue or a complete native-rate source rerender for every edition. This test did not exercise live publishing or account credentials.
 
 ## Reproduce the acceptance check
