@@ -4,42 +4,42 @@ const entries=[
   [
     "v3",
     "Synchronize two narrations",
-    "companion"
+    "A shared clock gives English and French viewers time to read the same clue."
   ],
   [
     "v4",
     "Explain a refused connection",
-    ""
+    "A running application can still refuse a request sent to the wrong port."
   ],
   [
     "v4.3",
     "Recover one chapter",
-    ""
+    "Independent project inputs let an operator recover one chapter at a time."
   ],
   [
     "v4.5.1",
     "Make evidence readable",
-    ""
+    "The redesigned opening asks for a prediction before revealing the evidence."
   ],
   [
     "v4.6",
     "Direct attention to the route",
-    ""
+    "Directed cues guide the eye from the opening question to the route."
   ],
   [
     "v4.7",
     "Replay a gateway failure",
-    ""
+    "Direct traffic succeeds while the gateway returns 503. Check the upstream first."
   ],
   [
     "v5.0",
     "Decide whether to release",
-    "Production-2027"
+    "A running Pod alone cannot justify a release. Inspect readiness before shipping."
   ],
   [
     "v6.0",
     "Stage a character scene",
-    ""
+    "The director combines sets, camera moves and characters into a timed scene."
   ]
 ];
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'studio-tour-'));
@@ -50,6 +50,7 @@ const sources=process.argv.slice(2);
 if(sources.length!==8) throw Error('Supply eight absolute MP4 paths in version order');
 const clips=[];
 for (const [i,[version,title,line]] of entries.entries()){
+ if (!line || line.trim().length<30 || !line.endsWith('.')) throw Error('Missing explanation for '+version);
  const src=sources[i];
  if(path.basename(src)!==version+'.mp4') throw Error('Expected '+version+'.mp4');
  const filter="scale=1152:648,pad=1280:720:64:0:color=0x071328,"+
