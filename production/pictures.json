@@ -38,5 +38,10 @@
     "file": "picture-v6.0-ar.mp4",
     "size": 465101365,
     "sha256": "bb77a522ebc467d86abdadf4e9b0123bf252f65437cc9558bb99924357acb3df"
+  },
+  "v4": {
+    "file": "picture-v4.mp4",
+    "size": 93622600,
+    "sha256": "c139a1d877b9b3fd22dcc9ebcf35f1bfe277bfaffbab901e4066c4d8993a2cd4"
   }
 }
