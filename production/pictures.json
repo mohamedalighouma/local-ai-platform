@@ -1,0 +1,42 @@
+{
+  "v3": {
+    "file": "picture-v3.mp4",
+    "size": 71851951,
+    "sha256": "80bd66066fccc7f0f753c0439cd20e934e1152f393951776a330ac13340d6d71"
+  },
+  "v4.3": {
+    "file": "picture-v4.3.mp4",
+    "size": 76967731,
+    "sha256": "5e65c13a373d22a6328dbca4c124ce3297871580dc14e3e56e77ad868b2f0a11"
+  },
+  "v4.5.1": {
+    "file": "picture-v4.5.1.mp4",
+    "size": 57004356,
+    "sha256": "071d4e3afd0fbaae08d3d0e1b715f59d8ba8789eb53a49dcd1d3c4e81438bde6"
+  },
+  "v4.6": {
+    "file": "picture-v4.6.mp4",
+    "size": 57803970,
+    "sha256": "cb01db4bdf84f2fe8489190455802bfca222fa56c5a931d82a700e4ca68e6e32"
+  },
+  "v4.7": {
+    "file": "picture-v4.7.mp4",
+    "size": 59491474,
+    "sha256": "9190610927dc537f8ba57df7df4fd900a7c7841d8a6ba8a4aef0aaa95446c4a0"
+  },
+  "v5.0": {
+    "file": "picture-v5.0.mp4",
+    "size": 79231673,
+    "sha256": "13dc265c727405dd729ea64fd7491303a2ed28e38a20ad3569391615de6c10ce"
+  },
+  "v6.0": {
+    "file": "picture-v6.0.mp4",
+    "size": 470062698,
+    "sha256": "a2a90fda405c6132ccecb4822239c11eee80c56fc2cc719725dfa105da89d5c5"
+  },
+  "v6.0-ar": {
+    "file": "picture-v6.0-ar.mp4",
+    "size": 465101365,
+    "sha256": "bb77a522ebc467d86abdadf4e9b0123bf252f65437cc9558bb99924357acb3df"
+  }
+}
