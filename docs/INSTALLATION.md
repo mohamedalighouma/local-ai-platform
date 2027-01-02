@@ -1,5 +1,8 @@
 # Install the workshop
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 Use a fresh checkout in a writable location. Keep existing production directories separate. A GPU, Python on the host, Kubernetes, cloud accounts and model weights are unnecessary for the samples.
 
 ## Windows

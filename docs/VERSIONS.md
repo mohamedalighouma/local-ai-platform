@@ -1,5 +1,8 @@
 # Pick an engine
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 [Two-minute tour with English captions](https://github.com/mohamedalighouma/local-ai-platform/releases/download/workshop-1.0.0/Motion-Studio-Tour.mp4) · [Technical history](version-history/README.md) · [Historical evidence](multilingual-production/README.md)
 
 Start with V3 for timing, V4.7 for gateway diagnosis, V5 for release engineering or V6 for animation. Click the version for its architecture, installation, lab and migration notes.

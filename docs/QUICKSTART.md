@@ -1,5 +1,8 @@
 # Render a lesson locally
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 Choose V6 for a character scene without Docker. Choose V3 for the Python renderer. Both routes use Node.js 24 and FFmpeg. [Install the tools](INSTALLATION.md) before starting. Initial downloads need internet access.
 
 ## 1. Get the code

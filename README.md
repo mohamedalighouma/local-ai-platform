@@ -1,5 +1,20 @@
 # Local AI Platform
 
+## Build a 30-minute episode with original voices
+
+[Installation, commands and troubleshooting](production/README.md) · [Windows validation](production/WINDOWS.md)
+
+From a fresh clone with Node.js 24 and FFmpeg on PATH, run the following at the repository root.
+
+~~~sh
+node production/episode.cjs v4.7
+~~~
+
+The last line gives the 1080p MP4 path. Select English or French audio and subtitles in your player. Use **v6.0** for English animation or **v6.0-ar** for Arabic. The default assembles verified layers. Add **source** to repaint all body scenes from code. The voices come from the original recordings. V4 uses a new long-form adaptation of the V4.3 lesson.
+
+## Short workshop
+
+
 **Mohamed Ali Ghouma · DevOps & AI Platform Engineer**
 
 **[Watch the two-minute tour](https://github.com/mohamedalighouma/local-ai-platform/releases/download/workshop-1.0.0/Motion-Studio-Tour.mp4)** · [Make your first video](docs/QUICKSTART.md) · [Choose a version](docs/VERSIONS.md) · [Windows test results](docs/WINDOWS-VALIDATION.md)

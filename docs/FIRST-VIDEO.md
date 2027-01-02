@@ -1,5 +1,8 @@
 # Produce, inspect and keep your first MP4
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 Finish [installation](INSTALLATION.md). Run from the repository root. Start with the readiness case in V5. The same procedure works with any [version ID](VERSIONS.md).
 
 ## 1. Choose a story

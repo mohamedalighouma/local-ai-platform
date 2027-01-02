@@ -1,5 +1,8 @@
 # Windows validation · 2 January 2027
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 A fresh Git checkout of recovery commit 1823b7c was used with the workshop changes, Windows PowerShell, Node.js 24.24.0, Docker Desktop Linux containers and host FFmpeg. Tools and Docker caches were already present. The host Python alias was unavailable. The Python renderers ran inside Docker. V6 ran directly on Windows.
 
 | Check | Observed result |

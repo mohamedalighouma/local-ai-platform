@@ -1,5 +1,8 @@
 # Speech and local inference
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 | Component | Input and output | Where to look |
 |---|---|---|
 | Piper | English or French text becomes speech. A voice needs its model and matching configuration. | [V3 synthesis](../versions/v3/voice.py) |

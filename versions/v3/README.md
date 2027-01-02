@@ -1,5 +1,34 @@
 # Motion Studio v3 — A shared clock for two voices
 
+## Full episode · The Blue Checkout
+
+Ninety scenes use the original shared EN and FR clock. Compare the first clue with the first timing row. Switch audio tracks during playback to check that the picture stays at the same event.
+
+1. Install Git, Node.js 24 and FFmpeg with FFprobe using the [full installation guide](../../production/README.md). Clone the repository once and open its root.
+2. Run the default command for a 30-minute 1080p video. It downloads the verified picture, original recorded voices and subtitles. The last line is the finished MP4 path.
+
+~~~sh
+node production/episode.cjs v3
+~~~
+
+3. For a fresh render instead, start Docker Desktop in Linux container mode. The launcher builds the Python renderer automatically. Follow the [measured clock](../../production/cues/v3/timing.json) through the diagram below.
+
+~~~mermaid
+flowchart TD
+  A["Recorded scene clock"] --> B["animate.Scene"]
+  B --> C["H.264 picture"]
+  D["Original EN and FR audio and captions"] --> E["FFmpeg track mapping"]
+  C --> E
+  E --> F["Verified 1800-second MP4"]
+~~~
+
+~~~sh
+node production/episode.cjs v3 source
+~~~
+
+4. Verify the file with the [independent playback check](../../production/README.md#2-make-your-first-complete-film). Keep verification.json with the output. The following workshop is a separate silent excerpt.
+
+
 [Workshop home](../../docs/QUICKSTART.md) · [Compare builds](../../docs/VERSIONS.md) · [Download the clip](https://github.com/mohamedalighouma/local-ai-platform/releases/download/workshop-v3/v3.mp4)
 
 A single checkout lesson established the shared clock used by later bilingual films. Start here to understand time alignment before adding a live experiment.

@@ -1,5 +1,36 @@
 # Motion Studio v6.0 — Coordinate two language queues
 
+## Full episode · The Fifth Move
+
+Use Season 01 Module 01 for a full story. The 25-second opening precedes 1,775 seconds of Canvas animation. English and Arabic are separate productions, each with its own dialogue and captions.
+
+1. Install Git, Node.js 24 and FFmpeg with FFprobe using the [full installation guide](../../production/README.md). Clone the repository once and open its root.
+2. Run the default command for a 30-minute 1080p video. It downloads the verified picture, original recorded voices and subtitles. The last line is the finished MP4 path.
+
+~~~sh
+node production/episode.cjs v6.0
+node production/episode.cjs v6.0-ar
+~~~
+
+3. For a fresh render instead, use the locked Canvas install and an FFmpeg build with libx264. The launcher installs Canvas on first use. Follow the [measured clock](../../production/cues/v6.0/1.json) through the diagram below.
+
+~~~mermaid
+flowchart TD
+  A["Eight chapter sheets"] --> B["Season director and Canvas"]
+  B --> C["H.264 picture"]
+  D["Original EN or AR audio and captions"] --> E["FFmpeg track mapping"]
+  C --> E
+  E --> F["Verified 1800-second MP4"]
+~~~
+
+~~~sh
+node production/episode.cjs v6.0 source
+node production/episode.cjs v6.0-ar source
+~~~
+
+4. Verify the file with the [independent playback check](../../production/README.md#2-make-your-first-complete-film). Keep verification.json with the output. The following workshop is a separate silent excerpt.
+
+
 [Workshop home](../../docs/QUICKSTART.md) · [Compare builds](../../docs/VERSIONS.md) · [Download the clip](https://github.com/mohamedalighouma/local-ai-platform/releases/download/workshop-v6.0/v6.0.mp4)
 
 V6 introduces a recurring cast and shot choreography. The short pilot, English season and Arabic season have distinct inputs and validation rules.

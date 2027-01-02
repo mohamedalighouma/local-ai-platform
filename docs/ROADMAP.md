@@ -1,5 +1,8 @@
 # Roadmap
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 The [validation report](WINDOWS-VALIDATION.md) records the current baseline. These items are proposals with acceptance checks.
 
 | Priority | Work | Completion check |

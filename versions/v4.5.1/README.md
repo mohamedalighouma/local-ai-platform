@@ -1,5 +1,34 @@
 # Motion Studio v4.5.1 — A more legible checkout lesson
 
+## Full episode · Checkout redesign
+
+The premium scene dispatcher uses the measured clock for 80 scenes. Compare the question and its reveal with the next edition, which shares the identical narration asset.
+
+1. Install Git, Node.js 24 and FFmpeg with FFprobe using the [full installation guide](../../production/README.md). Clone the repository once and open its root.
+2. Run the default command for a 30-minute 1080p video. It downloads the verified picture, original recorded voices and subtitles. The last line is the finished MP4 path.
+
+~~~sh
+node production/episode.cjs v4.5.1
+~~~
+
+3. For a fresh render instead, start Docker Desktop in Linux container mode. The launcher builds the Python renderer automatically. Follow the [measured clock](../../production/cues/v4.5.1/timing.json) through the diagram below.
+
+~~~mermaid
+flowchart TD
+  A["Recorded scene clock"] --> B["v4.5.1 MotionScene"]
+  B --> C["H.264 picture"]
+  D["Original EN and FR audio and captions"] --> E["FFmpeg track mapping"]
+  C --> E
+  E --> F["Verified 1800-second MP4"]
+~~~
+
+~~~sh
+node production/episode.cjs v4.5.1 source
+~~~
+
+4. Verify the file with the [independent playback check](../../production/README.md#2-make-your-first-complete-film). Keep verification.json with the output. The following workshop is a separate silent excerpt.
+
+
 [Workshop home](../../docs/QUICKSTART.md) · [Compare builds](../../docs/VERSIONS.md) · [Download the clip](https://github.com/mohamedalighouma/local-ai-platform/releases/download/workshop-v4.5.1/v4.5.1.mp4)
 
 V4.5.1 revisits the first field test. It gives the learner time to predict a result before the next piece of evidence appears.

@@ -1,5 +1,8 @@
 # User guide
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 ## Render a sample
 
 From the repository root run `node workshop/first-video.cjs VERSION SECONDS`. The [version list](VERSIONS.md) is exact and case sensitive. V3 and 15 seconds are the defaults. The allowed range is 1–15 whole seconds. Run one job at a time. Each job prints a workspace followed by the verified file path. On failure check the first error above the Node exception.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Full episode build · 2 January 2027
+
+- Added verified 30-minute assembly and source rendering with original audio, subtitles and measured clocks for eight engines.
+- Added separate English and Arabic V6 builds and a new V4 adaptation of the V4.3 course.
+- Kept the original short workshop and historical production commands separate.
+
+
 ## Workshop 1.0.0 · 2 January 2027
 
 - Added eight executable visual labs, annotated screenshots, comparison and migration guidance, and a two-minute tour.

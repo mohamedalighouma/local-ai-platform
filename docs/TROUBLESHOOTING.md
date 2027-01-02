@@ -1,5 +1,8 @@
 # Troubleshooting the workshop
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 Read the first error above the Node stack trace. Preserve the printed workspace until you know which stage failed.
 
 | Symptom | Check | Recovery |

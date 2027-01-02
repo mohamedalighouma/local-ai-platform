@@ -1,5 +1,8 @@
 # Architecture and data boundaries
 
+**Full production:** [Build a 30-minute episode with original audio and subtitles](../production/README.md) · [Windows results](../production/WINDOWS.md). The earlier workshop below covers a different scope.
+
+
 ## Workshop
 
 ~~~mermaid
