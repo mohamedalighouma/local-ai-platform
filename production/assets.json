@@ -1,0 +1,52 @@
+{
+  "v3": {
+    "file": "v3.mp4",
+    "size": 45667310,
+    "sha256": "40383ef4defba20b775b83a9e3458095c607c5977aa9a2ee1c656466b154754b"
+  },
+  "v4.3": {
+    "file": "v4.3.mp4",
+    "size": 43892699,
+    "sha256": "ceedf322530f88f8d411670ba1b4745f897a731725c26b13dba0c883f9ed22fa"
+  },
+  "v4.5.1": {
+    "file": "v4.5.1.mp4",
+    "size": 70205479,
+    "sha256": "70affb93d6420ca28d3bdfd35ae079704c6708dbd186513df4233a9f2f10cad5"
+  },
+  "v4.6": {
+    "file": "v4.5.1.mp4",
+    "size": 70205479,
+    "sha256": "70affb93d6420ca28d3bdfd35ae079704c6708dbd186513df4233a9f2f10cad5"
+  },
+  "v4.7": {
+    "file": "v4.7.mp4",
+    "size": 70331522,
+    "sha256": "88d0e457e742920571e8d3d1a1509c7865f796a48c1fb5a814fd65958ad9cf6b"
+  },
+  "v5.0": {
+    "file": "v5.0.mp4",
+    "size": 69977638,
+    "sha256": "bc089f3863fd950e404efbca88e771f8c3b3ce56d2cd849300fae58c5c058f76"
+  },
+  "opening": {
+    "file": "opening.mp4",
+    "size": 39485495,
+    "sha256": "cca7ac1edf84f16da5d555cd30d89f11e0653fa0d0e45f6885cc6c9cceb4819b"
+  },
+  "v6.0": {
+    "file": "v6.0.mp4",
+    "size": 32809627,
+    "sha256": "3a5ee907c471e2eec5fcd5585645183ca54cc524f3d89d9bad2fdfd837792044"
+  },
+  "v6.0-ar": {
+    "file": "v6.0-ar.mp4",
+    "size": 32802048,
+    "sha256": "eab9a6a09537a9c7d529f6bb5dc6dcfa1962cb570d31b5472644cde22a850085"
+  },
+  "v4": {
+    "file": "v4.3.mp4",
+    "size": 43892699,
+    "sha256": "ceedf322530f88f8d411670ba1b4745f897a731725c26b13dba0c883f9ed22fa"
+  }
+}
