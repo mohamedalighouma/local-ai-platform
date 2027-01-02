@@ -2,6 +2,18 @@
 
 **Mohamed Ali Ghouma · DevOps & AI Platform Engineer**
 
+**[Watch the two-minute tour](https://github.com/mohamedalighouma/local-ai-platform/releases/download/workshop-1.0.0/Motion-Studio-Tour.mp4)** · [Make your first video](docs/QUICKSTART.md) · [Choose a version](docs/VERSIONS.md) · [Windows test results](docs/WINDOWS-VALIDATION.md)
+
+[![Motion Studio pilot frame with an English annotation](docs/previews/v6.0.jpg)](https://github.com/mohamedalighouma/local-ai-platform/releases/tag/workshop-1.0.0)
+
+Make a 15-second MP4 with any of eight original visual engines. The workshop uses a temporary timeline and no production credentials. Each release includes a silent sample. The tour combines all eight with English explanations.
+
+| Goal | Start here |
+|---|---|
+| Render on Windows or Linux | [Install](docs/INSTALLATION.md) → [First MP4 and optional narration](docs/FIRST-VIDEO.md) → [User guide](docs/USER-GUIDE.md) |
+| Understand the components | [Architecture](docs/ARCHITECTURE.md) · [AI and speech](docs/AI-MODELS.md) · [Configuration](docs/CONFIGURATION.md) |
+| Operate or extend the project | [Deployment](docs/DEPLOYMENT.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Roadmap](docs/ROADMAP.md) |
+
 This archive follows eight Motion Studio versions and a separate AI-assisted publishing system on one Windows workstation. Kubernetes Motion 2027 prepares a year of technical posts. Motion Studio V6.0 renders interactive English and Arabic episodes. The engineering challenge is to keep expensive rendering, local model review and network delivery independent so a failed upload cannot silently trigger a second post.
 
 [Engineering timeline and comparison](docs/version-history/README.md) · [Architecture](docs/architecture/README.md) · [Multilingual evidence](docs/multilingual-production/README.md) · [Operations](docs/runbooks/README.md) · [French CV](docs/CV-FR.md)
@@ -63,6 +75,7 @@ For a persistent calendar and captions, run the following in a fresh checkout us
 python kubernetes-motion-2027/app.py plan
 cd motion-studio-v6/Season-01-AR
 node test-queue.cjs
+cd ../..
 ~~~
 
 The simulation runs 15 modules and exercises 12 blocked paths using test doubles. For rendering development, run npm ci in motion-studio-v6 and separately in Learning-Specials. Install FFmpeg and FFprobe on PATH and install [studio requirements](kubernetes-motion-2027/studio/requirements.txt) in a dedicated Python environment. The [studio](motion-studio-v6/README.md) and [season](motion-studio-v6/Season-01/README.md) guides describe the full installation. Supply compatible licensed voices, fonts, opening assets and host images separately. Legacy launchers assume the original paths and may start real jobs.
@@ -134,6 +147,6 @@ The nested [writer Compose file](kubernetes-motion-2027/compose.yaml) targets a 
 
 **New recovery checks** — The [test runner](tests/history.sh) executes 90 historical tests in an offline container. The [archive validator](tests/test_archive.py) checks five engine locks, media counts, documentation and inactive workflows. CI also validates the historical Compose variants.
 
-**Future work** — Package the remaining renderer dependencies, lock Python transitive versions, verify isolated n8n imports and exercise a full disposable render with licensed fixtures. The offline deployment covers planning and simulated delivery.
+**Future work** — Package the remaining renderer dependencies, lock Python transitive versions, verify isolated n8n imports and exercise a full disposable render with licensed fixtures. The planner deployment covers planning and simulated delivery. The workshop renders visual excerpts independently.
 
 **Author** — [Mohamed Ali Ghouma](https://github.com/mohamedalighouma)

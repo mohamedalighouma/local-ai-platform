@@ -1,5 +1,58 @@
 # Motion Studio v5.0 — Localize the picture and the voice
 
+[Workshop home](../../docs/QUICKSTART.md) · [Compare builds](../../docs/VERSIONS.md) · [Download the clip](https://github.com/mohamedalighouma/local-ai-platform/releases/download/workshop-v5.0/v5.0.mp4)
+
+V5 adds a release decision lab, French screen localization and separate batch workers. The workshop uses the English Episode 11 engine, independent of the mini tutorial batches.
+
+![Would you ship this release? at four seconds](../../docs/previews/v5.0.jpg)
+
+## Architecture
+
+~~~mermaid
+flowchart TD
+  A["lab/replay.json"]
+  A --> B["gate.py cases"]
+  B --> C["evidence.collect"]
+  C --> D["picture.Shot"]
+  D --> E["Episode 11 frames"]
+~~~
+
+The diagram describes the production path. The workshop exercises the visual engine with a temporary clock and skips narration and publication.
+
+## From a clean machine to v5.0.mp4
+
+1. Follow the [Windows or Linux prerequisites](../../docs/INSTALLATION.md) for Git, Node.js 24, FFmpeg and Docker with Linux containers. Open a terminal in a writable folder.
+2. Clone once and install the isolated Python environment. If you already cloned the project, start at the repository root and skip the first two commands.
+
+~~~sh
+git clone https://github.com/mohamedalighouma/local-ai-platform.git
+cd local-ai-platform
+docker build -t lap-history-tests -f tests/Dockerfile tests
+~~~
+
+3. Inspect [the input](lab/replay.json) and [the implementation](picture.py). Compare phase with the readiness of the EndpointSlice in early. Follow gate.py into evidence.collect and find the case key in lesson.json. The worker collects real local command results. The scenario is a fixture and contacts no production cluster.
+4. Run this check from the root in PowerShell or Bash. The expected result is OK.
+
+~~~sh
+docker run --rm --network none --read-only --tmpfs /tmp -v "${PWD}/versions/v5.0:/engine:ro" -w /engine/Production-2027 --entrypoint python lap-history-tests -m unittest discover
+~~~
+
+5. Render one scene from the repository root. Start with one second if you want to check dependencies first.
+
+~~~sh
+node workshop/first-video.cjs v5.0 1
+node workshop/first-video.cjs v5.0
+~~~
+
+6. Open the last printed MP4 path. Each run creates a new temporary directory. The default clip has 180 frames at 12 fps, 1280 × 720, H.264 and no audio. Check that LAB 011 and the release question appear. Inspect Edition-FR/picture_fr.py to see how text painted into a frame differs from a subtitle track.
+7. Save the verified file outside the temporary directory using the [first video guide](../../docs/FIRST-VIDEO.md). If a check fails, use the [troubleshooting table](../../docs/TROUBLESHOOTING.md).
+
+## Migration and review
+
+Keep the French edition and the credited and uncredited batch directories distinct. V6 uses a cast and shot list, so storyboard a new scene instead of reusing a V5 batch receipt.
+
+## Historical implementation
+
 ![Localize the picture and the voice](../../docs/infographics/v5.0.svg)
 
 Expand On-Call Lab from bilingual playback to French-localized visuals and scheduled batches of shorter lessons.

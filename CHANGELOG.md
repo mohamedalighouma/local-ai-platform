@@ -1,5 +1,11 @@
 # Changelog
 
+## Workshop 1.0.0 · 2 January 2027
+
+- Added eight executable visual labs, annotated screenshots, comparison and migration guidance, and a two-minute tour.
+- Added a Node launcher that isolates Python scenes in Docker, stages the V6 director separately and checks decoded MP4 frames with FFprobe.
+- Workshop tags identify the same documentation snapshot. Each version release packages one newly rendered demonstration. Historical engine seals and production assets remain separate.
+
 ## Recovered engineering archive · 1 January 2027
 
 - Imported surviving V3–V5.0 source and fixtures, including French localization, the template, both historical batch ranges and the revised credited batch. Preserved the original V6 and Kubernetes Motion paths.

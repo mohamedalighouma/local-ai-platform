@@ -1,5 +1,7 @@
 # Motion Studio V6.0  /  The Kubernetes Adventures
 
+> For a clean Git clone, [render a V6 scene](../versions/v6.0/README.md). References below to supplied dialogue and installed assets apply to the original workstation.
+>
 > This guide describes the original installation. Media, private state and host dependencies are excluded from this source export. Start with the [offline sandbox](../README.md) before using any launcher.
 
 **Journey into the AI Cluster**  

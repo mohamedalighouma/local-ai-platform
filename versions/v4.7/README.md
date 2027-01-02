@@ -1,5 +1,58 @@
 # Motion Studio v4.7 — Make the failure reproducible
 
+[Workshop home](../../docs/QUICKSTART.md) · [Compare builds](../../docs/VERSIONS.md) · [Download the clip](https://github.com/mohamedalighouma/local-ai-platform/releases/download/workshop-v4.7/v4.7.mp4)
+
+V4.7 connects the cluster drawing to command output and a repeatable gateway experiment. This workshop selects scene 75 to show the comparison.
+
+![One cart. Two different answers. at four seconds](../../docs/previews/v4.7.jpg)
+
+## Architecture
+
+~~~mermaid
+flowchart TD
+  A["lab.py and demo.py"]
+  A --> B["project.prepare checks"]
+  B --> C["gateway transcript"]
+  C --> D["gateway46 and stage46"]
+  D --> E["scene 75"]
+~~~
+
+The diagram describes the production path. The workshop exercises the visual engine with a temporary clock and skips narration and publication.
+
+## From a clean machine to v4.7.mp4
+
+1. Follow the [Windows or Linux prerequisites](../../docs/INSTALLATION.md) for Git, Node.js 24, FFmpeg and Docker with Linux containers. Open a terminal in a writable folder.
+2. Clone once and install the isolated Python environment. If you already cloned the project, start at the repository root and skip the first two commands.
+
+~~~sh
+git clone https://github.com/mohamedalighouma/local-ai-platform.git
+cd local-ai-platform
+docker build -t lap-history-tests -f tests/Dockerfile tests
+~~~
+
+3. Inspect [the input](projects/01/expected.json) and [the implementation](projects/01/lab.py). Find gateway in expected.json. The direct request returns 200 with cart-v7. The broken upstream returns 503 with upstream-refused. After repair the gateway returns 200 with cart-v7. A 503 here comes from the gateway and does not prove that the cart process died.
+4. Run this check from the root in PowerShell or Bash. The expected result is OK.
+
+~~~sh
+docker run --rm --network none --read-only --tmpfs /tmp -v "${PWD}/versions/v4.7:/engine:ro" -w /engine --entrypoint python lap-history-tests -m unittest test_engine
+~~~
+
+5. Render one scene from the repository root. Start with one second if you want to check dependencies first.
+
+~~~sh
+node workshop/first-video.cjs v4.7 1
+node workshop/first-video.cjs v4.7
+~~~
+
+6. Open the last printed MP4 path. Each run creates a new temporary directory. The default clip has 180 frames at 12 fps, 1280 × 720, H.264 and no audio. Compare the two responses. In project.py find the check against s[74]. Python counts from zero, so the learner sees scene 75. Other scenes use terminal47.py and cluster47.py.
+7. Save the verified file outside the temporary directory using the [first video guide](../../docs/FIRST-VIDEO.md). If a check fails, use the [troubleshooting table](../../docs/TROUBLESHOOTING.md).
+
+## Migration and review
+
+For V5 convert observations into explicit release criteria. Preserve the distinction between a connection failure, a gateway error and a business-level failure.
+
+## Historical implementation
+
 ![Make the failure reproducible](../../docs/infographics/v4.7.svg)
 
 Turn the checkout explanation into an interactive troubleshooting exercise. The learner can compare direct and gateway observations.
